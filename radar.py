@@ -70,7 +70,7 @@ ANO = re.compile(r"\b(20\d{2})\b")
 DOC_EDITAL = re.compile(r"edital|chamada|retifica|prorroga|errata|cronograma|alterac")
 DOC_ENCERRADO = re.compile(r"resultado|homologac|encerrament|classificac|convocac|"
                            r"recursos esgotados")
-VERSAO_LEITURA = 5  # suba quando a leitura ou a classificação melhorar: tudo é relido
+VERSAO_LEITURA = 6  # suba quando a leitura ou a classificação melhorar: tudo é relido
 RELER_APOS_DIAS = 7  # itens sem prazo são relidos (pode surgir prorrogação ou resultado)
 
 # Usado quando a fonte não define "padrao_link": o texto do link precisa
@@ -350,6 +350,23 @@ def antigo(titulo, prazo, link=""):
     return not prazo and bool(anos) and max(anos) < HOJE.year
 
 
+def _padrao(termo):
+    """Termo de classificacao.yaml como expressão: palavras inteiras, qualquer
+    espaço entre elas, e "*" no fim para início de palavra."""
+    t = r"\s+".join(re.escape(p) for p in norm(str(termo)).split())
+    return t[:-2] + r"\w*" if t.endswith(r"\*") else t + r"\b"
+
+
+# Em que tipos cada marcador faz sentido (ver classificacao.yaml).
+MARCADOR_TIPOS = {"submissao": {"evento", "competicao"}, "fomento-evento": {"fomento", "bolsa"}}
+
+
+def marcadores_do_item(texto, tipo, classif):
+    """Etiquetas do item (texto já normalizado), em ordem alfabética."""
+    return sorted(nome for nome, rx in classif.get("marcadores", {}).items()
+                  if rx.search(texto) and tipo in MARCADOR_TIPOS.get(nome, {tipo}))
+
+
 def carregar_classificacao():
     """config/classificacao.yaml: termos de "internacional" e palavras por idioma."""
     cfg = yaml.safe_load((RAIZ / "config" / "classificacao.yaml").read_text(encoding="utf-8"))
@@ -362,7 +379,10 @@ def carregar_classificacao():
     ignorar = [r"\s+".join(re.escape(p) for p in norm(str(t)).split())
                for t in cfg["internacional"].get("ignorar") or []]
     idiomas = cfg.get("idiomas", {})
+    marcadores = {nome: re.compile(r"\b(" + "|".join(_padrao(t) for t in termos) + ")")
+                  for nome, termos in (cfg.get("marcadores") or {}).items() if termos}
     return {
+        "marcadores": marcadores,
         "internacional": re.compile(r"\b(" + "|".join(partes) + ")"),
         "ignorar": re.compile("|".join(ignorar)) if ignorar else None,
         # str(): no YAML, palavras como no/on viram booleanos se não estiverem entre aspas
@@ -438,9 +458,11 @@ def abrir_db():
     # encerrado: 1 quando a página já traz resultado ou encerramento e não há prazo;
     # lido_em: data da última leitura da página.
     # uf, alcance, idioma: ver fontes.yaml e classificacao.yaml;
-    # alterado_em: data e hora (UTC) em que o prazo mudou ou surgiu retificação.
+    # alterado_em: data e hora (UTC) em que o prazo mudou ou surgiu retificação;
+    # marcadores: lista JSON (submissao, chamada-artigos, fomento-evento).
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
-                       ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT")]:
+                       ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
+                       ("marcadores", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -499,15 +521,17 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
                                   fonte, classif)
         idioma = detectar_idioma(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:3000]),
                                  fonte.get("idioma"), classif)
+        tipo = classificar_tipo(norm(l["titulo"]), l["tipo"])
+        marcas = marcadores_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:4000]), tipo, classif)
         # "Mudou": o prazo mudou numa releitura da MESMA versão do leitor (uma
         # versão nova do leitor relê tudo e não deve marcar mudança para todos).
         mudou = (l["detalhe"] == VERSAO_LEITURA and l["lido_em"] and prazo and prazo != l["prazo"])
         con.execute(
             "UPDATE oportunidades SET prazo=?, areas=?, tipo=?, detalhe=?, encerrado=?, "
-            "lido_em=?, alcance=?, idioma=?, alterado_em=? WHERE id=?",
-            (prazo, json.dumps(novas),
-             classificar_tipo(norm(l["titulo"]), l["tipo"]), VERSAO_LEITURA, encerrado,
-             HOJE.isoformat(), alcance, idioma, agora_utc() if mudou else l["alterado_em"], l["id"]))
+            "lido_em=?, alcance=?, idioma=?, alterado_em=?, marcadores=? WHERE id=?",
+            (prazo, json.dumps(novas), tipo, VERSAO_LEITURA, encerrado,
+             HOJE.isoformat(), alcance, idioma, agora_utc() if mudou else l["alterado_em"],
+             json.dumps(marcas), l["id"]))
         con.commit()  # uma página por vez: uma interrupção não perde o que já foi lido
         time.sleep(0.5)
     print(f"detalhes: {lidas} páginas lidas de {len(linhas)} pendentes "
@@ -531,15 +555,18 @@ def atualizar_metadados(con, cfg_fontes):
     (inclusive pela página lida) continua internacional."""
     classif, fontes = carregar_classificacao(), {f["nome"]: f for f in cfg_fontes}
     mudancas = []
-    for l in con.execute("SELECT id, fonte, titulo, contexto, uf, alcance, idioma FROM oportunidades"):
+    for l in con.execute("SELECT id, fonte, titulo, contexto, tipo, uf, alcance, idioma, marcadores FROM oportunidades"):
         fonte = fontes.get(l["fonte"], {})
         texto = norm(l["titulo"] + " " + (l["contexto"] or ""))
         uf = fonte.get("uf") or None
         alcance = "internacional" if l["alcance"] == "internacional" else alcance_do_item(texto, fonte, classif)
         idioma = l["idioma"] or detectar_idioma(texto, fonte.get("idioma"), classif)
-        if (uf, alcance, idioma) != (l["uf"], l["alcance"], l["idioma"]):
-            mudancas.append((uf, alcance, idioma, l["id"]))
-    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=? WHERE id=?", mudancas)
+        # Marcadores pelo título e resumo; os achados na página (enriquecer) ficam.
+        marcas = json.dumps(sorted(set(json.loads(l["marcadores"] or "[]"))
+                                   | set(marcadores_do_item(texto, l["tipo"], classif))))
+        if (uf, alcance, idioma, marcas) != (l["uf"], l["alcance"], l["idioma"], l["marcadores"]):
+            mudancas.append((uf, alcance, idioma, marcas, l["id"]))
+    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=? WHERE id=?", mudancas)
     con.commit()
     return len(mudancas)
 
@@ -625,7 +652,8 @@ def abertas(con):
             unicos[chave] = l
         if l["alterado_em"] and l["alterado_em"] > (alterado.get(chave) or ""):
             alterado[chave] = l["alterado_em"]
-    return [dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k))
+    return [dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
+                 marcadores=json.loads(l["marcadores"] or "[]"))
             for k, l in unicos.items()]
 
 
@@ -694,7 +722,7 @@ def gerar_site(itens, areas):
     # "id" é estável (hash do link, a chave do banco): usado pelos favoritos e
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
-              "uf", "alcance", "idioma", "alterado_em")
+              "uf", "alcance", "idioma", "alterado_em", "marcadores")
     dados = json.dumps({
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "areas": {s: a["nome"] for s, a in areas.items()},

@@ -58,6 +58,13 @@ coletado.
   nao-sera-feita, duplicada. A "adequação" (categoria sugerida, ideias
   parecidas, resumo "Como …, quero …, porque …") roda no navegador, com as
   palavras-chave de `docs/js/ideias-regras.js`.
+- `perfis/{uid}/grupos/{id}`: **Meus grupos** (página `grupos.html`), privados.
+  nome, tipo (pesquisa, extensao, ensino, outro), papel, instituicao, link
+  (https), areas, palavras (até 15), alertas (fomento-evento, submissao,
+  chamada-artigos, eventos, fomento), visto_em (servidor), criado_em,
+  atualizado_em. A correspondência com as oportunidades roda no navegador
+  (`docs/js/grupos-regras.js`), usando os `marcadores` que o robô grava em
+  `dados.json` (termos em `config/classificacao.yaml` › marcadores).
 - `admins/{uid}`: quem administra o mural (muda status, responde, marca
   repetidas, remove). **Criado à mão no console**, nunca pelo site:
   1. Authentication › Usuários: copie o "UID do usuário" da sua conta.

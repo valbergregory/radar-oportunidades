@@ -494,3 +494,9 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .dialogo-confirmar::backdrop { background:rgb(0 0 0 / .45); }
 .dialogo-confirmar p { margin:0 0 16px; font-weight:600; }
 a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
+.etq-marcador { background:var(--urg-fundo); color:var(--urg-texto); margin-left:4px; }
+/* Meus grupos */
+.grupo { border:1px solid var(--borda); border-radius:14px; padding:14px; display:grid; gap:8px; }
+.grupo h2 { margin:0; font-size:1.1rem; color:var(--marca); }
+.contagem-grupo { margin:0; }
+#form-grupo h2 { margin:0; font-size:1.15rem; color:var(--marca); }

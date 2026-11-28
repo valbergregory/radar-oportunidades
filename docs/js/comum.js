@@ -27,6 +27,7 @@ window.RC = (() => {
   const UFS = Object.values(REGIOES).flat().sort();
   const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
   const ALCANCES = { "estadual": "Estadual", "regional": "Regional", "nacional": "Nacional", "internacional": "Internacional" };
+  const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
   const IDIOMAS = { "pt": "Português", "en": "Inglês", "es": "Espanhol", "outro": "Outros" };
 
   // Alcance do item em relação ao estado da pessoa:
@@ -288,23 +289,29 @@ window.RC = (() => {
   }
 
   // Prazo de um item como evento de agenda (.ics), com lembrete 3 dias antes.
-  function baixarIcs(item) {
-    const dPrazo = dataLocal(item.prazo);
-    if (!dPrazo) return;
+  // Agenda (.ics) com o prazo de um ou mais itens, com lembrete 3 dias antes.
+  function baixarIcs(itens, arquivo) {
+    const lista = (Array.isArray(itens) ? itens : [itens]).filter(i => dataLocal(i.prazo));
+    if (!lista.length) return false;
     const esc = t => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
     const dobrar = l => { const p = []; for (let i = 0; i < l.length; i += 60) p.push((i ? " " : "") + l.slice(i, i + 60)); return p.join("\r\n"); };
-    const fim = new Date(dPrazo); fim.setDate(fim.getDate() + 1);
     const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-    const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar de Oportunidades//PT-BR", "BEGIN:VEVENT",
-      "UID:" + item.id + "@radar-oportunidades", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
-      "DTSTART;VALUE=DATE:" + ymd(dPrazo), "DTEND;VALUE=DATE:" + ymd(fim), "SUMMARY:" + esc("Prazo: " + item.titulo),
-      "DESCRIPTION:" + esc("Prazo estimado pelo Radar de Oportunidades. Confira no edital: " + item.link), "URL:" + item.link,
-      "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Faltam 3 dias: " + item.titulo), "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR"];
+    const agora = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar de Oportunidades//PT-BR"];
+    for (const item of lista) {
+      const dPrazo = dataLocal(item.prazo), fim = new Date(dPrazo); fim.setDate(fim.getDate() + 1);
+      linhas.push("BEGIN:VEVENT", "UID:" + item.id + "@radar-oportunidades", "DTSTAMP:" + agora,
+        "DTSTART;VALUE=DATE:" + ymd(dPrazo), "DTEND;VALUE=DATE:" + ymd(fim), "SUMMARY:" + esc("Prazo: " + item.titulo),
+        "DESCRIPTION:" + esc("Prazo estimado pelo Radar de Oportunidades. Confira no edital: " + item.link), "URL:" + item.link,
+        "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Faltam 3 dias: " + item.titulo), "END:VALARM",
+        "END:VEVENT");
+    }
+    linhas.push("END:VCALENDAR");
     const url = URL.createObjectURL(new Blob([linhas.map(dobrar).join("\r\n") + "\r\n"], { type: "text/calendar" }));
-    const a = el("a", { href: url, download: "prazo-" + item.id + ".ics" });
+    const a = el("a", { href: url, download: arquivo || "prazo-" + lista[0].id + ".ics" });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+    return true;
   }
 
   // "Mudou desde a sua última visita": alterado_em (ISO, do robô) depois de
@@ -316,7 +323,7 @@ window.RC = (() => {
     return ms !== null && Date.parse(item.alterado_em) > ms;
   }
 
-  return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
+  return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
            lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS,
            relacaoAlcance, I, el, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas,
            marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };

@@ -273,6 +273,33 @@ await permitido("autora apaga a própria ideia", deleteDoc(doc(carla, "ideias/i3
 await permitido("apoiador remove o apoio que sobrou da ideia apagada", deleteDoc(doc(beto, "ideias/i3/apoios/beto")));
 await permitido("autora apaga o próprio registro de autoria", deleteDoc(doc(carla, "perfis/carla/minhas_ideias/i3")));
 
+// ---- grupos de pesquisa e de extensão (privados)
+const grupo = (extra = {}) => ({ nome: "Grupo de Estudos em Pesca Artesanal", tipo: "pesquisa", papel: "estudante",
+  instituicao: "UFAL", link: "https://dgp.cnpq.br/dgp/espelhogrupo/123", areas: ["engenharia-de-pesca", "biologia"],
+  palavras: ["pesca artesanal", "aquicultura"], alertas: ["eventos", "submissao", "fomento-evento"],
+  visto_em: serverTimestamp(), criado_em: serverTimestamp(), atualizado_em: serverTimestamp(), ...extra });
+const G = "AbCdEfGhIjKlMnOpQrSt";
+await permitido("criar grupo no próprio perfil", setDoc(doc(ana, `perfis/ana/grupos/${G}`), grupo()));
+await negado("criar grupo no perfil de outra pessoa", setDoc(doc(beto, `perfis/ana/grupos/X${G.slice(1)}`), grupo()));
+await negado("ler grupos de outra pessoa", getDocs(collection(beto, "perfis/ana/grupos")));
+await permitido("ler os próprios grupos", getDocs(collection(ana, "perfis/ana/grupos")));
+await negado("grupo com id fora do formato", setDoc(doc(ana, "perfis/ana/grupos/meu-grupo"), grupo()));
+await negado("grupo com tipo inválido", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ tipo: "empresa" })));
+await negado("grupo com papel inválido", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ papel: "dono" })));
+await negado("grupo com nome curto", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ nome: "AB" })));
+await negado("grupo com link sem https", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ link: "javascript:alert(1)" })));
+await negado("grupo com alerta inválido", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ alertas: ["spam"] })));
+await negado("grupo com mais de 15 palavras-chave", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ palavras: Array(16).fill("x") })));
+await negado("grupo com palavra-chave que não é texto", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ palavras: ["pesca", 7] })));
+await negado("grupo com campo a mais (e-mail)", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ email: "a@b.c" })));
+await negado("grupo com data forjada", setDoc(doc(ana, `perfis/ana/grupos/B${G.slice(1)}`), grupo({ criado_em: Timestamp.fromDate(new Date(2000, 0, 1)) })));
+await permitido("grupo sem link nem instituição", setDoc(doc(ana, `perfis/ana/grupos/C${G.slice(1)}`), grupo({ link: null, instituicao: null })));
+await permitido("alterar o grupo", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { papel: "pesquisador", atualizado_em: serverTimestamp() }));
+await permitido("marcar o grupo como visto agora", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { visto_em: serverTimestamp(), atualizado_em: serverTimestamp() }));
+await negado("visto_em com data forjada", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { visto_em: Timestamp.fromDate(new Date(2000, 0, 1)), atualizado_em: serverTimestamp() }));
+await negado("trocar a data de criação", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { criado_em: serverTimestamp(), atualizado_em: serverTimestamp() }));
+await permitido("apagar o próprio grupo", deleteDoc(doc(ana, `perfis/ana/grupos/C${G.slice(1)}`)));
+
 await negado("escrever em outra coleção", setDoc(doc(ana, "outros/x"), { a: 1 }));
 await negado("ler outra coleção", getDoc(doc(ana, "outros/x")));
 await negado("apagar perfil de outra pessoa", deleteDoc(doc(beto, "perfis/ana")));
