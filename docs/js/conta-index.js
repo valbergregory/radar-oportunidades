@@ -31,7 +31,7 @@ async function principal() {
       grupos = await FB.listarGrupos(u.uid);
     } catch (e) { return; }
     const G = window.RADAR_GRUPOS, secao = $("para-grupos");
-    if (!G || !grupos.length) return;
+    if (!G || !secao || !grupos.length) return;  // index antigo (antes da próxima coleta) não tem a seção
     const nomes = { ...dados.areas, geral: "Geral" };
     const linhas = grupos.map(g => {
       const c = G.combinar(dados.itens, g, nomes), novas = c.filter(x => G.nova(x.item, g)).length;
