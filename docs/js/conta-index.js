@@ -19,6 +19,34 @@ async function principal() {
     perfil = p;
   } catch (e) { aviso(FB.traduzErro(e), false); }
 
+  // Seção "Para os seus grupos": oportunidades que combinam com os grupos de
+  // pesquisa e de extensão da pessoa (js/grupos-regras.js), com as novas desde a
+  // última visita a "Meus grupos".
+  async function desenharGrupos() {
+    const dados = radar.dados();
+    if (!dados) return setTimeout(desenharGrupos, 500);
+    let grupos = [];
+    try {
+      await new Promise(ok => { const s = document.createElement("script"); s.src = "js/grupos-regras.js"; s.onload = s.onerror = ok; document.head.append(s); });
+      grupos = await FB.listarGrupos(u.uid);
+    } catch (e) { return; }
+    const G = window.RADAR_GRUPOS, secao = $("para-grupos");
+    if (!G || !grupos.length) return;
+    const nomes = { ...dados.areas, geral: "Geral" };
+    const linhas = grupos.map(g => {
+      const c = G.combinar(dados.itens, g, nomes), novas = c.filter(x => G.nova(x.item, g)).length;
+      return c.length ? RC.el("li", {},
+        RC.el("div", {}, RC.el("a", { href: "grupos.html#grupo-" + g.id, texto: g.nome }),
+          novas ? RC.el("span", {}, " ", RC.el("span", { class: "selo-mudou", texto: novas === 1 ? "1 nova" : novas + " novas" })) : null,
+          RC.el("div", { class: "areas", texto: c.slice(0, 2).map(x => x.item.titulo).join(" · ") + (c.length > 2 ? " · …" : "") })),
+        RC.el("span", { class: "contagem longe", texto: c.length + (c.length === 1 ? " oportunidade" : " oportunidades") })) : null;
+    }).filter(Boolean);
+    if (!linhas.length) return;
+    secao.replaceChildren(RC.el("h2", { id: "titulo-grupos", html: RC.I.pessoa }, "Para os seus grupos"),
+      RC.el("ul", { class: "lista-acompanhando" }, ...linhas));
+    secao.hidden = false;
+  }
+
   // Seção "Acompanhando" no topo da lista
   const secao = $("acompanhando");
   async function desenharAcompanhando() {
@@ -87,6 +115,7 @@ async function principal() {
   }
   radar.redesenhar();
   desenharAcompanhando();
+  desenharGrupos();
 }
 
 function aviso(texto, ok = true, link) {

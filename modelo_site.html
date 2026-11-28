@@ -105,6 +105,7 @@
 
     <p class="aviso" id="aviso" role="status" hidden></p>
     <section class="acompanhando" id="acompanhando" aria-labelledby="titulo-acompanhando" hidden></section>
+    <section class="acompanhando" id="para-grupos" aria-labelledby="titulo-grupos" hidden></section>
     <ul class="lista" id="lista" tabindex="-1" aria-label="Oportunidades"></ul>
     <div class="vazio" id="vazio" hidden>
       <p>Nenhuma oportunidade encontrada com esses filtros.</p>
@@ -150,6 +151,8 @@ const TIPOS = { "fomento":"Fomento e editais", "bolsa":"Bolsas", "pos-graduacao"
                 "evento":"Congressos e eventos", "concurso-vaga":"Concursos", "estagio":"Estágios",
                 "emprego":"Empregos", "competicao":"Competições e prêmios" };
 const ALCANCES = { "estadual":"Estadual", "regional":"Regional", "nacional":"Nacional", "internacional":"Internacional" };
+// Etiquetas do robô (config/classificacao.yaml › marcadores).
+const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
 const IDIOMAS = { "pt":"Português", "en":"Inglês", "es":"Espanhol", "outro":"Outros" };
 const REGIOES = { "Norte":["AC","AP","AM","PA","RO","RR","TO"], "Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],
                   "Centro-Oeste":["DF","GO","MT","MS"], "Sudeste":["ES","MG","RJ","SP"], "Sul":["PR","RS","SC"] };
@@ -380,6 +383,11 @@ function cartao(i) {
   if (i.idioma && i.idioma !== "pt") {
     const lang = document.createElement("span"); lang.className = "etq etq-idioma";
     lang.textContent = IDIOMAS[i.idioma] || i.idioma; extras.push(lang);
+  }
+  for (const m of i.marcadores || []) {
+    if (!MARCADORES[m]) continue;
+    const s = document.createElement("span"); s.className = "etq etq-marcador";
+    s.textContent = MARCADORES[m]; extras.push(s);
   }
   info.append(h, orgao, etq, " ", ...extras, areas);
 

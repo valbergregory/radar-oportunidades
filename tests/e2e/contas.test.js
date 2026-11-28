@@ -18,7 +18,7 @@ const DONO = { Authorization: "Bearer owner" };  // emulador: acesso de administ
 let falhas = 0;
 const ok = (cond, msg) => { console.log((cond ? "ok   - " : "FALHA - ") + msg); if (!cond) falhas++; };
 
-const configJs = (versao = "2026-11-26.4") => `window.RADAR_CONTA = {
+const configJs = (versao = "2026-11-28") => `window.RADAR_CONTA = {
   firebase: { apiKey: "chave-de-teste", authDomain: "${PROJETO}.firebaseapp.com", projectId: "${PROJETO}",
               storageBucket: "", messagingSenderId: "1", appId: "1:1:web:1" },
   controlador: { nome: "Pessoa Responsável", email: "contato@exemplo.invalid" },
@@ -66,7 +66,7 @@ async function outraPessoa(email, senha) {
   const { localId } = await r.json(), agora = new Date().toISOString();
   await api(`${DOCS_FS}/perfis/${localId}`, { method: "PATCH", body: JSON.stringify({ fields: {
     areas: { arrayValue: {} }, tipos: { arrayValue: {} }, frequencia: { stringValue: "semanal" }, canais: { arrayValue: {} },
-    quer_newsletter: { booleanValue: false }, newsletter_em: { nullValue: null }, termos_versao: { stringValue: "2026-11-26.4" },
+    quer_newsletter: { booleanValue: false }, newsletter_em: { nullValue: null }, termos_versao: { stringValue: "2026-11-28" },
     consentimento_em: { timestampValue: agora }, atualizado_em: { timestampValue: agora } } }) });
   return localId;
 }
@@ -285,7 +285,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
        valor(pf.lattes) === "1234567890123456" && valor(pf.linkedin) === "pessoa-teste",
        "cadastro: vínculos, titulação, instituição e identificadores ORCID/Lattes/LinkedIn normalizados");
     ok(pf && valor(pf.vinculo) === "estudante-pos" && valor(pf.uf) === "AL" && valor(pf.areas).join() === "economia" && valor(pf.tipos).join() === "bolsa" &&
-       valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && valor(pf.termos_versao) === "2026-11-26.4" &&
+       valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && valor(pf.termos_versao) === "2026-11-28" &&
        !!valor(pf.consentimento_em), "cadastro: perfil gravado com aceite datado e newsletter desligada");
     ok(!JSON.stringify(pf).includes("exemplo.invalid"), "cadastro: e-mail não vai para o Firestore");
     ok((await codigos("VERIFY_EMAIL", "pessoa@exemplo.invalid")).length === 1, "cadastro: e-mail de verificação enviado");
@@ -452,6 +452,41 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await p.locator(".dialogo-confirmar").count() === 0 && (await colecao("ideias")).length === 1,
        "ideias: Cancelar fecha a janela e não apaga");
 
+    // meus grupos (dados.json interceptado: alterado[] já está em uso; aqui só os dados reais)
+    await p.goto(SITE + "grupos.html"); await p.waitForSelector("text=Cadastrar um grupo");
+    ok(await espera(p, "Você ainda não cadastrou nenhum grupo"), "grupos: estado vazio explica o que cadastrar");
+    await p.click("text=Cadastrar um grupo"); await p.waitForSelector("#grupo-nome");
+    await p.fill("#grupo-nome", "Grupo de Estudos em Economia Regional");
+    await p.selectOption("#grupo-papel", "pesquisador");
+    await p.fill("#grupo-link", "http://inseguro.invalid");
+    await p.click("#form-grupo button[type=submit]"); await p.waitForTimeout(300);
+    ok((await colecao(`perfis/${uid}/grupos`)).length === 0, "grupos: página do grupo só com https");
+    await p.fill("#grupo-link", "https://dgp.cnpq.br/dgp/espelhogrupo/1");
+    await p.locator("#form-grupo label.chip-check", { hasText: "Economia" }).click();
+    await p.fill("#grupo-palavras", "desenvolvimento regional, nordeste");
+    ok((await p.$$eval("#form-grupo input[name=alerta]:checked", l => l.map(c => c.value))).join() === "fomento-evento,submissao,chamada-artigos,eventos",
+       "grupos: alertas sugeridos (fomento a eventos, recebe trabalhos, chamadas de artigos, eventos)");
+    await p.click("#form-grupo button[type=submit]");
+    ok(await espera(p, "Grupo cadastrado."), "grupos: cadastro confirmado");
+    const [gr] = await colecao(`perfis/${uid}/grupos`);
+    ok(gr && valor(gr.nome) === "Grupo de Estudos em Economia Regional" && valor(gr.areas).join() === "economia" &&
+       valor(gr.palavras).join() === "desenvolvimento regional,nordeste" && valor(gr.papel) === "pesquisador",
+       "grupos: gravado no perfil com áreas, palavras-chave e papel");
+    const esperadas = dados.itens.filter(i => (i.tipo === "evento" && i.areas.includes("economia")) ||
+      ((i.marcadores || []).includes("fomento-evento") && (i.areas.includes("economia") || i.areas.includes("geral")))).length;
+    ok(await p.locator(".grupo .lista-acompanhando li").count() === esperadas && esperadas > 0,
+       `grupos: mostra os ${esperadas} eventos de economia e fomentos a eventos que combinam`);
+    ok((await p.textContent(".grupo")).includes("Fomento para eventos (aberto a todas as áreas)") || !dados.itens.some(i => (i.marcadores || []).includes("fomento-evento")),
+       "grupos: explica por que cada oportunidade entrou");
+    const [agendaGrupo] = await Promise.all([p.waitForEvent("download"), p.click("text=Agenda do grupo (.ics)")]);
+    const ics2 = fs.readFileSync(await agendaGrupo.path(), "utf8");
+    ok((ics2.match(/BEGIN:VEVENT/g) || []).length >= 1 && ics2.includes("END:VCALENDAR"), "grupos: agenda do grupo com os prazos");
+    await p.goto(SITE); await p.waitForSelector("#para-grupos:not([hidden]) li");
+    ok((await p.textContent("#para-grupos")).includes("Para os seus grupos") && (await p.textContent("#para-grupos")).includes("Economia Regional"),
+       "index: seção \"Para os seus grupos\" com o grupo e as oportunidades");
+    await p.goto(SITE + "conta.html?aba=grupos"); await p.waitForURL(/grupos\.html/);
+    ok(true, "conta: a aba Meus grupos leva à página dos grupos");
+
     // conta
     await p.goto(SITE + "conta.html"); await p.waitForSelector("input[name=nome_exibicao]");
     ok(await p.inputValue("select[name=uf]") === "AL" && await p.inputValue("#campo-lattes") === "http://lattes.cnpq.br/1234567890123456" &&
@@ -489,6 +524,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(exp.conta.email === "pessoa@exemplo.invalid" && exp.perfil.nome_exibicao === "Pessoa Teste" && exp.favoritos.length === 2 && exp.favoritos.some(f => f.acompanhar) && exp.favoritos.some(f => f.visto_em) &&
        exp.perfil.uf === "AL" && exp.perfil.idiomas.join() === "pt,en,es" &&
        exp.perfil.consentimento_em, "conta/privacidade: exportação JSON completa");
+    ok(Array.isArray(exp.grupos) && exp.grupos.length === 1 && exp.grupos[0].nome === "Grupo de Estudos em Economia Regional",
+       "conta/privacidade: exportação traz os grupos");
     ok(exp.ideias_escritas.length === 1 && exp.ideias_escritas[0].titulo === "Filtro por curso" && Array.isArray(exp.ideias_apoiadas),
        "conta/privacidade: exportação traz as ideias escritas e as apoiadas");
     await p.screenshot({ path: "/tmp/e2e-fb-privacidade.png", fullPage: true }).catch(() => {});
@@ -578,6 +615,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(!(await usuarios()).some(x => x.localId === uid) && !(await perfil(uid)) && (await favoritos(uid)).length === 0,
        "excluir: favoritos, perfil e usuário apagados");
     ok((await colecao("ideias")).length === 0, "excluir: as ideias da pessoa saem do mural");
+    ok((await colecao(`perfis/${uid}/grupos`)).length === 0, "excluir: os grupos da pessoa são apagados");
     ok(await espera(p, "Sua conta e seus dados foram excluídos."), "excluir: confirmação na tela");
     ok(ctx.erros.length === 0, "fluxo completo: sem erros no console " + JSON.stringify(ctx.erros));
     await ctx.close();
@@ -594,8 +632,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         for (const n of await caches.keys()) for (const k of await (await caches.open(n)).keys()) r.push(new URL(k.url).pathname);
         return { nomes: await caches.keys(), r };
       });
-      ok(guardadas.nomes.includes("radar-v14"), "service worker: cache na versão radar-v14");
-      ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias)\.html|vendor\/|conta-index|acompanhar\.js|ideias/.test(u)) &&
+      ok(guardadas.nomes.includes("radar-v15"), "service worker: cache na versão radar-v15");
+      ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias|grupos)\.html|vendor\/|conta-index|acompanhar\.js|ideias|grupos/.test(u)) &&
          !guardadas.r.some(u => /googleapis|identitytoolkit/.test(u)),
          "service worker: nada de conta nem do Firebase no cache");
       await c.setOffline(true);

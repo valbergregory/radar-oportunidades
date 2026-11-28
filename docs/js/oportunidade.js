@@ -44,6 +44,7 @@ import * as FB from "./firebase.js";
       el("h1", { id: "op-titulo", tabindex: "-1", texto: item.titulo, style: "font-size:1.35rem;margin:0 0 4px" }),
       el("p", { class: "orgao", texto: item.fonte }),
       el("span", { class: "etq", texto: tipo }),
+      ...(item.marcadores || []).filter(m => RC.MARCADORES[m]).map(m => el("span", { class: "etq etq-marcador", texto: RC.MARCADORES[m] })),
       el("p", { class: "linha-icone", html: RC.I.calendario }, el("strong", { texto: "Prazo de inscrição:" }),
          el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto }))));
 

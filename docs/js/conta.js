@@ -22,15 +22,17 @@ async function principal() {
     ["perfil", RC.I.pessoa, "Perfil", "Seus dados básicos"],
     ["interesses", RC.I.alvo, "Interesses", "Áreas, tipos, alcance e idioma"],
     ["acompanhando", RC.I.olhoAberto, "Acompanhando", "Prazos e mudanças dos salvos"],
+    ["grupos", RC.I.pessoa, "Meus grupos", "Pesquisa e extensão: alertas", "grupos.html"],
     ["notificacoes", RC.I.sino, "Notificações", "Alertas e newsletter"],
     ["privacidade", RC.I.escudo, "Privacidade e dados", "Consentimentos e LGPD"],
     ["seguranca", RC.I.cadeado, "Segurança", "Senha e acesso"],
   ];
   let aba = params.get("aba");
   if (precisaAceitar) aba = "privacidade";
+  if (aba === "grupos") return location.replace("grupos.html");  // página própria
   if (!ABAS.some(a => a[0] === aba)) aba = "perfil";
-  $("abas-conta").replaceChildren(...ABAS.map(([id, icone, t, d]) =>
-    el("a", { href: "conta.html?aba=" + id, html: icone, "aria-current": id === aba ? "page" : null },
+  $("abas-conta").replaceChildren(...ABAS.map(([id, icone, t, d, href]) =>
+    el("a", { href: href || "conta.html?aba=" + id, html: icone, "aria-current": id === aba ? "page" : null },
        el("div", {}, t, el("span", { texto: d })))));
   document.title = ABAS.find(a => a[0] === aba)[2] + " · Minha conta · Radar de Oportunidades";
 

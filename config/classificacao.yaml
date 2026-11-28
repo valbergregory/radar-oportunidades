@@ -112,3 +112,55 @@ idiomas:
          applications, research, program, programme, grant, fellowship]
     es: [el, los, las, del, la, para, con, por, una, convocatoria, plazo,
          investigacion, becas, inscripciones, ano]
+
+# Marcadores: etiquetas que ajudam quem quer publicar ou organizar eventos.
+# O robô procura os termos no título, no resumo da listagem e no texto da página
+# do edital (sem acento, sem diferenciar maiúsculas; "*" = início de palavra).
+#   submissao        evento que recebe trabalhos (só vale para eventos e competições)
+#   chamada-artigos  revista com chamada para publicação (dossiê, número especial)
+#   fomento-evento   edital que financia organizar ou participar de eventos
+#                    (só vale para fomento e bolsas; num congresso seria engano)
+marcadores:
+  submissao:
+    - submissao de trabalhos
+    - submissao de resumos
+    - submissao de artigos
+    - submissao de comunicacoes
+    - chamada de trabalhos
+    - chamada para trabalhos
+    - chamada para submissao
+    - call for papers
+    - call for abstracts
+    - call for submissions
+    - envio de trabalhos
+    - envio de resumos
+    - resumos expandidos
+    - artigos completos
+    - apresentacao de trabalhos
+    - comunicacoes orais
+    - sessoes tematicas
+    - inscricao de trabalhos
+  chamada-artigos:
+    - chamada de artigos
+    - chamada para artigos
+    - chamada para publicacao
+    - chamada de publicacao
+    - chamada para dossie
+    - dossie tematico
+    - edicao especial
+    - numero especial
+    - special issue
+  fomento-evento:
+    - promocao de eventos
+    - organizacao de eventos
+    - realizacao de eventos
+    - apoio a eventos
+    - apoio a realizacao de eventos
+    - auxilio a eventos
+    - auxilio a promocao
+    - participacao em eventos
+    - participacao em congressos
+    - apoio a participacao
+    - programa de apoio a eventos
+    - paep
+    - arc

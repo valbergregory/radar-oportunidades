@@ -10,6 +10,7 @@ rules_version = '2';
 //   ideias/{id}                     mural de ideias (quem tem conta lê; autoria fica PRIVADA em
 //                                   perfis/{uid}/minhas_ideias/{id}); ideias/{id}/apoios/{uid}
 //                                   um apoio por pessoa (só ela lê o próprio), com contador "apoios"
+//   perfis/{uid}/grupos/{id}        grupos de pesquisa/extensão da pessoa (só ela lê), para alertas
 //   admins/{uid}                    quem administra o mural (criado à mão no console; ninguém grava pelo site)
 //   sugestoes/{id}                  opinião ANÔNIMA da fase de testes: qualquer pessoa cria, ninguém lê
 //                                   pelo site (só pelo console), ninguém altera nem apaga
@@ -262,6 +263,41 @@ service cloud.firestore {
           && (!('visto_em' in request.resource.data.diff(resource.data).affectedKeys())
               || request.resource.data.visto_em == request.time);
         allow delete: if dono(uid);
+      }
+
+      // Grupos de pesquisa e de extensão da pessoa: usados só no navegador dela
+      // para mostrar eventos, chamadas e fomento que combinam com cada grupo.
+      function listaTextos(d, campo, max, total) {
+        return d[campo] is list && d[campo].size() <= max && d[campo].join(',').size() <= total
+          && (d[campo].size() == 0 || d[campo].join(',').split(',') == d[campo]);
+      }
+      function grupoValido(d) {
+        return d.keys().hasOnly(['nome', 'tipo', 'papel', 'instituicao', 'link', 'areas', 'palavras', 'alertas',
+                                 'visto_em', 'criado_em', 'atualizado_em'])
+          && d.keys().hasAll(['nome', 'tipo', 'papel', 'areas', 'palavras', 'alertas', 'visto_em', 'criado_em', 'atualizado_em'])
+          && d.nome is string && d.nome.size() >= 3 && d.nome.size() <= 150
+          && d.tipo in ['pesquisa', 'extensao', 'ensino', 'outro']
+          && d.papel in ['lider', 'vice-lider', 'coordenador', 'pesquisador', 'estudante', 'tecnico', 'colaborador']
+          && textoOpcional(d, 'instituicao', 120)
+          && (!('link' in d) || d.link == null
+              || (d.link is string && d.link.size() <= 300 && d.link.matches('^https://[^ ]+$')))
+          && listaTextos(d, 'areas', 20, 800)
+          && listaTextos(d, 'palavras', 15, 600)
+          && d.alertas is list && d.alertas.size() <= 5
+          && d.alertas.hasOnly(['eventos', 'submissao', 'chamada-artigos', 'fomento-evento', 'fomento'])
+          && d.visto_em is timestamp && d.criado_em is timestamp
+          && d.atualizado_em == request.time;
+      }
+      match /grupos/{grupo} {
+        allow read, delete: if dono(uid);
+        allow create: if dono(uid) && grupo.matches('^[A-Za-z0-9]{20}$')
+          && grupoValido(request.resource.data)
+          && request.resource.data.criado_em == request.time
+          && request.resource.data.visto_em == request.time;
+        allow update: if dono(uid) && grupoValido(request.resource.data)
+          && request.resource.data.criado_em == resource.data.criado_em
+          && (request.resource.data.visto_em == resource.data.visto_em
+              || request.resource.data.visto_em == request.time);
       }
 
       // Registros privados: quais ideias a pessoa escreveu e quais apoiou.

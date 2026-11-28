@@ -76,6 +76,32 @@ class Tipos(unittest.TestCase):
         self.confere("Edital com vagas de bolsa de iniciação científica", "bolsa")
 
 
+class Marcadores(unittest.TestCase):
+    def m(self, texto, tipo):
+        return radar.marcadores_do_item(radar.norm(texto), tipo, CLASSIF)
+
+    def test_evento_que_recebe_trabalhos(self):
+        self.assertEqual(self.m("XXIX Encontro de Economia: submissão de trabalhos até 10/02", "evento"), ["submissao"])
+        self.assertEqual(self.m("Congress 2027 - Call for Papers", "evento"), ["submissao"])
+
+    def test_chamada_de_artigos_em_qualquer_tipo(self):
+        self.assertEqual(self.m("Revista: chamada para dossiê temático sobre pesca", "fomento"), ["chamada-artigos"])
+
+    def test_fomento_a_eventos(self):
+        self.assertEqual(self.m("Chamada CNPq 34/2026 - Auxílio à Promoção de Eventos Científicos - ARC", "fomento"),
+                         ["fomento-evento"])
+        self.assertEqual(self.m("CAPES - Programa de Apoio a Eventos no País (PAEP)", "fomento"), ["fomento-evento"])
+
+    def test_marcador_fora_do_tipo_nao_vale(self):
+        # Num congresso, "apoio a eventos" não é edital de fomento; num edital, "envio de resumos" não é evento.
+        self.assertEqual(self.m("Congresso de pesca: apoio a eventos da área", "evento"), [])
+        self.assertEqual(self.m("Edital de fomento: envio de resumos do projeto", "fomento"), [])
+
+    def test_sem_termos(self):
+        self.assertEqual(self.m("Bolsas de Produtividade do CNPq", "bolsa"), [])
+        self.assertEqual(self.m("Arco e flecha no campus", "evento"), [])  # "arc" é palavra inteira
+
+
 class Banco(unittest.TestCase):
     def setUp(self):
         self.pasta = tempfile.TemporaryDirectory()
@@ -142,8 +168,19 @@ class Banco(unittest.TestCase):
         finally:
             radar.DOCS = originais[0]
         item = json.loads((docs / "dados.json").read_text(encoding="utf-8"))["itens"][0]
-        for campo in ("uf", "alcance", "idioma", "alterado_em"):
+        for campo in ("uf", "alcance", "idioma", "alterado_em", "marcadores"):
             self.assertIn(campo, item)
+        self.assertEqual(item["marcadores"], [])
+
+    def test_migracao_preenche_marcadores_pelo_titulo(self):
+        con = radar.abrir_db()
+        con.execute("INSERT INTO oportunidades (id, fonte, titulo, link, contexto, tipo, areas, coletado_em) "
+                    "VALUES ('6666666666666666','CNPq','Auxílio à Promoção de Eventos Científicos - ARC',"
+                    "'https://x.invalid/6','','fomento','[\"geral\"]','2026-11-01')")
+        con.commit()
+        radar.atualizar_metadados(con, [NACIONAL])
+        l = con.execute("SELECT marcadores FROM oportunidades WHERE id='6666666666666666'").fetchone()
+        self.assertEqual(json.loads(l["marcadores"]), ["fomento-evento"])
 
 
 if __name__ == "__main__":

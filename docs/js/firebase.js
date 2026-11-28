@@ -138,6 +138,34 @@ async function apagarIdeiasEApoios(f, uid) {
   }
 }
 
+// --------------------------------------------------- grupos de pesquisa/extensão
+// Privados (perfis/{uid}/grupos): a correspondência com as oportunidades e os
+// alertas acontecem no navegador da pessoa (js/grupos-regras.js).
+const refGrupos = (f, uid) => f.S.collection(f.db, "perfis", uid, "grupos");
+const CAMPOS_GRUPO = ["nome", "tipo", "papel", "instituicao", "link", "areas", "palavras", "alertas"];
+export async function listarGrupos(uid) {
+  const f = await iniciar();
+  return (await f.S.getDocs(refGrupos(f, uid))).docs.map(d => ({ id: d.id, ...d.data() }));
+}
+function camposGrupo(c) {
+  return Object.fromEntries(CAMPOS_GRUPO.filter(k => k in c).map(k => [k, typeof c[k] === "string" ? (c[k].trim() || null) : c[k]]));
+}
+export async function salvarGrupo(uid, id, campos) {
+  const f = await iniciar(), agora = f.S.serverTimestamp();
+  if (id) return f.S.updateDoc(f.S.doc(refGrupos(f, uid), id), { ...camposGrupo(campos), atualizado_em: agora });
+  const ref = f.S.doc(refGrupos(f, uid));
+  await f.S.setDoc(ref, { ...camposGrupo(campos), visto_em: agora, criado_em: agora, atualizado_em: agora });
+  return ref.id;
+}
+export async function marcarGrupoVisto(uid, id) {
+  const f = await iniciar(), agora = f.S.serverTimestamp();
+  await f.S.updateDoc(f.S.doc(refGrupos(f, uid), id), { visto_em: agora, atualizado_em: agora });
+}
+export async function apagarGrupo(uid, id) {
+  const f = await iniciar();
+  await f.S.deleteDoc(f.S.doc(refGrupos(f, uid), id));
+}
+
 // ------------------------------------------------------------------ perfil
 const refPerfil = (f, uid) => f.S.doc(f.db, "perfis", uid);
 const refFavoritos = (f, uid) => f.S.collection(f.db, "perfis", uid, "favoritos");
@@ -283,6 +311,7 @@ export async function excluirConta(senha) {
     throw Object.assign(new Error("login recente necessário"), { code: "auth/requires-recent-login" });
   }
   await apagarIdeiasEApoios(f, u.uid);
+  for (const g of await listarGrupos(u.uid)) await apagarGrupo(u.uid, g.id);
   const favs = await f.S.getDocs(refFavoritos(f, u.uid));
   for (let i = 0; i < favs.docs.length; i += 400) {
     const lote = f.S.writeBatch(f.db);
@@ -309,6 +338,7 @@ export async function exportar() {
                            : { id, removida: true });
   }
   const apoios = [...await meusApoios(u.uid)];
+  const grupos = (await listarGrupos(u.uid)).map(g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, iso(v)])));
   let filtros = null, uf = null;
   try { filtros = JSON.parse(localStorage.getItem("radar-filtros")); } catch (e) { /* ok */ }
   try { uf = JSON.parse(localStorage.getItem("radar-uf")); } catch (e) { /* ok */ }
@@ -320,6 +350,7 @@ export async function exportar() {
     favoritos,
     ideias_escritas: ideias,
     ideias_apoiadas: apoios,
+    grupos,
     neste_aparelho: { filtros, meu_estado: uf },
   };
 }
