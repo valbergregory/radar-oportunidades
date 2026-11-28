@@ -88,6 +88,12 @@ TIPOS = [  # a ordem importa, vale o primeiro que casar
     ("evento", r"congresso|simposio|seminario|workshop|call for papers|"
                r"submissao de (trabalhos|artigos)|jornada|\bencontro\b|"
                r"comunicacao oral|poster"),
+    # Chamada de revista (dossiê, número especial); num congresso, já ficou "evento" acima.
+    # (Fomento PARA revistas, como o Programa Editorial do CNPq, continua fomento.)
+    ("publicacao", r"^(?!.*(programa editorial|editoracao|apoio a (revistas|periodicos|publicacoes)))"
+                   r".*(dossie|numero (tematico|especial)|edicao (tematica|especial)|special issue|"
+                   r"chamada (de|para) (artigos|manuscritos|publicacao|dossie)|call for (manuscripts|articles)|"
+                   r"submissao de manuscritos|\brevista\b.*\bchamada\b|\bchamada\b.*\brevista\b)"),
     ("estagio", r"\bestagi|\btrainee|jovem aprendiz|menor aprendiz|programa de aprendiz"),
     ("concurso-vaga", r"concurso|professor substituto|remocao|redistribuicao|"
                       r"processo seletivo interno"),
@@ -699,7 +705,8 @@ def gerar_newsletter(itens, areas, perfil, escolhidas, dias_novo=7, dias_prazo=2
                          ("concurso-vaga", "Concursos"),
                          ("estagio", "Estágios"),
                          ("emprego", "Empregos"),
-                         ("competicao", "Competições e prêmios")]:
+                         ("competicao", "Competições e prêmios"),
+                         ("publicacao", "Chamadas para publicação")]:
         grupo = [i for i in novos if i["tipo"] == tipo]
         if grupo:
             partes += ["", f"## {titulo} (novidades)", ""] + [linha(i) for i in grupo]

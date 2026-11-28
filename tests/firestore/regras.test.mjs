@@ -68,6 +68,8 @@ await permitido("alterar preferências", updateDoc(doc(ana, "perfis/ana"),
   { areas: ["economia", "direito"], frequencia: "diario", atualizado_em: serverTimestamp() }));
 await permitido("tipo novo: competições e prêmios", updateDoc(doc(ana, "perfis/ana"),
   { tipos: ["competicao", "evento"], atualizado_em: serverTimestamp() }));
+await permitido("tipo novo: chamadas para publicação", updateDoc(doc(ana, "perfis/ana"),
+  { tipos: ["publicacao", "evento"], atualizado_em: serverTimestamp() }));
 // ---- campos novos do perfil (o perfil de ana foi criado no formato antigo, sem eles)
 await permitido("perfil antigo (sem campos novos) continua alterável", updateDoc(doc(ana, "perfis/ana"),
   { nome_exibicao: "Ana Maria", atualizado_em: serverTimestamp() }));

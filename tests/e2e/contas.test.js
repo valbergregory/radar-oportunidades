@@ -144,10 +144,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "calendário: a aba abre a página, com assinatura webcal e lista de prazos");
       // filtros novos: tipos sem itens "em breve", alcance relativo ao estado, idioma
       await p.goto(SITE); await p.waitForSelector(".cartao");
-      ok(await p.evaluate(() => ["estagio", "emprego"].every(t => {
+      ok(await p.evaluate(() => ["estagio", "emprego", "publicacao"].every(t => {
            const c = document.querySelector(`#tipos input[value="${t}"]`);
            return c && c.disabled && c.closest("label").textContent.includes("em breve"); })),
-         "filtros: Estágios e Empregos sem itens aparecem desabilitados com \"em breve\"");
+         "filtros: Estágios, Empregos e Chamadas para publicação sem itens aparecem desabilitados com \"em breve\"");
       ok((await p.$$eval("#idiomas input", l => l.map(c => c.value))).join() === "pt,en,es,outro", "filtros: Idioma com 4 opções");
       const so = async (uf, alcances) => {
         await p.selectOption("#meu-uf", uf);
@@ -303,7 +303,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.locator("label.chip-check", { hasText: "Inglês" }).click();
     ok(await marcadosEm("idioma") === "pt", "personalizar: dá para alterar a sugestão");
     await p.click("#restaurar-sugestao");
-    ok(await marcadosEm("idioma") === "pt,en" && await marcadosEm("tipo") === "fomento,bolsa,pos-graduacao,evento,competicao",
+    ok(await marcadosEm("idioma") === "pt,en" && await marcadosEm("tipo") === "fomento,bolsa,pos-graduacao,evento,competicao,publicacao",
        "personalizar: Restaurar sugestão volta tipos, alcance e idioma sugeridos");
     await p.locator("label.chip-check", { hasText: "Direito" }).click();
     await p.locator("label.chip-check", { hasText: "Resumo diário" }).click();
@@ -314,8 +314,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     pf = await perfil(uid);
     ok(valor(pf.areas).join() === "economia,direito" && valor(pf.frequencia) === "diario" && valor(pf.canais).join() === "email",
        "personalizar: preferências gravadas no Firestore");
-    ok(valor(pf.tipos).join() === "fomento,bolsa,pos-graduacao,evento,competicao" && valor(pf.alcances).length === 4 &&
-       valor(pf.idiomas).join() === "pt,en" && valor(pf.sugestao_aplicada) === "2", "personalizar: alcance, idioma e versão da sugestão gravados");
+    ok(valor(pf.tipos).join() === "fomento,bolsa,pos-graduacao,evento,competicao,publicacao" && valor(pf.alcances).length === 4 &&
+       valor(pf.idiomas).join() === "pt,en" && valor(pf.sugestao_aplicada) === "3", "personalizar: alcance, idioma e versão da sugestão gravados");
     await p.reload(); await p.waitForSelector("input[name=frequencia]");
     await p.locator("label.chip-check", { hasText: "Espanhol" }).click(); await p.click("text=Salvar preferências");
     await espera(p, "Preferências salvas");
@@ -632,7 +632,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         for (const n of await caches.keys()) for (const k of await (await caches.open(n)).keys()) r.push(new URL(k.url).pathname);
         return { nomes: await caches.keys(), r };
       });
-      ok(guardadas.nomes.includes("radar-v15"), "service worker: cache na versão radar-v15");
+      ok(guardadas.nomes.includes("radar-v16"), "service worker: cache na versão radar-v16");
       ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias|grupos)\.html|vendor\/|conta-index|acompanhar\.js|ideias|grupos/.test(u)) &&
          !guardadas.r.some(u => /googleapis|identitytoolkit/.test(u)),
          "service worker: nada de conta nem do Firebase no cache");

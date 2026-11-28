@@ -21,7 +21,7 @@ window.RADAR_GRUPOS = (() => {
     "submissao": { rotulo: "Eventos que recebem trabalhos", dica: "Congressos e encontros com submissão (para publicar)",
                    serve: i => (i.marcadores || []).includes("submissao"), geral: false },
     "chamada-artigos": { rotulo: "Chamadas de artigos", dica: "Revistas com dossiê ou número especial (para publicar)",
-                         serve: i => (i.marcadores || []).includes("chamada-artigos"), geral: true },
+                         serve: i => i.tipo === "publicacao" || (i.marcadores || []).includes("chamada-artigos"), geral: true },
     "eventos": { rotulo: "Eventos e congressos", dica: "Todos os eventos das áreas do grupo",
                  serve: i => i.tipo === "evento", geral: false },
     "fomento": { rotulo: "Outros editais de fomento e bolsas", dica: "Fomento e bolsas das áreas do grupo",

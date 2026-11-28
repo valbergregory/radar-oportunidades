@@ -4,12 +4,12 @@
 // (sugestao_aplicada), mas nunca troca escolhas que a pessoa já fez.
 //
 // Valores válidos (os mesmos de firestore.rules):
-//   tipos:     fomento, bolsa, pos-graduacao, evento, concurso-vaga, estagio, emprego, competicao
+//   tipos:     fomento, bolsa, pos-graduacao, evento, concurso-vaga, estagio, emprego, competicao, publicacao
 //   alcances:  estadual, regional, nacional, internacional
 //   idiomas:   pt, en, es, outro
 "use strict";
 window.RADAR_SUGESTOES = (() => {
-  const versao = "2";
+  const versao = "3";
 
   const porVinculo = {
     "estudante-graduacao": {
@@ -18,7 +18,7 @@ window.RADAR_SUGESTOES = (() => {
       idiomas: ["pt"],
     },
     "estudante-pos": {
-      tipos: ["bolsa", "evento", "pos-graduacao", "fomento", "competicao"],
+      tipos: ["bolsa", "evento", "pos-graduacao", "fomento", "competicao", "publicacao"],
       alcances: ["estadual", "regional", "nacional", "internacional"],
       idiomas: ["pt", "en"],
     },
@@ -28,12 +28,12 @@ window.RADAR_SUGESTOES = (() => {
       idiomas: ["pt"],
     },
     "docente": {
-      tipos: ["fomento", "bolsa", "evento"],
+      tipos: ["fomento", "bolsa", "evento", "publicacao"],
       alcances: ["estadual", "regional", "nacional", "internacional"],
       idiomas: ["pt", "en"],
     },
     "pesquisador": {
-      tipos: ["fomento", "bolsa", "evento"],
+      tipos: ["fomento", "bolsa", "evento", "publicacao"],
       alcances: ["estadual", "regional", "nacional", "internacional"],
       idiomas: ["pt", "en"],
     },
@@ -56,7 +56,7 @@ window.RADAR_SUGESTOES = (() => {
 
   // Para "outro", "prefiro não informar" ou vínculo vazio.
   const padrao = {
-    tipos: ["fomento", "bolsa", "pos-graduacao", "evento", "concurso-vaga", "estagio", "emprego", "competicao"],
+    tipos: ["fomento", "bolsa", "pos-graduacao", "evento", "concurso-vaga", "estagio", "emprego", "competicao", "publicacao"],
     alcances: ["estadual", "regional", "nacional"],
     idiomas: ["pt"],
   };

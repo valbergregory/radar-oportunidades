@@ -118,8 +118,9 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
   `idioma` padrão; há um bloco comentado com modelos de fontes de estágio e emprego.
 - **Alcance internacional e idioma** em `config/classificacao.yaml`: termos que
   tornam um item internacional e palavras usadas para detectar o idioma.
-- **Tipos**: fomento, bolsa, pós-graduação, evento, concurso, estágio, emprego e
-  competição. Quando o prazo de um item muda ou sai retificação, o robô grava
+- **Tipos**: fomento, bolsa, pós-graduação, evento, concurso, estágio, emprego,
+  competição e chamadas para publicação (dossiês e números especiais de revistas).
+  Quando o prazo de um item muda ou sai retificação, o robô grava
   `alterado_em` (aviso "Mudou desde a sua última visita" para quem acompanha).
 
 ## Limites conhecidos
