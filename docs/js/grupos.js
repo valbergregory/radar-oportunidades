@@ -41,6 +41,9 @@ async function principal() {
     const agenda = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.calendario + "Agenda do grupo (.ics)",
                                   disabled: !combinadas.some(x => x.item.prazo) });
     agenda.addEventListener("click", () => RC.baixarIcs(combinadas.map(x => x.item), "agenda-" + g.id + ".ics"));
+    const comPrazo = combinadas.filter(x => RC.diasAte(x.item.prazo) !== null && RC.diasAte(x.item.prazo) >= 0).length;
+    const dicaAgenda = combinadas.length && comPrazo < combinadas.length
+      ? el("p", { class: "areas", texto: `A agenda leva só as oportunidades com prazo informado (${comPrazo} de ${combinadas.length}).` }) : null;
     const editar = el("button", { type: "button", class: "link-botao", texto: "Editar" });
     editar.addEventListener("click", () => formulario(g));
     const apagar = el("button", { type: "button", class: "link-botao perigo-texto", texto: "Apagar" });
@@ -79,7 +82,7 @@ async function principal() {
         novas.length ? ` · ${novas.length} nova(s) desde a última visita` : ""),
       combinadas.length ? el("ul", { class: "lista-acompanhando" }, ...itens)
         : el("p", { class: "areas", texto: "Quando aparecer algo dos tipos e áreas escolhidos, ele surge aqui e na página inicial. Mais palavras-chave e áreas aumentam as chances." }),
-      el("div", { class: "acoes" }, agenda, editar, apagar));
+      el("div", { class: "acoes" }, agenda, editar, apagar), dicaAgenda);
   }
 
   function formulario(g = null) {

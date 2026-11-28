@@ -632,7 +632,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         for (const n of await caches.keys()) for (const k of await (await caches.open(n)).keys()) r.push(new URL(k.url).pathname);
         return { nomes: await caches.keys(), r };
       });
-      ok(guardadas.nomes.includes("radar-v16"), "service worker: cache na versão radar-v16");
+      ok(guardadas.nomes.includes("radar-v17"), "service worker: cache na versão radar-v17");
       ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias|grupos)\.html|vendor\/|conta-index|acompanhar\.js|ideias|grupos/.test(u)) &&
          !guardadas.r.some(u => /googleapis|identitytoolkit/.test(u)),
          "service worker: nada de conta nem do Firebase no cache");
