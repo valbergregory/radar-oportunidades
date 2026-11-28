@@ -140,6 +140,18 @@ marcadores:
     - comunicacoes orais
     - sessoes tematicas
     - inscricao de trabalhos
+    - submissao de artigos completos
+    - submissao de resumos expandidos
+    - submissao aberta
+    - submissoes abertas
+    - prazo de submissao
+    - prorrogacao de submissao
+    - chamada de contribuicoes
+    - chamada de resumos
+    - chamada para apresentacao de trabalhos
+    - paper submission
+    - abstract submission
+    - entrega de artigos
   chamada-artigos:
     - chamada de artigos
     - chamada para artigos
@@ -150,6 +162,19 @@ marcadores:
     - edicao especial
     - numero especial
     - special issue
+    - chamada de dossie
+    - chamada tematica
+    - chamada editorial
+    - chamada de manuscritos
+    - submissao de manuscritos
+    - submissao para periodico
+    - submissao para revista
+    - recebimento de artigos
+    - recebimento de manuscritos
+    - numero tematico
+    - edicao tematica
+    - call for manuscripts
+    - call for special issue
   fomento-evento:
     - promocao de eventos
     - organizacao de eventos
@@ -164,3 +189,21 @@ marcadores:
     - programa de apoio a eventos
     - paep
     - arc
+    - auxilio a realizacao de eventos
+    - auxilio para realizacao de eventos
+    - auxilio a participacao em eventos
+    - auxilio para participacao em eventos
+    - auxilio evento
+    - apoio a eventos cientificos
+    - apoio a eventos academicos
+    - apoio a eventos tecnologicos
+    - apoio a eventos tecnico cientificos
+    - apoio a participacao em eventos
+    - fomento a eventos
+    - financiamento de eventos
+    - organizacao de eventos cientificos
+    - apoio a congressos
+    - auxilio para apresentacao de trabalhos
+    - organizacao de evento
+    - auxilio a organizacao de eventos
+    - apoio a organizacao de eventos

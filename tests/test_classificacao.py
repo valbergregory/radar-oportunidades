@@ -76,6 +76,22 @@ class Tipos(unittest.TestCase):
         self.confere("Edital com vagas de bolsa de iniciação científica", "bolsa")
 
 
+class TiposEAreasDoLevantamento(unittest.TestCase):
+    AREAS = radar.juntar_termos({
+        "sistemas-de-informacao": {"termos": ["sistemas de informação"], "termos_extras": ["sistema de informacao"]},
+        "engenharia-de-pesca": {"termos": ["pesca"], "termos_extras": ["carcinicultura", "pesca"]}})
+
+    def test_bolsa_de_pos_e_bolsa(self):
+        tipo = lambda t: radar.classificar_tipo(radar.norm(t), None)
+        self.assertEqual(tipo("Edital FAPEAL 01/2026 – Bolsas de Pós-Graduação – Mestrado"), "bolsa")
+        self.assertEqual(tipo("Seleção de aluno bolsista de Mestrado em Engenharia de Produção"), "bolsa")
+        self.assertEqual(tipo("Processo seletivo para o Mestrado em Turismo"), "pos-graduacao")
+
+    def test_termos_extras_somam_sem_repetir(self):
+        self.assertEqual(self.AREAS["engenharia-de-pesca"]["termos"], ["pesca", "carcinicultura"])
+        self.assertEqual(radar.classificar_areas(radar.norm("Bolsista em Sistema de Informação"), self.AREAS), ["sistemas-de-informacao"])
+
+
 class Marcadores(unittest.TestCase):
     def m(self, texto, tipo):
         return radar.marcadores_do_item(radar.norm(texto), tipo, CLASSIF)
@@ -96,6 +112,15 @@ class Marcadores(unittest.TestCase):
         # Num congresso, "apoio a eventos" não é edital de fomento; num edital, "envio de resumos" não é evento.
         self.assertEqual(self.m("Congresso de pesca: apoio a eventos da área", "evento"), [])
         self.assertEqual(self.m("Edital de fomento: envio de resumos do projeto", "fomento"), [])
+
+    def test_chamada_de_artigos_em_congresso_e_recebe_trabalhos(self):
+        self.assertEqual(self.m("IV Congresso Internacional de Direito Tributário – Chamada de artigos", "evento"), ["submissao"])
+        self.assertEqual(self.m("Revista X – Chamada de artigos para o dossiê", "fomento"), ["chamada-artigos"])
+
+    def test_termos_do_levantamento(self):
+        self.assertEqual(self.m("Chamada de resumos – Seminário de Pesquisa do ICMBio", "evento"), ["submissao"])
+        self.assertEqual(self.m("Chamada FAPEAL 07/2026 – Auxílio à organização de evento científico", "fomento"), ["fomento-evento"])
+        self.assertEqual(self.m("Revista: submissão de manuscritos para número temático", "outro"), ["chamada-artigos"])
 
     def test_sem_termos(self):
         self.assertEqual(self.m("Bolsas de Produtividade do CNPq", "bolsa"), [])

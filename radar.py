@@ -91,6 +91,8 @@ TIPOS = [  # a ordem importa, vale o primeiro que casar
     ("estagio", r"\bestagi|\btrainee|jovem aprendiz|menor aprendiz|programa de aprendiz"),
     ("concurso-vaga", r"concurso|professor substituto|remocao|redistribuicao|"
                       r"processo seletivo interno"),
+    # "Bolsas de mestrado", "seleção de bolsistas": é bolsa, não seleção de pós.
+    ("bolsa", r"\bbolsas? (de |para )?(pos-graduacao|pos-doutorado|mestrado|doutorado|iniciacao)|\bbolsistas?\b"),
     ("pos-graduacao", r"mestrado|doutorado|pos-graduacao|aluno (regular|especial)"),
     ("bolsa", r"\bbolsas?\b|bolsista|\bmonitor(es|a|as|ia)?\b|\binstrutor|\btutor"),
     ("emprego", r"\bempregos?\b|contratac|\bclt\b|\bvagas?\b|oportunidade de trabalho|"
@@ -362,9 +364,12 @@ MARCADOR_TIPOS = {"submissao": {"evento", "competicao"}, "fomento-evento": {"fom
 
 
 def marcadores_do_item(texto, tipo, classif):
-    """Etiquetas do item (texto já normalizado), em ordem alfabética."""
-    return sorted(nome for nome, rx in classif.get("marcadores", {}).items()
-                  if rx.search(texto) and tipo in MARCADOR_TIPOS.get(nome, {tipo}))
+    """Etiquetas do item (texto já normalizado), em ordem alfabética. Num evento,
+    "chamada de artigos" quer dizer que ele recebe trabalhos (não é revista)."""
+    achados = {nome for nome, rx in classif.get("marcadores", {}).items() if rx.search(texto)}
+    if tipo in MARCADOR_TIPOS["submissao"] and "chamada-artigos" in achados:
+        achados = (achados - {"chamada-artigos"}) | {"submissao"}
+    return sorted(nome for nome in achados if tipo in MARCADOR_TIPOS.get(nome, {tipo}))
 
 
 def carregar_classificacao():
@@ -436,6 +441,13 @@ def areas_do_item(texto, areas, fonte):
     if achadas == ["geral"] and fonte.get("area_padrao") in areas:
         return [fonte["area_padrao"]]
     return achadas
+
+
+def juntar_termos(areas):
+    """config/areas.yaml: "termos_extras" (levantamentos de palavras-chave) somam-se aos "termos"."""
+    for a in areas.values():
+        a["termos"] = list(a.get("termos") or []) + [t for t in a.get("termos_extras") or [] if t not in a.get("termos", [])]
+    return areas
 
 
 def classificar_areas(texto, areas):
@@ -798,7 +810,7 @@ def main():
         return sondar(args.url)
 
     cfg = yaml.safe_load((RAIZ / "config" / "areas.yaml").read_text(encoding="utf-8"))
-    areas = cfg["areas"]
+    areas = juntar_termos(cfg["areas"])
     escolhidas = args.areas.split(",") if args.areas else cfg["perfis"][args.perfil]
     desconhecidas = [a for a in escolhidas if a not in areas]
     if desconhecidas:
