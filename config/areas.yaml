@@ -1,7 +1,8 @@
 # Áreas de interesse. Cada pessoa escolhe as suas (no site, pelos filtros; na
 # newsletter, por um perfil abaixo ou pela opção --areas).
 # Para criar uma área nova, copie um bloco e ajuste os termos. Os termos são
-# comparados sem acento e sem diferenciar maiúsculas.
+# comparados sem acento e sem diferenciar maiúsculas. "termos_extras" (sem acento)
+# vieram do levantamento de palavras-chave de 28/11/2026 e somam-se aos "termos".
 # Itens que não casam com nenhuma área recebem "geral" e aparecem para todos,
 # pois chamadas transversais (Universal, bolsas de pós etc.) servem a qualquer área.
 
@@ -11,39 +12,57 @@ areas:
     termos: [administração pública, gestão pública, políticas públicas, governo digital,
              governança, setor público, serviço público, finanças públicas, orçamento público,
              controle externo, municípios, inovação no setor público]
+    termos_extras: [planejamento governamental, gestao municipal, gestao governamental, compras publicas, contratacoes publicas, controle interno,
+                    controle social, transparencia publica, governo aberto, servicos publicos, federalismo, burocracia,
+                    administracao governamental, planejamento e orcamento]
   economia:
     nome: Economia
     termos: [economia, econômico, econômica, economistas, desenvolvimento regional,
              econometria, bioeconomia, economia azul, pesca, agricultura familiar,
              mercado de trabalho, ANPEC, finanças]
+    termos_extras: [ciencias economicas, microeconomia, macroeconomia, politica fiscal, politica monetaria, mercado financeiro,
+                    comercio internacional]
   direito:
     nome: Direito
     termos: [direito, jurídico, jurídica, justiça, judiciário, legislação, regulação,
              proteção de dados, LGPD, direitos humanos, advocacia, magistratura, CONPEDI]
+    termos_extras: [ciencias juridicas, jurimetria, criminologia, resolucao de conflitos, jurisdicao, direitos fundamentais]
   sistemas-de-informacao:
     nome: Sistemas de informação
     termos: [sistemas de informação, computação, informática, tecnologia da informação,
              software, inteligência artificial, ciência de dados, dados abertos,
              cibersegurança, segurança da informação, transformação digital, TIC, TICs,
              programação, startups, semicondutores, SBC]
+    termos_extras: [sistema de informacao, aprendizado de maquina, machine learning, deep learning, big data, banco de dados,
+                    redes de computadores, internet das coisas, algoritmos, mineracao de dados, interacao humano computador, governanca de ti,
+                    sistemas inteligentes]
   turismo:
     nome: Turismo
     termos: [turismo, turístico, turística, hotelaria, hospitalidade, eventos turísticos]
+    termos_extras: [turismologia, ecoturismo, enoturismo, gastronomia, destinos turisticos, patrimonio cultural,
+                    patrimonio historico, roteiros turisticos]
   engenharia-de-pesca:
     nome: Engenharia de pesca
     termos: [pesca, aquicultura, pescado, recursos pesqueiros, oceano, marinho, marinha,
              recursos hídricos]
+    termos_extras: [piscicultura, carcinicultura, maricultura, malacocultura, ostreicultura, algicultura,
+                    manejo pesqueiro, ordenamento pesqueiro, estoques pesqueiros, organismos aquaticos, sanidade aquicola, producao aquicola,
+                    ciencias pesqueiras]
   engenharia-de-producao:
     nome: Engenharia de produção
     termos: [engenharia de produção, gestão da produção, gestão de operações, logística,
              cadeia de suprimentos, pesquisa operacional, engenharia da qualidade,
              gestão da qualidade, ergonomia, manufatura, indústria 4.0, lean,
              engenharia econômica, ENEGEP, ABEPRO]
+    termos_extras: [planejamento da producao, controle da producao, supply chain, controle de qualidade, industria 5.0, automacao industrial,
+                    engenharia de metodos, engenharia de processos, gestao de estoques, engenharia de confiabilidade, otimizacao de processos, ppgep]
   biologia:
     nome: Biologia
     termos: [biologia, biológicas, ciências biológicas, biodiversidade, ecologia, zoologia,
              botânica, genética, microbiologia, biotecnologia, bioinformática, evolução,
              conservação da natureza, ecossistemas, fauna, flora]
+    termos_extras: [genomica, micologia, parasitologia, imunologia, fisiologia, bioquimica,
+                    taxonomia, sistematica biologica, limnologia, ecotoxicologia, conservacao ambiental, icmbio]
 
 perfis:
   valber: [administracao-publica, economia, direito, sistemas-de-informacao]
