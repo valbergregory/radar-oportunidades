@@ -87,6 +87,15 @@ class TiposEAreasDoLevantamento(unittest.TestCase):
         self.assertEqual(tipo("Seleção de aluno bolsista de Mestrado em Engenharia de Produção"), "bolsa")
         self.assertEqual(tipo("Processo seletivo para o Mestrado em Turismo"), "pos-graduacao")
 
+    def test_chamadas_para_publicacao(self):
+        tipo = lambda t: radar.classificar_tipo(radar.norm(t), None)
+        self.assertEqual(tipo("Revista de Administração Pública – Chamada para dossiê sobre clima"), "publicacao")
+        self.assertEqual(tipo("Special issue: fisheries and aquaculture – call for manuscripts"), "publicacao")
+        self.assertEqual(tipo("Chamada de artigos para número temático da Revista Turismo em Análise"), "publicacao")
+        # Congresso com chamada de artigos continua evento; fomento para revistas continua fomento.
+        self.assertEqual(tipo("IV Congresso de Direito Tributário – Chamada de artigos"), "evento")
+        self.assertEqual(tipo("Chamada CNPq – Programa Editorial: apoio a revistas científicas"), "fomento")
+
     def test_termos_extras_somam_sem_repetir(self):
         self.assertEqual(self.AREAS["engenharia-de-pesca"]["termos"], ["pesca", "carcinicultura"])
         self.assertEqual(radar.classificar_areas(radar.norm("Bolsista em Sistema de Informação"), self.AREAS), ["sistemas-de-informacao"])

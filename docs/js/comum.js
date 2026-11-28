@@ -8,7 +8,8 @@ window.RC = (() => {
   // Os mesmos rótulos estão no modelo do index (modelo_site.html) e em radar.py.
   const TIPOS = { "fomento": "Fomento e editais", "bolsa": "Bolsas", "pos-graduacao": "Mestrado e doutorado",
                   "evento": "Congressos e eventos", "concurso-vaga": "Concursos", "estagio": "Estágios",
-                  "emprego": "Empregos", "competicao": "Competições e prêmios" };
+                  "emprego": "Empregos", "competicao": "Competições e prêmios",
+                  "publicacao": "Chamadas para publicação" };
   const VINCULOS = {
     "estudante-graduacao": "Estudante de graduação", "estudante-pos": "Estudante de pós-graduação",
     "estudante-medio-tecnico": "Estudante de ensino médio ou técnico", "docente": "Docente",
@@ -56,6 +57,7 @@ window.RC = (() => {
     megafone: `<svg ${P}><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg>`,
     baixar: `<svg ${P}><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>`,
     lixeira: `<svg ${P}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>`,
+    livro: `<svg ${P}><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M9 7h7M9 11h5"/></svg>`,
     documento: `<svg ${P}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>`,
     sair: `<svg ${P}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,
     seta: `<svg ${P}><path d="M9 6l6 6-6 6"/></svg>`,
