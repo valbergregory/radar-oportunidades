@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 27/11/2026
+# Radar de Oportunidades, edição de 28/11/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,10 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 28/11/2026)  
-  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuacao-no-programa-nacional-de-apoio-a-permanencia-diversidade-e-visibilidade-para-discentes-na-area-da-saude-afirmasus-no-ambito-da-ufal
 - **Seleção de Monitores para o Programa Esporte na Ufal** (UFAL (editais), 29/11/2026)  
   https://editais.ufal.br/assistencia-estudantil/selecao-de-monitores-para-o-programa-esporte-na-ufal-1
+- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 29/11/2026)  
+  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuacao-no-programa-nacional-de-apoio-a-permanencia-diversidade-e-visibilidade-para-discentes-na-area-da-saude-afirmasus-no-ambito-da-ufal
 - **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
   https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
@@ -26,7 +26,7 @@
 
 ## Fomento e editais (novidades)
 
-- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 28/11/2026)  
+- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 29/11/2026)  
   https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuacao-no-programa-nacional-de-apoio-a-permanencia-diversidade-e-visibilidade-para-discentes-na-area-da-saude-afirmasus-no-ambito-da-ufal
 - **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
   https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
