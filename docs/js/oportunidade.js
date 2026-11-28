@@ -63,7 +63,9 @@ import * as FB from "./firebase.js";
     el("span", {}, "O Radar de Oportunidades ", el("strong", { texto: "organiza e divulga" }),
        " oportunidades. ", el("strong", { texto: "A inscrição oficial é feita no portal original de " + item.fonte + "." }),
        " Nenhum dado seu é enviado a ele."));
-  const portal = el("a", { class: "botao botao-primario", href: item.link, target: "_blank", rel: "noopener noreferrer",
+  // Só http/https: um link "javascript:" vindo de uma fonte nunca vira botão.
+  const linkSeguro = /^https?:\/\//i.test(item.link || "") ? item.link : "#";
+  const portal = el("a", { class: "botao botao-primario", href: linkSeguro, target: "_blank", rel: "noopener noreferrer",
                            html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Acessar portal original` },
                    el("span", { class: "sr-only", texto: " (abre em nova aba)" }));
   const agenda = el("button", { type: "button", class: "botao botao-secundario", disabled: !dPrazo || dias < 0, html: RC.I.calendario + "Adicionar prazo ao calendário" });

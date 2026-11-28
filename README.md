@@ -4,8 +4,9 @@
 > será submetido como projeto de extensão, e a base de fontes pesquisadas é
 > ampliada semanalmente.
 
-Robô que visita diariamente portais públicos (CNPq, CAPES, FAPEAL, UFAL) e de
-associações científicas (ANPEC, SOBER, SBG),
+Robô que visita diariamente portais públicos (CNPq, CAPES, FAPEAL, UFAL, FAPs de
+Sergipe, Ceará e Paraíba), associações científicas (ANPEC, SOBER, SBG, SBAP, ANPAD,
+ABEPRO, IBCCRIM, SBPC) e revistas (RSP/Enap, Rosa dos Ventos),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
 - um **site com filtros** por área, tipo, alcance (estadual, regional, nacional,

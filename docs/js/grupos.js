@@ -70,7 +70,7 @@ async function principal() {
           el("span", { class: "etq", texto: G.TIPOS[g.tipo] || g.tipo }),
           el("span", { class: "etq", texto: G.PAPEIS[g.papel] || g.papel }),
           g.instituicao ? el("span", { class: "etq", texto: g.instituicao }) : null)),
-      g.link ? el("p", { class: "areas" }, el("a", { href: g.link, target: "_blank", rel: "noopener noreferrer", texto: "Página do grupo" })) : null,
+      g.link && /^https:\/\//i.test(g.link) ? el("p", { class: "areas" }, el("a", { href: g.link, target: "_blank", rel: "noopener noreferrer", texto: "Página do grupo" })) : null,
       el("p", { class: "areas", texto: "Alertas: " + (g.alertas || []).map(a => G.ALERTAS[a] ? G.ALERTAS[a].rotulo : a).join(", ")
         + ((g.palavras || []).length ? ". Palavras-chave: " + g.palavras.join(", ") : "")
         + ((g.areas || []).length ? ". Áreas: " + g.areas.map(a => nomesAreas[a] || a).join(", ") : "") + "." }),
