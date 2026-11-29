@@ -19,6 +19,8 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026
 - **Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO** (CNPq, 08/12/2026)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026
+- **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  
+  https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-complementares-do-ebap-2027-e-2028/
 - **Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI** (CNPq, 11/12/2026)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026
 - **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
@@ -36,6 +38,8 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026
 - **Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO** (CNPq, 08/12/2026)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026
+- **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  
+  https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-complementares-do-ebap-2027-e-2028/
 - **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
   https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.pdf/@@display-file/file
 - **Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade brasileiras** (CNPq, 01/03/2027)  
@@ -48,6 +52,10 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026
 - **Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026** (CAPES, 15/07/2027)  
   https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2904194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+- **Instituto de Estudos Avançados da USP abre chamada para grupo de estudos em políticas públicas** (ANPAD, prazo não identificado)  
+  https://anpad.org.br/instituto-de-estudos-avancados-da-usp-abre-chamada-para-grupo-de-estudos/
+- **Governo da Paraíba lança edital para levar 22 startups paraibanas ao Web Summit Qatar 2027** (FAPESQ-PB, prazo não identificado)  
+  https://fapesq.rpp.br/noticias/governo-da-paraiba-lanca-edital-para-levar-22-startups-paraibanas-ao-web-summit-qatar-2027
 - **Chamada Transnacional Conjunta Biodiversa+ (BiodivConnect) 2025-2026** (FAPEAL, prazo não identificado)  
   https://www.fapeal.br/2026/10/chamada-transnacional-conjunta-biodiversa-biodivconnect-2025-2026/
 - **Edital Fapeal Nº5/2024 – Credenciamento de Avaliadores Ad hoc** (FAPEAL, prazo não identificado)  
@@ -57,6 +65,8 @@
 
 - **Seleção de Monitores para o Programa Esporte na Ufal** (UFAL (editais), 29/11/2026)  
   https://editais.ufal.br/assistencia-estudantil/selecao-de-monitores-para-o-programa-esporte-na-ufal-1
+- **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
+  https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq** (CNPq, 07/01/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
 - **Bolsas para doutorandos na Alemanha DAAD/Confap** (FAPEAL, prazo não identificado)  
@@ -71,6 +81,8 @@
 
 - **65º Congresso da SOBER será realizado em Viçosa (MG), de 25 a 29 de julho de 2027** (SOBER, 01/02/2027)  
   https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-em-vicosa-mg-de-25-a-29-de-julho-de-2027/
+- **CNEG 2026 – Novo prazo para submissão de artigo** (ABEPRO, prazo não identificado)  
+  https://portal.abepro.org.br/abepro2025/cneg-2026-novo-prazo-para-submissao-de-artigo/
 - **XXIX Encontro de Economia da Região Sul** (ANPEC (encontros), prazo não identificado)  
   https://www.anpec.org.br/novosite/br/xxix-encontro-de-economia-da-regiao-sul
 - **XXXI Encontro Regional de Economia** (ANPEC (encontros), prazo não identificado)  
@@ -81,7 +93,17 @@
 - **DAE/FCE/UERJ - Processo Seletivo Simplificado – Professor Substituto Confira o edital** (ANPEC, prazo não identificado)  
   https://sites.google.com/view/concursodocentedaefce/edital
 
+## Empregos (novidades)
+
+- **EDITAL Nº 45/2026 - VAGAS REMANESCENTES SELEÇÃO DE PESQUISADOR EXTENSIONISTA PARA O PROGRAMA DE APOIO AO DESENVOLVIMENTO RURAL SUSTENTÁVEL (3ª Chamada do cadastro de reserva)** (FAPESQ-PB, prazo não identificado)  
+  https://fapesq.rpp.br/editais/editais-2026/26_11_26-edital-no-45-2026-fapesq_empaer-3a-chamada-do-cadastro-de-reserva.pdf/view
+
 ## Competições e prêmios (novidades)
 
 - **Prêmio CAPES de Tese** (CAPES, prazo não identificado)  
   https://www.gov.br/capes/pt-br/assuntos/premios/premio-capes-de-tese
+
+## Chamadas para publicação (novidades)
+
+- **Chamada de Trabalhos Aberta: 36ª Edição da Revista da CGU** (SBAP, prazo não identificado)  
+  https://sbap.org.br/chamada-de-trabalhos-aberta-36a-edicao-da-revista-da-cgu/

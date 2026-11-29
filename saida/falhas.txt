@@ -1,0 +1,6 @@
+CNPq (1ª falha seguida): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+CAPES (1ª falha seguida): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+SBPC (1ª falha seguida): HTTPSConnectionPool(host='portal.sbpcnet.org.br', port=443): Max retries exceeded with url: /feed/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
+RSP (Enap) (1ª falha seguida): HTTPSConnectionPool(host='revista.enap.gov.br', port=443): Read timed out. (read timeout=25)
+FAPITEC-SE (1ª falha seguida): HTTPSConnectionPool(host='fapitec.se.gov.br', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fapitec.se.gov.br', port=443) at 0x730175cb29f0>, 'Connection to fapitec.se.gov.br timed out. (connect timeout=25)'))
+FUNCAP-CE (1ª falha seguida): HTTPSConnectionPool(host='www.ce.gov.br', port=443): Max retries exceeded with url: /funcap/feed/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))
