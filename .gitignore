@@ -6,3 +6,11 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 *.db-journal
+
+# Segredos e credenciais locais (nunca versionar)
+.env
+.env.*
+!.env.example
+*.local
+*-firebase-adminsdk-*.json
+service-account*.json

@@ -144,3 +144,8 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 - Páginas que dependem de JavaScript (como o SIGAA) não são lidas por este coletor.
 - O LinkedIn não é fonte do robô, pois os termos de uso proíbem coleta
   automatizada. A newsletter é colada e publicada lá manualmente.
+
+## Licença
+
+O código está sob a licença MIT (`LICENSE`). Os editais, prazos e demais
+informações coletados pertencem aos portais de origem, indicados em cada item.
