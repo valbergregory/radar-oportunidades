@@ -232,6 +232,9 @@ fontes:
     tipo_padrao: evento
 
   - nome: RSP (Enap)
+    # Desligada em 29/11/2026: o certificado do site expirou (CERTIFICATE_VERIFY_FAILED,
+    # "certificate has expired"). Religar quando a Enap renovar.
+    ativa: false
     uf: ""
     alcance: nacional
     idioma: pt
@@ -278,7 +281,7 @@ fontes:
     url: https://periodicos.ufmg.br/index.php/textolivre/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
     formato: rss
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
-    ignorar: exclusiva dos aprovados|resultado
+    ignorar: exclusiva|aprovad|resultado
     tipo_padrao: publicacao
     area_padrao: sistemas-de-informacao
     issn: ["1983-3652"]
@@ -297,6 +300,9 @@ fontes:
     issn: ["1982-1654", "1516-084X"]
 
   - nome: "#Tear"
+    # Desligada em 29/11/2026: o endereço seer.ifrs.edu.br não existe. Falta
+    # confirmar o endereço certo da revista (IFRS) e da página de avisos.
+    ativa: false
     uf: ""
     alcance: nacional
     idioma: pt
