@@ -1,5 +1,5 @@
-requests>=2.31
+requests>=2.34.2
 beautifulsoup4>=4.15.0
-feedparser>=6.0
+feedparser>=6.0.14
 PyYAML>=6.0.4
-pypdf>=4.0
+pypdf>=7.1.1
