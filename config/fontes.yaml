@@ -309,6 +309,22 @@ fontes:
     area_padrao: sistemas-de-informacao
     issn: ["2238-8079"]
 
+  - nome: RBIE (SBC)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista Brasileira de Informática na Educação. Na SBC o feed de avisos está
+    # desligado e só a página de avisos da RBIE tem conteúdo (iSys, JIDM e JIS
+    # abrem vazias; REIC, JBCS e IJCAE não têm a página). Servidor instável em
+    # 29/11/2026: uma falha fica para a próxima execução. robots.txt permite.
+    url: https://journals-sol.sbc.org.br/index.php/rbie/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|edicoes especiais|numero (tematico|especial)|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2317-6121", "1414-5685"]
+
   - nome: FAPITEC-SE
     uf: "SE"
     alcance: estadual
