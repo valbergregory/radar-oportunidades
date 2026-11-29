@@ -1,11 +1,19 @@
 # Atualiza semanalmente as Actions (fixadas por hash) e as dependências Python.
+# "groups": um PR por semana para cada ecossistema, em vez de um por pacote
+# (PRs separados mexem em linhas vizinhas e entram em conflito uns com os outros).
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      python:
+        patterns: ["*"]
