@@ -14,10 +14,11 @@ class Fontes(unittest.TestCase):
     def setUp(self):
         self.pasta = tempfile.TemporaryDirectory()
         self.db, radar.DB = radar.DB, Path(self.pasta.name) / "radar.db"
+        self.saida, radar.SAIDA = radar.SAIDA, Path(self.pasta.name)  # falhas.txt vai para a pasta temporária
         self.sleep, radar.time.sleep = radar.time.sleep, (lambda s: None)
 
     def tearDown(self):
-        radar.DB, radar.time.sleep = self.db, self.sleep
+        radar.DB, radar.time.sleep, radar.SAIDA = self.db, self.sleep, self.saida
         self.pasta.cleanup()
 
     def titulos(self):
