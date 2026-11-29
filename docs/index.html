@@ -366,7 +366,8 @@ function cartao(i) {
   a.textContent = i.titulo;
   if (i.id) a.href = "oportunidade.html?id=" + encodeURIComponent(i.id);
   else {  // dados antigos, sem id: vai direto ao edital
-    a.href = i.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+    // Só http/https: um link "javascript:" vindo de uma fonte nunca vira botão.
+    a.href = /^https?:\/\//i.test(i.link || "") ? i.link : "#"; a.target = "_blank"; a.rel = "noopener noreferrer";
     const nova = document.createElement("span"); nova.className = "sr-only";
     nova.textContent = " (abre o edital em nova aba)"; a.append(nova);
   }

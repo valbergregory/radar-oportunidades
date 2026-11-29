@@ -12,6 +12,7 @@ Uso:
 import argparse
 import datetime as dt
 import hashlib
+import html
 import io
 import json
 import logging
@@ -120,16 +121,29 @@ def limpar(texto):
 
 # ----------------------------------------------------------------- coleta
 
+MAX_BYTES = 15 * 1024 * 1024  # página ou PDF maior que isso não é edital: é engano ou abuso
+
+
 def baixar(url, tentativas=3, aceita=None):
-    """Baixa a página. O gov.br às vezes derruba a conexão: tenta de novo."""
+    """Baixa a página (até MAX_BYTES). O gov.br às vezes derruba a conexão: tenta de novo."""
     if url.startswith("file:"):  # usado nos testes locais
         return (RAIZ / url[5:]).read_bytes()
+    if not re.match(r"https?://", url):
+        raise ValueError(f"endereço recusado (só http/https): {url[:60]}")
     for n in range(tentativas):
         try:
-            r = requests.get(url, headers=dict(UA, Accept=aceita) if aceita else UA,
-                             timeout=25)
-            r.raise_for_status()
-            return r.content
+            with requests.get(url, headers=dict(UA, Accept=aceita) if aceita else UA,
+                              timeout=25, stream=True) as r:
+                r.raise_for_status()
+                if int(r.headers.get("Content-Length") or 0) > MAX_BYTES:
+                    raise ValueError(f"arquivo grande demais ({int(r.headers['Content-Length']) // 2**20} MB)")
+                partes, total = [], 0
+                for pedaco in r.iter_content(65536):
+                    total += len(pedaco)
+                    if total > MAX_BYTES:
+                        raise ValueError(f"arquivo grande demais (mais de {MAX_BYTES // 2**20} MB)")
+                    partes.append(pedaco)
+                return b"".join(partes)
         except requests.RequestException:
             if n == tentativas - 1:
                 raise
@@ -201,6 +215,19 @@ def coletar_rss(fonte):
                       "contexto": limpar(e.get("title", "") + " " + resumo)[:600],
                       "publicado": time.strftime("%Y-%m-%d", quando) if quando else ""})
     return [i for i in itens if i["titulo"] and i["link"]]
+
+
+def coletar_wordpress(fonte):
+    """Sites WordPress com a API aberta (wp-json/wp/v2/posts): título, endereço,
+    data e resumo de cada post, em JSON (ex.: FAPEAL, categorias de editais)."""
+    posts = json.loads(baixar(fonte["url"], aceita="application/json"))
+    itens = []
+    for p in posts if isinstance(posts, list) else []:
+        titulo = limpar(html.unescape(BeautifulSoup((p.get("title") or {}).get("rendered", ""), "html.parser").get_text(" ")))
+        resumo = limpar(BeautifulSoup((p.get("excerpt") or {}).get("rendered", ""), "html.parser").get_text(" "))
+        itens.append({"titulo": titulo, "link": p.get("link"), "publicado": (p.get("date") or "")[:10],
+                      "contexto": limpar(titulo + " " + resumo)[:600]})
+    return [i for i in itens if len(i["titulo"]) >= 10 and i["link"]]
 
 
 def coletar_plone(fonte):
@@ -593,6 +620,28 @@ def hosts_plone(cfg_fontes):
     return {urlparse(f["url"]).netloc for f in cfg_fontes if f.get("formato") == "plone"}
 
 
+COLETORES = {"rss": coletar_rss, "plone": coletar_plone, "wordpress": coletar_wordpress}
+
+
+def ler_fonte(fonte):
+    """Itens da fonte. Se o endereço principal falhar ou vier vazio e a fonte
+    tiver "reserva" (outro endereço/formato), tenta a reserva. Devolve os itens
+    e a configuração usada (a da reserva, se foi ela)."""
+    tentativas = [fonte] + ([{**fonte, **fonte["reserva"], "reserva": None}] if fonte.get("reserva") else [])
+    erro = None
+    for cfg in tentativas:
+        try:
+            itens = COLETORES.get(cfg.get("formato"), coletar_html)(cfg)
+            if itens:
+                if cfg is not fonte:
+                    print(f"     {fonte['nome']}: principal falhou ({erro}); usada a reserva")
+                return itens, cfg
+            erro = RuntimeError("nenhum item encontrado (o layout pode ter mudado)")
+        except Exception as e:
+            erro = e
+    raise erro
+
+
 def coletar(cfg_fontes, areas):
     con, novos, falhas, persistentes = abrir_db(), [], [], []
     classif = carregar_classificacao()
@@ -600,11 +649,7 @@ def coletar(cfg_fontes, areas):
         if not fonte.get("ativa", True):
             continue
         try:
-            coletor = {"rss": coletar_rss, "plone": coletar_plone}.get(
-                fonte.get("formato"), coletar_html)
-            itens = coletor(fonte)
-            if not itens:
-                raise RuntimeError("nenhum item encontrado (o layout pode ter mudado)")
+            itens, fonte = ler_fonte(fonte)
         except Exception as erro:  # uma fonte fora do ar não derruba as outras
             seguidas = registrar(con, fonte["nome"], False)
             falhas.append(f"{fonte['nome']} ({seguidas}ª falha seguida): {erro}")
@@ -613,9 +658,16 @@ def coletar(cfg_fontes, areas):
             continue
         registrar(con, fonte["nome"], True)
         ignorar = fonte.get("ignorar")  # regex de títulos a descartar (sem acento)
+        exigir = fonte.get("exigir")    # regex que o título precisa ter (feeds com notícias)
         corte = (HOJE - dt.timedelta(days=fonte.get("dias_max", 180))).isoformat()
-        for item in itens:
+        for item in itens[:fonte.get("max_itens") or None]:
+            if fonte.get("limpar_titulo"):
+                item["titulo"] = limpar(re.sub(fonte["limpar_titulo"], "", item["titulo"]))
+            if not re.match(r"https?://", item["link"] or ""):
+                continue  # só http/https (nada de javascript:, data: etc.)
             if ignorar and re.search(ignorar, norm(item["titulo"])):
+                continue
+            if exigir and not re.search(exigir, norm(item["titulo"])):
                 continue
             if item.get("publicado") and item["publicado"] < corte:
                 continue  # publicado há mais de "dias_max" dias

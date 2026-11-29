@@ -1,7 +1,8 @@
 # Fontes monitoradas. Campos:
 #   nome         como aparece no site e na newsletter
 #   url          página de listagem, feed ou busca da API
-#   formato      html (padrão), rss ou plone (API de sites Plone, em JSON)
+#   formato      html (padrão), rss, plone (API de sites Plone, em JSON) ou
+#                wordpress (API wp-json/wp/v2/posts, em JSON)
 #   padrao_link  opcional, regex que o endereço do item deve conter. Sem ele,
 #                o robô aceita links cujo texto pareça uma oportunidade.
 #   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga
@@ -16,6 +17,12 @@
 #                (ex.: tudo da ANPEC é economia); sem ela, o item fica em "geral"
 #   dias_max     opcional, descarta o que foi publicado há mais dias (padrão 180);
 #                só vale quando a fonte informa a data de publicação (rss e plone)
+#   exigir       opcional, regex que o título PRECISA ter (sem acento, minúsculas);
+#                para feeds que misturam notícias com chamadas
+#   limpar_titulo opcional, regex apagado do título (ex.: data no começo do nome do arquivo)
+#   max_itens    opcional, lê só os N primeiros itens (feeds sem data, mais novos primeiro)
+#   reserva      opcional, outro endereço (com formato, padrao_link, exigir...) usado
+#                quando o principal falha ou vem vazio
 #   ativa        false desliga a fonte sem apagar
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
@@ -30,6 +37,14 @@ fontes:
     # só a página de cada chamada (sem anexos nem botões de compartilhar)
     padrao_link: ^https://www\.gov\.br/cnpq/pt-br/chamadas/todas-as-chamadas/.*/chamada-[^/.]*$
     tipo_padrao: fomento
+    # Reserva: busca em RSS do próprio CNPq (verificada em 28/11/2026). Traz também
+    # resultados, retificações e imagens; ficam só os títulos "Chamada ...".
+    reserva:
+      url: https://www.gov.br/cnpq/pt-br/search_rss?SearchableText=chamada&sort_on=effective&sort_order=reverse
+      formato: rss
+      padrao_link: null
+      exigir: ^chamada
+      ignorar: resultado|apoiara|divulga|selecionad|aprovad
 
   - nome: CAPES
     uf: ""
@@ -37,6 +52,14 @@ fontes:
     idioma: pt
     url: https://www.gov.br/capes/pt-br/assuntos/editais-e-resultados-capes/
     tipo_padrao: bolsa
+    # Reserva: API aberta (Plone) da pasta de editais, com data de publicação
+    # (verificada em 28/11/2026). O nome dos arquivos começa com a data (27112026_).
+    reserva:
+      url: https://www.gov.br/capes/++api++/pt-br/centrais-de-conteudo/editais/@search?sort_on=effective&sort_order=descending&b_size=30&metadata_fields=effective
+      formato: plone
+      limpar_titulo: "^\\d{6,8}_\\s*"
+      exigir: edital|chamada|programa|selecao
+      ignorar: resultado|lista d|termo d|anexo|declarac|formulario|modelo|cronograma|planilha|comunicado
 
   - nome: Finep
     uf: ""
@@ -54,11 +77,18 @@ fontes:
     uf: "AL"
     alcance: estadual
     idioma: pt
-    # página de editais mantida pela Fapeal (a etiqueta "editais" parou em 2024)
-    url: https://www.fapeal.br/pesquisador/editais/
-    padrao_link: ^https://www\.fapeal\.br/20\d\d/\d\d/[^/]+/$
+    # API do WordPress (verificada em 28/11/2026): categorias "Editais Vigentes"
+    # (48) e "Edital Externo" (1339, chamadas Confap e internacionais), com data.
+    url: https://www.fapeal.br/wp-json/wp/v2/posts?categories=48,1339&per_page=40&_fields=date,title,link,excerpt
+    formato: wordpress
+    dias_max: 400   # editais vigentes podem ser antigos (ex.: credenciamentos)
     ignorar: resultado|lista de|consultores|celebra|lanca
     tipo_padrao: fomento
+    # Reserva: a página de editais mantida pela Fapeal
+    reserva:
+      url: https://www.fapeal.br/pesquisador/editais/
+      formato: html
+      padrao_link: ^https://www\.fapeal\.br/20\d\d/\d\d/[^/]+/$
 
   - nome: UFAL (editais)
     uf: "AL"
@@ -129,6 +159,130 @@ fontes:
     url: https://jems3.sbc.org.br/events
     tipo_padrao: evento
     ativa: false
+
+  # ------------------------------- Associações, revistas e FAPs (verificadas em 28/11/2026)
+  # Feeds que misturam notícias com chamadas: "exigir" deixa só o que parece
+  # oportunidade. Endereços conferidos no navegador; robots.txt permite os feeds.
+  - nome: SBAP
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Administração Pública (EBAP, chamadas de revistas)
+    url: https://sbap.org.br/feed/
+    formato: rss
+    exigir: chamada|edital|inscric|submiss|selecao|congresso|encontro|seminario|simposio|coloquio|forum|premio|dossie|grupos? tematicos?|ebap
+    ignorar: resultado|aprovad|homologa|programacao|anais|assembleia|convocac|eleic
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: administracao-publica
+
+  - nome: ANPAD
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://anpad.org.br/feed/
+    formato: rss
+    exigir: chamada|edital|inscric|submiss|selecao|congresso|encontro|seminario|simposio|enanpad|enapg|premio|dossie|call for
+    ignorar: resultado|aprovad|homologa|programacao|anais|assembleia|convocac|eleic
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: administracao-publica
+
+  - nome: ABEPRO
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Engenharia de Produção (ENEGEP, editais da associação)
+    url: https://portal.abepro.org.br/abepro2025/feed/
+    formato: rss
+    exigir: chamada|edital|inscric|submiss|selecao|congresso|encontro|simposio|enegep|premio|dossie|call for
+    ignorar: resultado|aprovad|homologa|programacao|anais|assembleia|convocac|eleic
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: engenharia-de-producao
+
+  - nome: IBCCRIM
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Instituto Brasileiro de Ciências Criminais (congressos, chamadas da revista)
+    url: https://ibccrim.org.br/feed/
+    formato: rss
+    exigir: chamada|edital|inscric|submiss|selecao|congresso|encontro|seminario|coloquio|premio|dossie|bolsa
+    ignorar: resultado|aprovad|divulga trabalhos|homologa|programacao|anais
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: direito
+
+  - nome: SBPC
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://portal.sbpcnet.org.br/feed/
+    formato: rss
+    exigir: chamada|edital|inscric|submiss|reuniao anual|premio|bolsa|selecao
+    ignorar: resultado|aprovad|homologa|nota d|manifesto|carta
+    dias_max: 90
+    tipo_padrao: evento
+
+  - nome: RSP (Enap)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista do Serviço Público: avisos (OJS). As datas do feed vêm malformadas,
+    # então lê só os 15 avisos mais recentes.
+    url: https://revista.enap.gov.br/index.php/RSP/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|submiss|edicao especial|numero especial|call for
+    max_itens: 15
+    tipo_padrao: publicacao
+    area_padrao: administracao-publica
+
+  - nome: Rosa dos Ventos (UCS)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista Rosa dos Ventos – Turismo e Hospitalidade: avisos (OJS)
+    url: https://sou.ucs.br/etc/revistas/index.php/rosadosventos/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|convite|submiss|edicao especial|numero especial|call for
+    max_itens: 15
+    tipo_padrao: publicacao
+    area_padrao: turismo
+
+  - nome: FAPITEC-SE
+    uf: "SE"
+    alcance: estadual
+    idioma: pt
+    url: https://fapitec.se.gov.br/feed/
+    formato: rss
+    exigir: edital|chamada|selecao|inscric|bolsa|premio
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    dias_max: 120
+    tipo_padrao: fomento
+
+  - nome: FUNCAP-CE
+    uf: "CE"
+    alcance: estadual
+    idioma: pt
+    url: https://www.ce.gov.br/funcap/feed/
+    formato: rss
+    exigir: edital|chamada|selecao|inscric|bolsa|premio
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    dias_max: 120
+    tipo_padrao: fomento
+
+  - nome: FAPESQ-PB
+    uf: "PB"
+    alcance: estadual
+    idioma: pt
+    # site em Plone: RSS em /RSS
+    url: https://fapesq.rpp.br/RSS
+    formato: rss
+    exigir: edital|chamada|selecao|inscric|bolsa|premio
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    dias_max: 120
+    tipo_padrao: fomento
 
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site

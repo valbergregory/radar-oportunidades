@@ -1,0 +1,97 @@
+"""Coleta: leitor WordPress, reserva, filtros de título e segurança dos links e downloads."""
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+import radar
+
+AREAS = {"geral": {"nome": "Geral", "termos": []}}
+
+
+class Fontes(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        self.db, radar.DB = radar.DB, Path(self.pasta.name) / "radar.db"
+        self.sleep, radar.time.sleep = radar.time.sleep, (lambda s: None)
+
+    def tearDown(self):
+        radar.DB, radar.time.sleep = self.db, self.sleep
+        self.pasta.cleanup()
+
+    def titulos(self):
+        con = sqlite3.connect(radar.DB)
+        return sorted(r[0] for r in con.execute("SELECT titulo FROM oportunidades"))
+
+    def test_wordpress_le_titulo_data_e_resumo(self):
+        itens = radar.coletar_wordpress({"url": "file:tests/amostras/wordpress.json"})
+        self.assertEqual(itens[0]["titulo"], "Edital Nº 06/2026 – Centelha 3 Alagoas")
+        self.assertEqual(itens[0]["publicado"], "2026-11-20")
+        self.assertIn("até 04/12/2026", itens[0]["contexto"])
+
+    def test_link_que_nao_e_http_fica_de_fora(self):
+        radar.coletar([{"nome": "WP", "url": "file:tests/amostras/wordpress.json", "formato": "wordpress",
+                        "ignorar": "resultado", "dias_max": 3650}], AREAS)
+        self.assertEqual(self.titulos(), ["Edital Nº 06/2026 – Centelha 3 Alagoas"])
+
+    def test_exigir_limpar_titulo_e_max_itens(self):
+        radar.coletar([{"nome": "Feed", "url": "file:tests/amostras/feed.xml", "formato": "rss",
+                        "exigir": "inscric|chamada|congresso", "limpar_titulo": r"^\d{6,8}_\s*", "max_itens": 3}], AREAS)
+        self.assertEqual(self.titulos(), ["Abertas as inscrições para o Congresso Nacional 2027",
+                                          "Chamada para dossiê temático"])
+
+    def test_reserva_quando_o_principal_falha(self):
+        fonte = {"nome": "Com reserva", "url": "file:tests/amostras/nao-existe.html",
+                 "reserva": {"url": "file:tests/amostras/feed.xml", "formato": "rss", "exigir": "congresso"}}
+        itens, usada = radar.ler_fonte(fonte)
+        self.assertEqual(usada["formato"], "rss")
+        self.assertEqual(len(itens), 4)  # os filtros (exigir) valem depois, na coleta
+        radar.coletar([fonte], AREAS)
+        self.assertEqual(self.titulos(), ["Abertas as inscrições para o Congresso Nacional 2027"])
+
+    def test_sem_reserva_o_erro_aparece(self):
+        with self.assertRaises(Exception):
+            radar.ler_fonte({"nome": "X", "url": "file:tests/amostras/nao-existe.html"})
+
+    def test_baixar_recusa_endereco_que_nao_e_http(self):
+        for url in ("javascript:alert(1)", "ftp://exemplo.invalid/x", "data:text/html,oi"):
+            with self.assertRaises(ValueError):
+                radar.baixar(url, tentativas=1)
+
+    def test_baixar_recusa_arquivo_grande_demais(self):
+        class Resposta:
+            def __init__(self, cabecalho, pedacos): self.headers, self.pedacos = cabecalho, pedacos
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def raise_for_status(self): pass
+            def iter_content(self, n): yield from self.pedacos
+        original = radar.requests.get
+        try:
+            # o servidor anuncia o tamanho
+            radar.requests.get = lambda *a, **k: Resposta({"Content-Length": str(radar.MAX_BYTES + 1)}, [])
+            with self.assertRaises(ValueError):
+                radar.baixar("https://exemplo.invalid/enorme.pdf", tentativas=1)
+            # o servidor não anuncia: para de ler ao passar do limite
+            radar.requests.get = lambda *a, **k: Resposta({}, [b"x" * (radar.MAX_BYTES // 2)] * 3)
+            with self.assertRaises(ValueError):
+                radar.baixar("https://exemplo.invalid/enorme.pdf", tentativas=1)
+            radar.requests.get = lambda *a, **k: Resposta({}, [b"ok"])
+            self.assertEqual(radar.baixar("https://exemplo.invalid/pequeno.pdf", tentativas=1), b"ok")
+        finally:
+            radar.requests.get = original
+
+    def test_fontes_yaml_e_valido(self):
+        import yaml
+        fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]
+        for f in fontes:
+            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress"), f["nome"])
+            self.assertIn(f.get("alcance"), ("local", "estadual", "nacional", "internacional"), f["nome"])
+            for chave in ("exigir", "ignorar", "padrao_link", "limpar_titulo"):
+                for cfg in (f, f.get("reserva") or {}):
+                    if cfg.get(chave):
+                        __import__("re").compile(cfg[chave])
+
+
+if __name__ == "__main__":
+    unittest.main()
