@@ -1,2 +1,0 @@
-CNPq (3ª falha seguida): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
-CAPES (3ª falha seguida): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
