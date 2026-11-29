@@ -23,6 +23,8 @@
 #   max_itens    opcional, lê só os N primeiros itens (feeds sem data, mais novos primeiro)
 #   reserva      opcional, outro endereço (com formato, padrao_link, exigir...) usado
 #                quando o principal falha ou vem vazio
+#   issn         opcional, ISSN da revista (lista): o site mostra o Qualis/CAPES das
+#                chamadas dela nas áreas do item (tabela em docs/qualis)
 #   ativa        false desliga a fonte sem apagar
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
@@ -215,6 +217,10 @@ fontes:
     area_padrao: direito
 
   - nome: SBPC
+    # Desligada em 29/11/2026: o servidor não envia a cadeia completa do
+    # certificado (CERTIFICATE_VERIFY_FAILED). Religar quando o site corrigir;
+    # desligar a verificação não é opção (o conteúdo poderia ser adulterado).
+    ativa: false
     uf: ""
     alcance: nacional
     idioma: pt
@@ -237,6 +243,7 @@ fontes:
     max_itens: 15
     tipo_padrao: publicacao
     area_padrao: administracao-publica
+    issn: ["0034-9240", "2357-8017"]
 
   - nome: Rosa dos Ventos (UCS)
     uf: ""
@@ -249,6 +256,74 @@ fontes:
     max_itens: 15
     tipo_padrao: publicacao
     area_padrao: turismo
+    issn: ["2178-9061"]
+
+  # Revistas do guia de SI (verificadas no navegador em 29/11/2026): feed de avisos
+  # do OJS quando ligado; senão, a página de avisos (/announcement).
+  - nome: Tecnologias, Sociedade e Conhecimento
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://econtents.sbu.unicamp.br/inpec/index.php/tsc/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|submiss|call for
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2318-8839"]
+
+  - nome: Texto Livre
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://periodicos.ufmg.br/index.php/textolivre/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
+    ignorar: exclusiva dos aprovados|resultado
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["1983-3652"]
+
+  - nome: Informática na Educação (Teoria & Prática)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
+    url: https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|prazo|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["1982-1654", "1516-084X"]
+
+  - nome: "#Tear"
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
+    url: https://seer.ifrs.edu.br/index.php/tear/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2238-8079"]
+
+  - nome: RBIE (SBC)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista Brasileira de Informática na Educação. Na SBC o feed de avisos está
+    # desligado e só a página de avisos da RBIE tem conteúdo (iSys, JIDM e JIS
+    # abrem vazias; REIC, JBCS e IJCAE não têm a página). Servidor instável em
+    # 29/11/2026: uma falha fica para a próxima execução. robots.txt permite.
+    url: https://journals-sol.sbc.org.br/index.php/rbie/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|edicoes especiais|numero (tematico|especial)|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2317-6121", "1414-5685"]
 
   - nome: FAPITEC-SE
     uf: "SE"
@@ -262,6 +337,8 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FUNCAP-CE
+    # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
+    ativa: false
     uf: "CE"
     alcance: estadual
     idioma: pt

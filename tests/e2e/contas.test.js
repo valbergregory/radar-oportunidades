@@ -173,6 +173,20 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(inter.length === dados.itens.filter(i => i.alcance === "internacional").length && inter.length > 0,
          "alcance: só Internacional mostra os itens internacionais");
       await p.click("#limpar"); await p.keyboard.press("Escape");
+      // Onde publicar: busca no Qualis e guia de SI (página aberta, sem conta)
+      await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
+      ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");
+      await p.fill("#qualis-busca", "1984-2902"); await p.waitForTimeout(500);
+      ok((await p.textContent("#qualis-lista")).includes("Isys: Revista Brasileira de Sistemas de Informação") &&
+         (await p.textContent("#qualis-lista")).includes("A4"), "onde publicar: busca por ISSN acha a iSys (A4 em Computação)");
+      await p.selectOption("#qualis-area", "biologia"); await p.fill("#qualis-busca", ""); await p.selectOption("#qualis-estrato", "A1");
+      await p.waitForTimeout(1500);
+      ok(/revista\(s\) em Biodiversidade; Ciências Biológicas I; Ciências Biológicas II; Ciências Biológicas III/.test(await p.textContent("#qualis-total")),
+         "onde publicar: Biologia junta as 4 áreas de avaliação da CAPES");
+      ok((await p.textContent("#guia-si")).includes("Curadoria: Prof. Valber Santos") && await p.locator("#guia-si details").count() === 7,
+         "onde publicar: guia de SI com curadoria e as 7 seções");
+      await p.selectOption("#guia-tipo", { label: "Software livre ou ferramenta aberta" });
+      ok((await p.textContent("#guia-si")).includes("Journal of Open Source Software"), "onde publicar: revistas por tipo de trabalho");
       ok(ctx.erros.length === 0, "sem configuração: sem erros no console " + JSON.stringify(ctx.erros));
       await ctx.close();
     }
@@ -632,7 +646,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         for (const n of await caches.keys()) for (const k of await (await caches.open(n)).keys()) r.push(new URL(k.url).pathname);
         return { nomes: await caches.keys(), r };
       });
-      ok(guardadas.nomes.includes("radar-v17"), "service worker: cache na versão radar-v17");
+      ok(guardadas.nomes.includes("radar-v18"), "service worker: cache na versão radar-v18");
       ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias|grupos)\.html|vendor\/|conta-index|acompanhar\.js|ideias|grupos/.test(u)) &&
          !guardadas.r.some(u => /googleapis|identitytoolkit/.test(u)),
          "service worker: nada de conta nem do Firebase no cache");

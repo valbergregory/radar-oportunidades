@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Avisos</title><id>x</id>
+<entry><title>Chamada para dossiê de 2027</title><link href="https://exemplo.invalid/announcement/view/9"/><id>1</id>
+<published>%2026-%05-%18T10:00:00Z</published><updated>%2026-%11-%14UTC</updated><summary>Envio até 20/02/2027</summary></entry>
+</feed>

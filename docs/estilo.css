@@ -500,3 +500,24 @@ a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 .grupo h2 { margin:0; font-size:1.1rem; color:var(--marca); }
 .contagem-grupo { margin:0; }
 #form-grupo h2 { margin:0; font-size:1.15rem; color:var(--marca); }
+
+/* Onde publicar */
+.lista-revistas { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:8px; }
+.lista-revistas > li { display:flex; justify-content:space-between; align-items:center; gap:12px;
+                       padding:10px 12px; border:1px solid var(--borda); border-radius:12px; background:var(--cartao); }
+.lista-revistas.detalhada > li { display:grid; gap:4px; align-items:start; }
+.lista-revistas p { margin:0; }
+.revista-topo { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.estrato { flex:none; font-weight:700; }
+.estrato-a { background:var(--nor-fundo); color:var(--nor-texto); }
+.estrato-b { background:var(--etq-fundo); color:var(--etq-texto); }
+.estrato-c, .estrato-nd { background:var(--sem-fundo); color:var(--sem-texto); }
+#guia-si .sanfona { margin-top:12px; }
+#guia-si h3 { margin:14px 0 4px; font-size:1rem; }
+#guia-si .sanfona summary { grid-template-columns:1fr auto; font-weight:700; }
+#guia-si .sanfona summary::after { content:"▾"; color:var(--suave); }
+#guia-si .sanfona[open] summary::after { content:"▴"; }
+.etq-qualis { background:var(--nor-fundo); color:var(--nor-texto); margin-left:4px; font-weight:700; }
+/* Seletores nunca mais largos que a tela (opções longas) e textos que quebram */
+.form select, .campo select { max-width:100%; min-width:0; }
+.lista-revistas > li > div, .revista-topo > strong { min-width:0; overflow-wrap:anywhere; }
