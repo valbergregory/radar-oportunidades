@@ -290,7 +290,7 @@ fontes:
     uf: ""
     alcance: nacional
     idioma: pt
-    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
+    # feed desligado na revista: lê a página de avisos (funcionou na coleta de 29/11/2026)
     url: https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|prazo|call for
@@ -300,14 +300,12 @@ fontes:
     issn: ["1982-1654", "1516-084X"]
 
   - nome: "#Tear"
-    # Desligada em 29/11/2026: o endereço seer.ifrs.edu.br não existe. Falta
-    # confirmar o endereço certo da revista (IFRS) e da página de avisos.
-    ativa: false
     uf: ""
     alcance: nacional
     idioma: pt
-    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
-    url: https://seer.ifrs.edu.br/index.php/tear/announcement
+    # IFRS (endereço do registro do ISSN 2238-8079, conferido em 29/11/2026). O feed
+    # de avisos está desligado: lê a página de avisos ("Notícias"). robots.txt permite.
+    url: https://periodicos.ifrs.edu.br/index.php/tear/announcement
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
     max_itens: 10
