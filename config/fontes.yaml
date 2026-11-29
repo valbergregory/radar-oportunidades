@@ -23,6 +23,8 @@
 #   max_itens    opcional, lê só os N primeiros itens (feeds sem data, mais novos primeiro)
 #   reserva      opcional, outro endereço (com formato, padrao_link, exigir...) usado
 #                quando o principal falha ou vem vazio
+#   issn         opcional, ISSN da revista (lista): o site mostra o Qualis/CAPES das
+#                chamadas dela nas áreas do item (tabela em docs/qualis)
 #   ativa        false desliga a fonte sem apagar
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
@@ -215,6 +217,10 @@ fontes:
     area_padrao: direito
 
   - nome: SBPC
+    # Desligada em 29/11/2026: o servidor não envia a cadeia completa do
+    # certificado (CERTIFICATE_VERIFY_FAILED). Religar quando o site corrigir;
+    # desligar a verificação não é opção (o conteúdo poderia ser adulterado).
+    ativa: false
     uf: ""
     alcance: nacional
     idioma: pt
@@ -237,6 +243,7 @@ fontes:
     max_itens: 15
     tipo_padrao: publicacao
     area_padrao: administracao-publica
+    issn: ["0034-9240", "2357-8017"]
 
   - nome: Rosa dos Ventos (UCS)
     uf: ""
@@ -249,6 +256,7 @@ fontes:
     max_itens: 15
     tipo_padrao: publicacao
     area_padrao: turismo
+    issn: ["2178-9061"]
 
   - nome: FAPITEC-SE
     uf: "SE"
@@ -262,6 +270,8 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FUNCAP-CE
+    # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
+    ativa: false
     uf: "CE"
     alcance: estadual
     idioma: pt

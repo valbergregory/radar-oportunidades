@@ -1,0 +1,65 @@
+{
+ "quadrienio": "2021-2024",
+ "areas": {
+  "administracao-publica": [
+   {
+    "area": "ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO",
+    "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
+   }
+  ],
+  "turismo": [
+   {
+    "area": "ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO",
+    "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
+   }
+  ],
+  "economia": [
+   {
+    "area": "ECONOMIA",
+    "arquivo": "economia.json"
+   }
+  ],
+  "direito": [
+   {
+    "area": "DIREITO",
+    "arquivo": "direito.json"
+   }
+  ],
+  "sistemas-de-informacao": [
+   {
+    "area": "COMPUTAÇÃO",
+    "arquivo": "computacao.json"
+   }
+  ],
+  "engenharia-de-pesca": [
+   {
+    "area": "ZOOTECNIA / RECURSOS PESQUEIROS",
+    "arquivo": "zootecnia-recursos-pesqueiros.json"
+   }
+  ],
+  "engenharia-de-producao": [
+   {
+    "area": "ENGENHARIAS III",
+    "arquivo": "engenharias-iii.json"
+   }
+  ],
+  "biologia": [
+   {
+    "area": "BIODIVERSIDADE",
+    "arquivo": "biodiversidade.json"
+   },
+   {
+    "area": "CIÊNCIAS BIOLÓGICAS I",
+    "arquivo": "ciencias-biologicas-i.json"
+   },
+   {
+    "area": "CIÊNCIAS BIOLÓGICAS II",
+    "arquivo": "ciencias-biologicas-ii.json"
+   },
+   {
+    "area": "CIÊNCIAS BIOLÓGICAS III",
+    "arquivo": "ciencias-biologicas-iii.json"
+   }
+  ]
+ }
+}

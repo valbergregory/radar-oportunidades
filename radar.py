@@ -785,7 +785,46 @@ def gerar_ics(itens):
     (DOCS / "prazos.ics").write_text("\r\n".join(linhas) + "\r\n", encoding="utf-8")
 
 
-def gerar_site(itens, areas):
+ORDEM_QUALIS = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C"]
+
+
+def carregar_qualis():
+    """docs/qualis (gerado por ferramentas/qualis.py): ISSN -> {área CAPES: estrato}
+    e área do Radar -> áreas CAPES. Sem os arquivos, devolve tabelas vazias."""
+    pasta = DOCS / "qualis"
+    try:
+        indice = json.loads((pasta / "indice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    por_issn, arquivos = {}, {x["arquivo"]: x["area"] for v in indice["areas"].values() for x in v}
+    for arquivo, area in arquivos.items():
+        try:
+            for issn, _titulo, estrato in json.loads((pasta / arquivo).read_text(encoding="utf-8"))["revistas"]:
+                por_issn.setdefault(issn, {})[area] = estrato
+        except (OSError, ValueError):
+            continue
+    mapa = {r: [x["area"] for x in v] for r, v in indice["areas"].items()}
+    return por_issn, mapa
+
+
+def qualis_do_item(item, fonte, areas, qualis):
+    """Para chamadas de revistas (fonte com "issn"): o melhor estrato Qualis em cada
+    área do Radar do item, ex.: [{"area": "Turismo", "estrato": "A4"}]."""
+    por_issn, mapa = qualis
+    issns = fonte.get("issn") or []
+    if not issns or not por_issn:
+        return []
+    radar = [a for a in item["areas"] if a in mapa] or ([fonte["area_padrao"]] if fonte.get("area_padrao") in mapa else [])
+    saida = []
+    for a in radar:
+        estratos = [por_issn.get(i, {}).get(capes) for i in issns for capes in mapa[a]]
+        estratos = [e for e in estratos if e in ORDEM_QUALIS]
+        if estratos:
+            saida.append({"area": areas.get(a, {}).get("nome", a), "estrato": min(estratos, key=ORDEM_QUALIS.index)})
+    return saida
+
+
+def gerar_site(itens, areas, cfg_fontes=()):
     """docs/index.html (modelo_site.html com os dados embutidos), docs/dados.json e
     docs/prazos.ics. As demais páginas de docs/ (conta, oportunidade, privacidade)
     são estáticas e leem dados.json no navegador."""
@@ -794,10 +833,13 @@ def gerar_site(itens, areas):
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
               "uf", "alcance", "idioma", "alterado_em", "marcadores")
+    # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
+    fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     dados = json.dumps({
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "areas": {s: a["nome"] for s, a in areas.items()},
-        "itens": [{k: i[k] for k in campos} for i in itens],
+        "itens": [dict({k: i[k] for k in campos},
+                       qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis)) for i in itens],
     }, ensure_ascii=False)
     # O aplicativo lê dados.json (atualizável pelo service worker); a cópia
     # embutida no HTML é a reserva quando o arquivo não pode ser lido.
@@ -885,9 +927,10 @@ def main():
         avisar_telegram(novos)
     if args.comando in ("gerar", "tudo"):
         con = abrir_db()
-        atualizar_metadados(con, yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"])
+        cfg_fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
+        atualizar_metadados(con, cfg_fontes)
         itens = abertas(con)
-        gerar_site(itens, areas)
+        gerar_site(itens, areas, cfg_fontes)
         gerar_newsletter(itens, areas, args.perfil, escolhidas)
     # Falha passageira não gera aviso. Só termina com erro (e o GitHub avisa por
     # e-mail) quando uma fonte falha em 3 execuções seguidas. Ver saida/falhas.txt.

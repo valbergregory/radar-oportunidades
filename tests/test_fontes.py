@@ -81,6 +81,26 @@ class Fontes(unittest.TestCase):
         finally:
             radar.requests.get = original
 
+    def test_qualis_das_chamadas_de_revistas(self):
+        qualis = ({"0034-9240": {"ADMINISTRAÇÃO": "A3", "DIREITO": "A2"}, "2357-8017": {"ADMINISTRAÇÃO": "A4"}},
+                  {"administracao-publica": ["ADMINISTRAÇÃO"], "direito": ["DIREITO"], "economia": ["ECONOMIA"]})
+        areas = {"administracao-publica": {"nome": "Administração pública"}, "direito": {"nome": "Direito"}}
+        fonte = {"issn": ["0034-9240", "2357-8017"], "area_padrao": "administracao-publica"}
+        item = {"areas": ["administracao-publica", "direito", "economia"]}
+        # o melhor estrato entre os ISSN, em cada área do item que a revista tem
+        self.assertEqual(radar.qualis_do_item(item, fonte, areas, qualis),
+                         [{"area": "Administração pública", "estrato": "A3"}, {"area": "Direito", "estrato": "A2"}])
+        # item "geral": vale a área padrão da fonte
+        self.assertEqual(radar.qualis_do_item({"areas": ["geral"]}, fonte, areas, qualis),
+                         [{"area": "Administração pública", "estrato": "A3"}])
+        # fonte sem ISSN (associação): nada
+        self.assertEqual(radar.qualis_do_item(item, {}, areas, qualis), [])
+
+    def test_qualis_do_repositorio_carrega(self):
+        por_issn, mapa = radar.carregar_qualis()
+        self.assertEqual(por_issn["1984-2902"]["COMPUTAÇÃO"], "A4")  # iSys
+        self.assertEqual(mapa["sistemas-de-informacao"], ["COMPUTAÇÃO"])
+
     def test_fontes_yaml_e_valido(self):
         import yaml
         fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]
