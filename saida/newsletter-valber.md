@@ -48,6 +48,8 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
 - **Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia** (CNPq, 12/03/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamada-publica-cnpq-N-37-2026
+- **Chamada de Trabalhos 2027/1** (#Tear, 31/03/2027)  
+  https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
 - **Chamada Pública MCTI/CNPq/ANR N° 32/2026** (CNPq, 31/03/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026
 - **Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026** (CAPES, 15/07/2027)  

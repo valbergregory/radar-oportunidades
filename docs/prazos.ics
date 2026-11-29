@@ -139,6 +139,14 @@ SUMMARY:Prazo: Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperaçã
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamada-publica-cnpq-N-37-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:7a65d39c6ed34aff@radar-oportunidades
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Prazo: Chamada de Trabalhos 2027/1
+URL:https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
+END:VEVENT
+BEGIN:VEVENT
 UID:363e01ec6c92de7a@radar-oportunidades
 DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20270331
