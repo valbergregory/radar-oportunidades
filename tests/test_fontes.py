@@ -102,6 +102,13 @@ class Fontes(unittest.TestCase):
         self.assertEqual(por_issn["1984-2902"]["COMPUTAÇÃO"], "A4")  # iSys
         self.assertEqual(mapa["sistemas-de-informacao"], ["COMPUTAÇÃO"])
 
+    def test_data_com_porcentagem_do_ojs(self):
+        self.assertEqual(radar.data_do_feed({"published": "%2026-%05-%18T10:00:00Z"}), "2026-05-18")
+        self.assertEqual(radar.data_do_feed({"updated": "%2026-%11-%14UTC"}), "2026-11-14")
+        self.assertEqual(radar.data_do_feed({"published": "sem data"}), "")
+        itens = radar.coletar_rss({"url": "file:tests/amostras/ojs.atom"})
+        self.assertEqual(itens[0]["publicado"], "2026-05-18")
+
     def test_fontes_yaml_e_valido(self):
         import yaml
         fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]

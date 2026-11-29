@@ -203,6 +203,16 @@ def coletar_html(fonte):
     return itens
 
 
+def data_do_feed(entrada):
+    """Data que o feedparser não entendeu. Alguns OJS escrevem "%2026-%11-%14UTC"
+    (um "%" antes de cada parte): tira os "%" e lê o AAAA-MM-DD do começo."""
+    for campo in ("published", "updated"):
+        m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", (entrada.get(campo) or "").replace("%", ""))
+        if m:
+            return "-".join(m.groups())
+    return ""
+
+
 def coletar_rss(fonte):
     feed = feedparser.parse(baixar(fonte["url"]))
     if feed.bozo and not feed.entries:
@@ -211,9 +221,10 @@ def coletar_rss(fonte):
     for e in feed.entries:
         resumo = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ")
         quando = e.get("published_parsed") or e.get("updated_parsed")
+        publicado = time.strftime("%Y-%m-%d", quando) if quando else data_do_feed(e)
         itens.append({"titulo": limpar(e.get("title")), "link": e.get("link"),
                       "contexto": limpar(e.get("title", "") + " " + resumo)[:600],
-                      "publicado": time.strftime("%Y-%m-%d", quando) if quando else ""})
+                      "publicado": publicado})
     return [i for i in itens if i["titulo"] and i["link"]]
 
 

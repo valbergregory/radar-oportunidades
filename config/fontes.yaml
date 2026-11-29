@@ -258,6 +258,57 @@ fontes:
     area_padrao: turismo
     issn: ["2178-9061"]
 
+  # Revistas do guia de SI (verificadas no navegador em 29/11/2026): feed de avisos
+  # do OJS quando ligado; senão, a página de avisos (/announcement).
+  - nome: Tecnologias, Sociedade e Conhecimento
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://econtents.sbu.unicamp.br/inpec/index.php/tsc/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|submiss|call for
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2318-8839"]
+
+  - nome: Texto Livre
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://periodicos.ufmg.br/index.php/textolivre/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
+    formato: rss
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
+    ignorar: exclusiva dos aprovados|resultado
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["1983-3652"]
+
+  - nome: Informática na Educação (Teoria & Prática)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
+    url: https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|prazo|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["1982-1654", "1516-084X"]
+
+  - nome: "#Tear"
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # feed desligado na revista: lê a página de avisos (endereço a confirmar na 1ª coleta)
+    url: https://seer.ifrs.edu.br/index.php/tear/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: sistemas-de-informacao
+    issn: ["2238-8079"]
+
   - nome: FAPITEC-SE
     uf: "SE"
     alcance: estadual
