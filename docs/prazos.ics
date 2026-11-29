@@ -107,6 +107,14 @@ SUMMARY:Prazo: Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de curta 
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-36-2026/chamada-publica-cnpq-N-36-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:48c95e78964cd6b8@radar-oportunidades
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Prazo: Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026
+URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
+END:VEVENT
+BEGIN:VEVENT
 UID:4543466c0a28c815@radar-oportunidades
 DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20270301

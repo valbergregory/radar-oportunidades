@@ -105,5 +105,11 @@
 
 ## Chamadas para publicação (novidades)
 
+- **Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026** (Informática na Educação (Teoria & Prática), 26/02/2027)  
+  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
 - **Chamada de Trabalhos Aberta: 36ª Edição da Revista da CGU** (SBAP, prazo não identificado)  
   https://sbap.org.br/chamada-de-trabalhos-aberta-36a-edicao-da-revista-da-cgu/
+- **Submissão exclusiva de artigos aprovados para o dossiê "Linguística na IA e IA na Linguística"** (Texto Livre, prazo não identificado)  
+  https://periodicos.ufmg.br/index.php/textolivre/announcement/view/810
+- **Edição Especial IETP : Novo Marco Regulatório da EaD** (Informática na Educação (Teoria & Prática), prazo não identificado)  
+  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2037
