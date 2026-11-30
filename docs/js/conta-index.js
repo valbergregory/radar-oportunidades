@@ -89,7 +89,8 @@ async function principal() {
         document.querySelector(`.cartao[data-id="${CSS.escape(i.id)}"] .estrela`)?.focus();
       });
     });
-    li.querySelector(".etq").after(b);
+    // No fim do bloco de texto, numa linha própria: no celular não se mistura com as etiquetas.
+    (li.querySelector(".info .areas") || li.querySelector(".etq")).after(b);
     if (marcado && RC.mudouDesde(i, favoritos.get(i.id))) b.after(seloMudou());
   });
 
