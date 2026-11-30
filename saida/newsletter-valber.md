@@ -42,8 +42,6 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
 - **Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia** (CNPq, 12/03/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamada-publica-cnpq-N-37-2026
-- **Chamada de Trabalhos 2027/1** (#Tear, 31/03/2027)  
-  https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
 - **Chamada Pública MCTI/CNPq/ANR N° 32/2026** (CNPq, 31/03/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026
 - **Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026** (CAPES, 15/07/2027)  
@@ -96,10 +94,6 @@
 
 ## Competições e prêmios (novidades)
 
-- **Pesquisadores apoiados pelo Governo do Estado conquistam três premiações na 5ª edição do Prêmio Confap** (FAPITEC-SE, prazo não identificado)  
-  https://fapitec.se.gov.br/pesquisadores-apoiados-pelo-governo-do-estado-conquistam-tres-premiacoes-na-5a-edicao-do-premio-confap/
-- **XIV Prêmio João Ribeiro reconhece pesquisadores, professores e iniciativas inovadoras em Sergipe** (FAPITEC-SE, prazo não identificado)  
-  https://fapitec.se.gov.br/xiv-premio-joao-ribeiro-reconhece-pesquisadores-professores-e-iniciativas-inovadoras-em-sergipe/
 - **Prêmio CAPES de Tese** (CAPES, prazo não identificado)  
   https://www.gov.br/capes/pt-br/assuntos/premios/premio-capes-de-tese
 
@@ -107,9 +101,9 @@
 
 - **Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026** (Informática na Educação (Teoria & Prática), 26/02/2027)  
   https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
+- **Chamada de Trabalhos 2027/1** (#Tear, 31/03/2027)  
+  https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
 - **Chamada de Trabalhos Aberta: 36ª Edição da Revista da CGU** (SBAP, prazo não identificado)  
   https://sbap.org.br/chamada-de-trabalhos-aberta-36a-edicao-da-revista-da-cgu/
-- **Submissão exclusiva de artigos aprovados para o dossiê "Linguística na IA e IA na Linguística"** (Texto Livre, prazo não identificado)  
-  https://periodicos.ufmg.br/index.php/textolivre/announcement/view/810
 - **Edição Especial IETP : Novo Marco Regulatório da EaD** (Informática na Educação (Teoria & Prática), prazo não identificado)  
   https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2037
