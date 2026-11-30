@@ -1,4 +1,4 @@
-// personalizar.html: áreas, tipos, alcance, idioma, frequência e canais, com resumo ao lado.
+// personalizar.html: áreas, tipos, alcance e idioma, com resumo ao lado.
 // Tipos, alcance e idioma vêm pré-marcados pela sugestão do perfil (js/sugestoes.js)
 // só quando a pessoa ainda não escolheu; escolhas já feitas nunca são trocadas.
 import * as FB from "./firebase.js";
@@ -51,10 +51,8 @@ async function principal() {
             : `Em relação ao seu estado (${p.uf}): Estadual = ${p.uf}; Regional = mesma região.`),
     RC.grupoPilulas("Idioma", "idioma", RC.IDIOMAS, inicial("idiomas"), "checkbox", RC.I.info, "Idioma do edital ou da página."),
     el("div", { class: "acoes" }, restaurar),
-    RC.grupoPilulas("Frequência dos alertas", "frequencia", RC.FREQUENCIAS, [p.frequencia], "radio", RC.I.sino, "Com que frequência quer receber as novidades."),
-    RC.grupoPilulas("Canais", "canal", RC.CANAIS, p.canais, "checkbox", RC.I.aviao, "Por onde quer receber os alertas."),
     el("p", { class: "caixa-info", html: RC.I.info },
-       el("span", { texto: "O envio de alertas começa em breve. Por enquanto, guardamos suas escolhas; as áreas e os tipos já valem como filtros da lista." })),
+       el("span", { texto: "Suas escolhas viram os filtros da lista e os destaques da página inicial. O Radar não envia e-mails." })),
     el("div", { class: "acoes" }, el("a", { class: "botao botao-secundario", href: "./", texto: "Voltar" }), salvar));
   painel.replaceChildren(form);
   if (new URLSearchParams(location.search).get("nova") === "1") {
@@ -63,14 +61,11 @@ async function principal() {
 
   function contar() {
     const n = nome => RC.marcados(form, nome);
-    const freq = n("frequencia")[0];
     $("contadores").replaceChildren(
       ...[[n("area").length, n("area").length === 1 ? "área de interesse" : "áreas de interesse"],
           [n("tipo").length, n("tipo").length === 1 ? "tipo de oportunidade" : "tipos de oportunidades"],
           [n("alcance").length, n("alcance").length === 1 ? "alcance" : "alcances"],
-          [n("idioma").length, n("idioma").length === 1 ? "idioma" : "idiomas"],
-          [freq ? 1 : 0, freq ? RC.FREQUENCIAS[freq].toLowerCase() : "sem frequência"],
-          [n("canal").length, n("canal").length === 1 ? "canal" : "canais"]]
+          [n("idioma").length, n("idioma").length === 1 ? "idioma" : "idiomas"]]
         .map(([num, rot]) => el("div", {}, el("strong", { texto: String(num) }), el("span", { texto: rot }))));
   }
   form.addEventListener("change", contar);
@@ -82,7 +77,6 @@ async function principal() {
       try {
         await FB.alterarPerfil(u.uid, {
           areas: RC.marcados(form, "area"), tipos: RC.marcados(form, "tipo"),
-          frequencia: RC.marcados(form, "frequencia")[0] || "semanal", canais: RC.marcados(form, "canal"),
           alcances: RC.marcados(form, "alcance"), idiomas: RC.marcados(form, "idioma"),
           sugestao_aplicada: aplicouSugestao ? S.versao : (p.sugestao_aplicada || null),
         }, p);
@@ -91,7 +85,7 @@ async function principal() {
       RC.preferenciasMudaram();
       RC.mensagem(painel, "Preferências salvas. A lista de oportunidades já usa suas áreas, tipos, alcance e idioma.", true);
       if (!painel.querySelector(".ver-op")) {
-        painel.querySelector(".msg").after(el("a", { class: "botao botao-primario ver-op", href: "./", texto: "Ver oportunidades" }));
+        painel.querySelector(".msg").after(el("div", { class: "acoes ver-op" }, el("a", { class: "botao botao-primario", href: "./", texto: "Ver oportunidades" })));
       }
     });
   });

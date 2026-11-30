@@ -171,7 +171,9 @@ window.RC = (() => {
   // "Você é": várias opções; "Prefiro não informar" exclui as demais. obrigatorio:
   // pelo menos uma (o aviso aparece abaixo do grupo, pela validação acessível).
   function grupoVinculos(marcadas, obrigatorio) {
-    const g = grupoPilulas("Você é", "vinculos", VINCULOS, marcadas, "checkbox", I.pessoa,
+    // Conta só para 18 anos ou mais: "ensino médio ou técnico" fica só para quem já o tinha marcado.
+    const opcoes = Object.fromEntries(Object.entries(VINCULOS).filter(([v]) => v !== "estudante-medio-tecnico" || (marcadas || []).includes(v)));
+    const g = grupoPilulas("Você é", "vinculos", opcoes, marcadas, "checkbox", I.pessoa,
       "Marque todas as que se aplicam (por exemplo, estudante de pós e docente).");
     g.id = "grupo-vinculos";
     if (obrigatorio) g.querySelector("legend .secao-titulo > span:last-child > span").append(" ", el("span", { class: "obrigatorio", "aria-hidden": "true", texto: "*" }));
@@ -360,6 +362,7 @@ document.addEventListener("change", ev => {
                              : c.type === "radio" ? "Escolha uma opção." : "Preencha este campo.";
     if (v.typeMismatch && c.type === "email") return "Digite um e-mail válido, como nome@exemplo.com.";
     if (v.tooShort) return `Use pelo menos ${c.minLength} caracteres.`;
+    if ((v.patternMismatch || v.typeMismatch) && c.dataset.dica) return c.dataset.dica;
     if (v.patternMismatch) return "Confira o formato do que foi digitado.";
     return c.validationMessage || "Confira este campo.";
   }

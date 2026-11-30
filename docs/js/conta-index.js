@@ -61,7 +61,7 @@ async function principal() {
 
   // Filtro "Meus favoritos"
   const caixa = $("so-favoritos");
-  const rotulo = () => { $("so-favoritos-rotulo").textContent = "Só os meus favoritos (" + favoritos.size + ")"; };
+  const rotulo = () => { $("so-favoritos-rotulo").textContent = "Só os meus favoritos (" + favoritos.size + ")"; caixa.dataset.total = favoritos.size; };
   $("campo-favoritos").hidden = false; rotulo();
   if (new URLSearchParams(location.search).get("favoritos") === "1") {
     caixa.checked = true;

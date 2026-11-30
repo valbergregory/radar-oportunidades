@@ -337,7 +337,8 @@ fontes:
     url: https://fapitec.se.gov.br/feed/
     formato: rss
     exigir: edital|chamada|selecao|inscric|bolsa|premio
-    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    # Notícias de premiados ("conquistam premiações", "Prêmio X reconhece…") não são chamadas.
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d|conquista|reconhece|premiad|vencedor|homenag
     dias_max: 120
     tipo_padrao: fomento
 
@@ -350,7 +351,8 @@ fontes:
     url: https://www.ce.gov.br/funcap/feed/
     formato: rss
     exigir: edital|chamada|selecao|inscric|bolsa|premio
-    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    # Notícias de premiados ("conquistam premiações", "Prêmio X reconhece…") não são chamadas.
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d|conquista|reconhece|premiad|vencedor|homenag
     dias_max: 120
     tipo_padrao: fomento
 
@@ -362,7 +364,8 @@ fontes:
     url: https://fapesq.rpp.br/RSS
     formato: rss
     exigir: edital|chamada|selecao|inscric|bolsa|premio
-    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d
+    # Notícias de premiados ("conquistam premiações", "Prêmio X reconhece…") não são chamadas.
+    ignorar: resultado|aprovad|homologa|classificad|convoca|lista d|conquista|reconhece|premiad|vencedor|homenag
     dias_max: 120
     tipo_padrao: fomento
 

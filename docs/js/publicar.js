@@ -10,8 +10,14 @@ const MAX = 80;  // resultados mostrados de uma vez
 const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 // "REVISTA DE SISTEMAS DE INFORMAÇÃO" -> "Revista de Sistemas de Informação"; "CIÊNCIAS BIOLÓGICAS II" mantém o II.
 const MINUSCULAS = new Set("a o as os e é de da do das dos em no na nos nas para por com sem à às ao aos of and the in on for to y del la las los el en".split(" "));
+// Siglas: as de sempre com vogal (ACM, IEEE…) e as sem vogal (BMC, NPJ, RSC…); "2d" -> "2D".
+const SIGLAS = new Set("acm acs ieee ais siam iet ifac asme asce sae iop aip aci epj plos sbc ufrgs ufsc usp unicamp fgv ibict anpad anpec ipea ojs ict ai".split(" "));
+const ESPECIAIS = { isys: "iSys" };
 const capitular = t => t.toLowerCase().split(/(\s+)/).map((p, n) => {
   if (/^(i{1,3}|iv|v|vi{0,3})$/.test(p)) return p.toUpperCase();
+  const nucleo = p.replace(/[^\p{L}\p{N}]/gu, "");
+  if (ESPECIAIS[nucleo]) return p.replace(nucleo, ESPECIAIS[nucleo]);
+  if (SIGLAS.has(nucleo) || /^\d+d$/.test(nucleo) || (/^\p{L}{2,5}$/u.test(nucleo) && !/[aeiouyàáâãäéêëíîïóôõöúûü]/.test(nucleo))) return p.toUpperCase();
   if (n > 0 && MINUSCULAS.has(p)) return p;
   return p.replace(/(^|[/(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 }).join("");
@@ -27,7 +33,9 @@ async function busca() {
   catch (e) { total.textContent = "Não foi possível carregar o Qualis. Verifique a conexão."; return; }
   area.append(...Object.keys(indice.areas).map(a => el("option", { value: a, texto: NOMES[a] || a })));
   const pedida = new URLSearchParams(location.search).get("area");
+  // Sem área no endereço, abre em Sistemas de informação (a do guia abaixo).
   if (pedida && indice.areas[pedida]) area.value = pedida;
+  else if (indice.areas["sistemas-de-informacao"]) area.value = "sistemas-de-informacao";
   const cache = new Map();
   async function revistas(a) {
     if (!cache.has(a)) {

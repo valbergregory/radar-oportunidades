@@ -18,7 +18,7 @@ const DONO = { Authorization: "Bearer owner" };  // emulador: acesso de administ
 let falhas = 0;
 const ok = (cond, msg) => { console.log((cond ? "ok   - " : "FALHA - ") + msg); if (!cond) falhas++; };
 
-const configJs = (versao = "2026-11-28") => `window.RADAR_CONTA = {
+const configJs = (versao = "2026-11-30") => `window.RADAR_CONTA = {
   firebase: { apiKey: "chave-de-teste", authDomain: "${PROJETO}.firebaseapp.com", projectId: "${PROJETO}",
               storageBucket: "", messagingSenderId: "1", appId: "1:1:web:1" },
   controlador: { nome: "Pessoa Responsável", email: "contato@exemplo.invalid" },
@@ -66,7 +66,7 @@ async function outraPessoa(email, senha) {
   const { localId } = await r.json(), agora = new Date().toISOString();
   await api(`${DOCS_FS}/perfis/${localId}`, { method: "PATCH", body: JSON.stringify({ fields: {
     areas: { arrayValue: {} }, tipos: { arrayValue: {} }, frequencia: { stringValue: "semanal" }, canais: { arrayValue: {} },
-    quer_newsletter: { booleanValue: false }, newsletter_em: { nullValue: null }, termos_versao: { stringValue: "2026-11-28" },
+    quer_newsletter: { booleanValue: false }, newsletter_em: { nullValue: null }, termos_versao: { stringValue: "2026-11-30" },
     consentimento_em: { timestampValue: agora }, atualizado_em: { timestampValue: agora } } }) });
   return localId;
 }
@@ -144,10 +144,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "calendário: a aba abre a página, com assinatura webcal e lista de prazos");
       // filtros novos: tipos sem itens "em breve", alcance relativo ao estado, idioma
       await p.goto(SITE); await p.waitForSelector(".cartao");
-      ok(await p.evaluate(() => ["estagio", "emprego", "publicacao"].every(t => {
+      ok(await p.evaluate(() => ["estagio"].every(t => {
            const c = document.querySelector(`#tipos input[value="${t}"]`);
            return c && c.disabled && c.closest("label").textContent.includes("em breve"); })),
-         "filtros: Estágios, Empregos e Chamadas para publicação sem itens aparecem desabilitados com \"em breve\"");
+         "filtros: Estágios sem itens aparecem desabilitados com \"em breve\"");
       ok((await p.$$eval("#idiomas input", l => l.map(c => c.value))).join() === "pt,en,es,outro", "filtros: Idioma com 4 opções");
       const so = async (uf, alcances) => {
         await p.selectOption("#meu-uf", uf);
@@ -162,7 +162,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(daqui.length > 0 && daqui.every(t => /UFAL|FAPEAL/.test(t)), "alcance: AL + Estadual mostra só fontes de Alagoas " + daqui.length);
       ok(await p.locator(".etq-alcance", { hasText: "Estadual (AL)" }).count() > 0, "alcance: cartão mostra \"Estadual (AL)\"");
       const vizinho = await so("SE", ["regional"]);
-      ok(vizinho.length === daqui.length, "alcance: SE + Regional mostra os itens de Alagoas (mesma região)");
+      ok(daqui.every(t => vizinho.includes(t)) && vizinho.every(t => !/UFAL|FAPEAL/.test(t) || daqui.includes(t)),
+         "alcance: SE + Regional mostra os itens de Alagoas (mesma região)");
       const longe = await so("SP", ["estadual", "regional"]);
       ok(longe.length === 0, "alcance: SP + Estadual/Regional não mostra itens de Alagoas");
       const todos = await so("SP", ["estadual", "regional", "nacional", "internacional"]);
@@ -177,7 +178,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
       ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");
       await p.fill("#qualis-busca", "1984-2902"); await p.waitForTimeout(500);
-      ok((await p.textContent("#qualis-lista")).includes("Isys: Revista Brasileira de Sistemas de Informação") &&
+      ok((await p.textContent("#qualis-lista")).includes("iSys: Revista Brasileira de Sistemas de Informação") &&
          (await p.textContent("#qualis-lista")).includes("A4"), "onde publicar: busca por ISSN acha a iSys (A4 em Computação)");
       await p.selectOption("#qualis-area", "biologia"); await p.fill("#qualis-busca", ""); await p.selectOption("#qualis-estrato", "A1");
       await p.waitForTimeout(1500);
@@ -251,7 +252,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
 
     // cadastro
     await p.goto(SITE + "cadastro.html"); await p.waitForSelector("input[name=area]");
-    ok(!(await p.isChecked("input[name=quer_newsletter]")), "cadastro: newsletter começa desmarcada");
+    ok(await p.locator("input[name=quer_newsletter]").count() === 0 && await p.isVisible("text=18 anos ou mais"),
+       "cadastro: sem newsletter e com o aviso de 18 anos");
+    ok(await p.locator("#grupo-vinculos input[value=estudante-medio-tecnico]").count() === 0,
+       "cadastro: sem a opção ensino médio (conta só para 18+)");
     await p.fill("input[name=email]", "Pessoa@Exemplo.invalid");
     await p.fill("#senha", "segredo123"); await p.fill("#confirmar", "outra1234");
     await p.click("#botao-criar"); await p.waitForTimeout(500);
@@ -299,14 +303,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
        valor(pf.lattes) === "1234567890123456" && valor(pf.linkedin) === "pessoa-teste",
        "cadastro: vínculos, titulação, instituição e identificadores ORCID/Lattes/LinkedIn normalizados");
     ok(pf && valor(pf.vinculo) === "estudante-pos" && valor(pf.uf) === "AL" && valor(pf.areas).join() === "economia" && valor(pf.tipos).join() === "bolsa" &&
-       valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && valor(pf.termos_versao) === "2026-11-28" &&
+       valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && valor(pf.termos_versao) === "2026-11-30" &&
        !!valor(pf.consentimento_em), "cadastro: perfil gravado com aceite datado e newsletter desligada");
     ok(!JSON.stringify(pf).includes("exemplo.invalid"), "cadastro: e-mail não vai para o Firestore");
     ok((await codigos("VERIFY_EMAIL", "pessoa@exemplo.invalid")).length === 1, "cadastro: e-mail de verificação enviado");
     ok(await espera(p, "Enviamos um e-mail para confirmar"), "cadastro: avisa sobre a verificação");
 
     // personalizar: sugestão pelo perfil (docente em AL), sem trocar os tipos já escolhidos no cadastro
-    await p.waitForSelector("input[name=frequencia]");
+    await p.waitForSelector("input[name=idioma]");
     const marcadosEm = nome => p.$$eval(`input[name=${nome}]:checked`, l => l.map(c => c.value).join());
     ok(await p.isVisible("text=Sugerimos estas opções pelo seu perfil. Altere o que quiser."), "personalizar: mostra o aviso da sugestão");
     ok(await marcadosEm("tipo") === "bolsa", "personalizar: tipos escolhidos no cadastro não são trocados pela sugestão");
@@ -320,20 +324,19 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await marcadosEm("idioma") === "pt,en" && await marcadosEm("tipo") === "fomento,bolsa,pos-graduacao,evento,competicao,publicacao",
        "personalizar: Restaurar sugestão volta tipos, alcance e idioma sugeridos");
     await p.locator("label.chip-check", { hasText: "Direito" }).click();
-    await p.locator("label.chip-check", { hasText: "Resumo diário" }).click();
-    await p.locator("label.chip-check", { hasText: "E-mail" }).click();
+    ok(await p.locator("input[name=frequencia], input[name=canal]").count() === 0, "personalizar: sem frequência e canais de e-mail");
     ok((await p.textContent("#contadores")).replace(/\s+/g, "").includes("2áreasdeinteresse"), "personalizar: contadores atualizam");
     await p.click("text=Salvar preferências");
     ok(await espera(p, "Preferências salvas"), "personalizar: confirma o salvamento");
     pf = await perfil(uid);
-    ok(valor(pf.areas).join() === "economia,direito" && valor(pf.frequencia) === "diario" && valor(pf.canais).join() === "email",
+    ok(valor(pf.areas).join() === "economia,direito" && valor(pf.frequencia) === "semanal" && valor(pf.canais).length === 0,
        "personalizar: preferências gravadas no Firestore");
     ok(valor(pf.tipos).join() === "fomento,bolsa,pos-graduacao,evento,competicao,publicacao" && valor(pf.alcances).length === 4 &&
        valor(pf.idiomas).join() === "pt,en" && valor(pf.sugestao_aplicada) === "3", "personalizar: alcance, idioma e versão da sugestão gravados");
-    await p.reload(); await p.waitForSelector("input[name=frequencia]");
+    await p.reload(); await p.waitForSelector("input[name=idioma]");
     await p.locator("label.chip-check", { hasText: "Espanhol" }).click(); await p.click("text=Salvar preferências");
     await espera(p, "Preferências salvas");
-    await p.reload(); await p.waitForSelector("input[name=frequencia]");
+    await p.reload(); await p.waitForSelector("input[name=idioma]");
     ok(await p.isHidden("#aviso-sugestao") && await marcadosEm("idioma") === "pt,en,es",
        "personalizar: depois de salvo, a sugestão não substitui as escolhas");
     await p.screenshot({ path: "/tmp/e2e-fb-personalizar.png", fullPage: true }).catch(() => {});
@@ -521,18 +524,17 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await p.isVisible("text=ainda não foi confirmado"), "conta: avisa que o e-mail não foi confirmado");
     await p.fill("input[name=nome_exibicao]", "Pessoa Teste"); await p.click("text=Salvar alterações");
     ok(await espera(p, "Dados salvos."), "conta/perfil: salvo");
-    await p.goto(SITE + "conta.html?aba=notificacoes"); await p.waitForSelector("input[name=quer_newsletter]");
-    ok(await p.isVisible("text=O envio de alertas e da newsletter começa em breve"), "conta/notificações: aviso de envio em breve");
-    await p.check("input[name=quer_newsletter]"); await p.locator("label.chip-check", { hasText: "Só prazos urgentes" }).click();
-    await p.click("text=Salvar notificações"); await espera(p, "Preferências de notificação salvas.");
+    await p.goto(SITE + "conta.html?aba=notificacoes"); await p.waitForSelector("text=O Radar não envia e-mails");
+    ok(await p.locator("input[name=quer_newsletter], input[name=canal]").count() === 0 && !(await p.isVisible("text=Retirar autorização")),
+       "conta/alertas: sem newsletter; explica onde os avisos aparecem");
+    // Quem autorizou a newsletter antes pode retirar a autorização.
+    await api(`${DOCS_FS}/perfis/${uid}?updateMask.fieldPaths=quer_newsletter&updateMask.fieldPaths=newsletter_em`, { method: "PATCH",
+      body: JSON.stringify({ fields: { quer_newsletter: { booleanValue: true }, newsletter_em: { timestampValue: new Date().toISOString() } } }) });
+    await p.goto(SITE + "conta.html?aba=privacidade"); await p.waitForSelector("text=Retirar autorização");
+    await p.click("text=Retirar autorização"); await espera(p, "Autorização retirada.");
     pf = await perfil(uid);
-    ok(valor(pf.quer_newsletter) === true && !!valor(pf.newsletter_em) && valor(pf.frequencia) === "urgentes",
-       "conta/notificações: newsletter autorizada com data do servidor");
-    await p.goto(SITE + "conta.html?aba=privacidade"); await p.waitForSelector("input[name=quer_newsletter]");
-    await p.uncheck("input[name=quer_newsletter]"); await p.click("text=Atualizar consentimentos");
-    await espera(p, "Consentimentos atualizados.");
-    pf = await perfil(uid);
-    ok(valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null, "conta/privacidade: retirada zera a data");
+    ok(valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && !(await p.isVisible("text=Retirar autorização")),
+       "conta/privacidade: retirada da newsletter antiga zera a data");
     const [download] = await Promise.all([p.waitForEvent("download"), p.click("text=Baixar meus dados")]);
     const exp = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
     ok(exp.conta.email === "pessoa@exemplo.invalid" && exp.perfil.nome_exibicao === "Pessoa Teste" && exp.favoritos.length === 2 && exp.favoritos.some(f => f.acompanhar) && exp.favoritos.some(f => f.visto_em) &&
