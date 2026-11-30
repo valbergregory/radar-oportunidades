@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 29/11/2026
+# Radar de Oportunidades, edição de 30/11/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Seleção de Monitores para o Programa Esporte na Ufal** (UFAL (editais), 29/11/2026)  
-  https://editais.ufal.br/assistencia-estudantil/selecao-de-monitores-para-o-programa-esporte-na-ufal-1
-- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 29/11/2026)  
-  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuacao-no-programa-nacional-de-apoio-a-permanencia-diversidade-e-visibilidade-para-discentes-na-area-da-saude-afirmasus-no-ambito-da-ufal
 - **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
   https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
@@ -28,8 +24,6 @@
 
 ## Fomento e editais (novidades)
 
-- **Processo Seletivo de Estudantes para atuação no Programa Nacional de Apoio à permanência, diversidade e visibilidade para discentes na área da Saúde - AfirmaSUS, no âmbito da UFAL** (UFAL (editais), 29/11/2026)  
-  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuacao-no-programa-nacional-de-apoio-a-permanencia-diversidade-e-visibilidade-para-discentes-na-area-da-saude-afirmasus-no-ambito-da-ufal
 - **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
   https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
@@ -54,6 +48,8 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026
 - **Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026** (CAPES, 15/07/2027)  
   https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2904194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+- **Fapitec/SE lança edital de R$ 1,1 milhão para pesquisas voltadas à gestão dos recursos hídricos e climáticos em Sergipe** (FAPITEC-SE, prazo não identificado)  
+  https://fapitec.se.gov.br/fapitec-se-lanca-edital-de-r-11-milhao-para-pesquisas-voltadas-a-gestao-dos-recursos-hidricos-e-climaticos-em-sergipe/
 - **Instituto de Estudos Avançados da USP abre chamada para grupo de estudos em políticas públicas** (ANPAD, prazo não identificado)  
   https://anpad.org.br/instituto-de-estudos-avancados-da-usp-abre-chamada-para-grupo-de-estudos/
 - **Governo da Paraíba lança edital para levar 22 startups paraibanas ao Web Summit Qatar 2027** (FAPESQ-PB, prazo não identificado)  
@@ -65,8 +61,6 @@
 
 ## Bolsas (novidades)
 
-- **Seleção de Monitores para o Programa Esporte na Ufal** (UFAL (editais), 29/11/2026)  
-  https://editais.ufal.br/assistencia-estudantil/selecao-de-monitores-para-o-programa-esporte-na-ufal-1
 - **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq** (CNPq, 07/01/2027)  
@@ -102,6 +96,10 @@
 
 ## Competições e prêmios (novidades)
 
+- **Pesquisadores apoiados pelo Governo do Estado conquistam três premiações na 5ª edição do Prêmio Confap** (FAPITEC-SE, prazo não identificado)  
+  https://fapitec.se.gov.br/pesquisadores-apoiados-pelo-governo-do-estado-conquistam-tres-premiacoes-na-5a-edicao-do-premio-confap/
+- **XIV Prêmio João Ribeiro reconhece pesquisadores, professores e iniciativas inovadoras em Sergipe** (FAPITEC-SE, prazo não identificado)  
+  https://fapitec.se.gov.br/xiv-premio-joao-ribeiro-reconhece-pesquisadores-professores-e-iniciativas-inovadoras-em-sergipe/
 - **Prêmio CAPES de Tese** (CAPES, prazo não identificado)  
   https://www.gov.br/capes/pt-br/assuntos/premios/premio-capes-de-tese
 
