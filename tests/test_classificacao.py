@@ -160,6 +160,21 @@ class Banco(unittest.TestCase):
         self.assertEqual((l["titulo"], l["uf"], l["alcance"], l["idioma"]), ("Bolsas DAAD na Alemanha", "AL", "internacional", "pt"))
         self.assertEqual(radar.atualizar_metadados(con, [ESTADUAL]), 0)  # nada a mudar na segunda vez
 
+    def test_revista_vira_publicacao_e_ignorar_encerra(self):
+        revista = {"nome": "Revista X", "issn": ["1234-5678"], "ignorar": "exclusiva", "alcance": "nacional", "idioma": "pt"}
+        self.assertEqual(radar.tipo_do_item(radar.norm("Chamada de Trabalhos 2027/1"), revista), "publicacao")
+        self.assertEqual(radar.tipo_do_item(radar.norm("Chamada de Trabalhos 2027/1"), {}), "fomento")
+        con = radar.abrir_db()
+        for id_, titulo in [("a" * 16, "Chamada de Trabalhos 2027/1"), ("b" * 16, "Submissão exclusiva de artigos aprovados")]:
+            con.execute("INSERT INTO oportunidades (id,fonte,titulo,link,contexto,tipo,areas,coletado_em,encerrado) "
+                        "VALUES (?, 'Revista X', ?, 'https://x.invalid', '', 'fomento', '[\"geral\"]', '2026-11-29', 0)", (id_, titulo))
+        con.commit()
+        radar.atualizar_metadados(con, [revista])
+        l = {r["id"][0]: r for r in con.execute("SELECT id, tipo, encerrado FROM oportunidades")}
+        self.assertEqual((l["a"]["tipo"], l["a"]["encerrado"]), ("publicacao", 0))
+        self.assertEqual(l["b"]["encerrado"], 1)
+        self.assertEqual(radar.atualizar_metadados(con, [revista]), 0)
+
     def inserir(self, con, id_, titulo, prazo=None, detalhe=None, lido_em=None):
         con.execute("INSERT INTO oportunidades (id,fonte,titulo,link,contexto,tipo,areas,prazo,coletado_em,detalhe,lido_em,uf,alcance,idioma) "
                     "VALUES (?, 'CNPq', ?, ?, '', 'fomento', '[\"geral\"]', ?, ?, ?, ?, NULL, 'nacional', 'pt')",
