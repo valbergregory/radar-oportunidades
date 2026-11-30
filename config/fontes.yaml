@@ -5,7 +5,8 @@
 #                wordpress (API wp-json/wp/v2/posts, em JSON)
 #   padrao_link  opcional, regex que o endereço do item deve conter. Sem ele,
 #                o robô aceita links cujo texto pareça uma oportunidade.
-#   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga
+#   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga, publicacao
+#                (fonte com "issn" é revista: seus avisos são sempre "publicacao")
 #   ignorar      opcional, regex de títulos a descartar (sem acento, minúsculas)
 #   uf           sigla do estado da fonte (ex.: AL) ou vazio para fontes nacionais
 #   alcance      local, estadual, nacional ou internacional. Um item vira

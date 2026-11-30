@@ -478,6 +478,14 @@ def classificar_tipo(texto, padrao_fonte=None):
     return padrao_fonte or "fomento"
 
 
+def tipo_do_item(titulo_norm, fonte, padrao=None):
+    """Aviso de revista (fonte com "issn") que passou pelo "exigir" é chamada para
+    publicação, mesmo com "chamada de trabalhos" no título (que lembraria fomento)."""
+    if fonte.get("issn"):
+        return "publicacao"
+    return classificar_tipo(titulo_norm, padrao or fonte.get("tipo_padrao"))
+
+
 def areas_do_item(texto, areas, fonte):
     """Áreas pelas palavras-chave; sem nenhuma, a área padrão da fonte (ex.: ANPEC
     é sempre economia), e só então "geral"."""
@@ -577,7 +585,7 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
                                   fonte, classif)
         idioma = detectar_idioma(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:3000]),
                                  fonte.get("idioma"), classif)
-        tipo = classificar_tipo(norm(l["titulo"]), l["tipo"])
+        tipo = tipo_do_item(norm(l["titulo"]), fonte, l["tipo"])
         marcas = marcadores_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:4000]), tipo, classif)
         # "Mudou": o prazo mudou numa releitura da MESMA versão do leitor (uma
         # versão nova do leitor relê tudo e não deve marcar mudança para todos).
@@ -608,21 +616,29 @@ def marcar_retificacao(con, novo):
 def atualizar_metadados(con, cfg_fontes):
     """Preenche uf, alcance e idioma de itens antigos (migração) e segue as
     mudanças de uf/alcance em fontes.yaml. Um item já marcado como internacional
-    (inclusive pela página lida) continua internacional."""
+    (inclusive pela página lida) continua internacional. Também acerta o tipo dos
+    avisos de revistas e encerra itens que um "ignorar" novo da fonte descarta."""
     classif, fontes = carregar_classificacao(), {f["nome"]: f for f in cfg_fontes}
     mudancas = []
-    for l in con.execute("SELECT id, fonte, titulo, contexto, tipo, uf, alcance, idioma, marcadores FROM oportunidades"):
+    linhas = con.execute("SELECT id, fonte, titulo, contexto, tipo, uf, alcance, idioma, marcadores, encerrado "
+                         "FROM oportunidades").fetchall()
+    for l in linhas:
         fonte = fontes.get(l["fonte"], {})
+        tipo = "publicacao" if fonte.get("issn") else l["tipo"]
+        ignorar = fonte.get("ignorar")
+        encerrado = 1 if ignorar and re.search(ignorar, norm(l["titulo"])) else l["encerrado"]
         texto = norm(l["titulo"] + " " + (l["contexto"] or ""))
         uf = fonte.get("uf") or None
         alcance = "internacional" if l["alcance"] == "internacional" else alcance_do_item(texto, fonte, classif)
         idioma = l["idioma"] or detectar_idioma(texto, fonte.get("idioma"), classif)
         # Marcadores pelo título e resumo; os achados na página (enriquecer) ficam.
         marcas = json.dumps(sorted(set(json.loads(l["marcadores"] or "[]"))
-                                   | set(marcadores_do_item(texto, l["tipo"], classif))))
-        if (uf, alcance, idioma, marcas) != (l["uf"], l["alcance"], l["idioma"], l["marcadores"]):
-            mudancas.append((uf, alcance, idioma, marcas, l["id"]))
-    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=? WHERE id=?", mudancas)
+                                   | set(marcadores_do_item(texto, tipo, classif))))
+        novo = (uf, alcance, idioma, marcas, tipo, encerrado)
+        if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"]):
+            mudancas.append((*novo, l["id"]))
+    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=?, tipo=?, encerrado=? "
+                    "WHERE id=?", mudancas)
     con.commit()
     return len(mudancas)
 
@@ -687,7 +703,7 @@ def coletar(cfg_fontes, areas):
                 "id": hashlib.sha1(item["link"].encode()).hexdigest()[:16],
                 "fonte": fonte["nome"], "titulo": item["titulo"], "link": item["link"],
                 "contexto": item["contexto"],
-                "tipo": classificar_tipo(norm(item["titulo"]), fonte.get("tipo_padrao")),
+                "tipo": tipo_do_item(norm(item["titulo"]), fonte),
                 "areas": json.dumps(areas_do_item(texto, areas, fonte)),
                 "prazo": extrair_prazo(item["contexto"]),
                 "coletado_em": HOJE.isoformat(),
