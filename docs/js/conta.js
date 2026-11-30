@@ -23,7 +23,7 @@ async function principal() {
     ["interesses", RC.I.alvo, "Interesses", "Áreas, tipos, alcance e idioma"],
     ["acompanhando", RC.I.olhoAberto, "Acompanhando", "Prazos e mudanças dos salvos"],
     ["grupos", RC.I.pessoa, "Meus grupos", "Pesquisa e extensão: alertas", "grupos.html"],
-    ["notificacoes", RC.I.sino, "Notificações", "Alertas e newsletter"],
+    ["notificacoes", RC.I.sino, "Alertas", "Onde aparecem os avisos"],
     ["privacidade", RC.I.escudo, "Privacidade e dados", "Consentimentos e LGPD"],
     ["seguranca", RC.I.cadeado, "Segurança", "Senha e acesso"],
   ];
@@ -42,8 +42,6 @@ async function principal() {
   const interruptor = (nome, marcado, icone, t, d) => el("label", { class: "linha-interruptor" }, el("span", { html: icone }),
     el("span", {}, el("strong", { texto: t }), el("span", { class: "desc", texto: d })),
     el("input", { type: "checkbox", class: "interruptor", role: "switch", name: nome, checked: marcado, "aria-checked": String(!!marcado) }));
-  const AVISO_ENVIO = () => el("p", { class: "caixa-info", html: RC.I.info },
-    el("span", { texto: "O envio de alertas e da newsletter começa em breve. Por enquanto, guardamos sua preferência." }));
 
   async function alterar(campos, ok, depois) {
     try { await FB.alterarPerfil(u.uid, campos, p); p = await FB.lerPerfil(u.uid); }
@@ -187,31 +185,34 @@ async function principal() {
     return caixa;
   }
 
+  // O Radar não envia e-mails (nem newsletter): os alertas aparecem no próprio site.
+  // Quem autorizou a newsletter antes pode retirar a autorização aqui.
   function abaNotificacoes() {
-    const salvar = el("button", { type: "submit", class: "botao botao-primario", html: RC.I.check + "Salvar notificações" });
-    const form = el("form", { class: "form" },
-      titulo(RC.I.sino, "Notificações", "Escolha como e com que frequência quer ser avisado(a)."),
-      el("div", {}, interruptor("quer_newsletter", p.quer_newsletter, RC.I.email, "Receber newsletter e alertas por e-mail",
-        p.newsletter_em ? "Autorizado em " + quando(p.newsletter_em) + ". Você pode cancelar quando quiser."
-                        : "Novidades e oportunidades compatíveis com seus interesses. Opcional.")),
-      RC.grupoPilulas("Frequência dos alertas", "frequencia", RC.FREQUENCIAS, [p.frequencia], "radio", RC.I.calendario),
-      RC.grupoPilulas("Canais", "canal", RC.CANAIS, p.canais, "checkbox", RC.I.aviao),
-      AVISO_ENVIO(), el("div", { class: "acoes" }, salvar));
-    form.addEventListener("submit", ev => {
-      ev.preventDefault();
-      RC.ocupado(salvar, () => alterar({
-        quer_newsletter: form.elements.quer_newsletter.checked,
-        frequencia: RC.marcados(form, "frequencia")[0] || "semanal", canais: RC.marcados(form, "canal"),
-      }, "Preferências de notificação salvas.", () => desenhar()));
-    });
-    return form;
+    const ok = t => el("li", { html: RC.I.check }, el("span", { texto: t }));
+    const partes = [titulo(RC.I.sino, "Alertas", "O Radar não envia e-mails: os avisos aparecem no próprio site."),
+      el("ul", { class: "lista-ok" },
+        ok("Na página inicial: oportunidades das suas áreas e dos seus grupos, com o selo do que é novo."),
+        ok("Em Acompanhando: o selo “Mudou” quando o prazo de um salvo muda ou sai retificação."),
+        ok("Em Meus grupos: as oportunidades de cada grupo de pesquisa ou de extensão."),
+        ok("Na sua agenda: assine o calendário de prazos ou baixe o arquivo de uma oportunidade, que traz lembrete 3 dias antes.")),
+      el("div", { class: "acoes" },
+        el("a", { class: "botao botao-secundario", href: "calendario.html", html: RC.I.calendario + "Assinar o calendário" }),
+        el("a", { class: "botao botao-secundario", href: "grupos.html", texto: "Meus grupos" }))];
+    if (p.quer_newsletter) partes.push(retirarNewsletter());
+    return el("div", { class: "form" }, ...partes);
+  }
+
+  function retirarNewsletter() {
+    const b = el("button", { type: "button", class: "botao botao-secundario", texto: "Retirar autorização" });
+    b.addEventListener("click", () => RC.ocupado(b, () => alterar({ quer_newsletter: false }, "Autorização retirada.", () => desenhar())));
+    return el("p", { class: "caixa-info", html: RC.I.info },
+      el("span", { texto: "Você autorizou a newsletter em " + quando(p.newsletter_em) + ", mas ela não será enviada. " }), b);
   }
 
   // Aceite dos termos: cria o perfil (quem entrou por link pela primeira vez)
   // ou registra a nova versão.
   function blocoAceite() {
     const termos = el("input", { type: "checkbox", required: true });
-    const news = el("input", { type: "checkbox" });
     const aceitar = el("button", { type: "submit", class: "botao botao-primario", texto: "Aceitar e continuar" });
     const f = el("form", { class: "alerta-laranja form" },
       el("strong", { texto: semPerfil ? "Para usar a conta, aceite os Termos de Uso e a Política de Privacidade."
@@ -220,7 +221,6 @@ async function principal() {
          el("span", {}, "Li e aceito os ", el("a", { href: "termos.html", target: "_blank", texto: "Termos de Uso" }),
             " e a ", el("a", { href: "privacidade.html", target: "_blank", texto: "Política de Privacidade" }),
             " (versão " + FB.VERSAO_TERMOS + "), e declaro ter 18 anos ou mais.")),
-      semPerfil ? el("label", { class: "marcar" }, news, el("span", { texto: "Opcional: quero receber a newsletter e alertas por e-mail (o envio começa em breve)." })) : null,
       aceitar,
       el("p", { class: "areas", texto: "Se não quiser aceitar, você pode baixar seus dados e excluir a conta logo abaixo." }));
     f.addEventListener("submit", ev => {
@@ -228,7 +228,7 @@ async function principal() {
       if (!f.reportValidity()) return;
       RC.ocupado(aceitar, async () => {
         try {
-          if (semPerfil) await FB.criarPerfil(u.uid, { quer_newsletter: news.checked });
+          if (semPerfil) await FB.criarPerfil(u.uid, {});
           else await FB.alterarPerfil(u.uid, { termos_versao: FB.VERSAO_TERMOS }, p);
         } catch (e) { return RC.mensagem(painel, FB.traduzErro(e)); }
         location.replace(semPerfil ? "personalizar.html" : "conta.html?aba=privacidade");
@@ -245,20 +245,10 @@ async function principal() {
          ": são obrigatórios só o e-mail, o que você é e seu estado, e nos dois últimos vale \u201cPrefiro não informar\u201d. " +
          "Os dados da conta ficam no Firebase (Google), com o banco de dados em São Paulo.")));
     if (p) {
-      const salvar = el("button", { type: "submit", class: "botao botao-primario", html: RC.I.check + "Atualizar consentimentos" });
-      const consent = el("form", { class: "form" },
-        el("h3", { texto: "Consentimentos" }),
+      partes.push(el("h3", { texto: "Consentimentos" }),
         el("p", { class: "areas", texto: "Termos de Uso e Política de Privacidade: versão " + p.termos_versao +
-                                          ", aceitos em " + quando(p.consentimento_em) + "." }),
-        el("div", {}, interruptor("quer_newsletter", p.quer_newsletter, RC.I.email, "Newsletter e alertas por e-mail",
-          p.newsletter_em ? "Autorizado em " + quando(p.newsletter_em) + "." : "Não autorizado.")),
-        salvar);
-      consent.addEventListener("submit", ev => {
-        ev.preventDefault();
-        RC.ocupado(salvar, () => alterar({ quer_newsletter: consent.elements.quer_newsletter.checked },
-                                         "Consentimentos atualizados.", () => desenhar()));
-      });
-      partes.push(consent);
+                                          ", aceitos em " + quando(p.consentimento_em) + "." }));
+      if (p.quer_newsletter) partes.push(retirarNewsletter());
     }
     const acao = (icone, t, d, fn, perigo) => {
       const b = el("button", { type: "button", class: perigo ? "perigo" : null, html: icone },

@@ -159,7 +159,7 @@ await negado("outra pessoa ligar acompanhar", updateDoc(doc(beto, "perfis/ana/fa
 await permitido("criar favorito já acompanhado e visto", setDoc(doc(ana, "perfis/ana/favoritos/fedcba9876543210"),
   { criado_em: serverTimestamp(), acompanhar: true, visto_em: serverTimestamp() }));
 await negado("criar favorito com visto_em forjado", setDoc(doc(ana, "perfis/ana/favoritos/0000000000000001"),
-  { criado_em: serverTimestamp(), visto_em: Timestamp.now() }));
+  { criado_em: serverTimestamp(), visto_em: Timestamp.fromMillis(Date.now() - 60000) }));
 await negado("criar favorito para outra pessoa", setDoc(doc(beto, "perfis/ana/favoritos/xyz"), { criado_em: serverTimestamp() }));
 await permitido("listar os próprios favoritos", getDocs(collection(ana, "perfis/ana/favoritos")));
 await negado("listar favoritos de outra pessoa", getDocs(collection(beto, "perfis/ana/favoritos")));

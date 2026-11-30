@@ -39,7 +39,7 @@ async function principal() {
         await FB.criarPerfil(user.uid, {
           nome_exibicao: t("nome_exibicao"), ...RC.lerVinculos(form), uf: t("uf") || null, curso_area: t("curso_area"),
           ...RC.lerAcademicos(form),
-          areas: RC.marcados(form, "area"), tipos: RC.marcados(form, "tipo"), quer_newsletter: !!d.get("quer_newsletter"),
+          areas: RC.marcados(form, "area"), tipos: RC.marcados(form, "tipo"), quer_newsletter: false,
         });
       } catch (e) {
         // A conta existe, mas o perfil não. Antes o site seguia em silêncio para o

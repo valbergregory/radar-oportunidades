@@ -40,7 +40,7 @@ async function principal() {
     const novas = combinadas.filter(x => G.nova(x.item, g));
     const agenda = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.calendario + "Agenda do grupo (.ics)",
                                   disabled: !combinadas.some(x => x.item.prazo) });
-    agenda.addEventListener("click", () => RC.baixarIcs(combinadas.map(x => x.item), "agenda-" + g.id + ".ics"));
+    agenda.addEventListener("click", () => RC.baixarIcs(combinadas.map(x => x.item), "agenda-" + g.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) + ".ics"));
     const comPrazo = combinadas.filter(x => RC.diasAte(x.item.prazo) !== null && RC.diasAte(x.item.prazo) >= 0).length;
     const dicaAgenda = combinadas.length && comPrazo < combinadas.length
       ? el("p", { class: "areas", texto: `A agenda leva só as oportunidades com prazo informado (${comPrazo} de ${combinadas.length}).` }) : null;
@@ -92,7 +92,7 @@ async function principal() {
       ...Object.entries(opcoes).map(([v, r]) => el("option", { value: v, texto: r, selected: v === valor })));
     const nome = el("input", { name: "nome", id: "grupo-nome", required: true, minlength: "3", maxlength: "150", value: g ? g.nome : "",
                                placeholder: "Ex.: Grupo de Estudos em Pesca Artesanal" });
-    const link = el("input", { name: "link", id: "grupo-link", type: "url", maxlength: "300", pattern: "https://.+", value: g && g.link ? g.link : "",
+    const link = el("input", { name: "link", id: "grupo-link", type: "url", maxlength: "300", pattern: "https://.+", "data-dica": "Use um endereço que comece com https:// (sites http:// não são aceitos).", value: g && g.link ? g.link : "",
                                placeholder: "https://dgp.cnpq.br/dgp/espelhogrupo/…", "aria-describedby": "dica-link" });
     const palavras = el("input", { name: "palavras", id: "grupo-palavras", maxlength: "600", value: g ? (g.palavras || []).join(", ") : "",
                                    placeholder: "Ex.: pesca artesanal, aquicultura, economia solidária", "aria-describedby": "dica-palavras" });

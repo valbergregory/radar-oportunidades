@@ -266,10 +266,10 @@ button, input, select { font:inherit; color:inherit; }
 .nav-conta button span { display:block; color:var(--suave); font-size:.85rem; }
 .nav-conta button[aria-current="true"] { background:var(--realce); border-left-color:var(--marca); font-weight:700; }
 .lista-acoes { display:grid; gap:10px; }
-.lista-acoes button { display:grid; grid-template-columns:28px 1fr 20px; gap:10px; align-items:center; text-align:left; padding:12px 14px;
+.lista-acoes button:not(.botao) { display:grid; grid-template-columns:28px 1fr 20px; gap:10px; align-items:center; text-align:left; padding:12px 14px;
                       border:1px solid var(--borda); border-radius:12px; background:var(--cartao); cursor:pointer; color:var(--texto); }
-.lista-acoes button svg { width:22px; height:22px; color:var(--marca); }
-.lista-acoes button span { display:block; color:var(--suave); font-size:.88rem; }
+.lista-acoes button:not(.botao) svg { width:22px; height:22px; color:var(--marca); }
+.lista-acoes button:not(.botao) span { display:block; color:var(--suave); font-size:.88rem; }
 .lista-acoes button.perigo svg:first-child { color:var(--urg-texto); }
 .botao-perigo { background:var(--cartao); color:var(--urg-texto); border-color:var(--urg-texto); }
 .msg { padding:10px 12px; border-radius:10px; background:var(--urg-fundo); color:var(--urg-texto); margin:0 0 12px; }
@@ -521,3 +521,4 @@ a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 /* Seletores nunca mais largos que a tela (opções longas) e textos que quebram */
 .form select, .campo select { max-width:100%; min-width:0; }
 .lista-revistas > li > div, .revista-topo > strong { min-width:0; overflow-wrap:anywhere; }
+.ver-op { margin-bottom:14px; }
