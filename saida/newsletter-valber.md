@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 30/11/2026
+# Radar de Oportunidades, edição de 02/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
-  https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
   https://www.fapeal.br/2026/11/edital-centelha-3-al/
 - **Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC** (CNPq, 04/12/2026)  
@@ -24,8 +22,6 @@
 
 ## Fomento e editais (novidades)
 
-- **Seleção de mentores(as) científicos(as) voluntários(as) para o LabMent/Sinpete** (UFAL (editais), 30/11/2026)  
-  https://editais.ufal.br/outros/selecao-de-mentores-as-cientificos-as-voluntarios-as-para-o-labment-sinpete
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
   https://www.fapeal.br/2026/11/edital-centelha-3-al/
 - **Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC** (CNPq, 04/12/2026)  
