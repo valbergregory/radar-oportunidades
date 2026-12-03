@@ -1,0 +1,2 @@
+FAPITEC-SE (1ª falha seguida): HTTPSConnectionPool(host='fapitec.se.gov.br', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='fapitec.se.gov.br', port=443) at 0x7e27d7ebd2e0>, 'Connection to fapitec.se.gov.br timed out. (connect timeout=25)'))
+FAPESQ-PB (1ª falha seguida): HTTPSConnectionPool(host='fapesq.rpp.br', port=443): Max retries exceeded with url: /RSS (Caused by ConnectTimeoutError(<HTTPSConnection(host='fapesq.rpp.br', port=443) at 0x7e27d7ebedb0>, 'Connection to fapesq.rpp.br timed out. (connect timeout=25)'))
