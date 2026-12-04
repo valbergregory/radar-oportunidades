@@ -36,7 +36,7 @@
 
 fontes:
   - nome: CNPq
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -54,7 +54,7 @@ fontes:
       ignorar: resultado|apoiara|divulga|selecionad|aprovad
 
   - nome: CAPES
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -70,7 +70,7 @@ fontes:
       ignorar: resultado|lista d|termo d|anexo|declarac|formulario|modelo|cronograma|planilha|comunicado
 
   - nome: Finep
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -83,7 +83,7 @@ fontes:
     ativa: false
 
   - nome: FAPEAL
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: "AL"
     alcance: estadual
     idioma: pt
@@ -338,7 +338,7 @@ fontes:
     issn: ["2317-6121", "1414-5685"]
 
   - nome: FAPITEC-SE
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: "SE"
     alcance: estadual
     idioma: pt
@@ -353,7 +353,7 @@ fontes:
   - nome: FUNCAP-CE
     # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
     ativa: false
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: "CE"
     alcance: estadual
     idioma: pt
@@ -366,7 +366,7 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FAPESQ-PB
-    publico_padrao: [pesquisadores]
+    publico_padrao: [pesquisador]
     uf: "PB"
     alcance: estadual
     idioma: pt

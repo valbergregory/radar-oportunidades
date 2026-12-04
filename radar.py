@@ -24,6 +24,7 @@ import time
 import unicodedata
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 
 import feedparser
 import requests
@@ -71,7 +72,7 @@ ANO = re.compile(r"\b(20\d{2})\b")
 DOC_EDITAL = re.compile(r"edital|chamada|retifica|prorroga|errata|cronograma|alterac")
 DOC_ENCERRADO = re.compile(r"resultado|homologac|encerrament|classificac|convocac|"
                            r"recursos esgotados")
-VERSAO_LEITURA = 6  # suba quando a leitura ou a classificação melhorar: tudo é relido
+VERSAO_LEITURA = 7  # suba quando a leitura ou a classificação melhorar: tudo é relido
 RELER_APOS_DIAS = 7  # itens sem prazo são relidos (pode surgir prorrogação ou resultado)
 
 # Usado quando a fonte não define "padrao_link": o texto do link precisa
@@ -124,13 +125,49 @@ def limpar(texto):
 MAX_BYTES = 15 * 1024 * 1024  # página ou PDF maior que isso não é edital: é engano ou abuso
 
 
+INTERVALO = 1.0  # segundos entre duas requisições ao mesmo site
+_robots, _ultimo_pedido = {}, {}
+
+
+class BloqueadoPorRobots(Exception):
+    pass
+
+
+def permitido(url):
+    """Respeita o robots.txt do site (regras para todos os robôs). Sem robots.txt
+    (404) ou sem como lê-lo, a leitura é permitida."""
+    u = urlparse(url)
+    base = f"{u.scheme}://{u.netloc}"
+    if base not in _robots:
+        regras = RobotFileParser()
+        try:
+            r = requests.get(base + "/robots.txt", headers=UA, timeout=15)
+            regras.parse(r.text.splitlines() if r.status_code == 200 else [])
+        except Exception:  # rede, resposta estranha: sem regras
+            regras.parse([])
+        _robots[base] = regras
+    return _robots[base].can_fetch("*", url)
+
+
+def esperar_vez(url):
+    """Intervalo mínimo entre requisições ao mesmo site."""
+    site = urlparse(url).netloc
+    falta = INTERVALO - (time.monotonic() - _ultimo_pedido.get(site, -INTERVALO))
+    if falta > 0:
+        time.sleep(falta)
+    _ultimo_pedido[site] = time.monotonic()
+
+
 def baixar(url, tentativas=3, aceita=None):
     """Baixa a página (até MAX_BYTES). O gov.br às vezes derruba a conexão: tenta de novo."""
     if url.startswith("file:"):  # usado nos testes locais
         return (RAIZ / url[5:]).read_bytes()
     if not re.match(r"https?://", url):
         raise ValueError(f"endereço recusado (só http/https): {url[:60]}")
+    if not permitido(url):
+        raise BloqueadoPorRobots(f"bloqueado pelo robots.txt: {url[:80]}")
     for n in range(tentativas):
+        esperar_vez(url)
         try:
             with requests.get(url, headers=dict(UA, Accept=aceita) if aceita else UA,
                               timeout=25, stream=True) as r:
@@ -389,10 +426,13 @@ def extrair_prazo(contexto):
 
 
 def antigo(titulo, prazo, link=""):
-    """Sem prazo conhecido e com ano anterior no título (ex.: "Edital 02/2023")
-    ou no endereço (ex.: ".../2024/02/...")."""
+    """Sem prazo conhecido e com ano anterior no título (ex.: "Edital 02/2023").
+    Sem ano no título, vale o ano do endereço (ex.: ".../2024/02/..."). O título
+    manda porque edital antigo republicado ganha endereço novo (ex.: "Edital
+    Fapeal Nº5/2024" em .../2026/01/...)."""
     anos = [int(x) for x in ANO.findall(titulo or "")]
-    anos += [int(x) for x in re.findall(r"/(20\d{2})/\d{2}/", link or "")]
+    if not anos:
+        anos = [int(x) for x in re.findall(r"/(20\d{2})/\d{2}/", link or "")]
     return not prazo and bool(anos) and max(anos) < HOJE.year
 
 
@@ -416,8 +456,11 @@ def marcadores_do_item(texto, tipo, classif):
     return sorted(nome for nome in achados if tipo in MARCADOR_TIPOS.get(nome, {tipo}))
 
 
-# Tipos que já dizem o público (somados ao que o texto disser).
-PUBLICO_DO_TIPO = {"estagio": {"graduacao"}, "pos-graduacao": {"graduacao", "pos-graduacao"}}
+# Tipos que já dizem o público (somados ao que o texto disser). Seleção de
+# mestrado ou doutorado interessa a quem está terminando a graduação.
+PUBLICO_DO_TIPO = {"estagio": {"graduacao"}, "pos-graduacao": {"graduacao"}}
+PUBLICOS = ("graduacao", "iniciacao-cientifica", "mestrado", "doutorado", "pos-doutorado",
+            "pesquisador", "tecnico", "extensao", "instituicao")
 POS_JUNTO = re.compile(r"\bpos[\s-]+(doutorado|doutoral|graduacao|graduand\w*)")
 
 
@@ -426,7 +469,7 @@ TIPOS_PARA_TODOS = {"evento", "publicacao", "competicao"}
 
 
 def publico_do_item(texto, tipo, classif, fonte=None):
-    """Para quem é (graduacao, pos-graduacao, pesquisadores), pelo texto já
+    """Para quem é (ver PUBLICOS e "publico" em classificacao.yaml), pelo texto já
     normalizado. Lista vazia: público não identificado (aparece para todos).
     Edital de fomento sem público no texto usa o "publico_padrao" da fonte
     (ex.: chamadas do CNPq e das FAPs são para pesquisadores)."""
@@ -437,7 +480,127 @@ def publico_do_item(texto, tipo, classif, fonte=None):
     achados |= PUBLICO_DO_TIPO.get(tipo, set())
     if not achados and tipo == "fomento" and (fonte or {}).get("publico_padrao"):
         achados = set((fonte or {})["publico_padrao"])
-    return sorted(achados)
+    return [p for p in PUBLICOS if p in achados]
+
+
+# ---------------------------------------------------- campos lidos no edital
+# Descartes que valem para todas as fontes (título sem acento e minúsculo):
+# resultados, retificações soltas e notícias que não abrem chamada.
+DESCARTE = re.compile(
+    r"^(resultado|homologac|errata|retificac|aditivo|termo aditivo|convocac|lista de|gabarito)|"
+    r"\bresultado (final|preliminar|parcial|definitivo)\b|"
+    r"\b(conquista(m)?|reconhece(m)?|parabeniza|homenage|premiad[oa]s|vencedor(es|as)?|"
+    r"celebra|comemora|visita)\b")
+
+VALOR = re.compile(
+    r"((?:ate|de ate|no valor (?:de|total de)|valor (?:mensal|global|total|maximo)?\s*(?:de|:)?|"
+    r"bolsas? (?:mensa(?:l|is) )?(?:de|no valor de))\s*)?"
+    r"\b(r\$|us\$|u\$|eur|usd)\s*(\d{1,3}(?:[.\s]\d{3})*(?:,\d{2})?|\d+(?:,\d+)?)"
+    r"(\s*(?:mil|milhoes|milhao|bilhao|bilhoes)\b)?"
+    r"(\s*(?:mensais|por mes|ao mes|/mes|mensal))?")
+MOEDA = {"r$": "R$", "us$": "US$", "u$": "US$", "usd": "US$", "eur": "€"}
+
+
+def valor_do_texto(texto):
+    """Primeiro valor em dinheiro com cara de bolsa ou de apoio ("R$ 2.100,00/mês",
+    "até R$ 200 mil"). Texto original ou normalizado. None se não houver."""
+    t = norm(texto.replace("€", " eur "))
+    for m in VALOR.finditer(t):
+        prefixo, moeda, numero, escala, mensal = m.groups()
+        antes = re.split(r"[.;]\s", t[max(0, m.start() - 40):m.start()])[-1]
+        if re.search(r"taxa|inscricao|multa|\bgru\b", antes):
+            continue  # taxa de inscrição não é o valor da bolsa
+        digitos = re.sub(r"\D", "", numero.split(",")[0])
+        if not escala and digitos and int(digitos) < 100:
+            continue  # taxa de inscrição, R$ 50 etc.
+        partes = ["até " if prefixo and "ate" in prefixo else "", MOEDA.get(moeda, moeda.upper()), " ",
+                  numero.replace(" ", "."), (" " + {"milhoes": "milhões", "milhao": "milhão",
+                                                     "bilhoes": "bilhões", "bilhao": "bilhão"}.get(escala.strip(), escala.strip())) if escala else "",
+                  "/mês" if mensal else ""]
+        return "".join(partes)
+    return None
+
+
+# Objetivo do edital: a frase depois de "tem por objetivo/objeto", "destina-se a"...
+# Edital de órgão público é ato oficial; mesmo assim guardamos só um resumo
+# curto (sem o começo burocrático) e mandamos ler o edital.
+OBJETO = re.compile(
+    r"\b(?:tem (?:como|por) (?:objetivo|objeto|finalidade|proposito)|"
+    r"(?:objetivo|objeto|finalidade) (?:deste|desta|do presente|da presente|do|da) "
+    r"(?:edital|chamada|chamamento|programa|selecao|concurso|premio)\s*(?:e|:)|"
+    r"(?:objetivo|objeto|finalidade)\s*:|destina-se a|tem a finalidade de)\s+(.{30,}?)(?:[.;](?:\s|$)|$)")
+
+
+def norm_fixo(texto):
+    """norm() caractere a caractere, com o mesmo tamanho do texto (o que some vira
+    espaço): a posição achada no texto normalizado vale no original."""
+    return "".join((norm(c)[:1] or " ") for c in texto)
+
+
+def objeto_do_texto(texto_original):
+    """Uma frase curta (até ~200 caracteres) sobre o que a chamada apoia, a partir
+    do texto da página ou do PDF (texto original, com acentos). None se não achar."""
+    plano = limpar(texto_original)[:30000]
+    m = OBJETO.search(norm_fixo(plano))
+    if not m:
+        return None
+    frase = limpar(plano[m.start(1):m.end(1)]).strip(" ,:;-")
+    if len(frase) > 200:
+        frase = frase[:200].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return frase[0].upper() + frase[1:] if frase else None
+
+
+# Restrições comuns, com texto nosso (curto). Ordem = prioridade de exibição.
+ELEGIBILIDADE = [
+    (r"vinculo (empregaticio|formal|funcional) com (instituic|ies|ict|universidade)|vinculad[oa]s? a (instituic|ies|ict)",
+     "Exige vínculo com instituição de ensino ou pesquisa"),
+    (r"titulo de doutor|doutorado concluido|ser doutor|possuir (o titulo de )?doutorado", "Exige título de doutor"),
+    (r"titulo de mestre|mestrado concluido", "Exige título de mestre"),
+    (r"bolsistas? de produtividade|bolsa pq", "Para bolsistas de produtividade"),
+    (r"instituic\w* estrangeir|universidade estrangeir|no exterior", "Envolve instituição estrangeira"),
+    (r"residente[s]? (no|na|em) (estado|alagoas|sergipe|paraiba|pernambuco|bahia|ceara)|sediad[oa]s? (no|na|em) (estado|alagoas|sergipe|paraiba|pernambuco|bahia|ceara)",
+     "Só para quem é do estado da fonte"),
+    (r"matriculad[oa]s? (regularmente )?(em|no|na) (curso|programa)", "Exige matrícula em curso ou programa"),
+    (r"acoes afirmativas|pessoas negras|pretos e pardos|indigenas|quilombolas|pessoas com deficiencia",
+     "Tem vagas ou critérios de ações afirmativas"),
+    (r"exclusivamente (para )?mulheres|cientistas mulheres", "Voltada a mulheres"),
+    (r"idade (maxima|limite)|ate \d{2} anos de idade|menos de \d{2} anos", "Tem limite de idade"),
+]
+ELEGIBILIDADE = [(re.compile(rx), nota) for rx, nota in ELEGIBILIDADE]
+
+
+def elegibilidade_do_texto(texto):
+    """Até duas notas curtas sobre restrições (texto já normalizado)."""
+    notas = [nota for rx, nota in ELEGIBILIDADE if rx.search(texto)]
+    return " · ".join(notas[:2]) or None
+
+
+def host(url):
+    return urlparse(url or "").netloc.lower().removeprefix("www.")
+
+
+def divulgado_por(link, fonte):
+    """Nome da fonte quando ela só repassa a chamada de outro órgão (o link do
+    item está em outro site). None quando a chamada é da própria fonte."""
+    proprios = {host(fonte.get("url"))} | {host((fonte.get("reserva") or {}).get("url"))} \
+        | {host(u) for u in fonte.get("dominios_proprios") or []}
+    h = host(link)
+    if not h or any(h == p or h.endswith("." + p) or p.endswith("." + h) for p in proprios if p):
+        return None
+    if h.endswith("gov.br") and any(p.endswith("gov.br") for p in proprios):
+        return None  # gov.br: CNPq, CAPES e DOU ficam no mesmo portal
+    return fonte.get("nome")
+
+
+def link_direto(link, fonte):
+    """O link leva à página ou ao PDF da chamada (não à listagem da fonte nem à página inicial)."""
+    u = urlparse(link or "")
+    if u.scheme not in ("http", "https") or not u.netloc:
+        return False
+    listagens = {(fonte.get("url") or "").rstrip("/"), ((fonte.get("reserva") or {}).get("url") or "").rstrip("/")}
+    if link.rstrip("/") in listagens:
+        return False
+    return not (u.path in ("", "/") and host(link) == host(fonte.get("url")))
 
 
 def carregar_classificacao():
@@ -529,6 +692,17 @@ def juntar_termos(areas):
     return areas
 
 
+def areas_pelo_texto(texto, areas, minimo=2):
+    """Áreas pelo texto longo da página ou do PDF: só conta a área com pelo menos
+    "minimo" ocorrências de termos (uma menção solta no rodapé não basta)."""
+    achadas = []
+    for slug, a in areas.items():
+        n = sum(len(re.findall(r"\b" + re.escape(norm(t)) + r"\b", texto)) for t in a["termos"])
+        if n >= minimo:
+            achadas.append(slug)
+    return achadas or ["geral"]
+
+
 def classificar_areas(texto, areas):
     achadas = [slug for slug, a in areas.items()
                if any(re.search(r"\b" + re.escape(norm(t)) + r"\b", texto) for t in a["termos"])]
@@ -550,10 +724,13 @@ def abrir_db():
     # lido_em: data da última leitura da página.
     # uf, alcance, idioma: ver fontes.yaml e classificacao.yaml;
     # alterado_em: data e hora (UTC) em que o prazo mudou ou surgiu retificação;
-    # marcadores: lista JSON (submissao, chamada-artigos, fomento-evento).
+    # marcadores: lista JSON (submissao, chamada-artigos, fomento-evento);
+    # valor, objeto, elegibilidade: lidos na página ou no PDF do edital (enriquecer);
+    # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada.
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
-                       ("marcadores", "TEXT")]:
+                       ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
+                       ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -596,17 +773,24 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
                         (min(l["detalhe"] or 0, 0) - 1, l["id"]))
             continue
         fora[site], lidas = 0, lidas + 1
-        texto = l["contexto"] + ". " + pagina["texto"]
+        texto, anexos = l["contexto"] + ". " + pagina["texto"], None
         prazo = extrair_prazo(texto)
         if not prazo:
-            prazo = extrair_prazo(texto + ". " + ler_documentos(pagina["documentos"]))
+            anexos = ler_documentos(pagina["documentos"])
+            prazo = extrair_prazo(texto + ". " + anexos)
+        valor, objeto = valor_do_texto(texto), objeto_do_texto(texto)
+        if (not valor or not objeto) and anexos is None and pagina["documentos"]:
+            anexos = ler_documentos(pagina["documentos"])
+        if anexos:
+            valor, objeto = valor or valor_do_texto(anexos), objeto or objeto_do_texto(anexos)
+        completo = norm(texto + ". " + (anexos or ""))
         encerrado = int(not prazo and any(DOC_ENCERRADO.search(norm(t))
                                           for t, _ in pagina["documentos"]))
         com_prazo, encerradas = com_prazo + bool(prazo), encerradas + encerrado
-        resumo = norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:800])
+        resumo = norm(l["titulo"] + " " + l["contexto"] + " " + (objeto or "") + " " + pagina["texto"][:800])
         novas = classificar_areas(resumo, areas)
         if novas == ["geral"]:  # a releitura não rebaixa uma área já conhecida (ex.: area_padrao)
-            novas = json.loads(l["areas"]) or novas
+            novas = [a for a in json.loads(l["areas"]) if a != "geral"] or areas_pelo_texto(completo[:8000], areas)
         fonte = fontes.get(l["fonte"], {})
         alcance = alcance_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:1500]),
                                   fonte, classif)
@@ -614,15 +798,21 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
                                  fonte.get("idioma"), classif)
         tipo = tipo_do_item(norm(l["titulo"]), fonte, l["tipo"])
         marcas = marcadores_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:4000]), tipo, classif)
+        # Público pelo título, resumo e objeto; o texto inteiro cita "pesquisador"
+        # (orientador) até em edital de iniciação científica.
+        publico = publico_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + (objeto or "")), tipo, classif, fonte) \
+            or publico_do_item(norm(pagina["texto"][:1500]), tipo, classif, fonte)
+        elegivel = elegibilidade_do_texto(completo[:30000])
         # "Mudou": o prazo mudou numa releitura da MESMA versão do leitor (uma
         # versão nova do leitor relê tudo e não deve marcar mudança para todos).
         mudou = (l["detalhe"] == VERSAO_LEITURA and l["lido_em"] and prazo and prazo != l["prazo"])
         con.execute(
             "UPDATE oportunidades SET prazo=?, areas=?, tipo=?, detalhe=?, encerrado=?, "
-            "lido_em=?, alcance=?, idioma=?, alterado_em=?, marcadores=? WHERE id=?",
+            "lido_em=?, alcance=?, idioma=?, alterado_em=?, marcadores=?, valor=?, objeto=?, "
+            "elegibilidade=?, publico=? WHERE id=?",
             (prazo, json.dumps(novas), tipo, VERSAO_LEITURA, encerrado,
              HOJE.isoformat(), alcance, idioma, agora_utc() if mudou else l["alterado_em"],
-             json.dumps(marcas), l["id"]))
+             json.dumps(marcas), valor, objeto, elegivel, json.dumps(publico), l["id"]))
         con.commit()  # uma página por vez: uma interrupção não perde o que já foi lido
         time.sleep(0.5)
     print(f"detalhes: {lidas} páginas lidas de {len(linhas)} pendentes "
@@ -647,13 +837,14 @@ def atualizar_metadados(con, cfg_fontes):
     avisos de revistas e encerra itens que um "ignorar" novo da fonte descarta."""
     classif, fontes = carregar_classificacao(), {f["nome"]: f for f in cfg_fontes}
     mudancas = []
-    linhas = con.execute("SELECT id, fonte, titulo, contexto, tipo, uf, alcance, idioma, marcadores, encerrado "
-                         "FROM oportunidades").fetchall()
+    linhas = con.execute("SELECT id, fonte, titulo, link, contexto, tipo, uf, alcance, idioma, marcadores, "
+                         "encerrado, divulgado_por FROM oportunidades").fetchall()
     for l in linhas:
         fonte = fontes.get(l["fonte"], {})
         tipo = "publicacao" if fonte.get("issn") else l["tipo"]
         ignorar = fonte.get("ignorar")
-        encerrado = 1 if ignorar and re.search(ignorar, norm(l["titulo"])) else l["encerrado"]
+        descartar = DESCARTE.search(norm(l["titulo"])) or (ignorar and re.search(ignorar, norm(l["titulo"])))
+        encerrado = 1 if descartar else l["encerrado"]
         texto = norm(l["titulo"] + " " + (l["contexto"] or ""))
         uf = fonte.get("uf") or None
         alcance = "internacional" if l["alcance"] == "internacional" else alcance_do_item(texto, fonte, classif)
@@ -661,11 +852,12 @@ def atualizar_metadados(con, cfg_fontes):
         # Marcadores pelo título e resumo; os achados na página (enriquecer) ficam.
         marcas = json.dumps(sorted(set(json.loads(l["marcadores"] or "[]"))
                                    | set(marcadores_do_item(texto, tipo, classif))))
-        novo = (uf, alcance, idioma, marcas, tipo, encerrado)
-        if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"]):
+        repasse = divulgado_por(l["link"], fonte) if fonte else l["divulgado_por"]
+        novo = (uf, alcance, idioma, marcas, tipo, encerrado, repasse)
+        if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"], l["divulgado_por"]):
             mudancas.append((*novo, l["id"]))
-    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=?, tipo=?, encerrado=? "
-                    "WHERE id=?", mudancas)
+    con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=?, tipo=?, encerrado=?, "
+                    "divulgado_por=? WHERE id=?", mudancas)
     con.commit()
     return len(mudancas)
 
@@ -696,21 +888,41 @@ def ler_fonte(fonte):
     raise erro
 
 
+def erro_curto(erro):
+    """Mensagem curta para o relatório das fontes (HTTP 403, certificado, tempo esgotado...)."""
+    if isinstance(erro, BloqueadoPorRobots):
+        return "bloqueado pelo robots.txt"
+    if isinstance(erro, requests.HTTPError) and erro.response is not None:
+        return f"HTTP {erro.response.status_code}"
+    if isinstance(erro, requests.exceptions.SSLError):
+        return "erro de certificado"
+    if isinstance(erro, requests.Timeout):
+        return "tempo esgotado"
+    if isinstance(erro, requests.ConnectionError):
+        return "sem conexão"
+    return limpar(str(erro))[:80] or type(erro).__name__
+
+
 def coletar(cfg_fontes, areas):
-    con, novos, falhas, persistentes = abrir_db(), [], [], []
+    """Lê as fontes ativas. Devolve os itens novos, as fontes com 3 falhas
+    seguidas e, por fonte, o resultado da leitura ({"analisados", "erro"})."""
+    con, novos, falhas, persistentes, leitura = abrir_db(), [], [], [], {}
     classif = carregar_classificacao()
     for fonte in cfg_fontes:
         if not fonte.get("ativa", True):
             continue
+        nome = fonte["nome"]
         try:
             itens, fonte = ler_fonte(fonte)
         except Exception as erro:  # uma fonte fora do ar não derruba as outras
-            seguidas = registrar(con, fonte["nome"], False)
-            falhas.append(f"{fonte['nome']} ({seguidas}ª falha seguida): {erro}")
+            seguidas = registrar(con, nome, False)
+            falhas.append(f"{nome} ({seguidas}ª falha seguida): {erro}")
+            leitura[nome] = {"analisados": 0, "erro": erro_curto(erro)}
             if seguidas >= 3:
-                persistentes.append(fonte["nome"])
+                persistentes.append(nome)
             continue
-        registrar(con, fonte["nome"], True)
+        registrar(con, nome, True)
+        leitura[nome] = {"analisados": len(itens[:fonte.get("max_itens") or None]), "erro": None}
         ignorar = fonte.get("ignorar")  # regex de títulos a descartar (sem acento)
         exigir = fonte.get("exigir")    # regex que o título precisa ter (feeds com notícias)
         corte = (HOJE - dt.timedelta(days=fonte.get("dias_max", 180))).isoformat()
@@ -719,7 +931,7 @@ def coletar(cfg_fontes, areas):
                 item["titulo"] = limpar(re.sub(fonte["limpar_titulo"], "", item["titulo"]))
             if not re.match(r"https?://", item["link"] or ""):
                 continue  # só http/https (nada de javascript:, data: etc.)
-            if ignorar and re.search(ignorar, norm(item["titulo"])):
+            if DESCARTE.search(norm(item["titulo"])) or (ignorar and re.search(ignorar, norm(item["titulo"]))):
                 continue
             if exigir and not re.search(exigir, norm(item["titulo"])):
                 continue
@@ -737,13 +949,15 @@ def coletar(cfg_fontes, areas):
                 "uf": fonte.get("uf") or None,
                 "alcance": alcance_do_item(texto, fonte, classif),
                 "idioma": detectar_idioma(texto, fonte.get("idioma"), classif),
+                "divulgado_por": divulgado_por(item["link"], fonte),
             }
             if antigo(reg["titulo"], reg["prazo"], reg["link"]):
                 continue
             cur = con.execute(
                 "INSERT OR IGNORE INTO oportunidades "
-                "(id,fonte,titulo,link,contexto,tipo,areas,prazo,coletado_em,uf,alcance,idioma) VALUES "
-                "(:id,:fonte,:titulo,:link,:contexto,:tipo,:areas,:prazo,:coletado_em,:uf,:alcance,:idioma)",
+                "(id,fonte,titulo,link,contexto,tipo,areas,prazo,coletado_em,uf,alcance,idioma,divulgado_por) VALUES "
+                "(:id,:fonte,:titulo,:link,:contexto,:tipo,:areas,:prazo,:coletado_em,:uf,:alcance,:idioma,"
+                ":divulgado_por)",
                 reg)
             if cur.rowcount:
                 novos.append(reg)
@@ -757,7 +971,7 @@ def coletar(cfg_fontes, areas):
     (SAIDA / "falhas.txt").write_text("\n".join(falhas), encoding="utf-8")
     print(f"{len(novos)} oportunidades novas, {len(falhas)} fontes com falha "
           f"({len(persistentes)} há 3 execuções ou mais)")
-    return novos, persistentes
+    return novos, persistentes, leitura
 
 
 def abertas(con):
@@ -777,7 +991,8 @@ def abertas(con):
         if l["alterado_em"] and l["alterado_em"] > (alterado.get(chave) or ""):
             alterado[chave] = l["alterado_em"]
     return [dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
-                 marcadores=json.loads(l["marcadores"] or "[]"))
+                 marcadores=json.loads(l["marcadores"] or "[]"),
+                 publico=json.loads(l["publico"]) if l["publico"] else None)
             for k, l in unicos.items()]
 
 
@@ -886,17 +1101,21 @@ def gerar_site(itens, areas, cfg_fontes=()):
     # "id" é estável (hash do link, a chave do banco): usado pelos favoritos e
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
-              "uf", "alcance", "idioma", "alterado_em", "marcadores")
+              "uf", "alcance", "idioma", "alterado_em", "marcadores", "valor", "objeto",
+              "elegibilidade", "divulgado_por")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     classif = carregar_classificacao()
+    # Só entra o que leva à página ou ao PDF da chamada (não à listagem da fonte).
+    itens = [i for i in itens if link_direto(i["link"], fontes.get(i["fonte"], {}))]
     dados = json.dumps({
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "areas": {s: a["nome"] for s, a in areas.items()},
         "itens": [dict({k: i[k] for k in campos},
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
-                       publico=publico_do_item(norm(i["titulo"] + " " + (i.get("contexto") or "")), i["tipo"], classif,
-                                               fontes.get(i["fonte"])))
+                       publico=i.get("publico") if i.get("publico") is not None else
+                       publico_do_item(norm(i["titulo"] + " " + (i.get("contexto") or "")), i["tipo"], classif,
+                                       fontes.get(i["fonte"])))
                   for i in itens],
     }, ensure_ascii=False)
     # O aplicativo lê dados.json (atualizável pelo service worker); a cópia
@@ -906,7 +1125,9 @@ def gerar_site(itens, areas, cfg_fontes=()):
     pagina = modelo.replace("/*DADOS*/null", dados.replace("</", "<\\/"))
     (DOCS / "index.html").write_text(pagina, encoding="utf-8")
     gerar_ics(itens)
-    print(f"site: {DOCS / 'index.html'} ({len(itens)} oportunidades abertas)")
+    print(f"site: {DOCS / 'index.html'} ({len(itens)} oportunidades abertas, "
+          f"{sum(1 for i in itens if not i['prazo'])} sem prazo)")
+    return itens
 
 
 def sondar(url):
@@ -951,6 +1172,21 @@ def avisar_telegram(novos):
 
 # ------------------------------------------------------------------- main
 
+def relatorio_fontes(leitura, publicados):
+    """Tabela por fonte: itens analisados nesta leitura, abertos publicados e erro."""
+    abertos = {}
+    for i in publicados:
+        abertos[i["fonte"]] = abertos.get(i["fonte"], 0) + 1
+    print(f"\n{'fonte':34} {'analisados':>10} {'abertos':>8} {'sem prazo':>9}  status")
+    for nome, r in leitura.items():
+        sem = sum(1 for i in publicados if i["fonte"] == nome and not i["prazo"])
+        print(f"{nome[:34]:34} {r['analisados']:>10} {abertos.get(nome, 0):>8} {sem:>9}  {r['erro'] or 'ok'}")
+    SAIDA.mkdir(exist_ok=True)
+    (SAIDA / "leitura-fontes.json").write_text(json.dumps(
+        {n: dict(r, abertos=abertos.get(n, 0)) for n, r in leitura.items()}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Radar de Oportunidades")
     ap.add_argument("comando", choices=["coletar", "detalhar", "gerar", "tudo", "sondar"],
@@ -975,21 +1211,23 @@ def main():
     if desconhecidas:
         sys.exit(f"Áreas não cadastradas em config/areas.yaml: {desconhecidas}")
 
-    falhas = []
+    falhas, leitura = [], {}
     if args.comando == "detalhar":
         fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
         enriquecer(abrir_db(), areas, fontes, args.limite)
     if args.comando in ("coletar", "tudo"):
         fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
-        novos, falhas = coletar(fontes, areas)
+        novos, falhas, leitura = coletar(fontes, areas)
         avisar_telegram(novos)
     if args.comando in ("gerar", "tudo"):
         con = abrir_db()
         cfg_fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
         atualizar_metadados(con, cfg_fontes)
         itens = abertas(con)
-        gerar_site(itens, areas, cfg_fontes)
+        publicados = gerar_site(itens, areas, cfg_fontes)
         gerar_newsletter(itens, areas, args.perfil, escolhidas)
+        if leitura:
+            relatorio_fontes(leitura, publicados)
     # Falha passageira não gera aviso. Só termina com erro (e o GitHub avisa por
     # e-mail) quando uma fonte falha em 3 execuções seguidas. Ver saida/falhas.txt.
     sys.exit(1 if falhas else 0)

@@ -7,7 +7,7 @@
 //   Sem internet, essas páginas mostram um aviso.
 // - Chamadas ao Firebase (googleapis.com e afins), editais e prazos.ics: outros
 //   domínios ou arquivos não interceptados, logo nunca vão para o cache.
-const VERSAO = "radar-v21";
+const VERSAO = "radar-v22";
 const APP = ["./", "./index.html", "./dados.json", "./manifest.webmanifest", "./estilo.css",
              "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./privacidade.html", "./termos.html", "./conta-config.js",
              "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/legal.js",

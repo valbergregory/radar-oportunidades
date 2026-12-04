@@ -141,16 +141,18 @@ class Publico(unittest.TestCase):
         return radar.publico_do_item(radar.norm(texto), tipo, CLASSIF, fonte)
 
     def test_pelo_texto(self):
-        self.assertEqual(self.p("Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq", "bolsa"), ["pesquisadores"])
-        self.assertEqual(self.p("Edital PIBIC 2027: bolsas de iniciação científica", "bolsa"), ["graduacao"])
-        self.assertEqual(self.p("Bolsas para doutorandos na Alemanha DAAD/Confap", "bolsa"), ["pos-graduacao"])
+        self.assertEqual(self.p("Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq", "bolsa"), ["pesquisador"])
+        self.assertEqual(self.p("Edital PIBIC 2027: bolsas de iniciação científica", "bolsa"), ["iniciacao-cientifica"])
+        self.assertEqual(self.p("Bolsas para doutorandos na Alemanha DAAD/Confap", "bolsa"), ["doutorado"])
+        self.assertEqual(self.p("Edital Probex 2027: bolsas de extensão", "bolsa"), ["extensao"])
+        self.assertEqual(self.p("Seleção de técnicos-administrativos para capacitação", "fomento"), ["tecnico"])
 
     def test_pos_doutorado_e_pos_graduacao_nao_contam_como_doutorado_e_graduacao(self):
-        self.assertEqual(self.p("Seleção para bolsa de pós-doutorado", "bolsa"), ["pesquisadores"])
-        self.assertEqual(self.p("Programa de Pós-Graduação em Economia: auxílio", "fomento"), ["pos-graduacao"])
+        self.assertEqual(self.p("Seleção para bolsa de pós-doutorado", "bolsa"), ["pos-doutorado"])
+        self.assertEqual(self.p("Apoio a programas de pós-graduação", "fomento"), ["instituicao"])
 
     def test_tipo_soma_publico(self):
-        self.assertEqual(self.p("Processo seletivo 2027", "pos-graduacao"), ["graduacao", "pos-graduacao"])
+        self.assertEqual(self.p("Processo seletivo 2027 - mestrado", "pos-graduacao"), ["graduacao", "mestrado"])
         self.assertEqual(self.p("Programa de estágio 2027", "estagio"), ["graduacao"])
 
     def test_eventos_revistas_e_premios_sao_para_todos(self):
@@ -158,10 +160,62 @@ class Publico(unittest.TestCase):
         self.assertEqual(self.p("Dossiê para pesquisadores", "publicacao"), [])
 
     def test_publico_padrao_da_fonte_so_no_fomento_sem_publico(self):
-        cnpq = {"publico_padrao": ["pesquisadores"]}
-        self.assertEqual(self.p("Chamada CNPq nº 34/2026 - Apoio a eventos", "fomento", cnpq), ["pesquisadores"])
-        self.assertEqual(self.p("Chamada CNPq - bolsas de mestrado", "bolsa", cnpq), ["pos-graduacao"])
+        cnpq = {"publico_padrao": ["pesquisador"]}
+        self.assertEqual(self.p("Chamada CNPq nº 34/2026 - Apoio a eventos", "fomento", cnpq), ["pesquisador"])
+        self.assertEqual(self.p("Chamada CNPq - bolsas de mestrado", "bolsa", cnpq), ["mestrado"])
         self.assertEqual(self.p("Chamada CNPq - Centelha", "fomento", {}), [])
+
+
+class CamposDoEdital(unittest.TestCase):
+    def test_valor(self):
+        self.assertEqual(radar.valor_do_texto("Bolsa mensal de R$ 2.100,00 por mês"), "R$ 2.100,00/mês")
+        self.assertEqual(radar.valor_do_texto("apoio de até R$ 200 mil por projeto"), "até R$ 200 mil")
+        self.assertEqual(radar.valor_do_texto("taxa de inscrição de R$ 150,00. Bolsa de R$ 700,00"), "R$ 700,00")
+        self.assertIsNone(radar.valor_do_texto("inscrição gratuita, taxa de R$ 50"))
+
+    def test_objeto_curto_e_com_acentos(self):
+        texto = ("1. A presente chamada tem por objetivo apoiar projetos de pesquisa científica e de inovação "
+                 "em Alagoas. 2. Dos recursos.")
+        self.assertEqual(radar.objeto_do_texto(texto), "Apoiar projetos de pesquisa científica e de inovação em Alagoas")
+        longo = radar.objeto_do_texto("Objeto: " + "seleção de propostas de pesquisa " * 20 + ".")
+        self.assertLessEqual(len(longo), 201)
+        self.assertTrue(longo.endswith("…"))
+        self.assertIsNone(radar.objeto_do_texto("Página sem a frase do objetivo."))
+
+    def test_elegibilidade(self):
+        t = radar.norm("O proponente deve possuir título de doutor e vínculo empregatício com instituição de ensino")
+        self.assertEqual(radar.elegibilidade_do_texto(t),
+                         "Exige vínculo com instituição de ensino ou pesquisa · Exige título de doutor")
+        self.assertIsNone(radar.elegibilidade_do_texto("chamada aberta a todos"))
+
+    def test_divulgado_por_e_link_direto(self):
+        fapeal = {"nome": "FAPEAL", "url": "https://www.fapeal.br/editais/"}
+        self.assertIsNone(radar.divulgado_por("https://www.fapeal.br/2026/11/edital-x/", fapeal))
+        self.assertEqual(radar.divulgado_por("https://www.daad.de/chamada", fapeal), "FAPEAL")
+        capes = {"nome": "CAPES", "url": "https://www.gov.br/capes/pt-br/editais"}
+        self.assertIsNone(radar.divulgado_por("https://www.gov.br/cnpq/chamada-1", capes))
+        self.assertTrue(radar.link_direto("https://www.fapeal.br/2026/11/edital-x/", fapeal))
+        self.assertFalse(radar.link_direto("https://www.fapeal.br/editais", fapeal))
+        self.assertFalse(radar.link_direto("https://www.fapeal.br/", fapeal))
+        self.assertTrue(radar.link_direto("https://rbcc2027.com.br/", fapeal))  # site do próprio evento
+
+    def test_descarte_e_edital_antigo(self):
+        for t in ["Resultado final do Edital 10/2026", "Retificação do Edital 3/2026", "Homologação das inscrições",
+                  "UFAL conquista prêmio nacional", "FAPEAL parabeniza pesquisadores premiados"]:
+            self.assertTrue(radar.DESCARTE.search(radar.norm(t)), t)
+        for t in ["Edital 10/2026 - Bolsas de mestrado", "Prêmio Jovem Cientista 2027: inscrições abertas"]:
+            self.assertFalse(radar.DESCARTE.search(radar.norm(t)), t)
+        # O ano do título vale mais que o do endereço (edital antigo republicado).
+        self.assertTrue(radar.antigo("Edital Fapeal Nº5/2024 – Credenciamento de Avaliadores Ad hoc", None,
+                                     "https://www.fapeal.br/2026/01/edital-5-2024/"))
+        self.assertTrue(radar.antigo("Credenciamento de avaliadores", None, "https://x.br/2024/03/credenciamento/"))
+        self.assertFalse(radar.antigo("Edital 5/2024", "2027-01-10", ""))
+
+    def test_areas_pelo_texto_exige_duas_mencoes(self):
+        areas = {"turismo": {"termos": ["turismo", "hospitalidade"]}, "economia": {"termos": ["economia"]}}
+        texto = radar.norm("Projetos de turismo de base comunitária e hospitalidade. Rodapé: economia.")
+        self.assertEqual(radar.areas_pelo_texto(texto, areas), ["turismo"])
+        self.assertEqual(radar.areas_pelo_texto("nada aqui", areas), ["geral"])
 
 
 class Banco(unittest.TestCase):
