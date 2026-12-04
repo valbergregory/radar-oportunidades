@@ -1,8 +1,10 @@
 # Fontes monitoradas. Campos:
 #   nome         como aparece no site e na newsletter
 #   url          página de listagem, feed ou busca da API
-#   formato      html (padrão), rss, plone (API de sites Plone, em JSON) ou
-#                wordpress (API wp-json/wp/v2/posts, em JSON)
+#   formato      html (padrão), rss, plone (API de sites Plone, em JSON),
+#                wordpress (API wp-json/wp/v2/posts, em JSON) ou pagina-evento
+#                (evento anual com uma página por edição; "padrao_link" acha a
+#                página do ano e o robô lê "Datas importantes" e áreas temáticas)
 #   padrao_link  opcional, regex que o endereço do item deve conter. Sem ele,
 #                o robô aceita links cujo texto pareça uma oportunidade.
 #   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga, publicacao
@@ -26,6 +28,9 @@
 #                quando o principal falha ou vem vazio
 #   issn         opcional, ISSN da revista (lista): o site mostra o Qualis/CAPES das
 #                chamadas dela nas áreas do item (tabela em docs/qualis)
+#   publico_padrao opcional, para quem são os editais de fomento quando o texto não
+#                diz (graduacao, pos-graduacao, pesquisadores); ver "publico" em
+#                config/classificacao.yaml
 #   ativa        false desliga a fonte sem apagar
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
@@ -33,6 +38,7 @@
 
 fontes:
   - nome: CNPq
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -50,6 +56,7 @@ fontes:
       ignorar: resultado|apoiara|divulga|selecionad|aprovad
 
   - nome: CAPES
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -65,6 +72,7 @@ fontes:
       ignorar: resultado|lista d|termo d|anexo|declarac|formulario|modelo|cronograma|planilha|comunicado
 
   - nome: Finep
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -77,6 +85,7 @@ fontes:
     ativa: false
 
   - nome: FAPEAL
+    publico_padrao: [pesquisador]
     uf: "AL"
     alcance: estadual
     idioma: pt
@@ -148,6 +157,22 @@ fontes:
     ignorar: newsletter|acesso rapido|associe|facebook|instagram
     tipo_padrao: evento
     area_padrao: biologia
+
+  - nome: ABEIN
+    # Associação Brasileira de Economia Industrial e Inovação. O ENEI de cada ano
+    # tem página própria no menu "Eventos" (ex.: /xi-enei-2027), sem RSS. O coletor
+    # "pagina-evento" pega a página do ENEI do ano atual ou seguinte, o prazo de
+    # submissão em "Datas importantes" e as áreas temáticas. O site só responde em
+    # http (em https o certificado está vencido). O XI ENEI 2027 também está em
+    # config/manuais.yaml; o "casar" de lá evita a duplicação.
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: http://www.abein.org/
+    formato: pagina-evento
+    padrao_link: /[a-z0-9-]*enei[a-z0-9-]*20\d{2}
+    tipo_padrao: evento
+    area_padrao: economia
 
   # ----------------------------------------------------- Computação
   - nome: SBC (JEMS)
@@ -331,6 +356,7 @@ fontes:
     issn: ["2317-6121", "1414-5685"]
 
   - nome: FAPITEC-SE
+    publico_padrao: [pesquisador]
     uf: "SE"
     alcance: estadual
     idioma: pt
@@ -345,6 +371,7 @@ fontes:
   - nome: FUNCAP-CE
     # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
     ativa: false
+    publico_padrao: [pesquisador]
     uf: "CE"
     alcance: estadual
     idioma: pt
@@ -357,6 +384,7 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FAPESQ-PB
+    publico_padrao: [pesquisador]
     uf: "PB"
     alcance: estadual
     idioma: pt

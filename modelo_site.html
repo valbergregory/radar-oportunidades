@@ -55,10 +55,9 @@
     <fieldset id="campo-favoritos" hidden><legend>Meus favoritos</legend>
       <label><input type="checkbox" id="so-favoritos"> <span id="so-favoritos-rotulo">Só os meus favoritos</span></label>
     </fieldset>
-    <fieldset><legend>Prazo</legend>
-      <label><input type="checkbox" id="so-prazo"> <span>Só com prazo informado</span></label>
-    </fieldset>
     <fieldset><legend>Minhas áreas</legend><div id="areas"></div></fieldset>
+    <fieldset><legend>Para quem</legend><div id="publicos"></div>
+      <p class="dica-filtro">Eventos, revistas, prêmios e o que não diz o público aparecem sempre.</p></fieldset>
     <fieldset><legend>Tipo</legend><div id="tipos"></div></fieldset>
     <fieldset><legend>Alcance</legend>
       <label class="meu-estado">Meu estado
@@ -89,6 +88,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
         Assinar calendário de prazos
       </a>
+      <a class="botao botao-secundario" href="boletim.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        Boletim da semana
+      </a>
     </div>
 
     <div class="resumo">
@@ -107,6 +110,11 @@
     </div>
 
     <p class="aviso" id="aviso" role="status" hidden></p>
+    <div class="guias-lista" role="tablist" aria-label="Prazo">
+      <button type="button" role="tab" id="guia-prazo" aria-controls="lista" aria-selected="true">Com prazo <span class="n" id="n-prazo"></span></button>
+      <button type="button" role="tab" id="guia-sem-prazo" aria-controls="lista" aria-selected="false">Fluxo contínuo e sem prazo <span class="n" id="n-sem-prazo"></span></button>
+    </div>
+    <p class="aviso aviso-sem-prazo" id="aviso-sem-prazo" hidden>O Radar não achou o prazo destes itens, ou seja, eles podem ser de fluxo contínuo ou ter o prazo só no edital. Confira o prazo no edital antes de se inscrever.</p>
     <section class="acompanhando" id="acompanhando" aria-labelledby="titulo-acompanhando" hidden></section>
     <section class="acompanhando" id="para-grupos" aria-labelledby="titulo-grupos" hidden></section>
     <ul class="lista" id="lista" tabindex="-1" aria-label="Oportunidades"></ul>
@@ -126,7 +134,7 @@
     </p>
     <p>Os prazos são estimados automaticamente a partir da página de origem.</p>
     <p class="sobre-projeto" id="sobre-projeto">Versão de testes. &ldquo;Radar de Oportunidades&rdquo; é um nome provisório. O Radar será submetido como projeto de extensão, e a base de fontes pesquisadas é ampliada semanalmente.</p>
-    <p><a href="publicar.html">Onde publicar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
   </div>
 </footer>
 
@@ -158,6 +166,10 @@ const ALCANCES = { "estadual":"Estadual", "regional":"Regional", "nacional":"Nac
 // Etiquetas do robô (config/classificacao.yaml › marcadores).
 const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
 const IDIOMAS = { "pt":"Português", "en":"Inglês", "es":"Espanhol", "outro":"Outros" };
+// Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
+const PUBLICOS = { "graduacao":"Graduação", "iniciacao-cientifica":"Iniciação científica", "mestrado":"Mestrado",
+                   "doutorado":"Doutorado", "pos-doutorado":"Pós-doutorado", "pesquisador":"Docentes e pesquisadores",
+                   "tecnico":"Técnicos", "extensao":"Extensão", "instituicao":"Instituições e programas" };
 const REGIOES = { "Norte":["AC","AP","AM","PA","RO","RR","TO"], "Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],
                   "Centro-Oeste":["DF","GO","MT","MS"], "Sudeste":["ES","MG","RJ","SP"], "Sul":["PR","RS","SC"] };
 const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
@@ -212,7 +224,10 @@ const estado = {
   semTipos: new Set(Array.isArray(salvo.semTipos) ? salvo.semTipos : []),
   semAlcances: new Set(Array.isArray(salvo.semAlcances) ? salvo.semAlcances : []),
   semIdiomas: new Set(Array.isArray(salvo.semIdiomas) ? salvo.semIdiomas : []),
+  semPublicos: new Set(Array.isArray(salvo.semPublicos) ? salvo.semPublicos : []),
   ordem: salvo.ordem === "recente" ? "recente" : "prazo",
+  // Guia da lista: "prazo" (prazo identificado) ou "sem-prazo" (fluxo contínuo e sem prazo)
+  guia: salvo.guia === "sem-prazo" ? "sem-prazo" : "prazo",
   uf: regiaoDe(lerArmazenado(CHAVE_UF)) ? lerArmazenado(CHAVE_UF) : "",
 };
 const valido = d => !!(d && typeof d === "object" && Array.isArray(d.itens) && d.areas);
@@ -239,7 +254,7 @@ function dataAtualizacao() {
 
 function salvarEstado() {
   gravar(CHAVE, { semAreas:[...estado.semAreas], semTipos:[...estado.semTipos], semAlcances:[...estado.semAlcances],
-                  semIdiomas:[...estado.semIdiomas], ordem:estado.ordem });
+                  semIdiomas:[...estado.semIdiomas], semPublicos:[...estado.semPublicos], ordem:estado.ordem, guia:estado.guia });
 }
 
 // Pontos de extensão usados por js/conta-index.js (só quando há contas):
@@ -248,12 +263,13 @@ window.radar = {
   ganchos: { cartao: [], filtro: [] },
   redesenhar() { if (DADOS) desenhar(); },
   // Preferências da conta viram filtros (listas vazias = não mexe naquele filtro).
-  aplicarInteresses(areas, tipos, alcances = [], idiomas = [], uf) {
+  aplicarInteresses(areas, tipos, alcances = [], idiomas = [], uf, publicos = []) {
     if (!DADOS) return false;
     if (areas.length) estado.semAreas = new Set(Object.keys(DADOS.areas).filter(a => !areas.includes(a)));
     if (tipos.length) estado.semTipos = new Set(Object.keys(TIPOS).filter(t => !tipos.includes(t)));
     if (alcances.length) estado.semAlcances = new Set(Object.keys(ALCANCES).filter(a => !alcances.includes(a)));
     if (idiomas.length) estado.semIdiomas = new Set(Object.keys(IDIOMAS).filter(l => !idiomas.includes(l)));
+    if (publicos.length) estado.semPublicos = new Set(Object.keys(PUBLICOS).filter(p => !publicos.includes(p)));
     if (uf !== undefined) definirUf(regiaoDe(uf) ? uf : "");
     salvarEstado(); montarFiltros(); desenhar();
     return true;
@@ -295,6 +311,7 @@ function montarFiltros() {
   caixas("tipos", TIPOS, estado.semTipos, new Set(Object.keys(TIPOS).filter(t => !comItens.has(t))));
   caixas("alcances", ALCANCES, estado.semAlcances);
   caixas("idiomas", IDIOMAS, estado.semIdiomas);
+  caixas("publicos", PUBLICOS, estado.semPublicos);
   const sel = $("meu-uf");
   if (sel.options.length === 1) {
     for (const uf of Object.values(REGIOES).flat().sort()) sel.add(new Option(uf, uf));
@@ -309,6 +326,7 @@ function nomeArea(slug) {
   return DADOS.areas[slug] || (slug === "geral" ? "Geral (todas as áreas)" : slug);
 }
 
+// Filtra tudo menos a guia (com ou sem prazo), que separa o resultado depois.
 function filtrar() {
   const termo = semAcento($("busca").value.trim());
   const palavras = termo ? termo.split(/\s+/) : [];
@@ -316,9 +334,11 @@ function filtrar() {
   const itens = DADOS.itens.filter(i => {
     const dias = diasAte(i.prazo);
     if (dias !== null && dias < 0) return false;  // dados guardados offline podem ter vencido
-    if ($("so-prazo").checked && dias === null) return false;
     if (estado.semTipos.has(i.tipo)) return false;
     if (estado.semIdiomas.has(i.idioma || "pt")) return false;
+    // Público não identificado aparece sempre; com público, basta um dos marcados.
+    const publico = i.publico || [];
+    if (publico.length && publico.every(p => estado.semPublicos.has(p))) return false;
     const rel = relacaoAlcance(i, estado.uf);
     if (rel === "fora" ? estado.semAlcances.size > 0 : estado.semAlcances.has(rel)) return false;
     const areas = i.areas || [];
@@ -344,9 +364,9 @@ function seloPrazo(i) {
   if (dias === null) { valor = "não informado"; classe = "prazo-sem"; }
   else {
     classe = dias <= URGENTE_ATE ? "prazo-urgente" : "prazo-normal";
-    if (dias === 0) valor = "hoje";
-    else if (dias === 1) valor = "amanhã";
-    else { rotulo = "Prazo em"; valor = dias + " dias"; }
+    if (dias === 0) { rotulo = "Termina"; valor = "hoje"; }
+    else if (dias === 1) { rotulo = "Termina"; valor = "amanhã"; }
+    else { rotulo = "Faltam"; valor = dias + " dias"; }
   }
   const div = document.createElement("div");
   div.className = "prazo " + classe;
@@ -356,6 +376,16 @@ function seloPrazo(i) {
   s.textContent = i.prazo ? "Até " + fmtData.format(dataLocal(i.prazo)) : "Consulte o edital";
   div.append(r, v, s);
   return div;
+}
+
+// "18 a 21 de mai. de 2027" (mesmo mês), "30 de abr. de 2027 a 2 de mai. de 2027"
+// ou, num dia só, "18 de mai. de 2027".
+function periodoEvento(ev) {
+  const ini = dataLocal(ev.inicio), fim = dataLocal(ev.fim || ev.inicio) || ini;
+  if (!ini) return "";
+  if (+fim === +ini) return fmtData.format(ini);
+  const mesmoMes = ini.getMonth() === fim.getMonth() && ini.getFullYear() === fim.getFullYear();
+  return (mesmoMes ? String(ini.getDate()) : fmtData.format(ini)) + " a " + fmtData.format(fim);
 }
 
 function cartao(i) {
@@ -377,7 +407,7 @@ function cartao(i) {
   }
   h.append(a);
   const orgao = document.createElement("p"); orgao.className = "orgao";
-  orgao.textContent = "Divulgado por: " + i.fonte;
+  orgao.textContent = "Divulgado por: " + (i.divulgado_por || i.fonte);
   const etq = document.createElement("span"); etq.className = "etq";
   etq.textContent = TIPOS[i.tipo] || i.tipo;
   const areas = document.createElement("p"); areas.className = "areas";
@@ -398,12 +428,24 @@ function cartao(i) {
     s.title = i.qualis.map(x => x.area + ": " + x.estrato).join("; ");
     extras.push(s);
   }
+  if (i.valor) {
+    const v = document.createElement("span"); v.className = "etq etq-valor";
+    v.textContent = i.valor; v.title = "Valor informado no edital"; extras.push(v);
+  }
   for (const m of i.marcadores || []) {
     if (!MARCADORES[m]) continue;
     const s = document.createElement("span"); s.className = "etq etq-marcador";
     s.textContent = MARCADORES[m]; extras.push(s);
   }
   info.append(h, orgao, etq, " ", ...extras, areas);
+  if (i.evento && i.evento.inicio) {
+    const ev = document.createElement("p"); ev.className = "areas";
+    ev.textContent = "Evento " + periodoEvento(i.evento); info.append(ev);
+  }
+  if (i.objeto) {
+    const o = document.createElement("p"); o.className = "objeto";
+    o.textContent = i.objeto; info.append(o);
+  }
 
   li.append(ico, info, seloPrazo(i));
   li.insertAdjacentHTML("beforeend", SETA);
@@ -413,26 +455,36 @@ function cartao(i) {
 
 function desenhar() {
   if (!DADOS) return;
-  const itens = filtrar();
+  const todos = filtrar();
+  const comPrazo = todos.filter(i => i.prazo), semPrazo = todos.filter(i => !i.prazo);
+  const itens = estado.guia === "sem-prazo" ? semPrazo : comPrazo;
+  $("n-prazo").textContent = "(" + comPrazo.length + ")";
+  $("n-sem-prazo").textContent = "(" + semPrazo.length + ")";
+  $("guia-prazo").setAttribute("aria-selected", String(estado.guia === "prazo"));
+  $("guia-sem-prazo").setAttribute("aria-selected", String(estado.guia === "sem-prazo"));
+  $("aviso-sem-prazo").hidden = estado.guia !== "sem-prazo";
   $("lista").replaceChildren(...itens.map(cartao));
   $("vazio").hidden = itens.length > 0;
   const semSalvos = $("so-favoritos").checked && $("so-favoritos").dataset.total === "0";
   $("vazio-texto").textContent = semSalvos
     ? "Você ainda não salvou nenhuma oportunidade. Abra uma e toque em \u201cSalvar\u201d para vê-la aqui."
-    : "Nenhuma oportunidade encontrada com esses filtros.";
+    : estado.guia === "prazo" && semPrazo.length
+      ? "Nenhuma oportunidade com prazo encontrada com esses filtros. Veja a guia \u201cFluxo contínuo e sem prazo\u201d."
+      : "Nenhuma oportunidade encontrada com esses filtros.";
   const n = document.createElement("strong"); n.textContent = itens.length;
-  $("conta").replaceChildren(n, itens.length === 1 ? " oportunidade aberta" : " oportunidades abertas");
-  const ativos = estado.semAreas.size + estado.semTipos.size + estado.semAlcances.size + estado.semIdiomas.size > 0
-                 || $("so-favoritos").checked || $("so-prazo").checked;
+  $("conta").replaceChildren(n, estado.guia === "sem-prazo"
+    ? (itens.length === 1 ? " oportunidade sem prazo identificado" : " oportunidades sem prazo identificado")
+    : (itens.length === 1 ? " oportunidade aberta com prazo" : " oportunidades abertas com prazo"));
+  const ativos = estado.semAreas.size + estado.semTipos.size + estado.semAlcances.size + estado.semIdiomas.size + estado.semPublicos.size > 0
+                 || $("so-favoritos").checked;
   $("filtros-ativos").textContent = ativos ? " (com filtros)" : "";
   $("ver-resultados").textContent = "Ver " + itens.length + (itens.length === 1 ? " resultado" : " resultados");
 }
 
 function limparFiltros() {
-  estado.semAreas.clear(); estado.semTipos.clear(); estado.semAlcances.clear(); estado.semIdiomas.clear();
+  estado.semAreas.clear(); estado.semTipos.clear(); estado.semAlcances.clear(); estado.semIdiomas.clear(); estado.semPublicos.clear();
   estado.ordem = "prazo";
   $("busca").value = "";
-  $("so-prazo").checked = false;
   if ($("so-favoritos").checked) { $("so-favoritos").checked = false; $("so-favoritos").dispatchEvent(new Event("change")); }
   salvarEstado(); montarFiltros(); desenhar();
 }
@@ -501,7 +553,9 @@ if (!emApp && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
 
 // ---- Eventos
 $("busca").addEventListener("input", desenhar);
-$("so-prazo").addEventListener("change", desenhar);
+function escolherGuia(guia) { estado.guia = guia; salvarEstado(); desenhar(); }
+$("guia-prazo").addEventListener("click", () => escolherGuia("prazo"));
+$("guia-sem-prazo").addEventListener("click", () => escolherGuia("sem-prazo"));
 $("meu-uf").addEventListener("change", e => { definirUf(e.target.value); desenhar(); });
 $("ordem").addEventListener("change", e => { estado.ordem = e.target.value; salvarEstado(); desenhar(); });
 $("limpar").addEventListener("click", limparFiltros);

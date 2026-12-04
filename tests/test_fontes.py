@@ -16,9 +16,10 @@ class Fontes(unittest.TestCase):
         self.db, radar.DB = radar.DB, Path(self.pasta.name) / "radar.db"
         self.saida, radar.SAIDA = radar.SAIDA, Path(self.pasta.name)  # falhas.txt vai para a pasta temporária
         self.sleep, radar.time.sleep = radar.time.sleep, (lambda s: None)
+        self.manuais, radar.MANUAIS = radar.MANUAIS, Path(self.pasta.name) / "sem-manuais.yaml"
 
     def tearDown(self):
-        radar.DB, radar.time.sleep, radar.SAIDA = self.db, self.sleep, self.saida
+        radar.DB, radar.time.sleep, radar.SAIDA, radar.MANUAIS = self.db, self.sleep, self.saida, self.manuais
         self.pasta.cleanup()
 
     def titulos(self):
@@ -59,6 +60,22 @@ class Fontes(unittest.TestCase):
         for url in ("javascript:alert(1)", "ftp://exemplo.invalid/x", "data:text/html,oi"):
             with self.assertRaises(ValueError):
                 radar.baixar(url, tentativas=1)
+
+    def test_respeita_robots_txt(self):
+        class Robots:
+            status_code, text = 200, "User-agent: *\nDisallow: /privado/\n"
+        original = radar.requests.get
+        try:
+            radar.requests.get = lambda *a, **k: Robots()
+            radar._robots.clear()
+            self.assertTrue(radar.permitido("https://site.invalid/editais/1"))
+            self.assertFalse(radar.permitido("https://site.invalid/privado/x"))
+            with self.assertRaises(radar.BloqueadoPorRobots):
+                radar.baixar("https://site.invalid/privado/x", tentativas=1)
+            self.assertEqual(radar.erro_curto(radar.BloqueadoPorRobots("x")), "bloqueado pelo robots.txt")
+        finally:
+            radar.requests.get = original
+            radar._robots.clear()
 
     def test_baixar_recusa_arquivo_grande_demais(self):
         class Resposta:
@@ -113,7 +130,7 @@ class Fontes(unittest.TestCase):
         import yaml
         fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]
         for f in fontes:
-            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress"), f["nome"])
+            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress", "pagina-evento"), f["nome"])
             self.assertIn(f.get("alcance"), ("local", "estadual", "nacional", "internacional"), f["nome"])
             for chave in ("exigir", "ignorar", "padrao_link", "limpar_titulo"):
                 for cfg in (f, f.get("reserva") or {}):
@@ -123,3 +140,79 @@ class Fontes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ABEIN_TESTE = {"nome": "ABEIN", "url": "file:tests/amostras/evento-inicio.html", "formato": "pagina-evento",
+               "padrao_link": r"enei[a-z0-9-]*20\d{2}", "tipo_padrao": "evento", "area_padrao": "economia"}
+
+
+class EventoAnual(unittest.TestCase):
+    setUp, tearDown, titulos = Fontes.setUp, Fontes.tearDown, Fontes.titulos
+
+    def escrever_manuais(self, texto):
+        radar.MANUAIS.write_text(texto, encoding="utf-8")
+
+    def test_pagina_evento_acha_edicao_do_ano_prazo_de_submissao_e_areas(self):
+        itens = radar.coletar_pagina_evento(ABEIN_TESTE)
+        self.assertEqual([i["titulo"] for i in itens], ["XI ENEI 2027 – Encontro de Exemplo"])  # 2025 fica de fora
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2027-02-01")  # não 30/04 (ouvintes)
+        self.assertIn("Políticas públicas", itens[0]["contexto"])
+
+    def test_manual_e_coletado_viram_um_so_item(self):
+        self.escrever_manuais("""itens:
+  - titulo: "XI ENEI 2027 – Encontro Nacional"
+    fonte: ABEIN
+    link: http://www.abein.org/xi-enei-2027
+    tipo: evento
+    areas: [economia]
+    publico: [mestrado, pesquisador]
+    marcadores: [submissao]
+    prazo: 2027-02-01
+    evento: {inicio: 2027-05-18, fim: 2027-05-21, local: "Vitória (ES)"}
+    casar: \\benei\\b.*2027
+""")
+        radar.coletar([ABEIN_TESTE], {"economia": {"nome": "Economia", "termos": ["economia"]}})
+        self.assertEqual(self.titulos(), ["XI ENEI 2027 – Encontro Nacional"])
+        con = radar.abrir_db()
+        item = radar.abertas(con)[0]
+        self.assertEqual((item["prazo"], item["manual"], item["publico"], item["marcadores"], item["evento"]["fim"]),
+                         ("2027-02-01", 1, ["mestrado", "pesquisador"], ["submissao"], "2027-05-21"))
+        # Uma segunda execução (e o "gerar") não duplica nem apaga a data de entrada
+        radar.aplicar_manuais(con, radar.carregar_manuais())
+        self.assertEqual(con.execute("SELECT COUNT(*) FROM oportunidades").fetchone()[0], 1)
+
+    def test_manual_com_link_igual_ao_coletado_tem_o_mesmo_id(self):
+        m = {"link": "https://abein.org/xi-enei-2027/"}
+        self.assertIsNotNone(radar.ja_manual({"link": "http://www.abein.org/xi-enei-2027", "titulo": "x"}, {"nome": "Y"}, [m]))
+        self.assertIsNone(radar.ja_manual({"link": "http://www.abein.org/x-enei-2026", "titulo": "X ENEI 2026"},
+                                          {"nome": "ABEIN"}, [dict(m, fonte="ABEIN", casar=r"\benei\b.*2027")]))
+
+    def test_manual_invalido_falha_com_mensagem_clara(self):
+        self.escrever_manuais("itens:\n  - titulo: Sem link\n    fonte: X\n    tipo: evento\n    areas: [geral]\n")
+        with self.assertRaises(SystemExit) as erro:
+            radar.carregar_manuais()
+        self.assertIn("falta o campo 'link'", str(erro.exception))
+
+    def test_manual_vencido_sai_da_lista(self):
+        self.escrever_manuais("""itens:
+  - {titulo: "Evento antigo 2026", fonte: X, link: "https://x.invalid/e", tipo: evento, areas: [geral], prazo: 2026-01-10}
+""")
+        con = radar.abrir_db()
+        radar.aplicar_manuais(con, radar.carregar_manuais())
+        self.assertEqual(radar.abertas(con), [])
+
+    def test_ics_traz_prazo_e_dias_do_evento(self):
+        item = {"id": "a" * 16, "titulo": "XI ENEI 2027", "link": "http://www.abein.org/xi-enei-2027",
+                "prazo": "2027-02-01", "evento": {"inicio": "2027-05-18", "fim": "2027-05-21", "local": "Vitória, ES"}}
+        linhas = radar.vevento_do_evento(item)
+        self.assertIn("DTSTART;VALUE=DATE:20270518", linhas)
+        self.assertIn("DTEND;VALUE=DATE:20270522", linhas)  # fim exclusivo
+        self.assertIn("LOCATION:Vitória\\, ES", linhas)
+        self.assertEqual(radar.vevento_do_evento({"id": "b", "titulo": "x", "link": "y"}), [])
+
+    def test_manuais_yaml_do_projeto_e_valido(self):
+        import yaml
+        areas = set(yaml.safe_load((radar.RAIZ / "config" / "areas.yaml").read_text(encoding="utf-8"))["areas"]) | {"geral"}
+        for m in radar.carregar_manuais(radar.RAIZ / "config" / "manuais.yaml"):
+            self.assertTrue(set(m["areas"]) <= areas, m["titulo"])
+            self.assertTrue(set(m.get("marcadores") or []) <= {"submissao", "chamada-artigos", "fomento-evento"})
