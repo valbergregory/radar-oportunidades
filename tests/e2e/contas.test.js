@@ -107,7 +107,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   await new Promise(r => setTimeout(r, 800));
   const navegador = await chromium.launch();
   const dados = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
-  const umId = dados.itens[0].id, outroId = dados.itens[1].id;
+  // Só itens ainda abertos hoje: o site esconde os de prazo vencido (dados.json é de ontem até o robô rodar).
+  const hojeIso = new Date().toLocaleDateString("sv-SE");
+  const abertos = dados.itens.filter(i => !i.prazo || i.prazo >= hojeIso);
+  const umId = abertos[0].id, outroId = abertos[1].id;
   await limparTudo();
   try {
     // ------------------------------------------------- 1. sem configuração
@@ -166,14 +169,36 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "alcance: SE + Regional mostra os itens de Alagoas (mesma região)");
       const longe = await so("SP", ["estadual", "regional"]);
       ok(longe.length === 0, "alcance: SP + Estadual/Regional não mostra itens de Alagoas");
-      const todos = await so("SP", ["estadual", "regional", "nacional", "internacional"]);
-      ok(todos.length === dados.itens.filter(i => !i.prazo || i.prazo >= new Date().toISOString().slice(0, 10)).length,
+      // As duas guias (com prazo e sem prazo) juntas, pelos contadores
+      const nasGuias = () => p.evaluate(() => ["n-prazo", "n-sem-prazo"]
+        .reduce((s, id) => s + parseInt(document.getElementById(id).textContent.replace(/\D/g, ""), 10), 0));
+      await so("SP", ["estadual", "regional", "nacional", "internacional"]);
+      ok(await nasGuias() === dados.itens.filter(i => !i.prazo || i.prazo >= new Date().toISOString().slice(0, 10)).length,
          "alcance: com todos marcados, aparece tudo (inclusive estadual de outra região)");
       ok(await p.evaluate(() => localStorage.getItem("radar-uf")) === '"SP"', "alcance: Meu estado fica guardado no aparelho");
-      const inter = await so("", ["internacional"]);
-      ok(inter.length === dados.itens.filter(i => i.alcance === "internacional").length && inter.length > 0,
+      await so("", ["internacional"]);
+      const inter = await nasGuias();
+      ok(inter === dados.itens.filter(i => i.alcance === "internacional").length && inter > 0,
          "alcance: só Internacional mostra os itens internacionais");
       await p.click("#limpar"); await p.keyboard.press("Escape");
+      // Filtro "Para quem" e boletim da semana (páginas abertas, sem conta)
+      await p.goto(SITE); await p.waitForSelector(".cartao");
+      ok(await p.locator("#publicos input").count() === 9, "filtros: \"Para quem\" com 9 públicos");
+      // Guias: "Com prazo" só com prazo; "Fluxo contínuo e sem prazo" com o aviso para conferir no edital
+      const semPrazoN = dados.itens.filter(i => !i.prazo).length;
+      ok(await p.$$eval(".cartao .prazo", l => l.every(e => !e.classList.contains("prazo-sem")))
+         && await p.isHidden("#aviso-sem-prazo"), "guias: Com prazo não mostra item sem prazo");
+      await p.click("#guia-sem-prazo");
+      ok(await p.locator(".cartao").count() === semPrazoN && await p.isVisible("#aviso-sem-prazo")
+         && await p.getAttribute("#guia-sem-prazo", "aria-selected") === "true", "guias: Fluxo contínuo e sem prazo com o aviso");
+      await p.reload(); await p.waitForSelector("#guia-sem-prazo[aria-selected=true]");
+      ok(true, "guias: a guia escolhida fica guardada");
+      await p.click("#guia-prazo");
+      await p.goto(SITE + "boletim.html?publico=graduacao"); await p.waitForSelector("#titulo-boletim");
+      ok(await p.inputValue("#boletim-publico") === "graduacao" && (await p.textContent("#boletim")).includes("Prazos nos próximos 21 dias")
+         && (await p.getAttribute("#whatsapp", "href")).startsWith("https://wa.me/?text="), "boletim: recorte pelo endereço, seções e texto para WhatsApp");
+      await p.selectOption("#boletim-publico", "");
+      ok(!p.url().includes("publico="), "boletim: trocar o recorte atualiza o endereço");
       // Onde publicar: busca no Qualis e guia de SI (página aberta, sem conta)
       await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
       ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");

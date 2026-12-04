@@ -60,6 +60,22 @@ class Fontes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 radar.baixar(url, tentativas=1)
 
+    def test_respeita_robots_txt(self):
+        class Robots:
+            status_code, text = 200, "User-agent: *\nDisallow: /privado/\n"
+        original = radar.requests.get
+        try:
+            radar.requests.get = lambda *a, **k: Robots()
+            radar._robots.clear()
+            self.assertTrue(radar.permitido("https://site.invalid/editais/1"))
+            self.assertFalse(radar.permitido("https://site.invalid/privado/x"))
+            with self.assertRaises(radar.BloqueadoPorRobots):
+                radar.baixar("https://site.invalid/privado/x", tentativas=1)
+            self.assertEqual(radar.erro_curto(radar.BloqueadoPorRobots("x")), "bloqueado pelo robots.txt")
+        finally:
+            radar.requests.get = original
+            radar._robots.clear()
+
     def test_baixar_recusa_arquivo_grande_demais(self):
         class Resposta:
             def __init__(self, cabecalho, pedacos): self.headers, self.pedacos = cabecalho, pedacos
