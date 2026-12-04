@@ -107,7 +107,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   await new Promise(r => setTimeout(r, 800));
   const navegador = await chromium.launch();
   const dados = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
-  const umId = dados.itens[0].id, outroId = dados.itens[1].id;
+  // Só itens ainda abertos hoje: o site esconde os de prazo vencido (dados.json é de ontem até o robô rodar).
+  const hojeIso = new Date().toLocaleDateString("sv-SE");
+  const abertos = dados.itens.filter(i => !i.prazo || i.prazo >= hojeIso);
+  const umId = abertos[0].id, outroId = abertos[1].id;
   await limparTudo();
   try {
     // ------------------------------------------------- 1. sem configuração
@@ -174,6 +177,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(inter.length === dados.itens.filter(i => i.alcance === "internacional").length && inter.length > 0,
          "alcance: só Internacional mostra os itens internacionais");
       await p.click("#limpar"); await p.keyboard.press("Escape");
+      // Filtro "Para quem" e boletim da semana (páginas abertas, sem conta)
+      await p.goto(SITE); await p.waitForSelector(".cartao");
+      ok(await p.locator("#publicos input").count() === 3, "filtros: \"Para quem\" com graduação, pós e pesquisadores");
+      await p.goto(SITE + "boletim.html?publico=graduacao"); await p.waitForSelector("#titulo-boletim");
+      ok(await p.inputValue("#boletim-publico") === "graduacao" && (await p.textContent("#boletim")).includes("Prazos nos próximos 21 dias")
+         && (await p.getAttribute("#whatsapp", "href")).startsWith("https://wa.me/?text="), "boletim: recorte pelo endereço, seções e texto para WhatsApp");
+      await p.selectOption("#boletim-publico", "");
+      ok(!p.url().includes("publico="), "boletim: trocar o recorte atualiza o endereço");
       // Onde publicar: busca no Qualis e guia de SI (página aberta, sem conta)
       await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
       ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");
