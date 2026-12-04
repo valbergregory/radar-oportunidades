@@ -52,6 +52,24 @@ navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `
   analisados, os abertos publicados, os sem prazo e o status (também em
   `saida/leitura-fontes.json`).
 
+## Cadastrar uma oportunidade à mão
+
+Quando uma oportunidade não vem de nenhuma fonte (ou chega antes de a fonte
+publicá-la), ela entra em `config/manuais.yaml`. O cabeçalho do arquivo explica os
+campos, que são os mesmos dos itens coletados (título, fonte, link, tipo, áreas,
+prazo, público, marcadores, alcance, objeto, valor, elegibilidade). Há também
+`evento` (início, fim e local), que põe os dias do evento no calendário
+`prazos.ics` além do prazo.
+
+- O robô lê o arquivo a cada `coletar`, `gerar` e `tudo`, e o item aparece como
+  "Divulgado por: <fonte>", igual aos outros.
+- Ele sai da lista sozinho quando o prazo passa.
+- O robô não relê nem reclassifica o item manual, ou seja, vale o que está no arquivo.
+- Se a fonte coletar a mesma página (mesmo link, mesmo com http/https ou www
+  diferentes) ou um título que bate com o `casar` do item, o coletado não é
+  gravado de novo. Se o prazo lido no site for outro, a coleta avisa.
+- Campo obrigatório ausente ou inválido interrompe a execução com a mensagem do erro.
+
 ## Rodar no computador
 
 ```bash

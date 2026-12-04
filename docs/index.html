@@ -378,6 +378,16 @@ function seloPrazo(i) {
   return div;
 }
 
+// "18 a 21 de mai. de 2027" (mesmo mês), "30 de abr. de 2027 a 2 de mai. de 2027"
+// ou, num dia só, "18 de mai. de 2027".
+function periodoEvento(ev) {
+  const ini = dataLocal(ev.inicio), fim = dataLocal(ev.fim || ev.inicio) || ini;
+  if (!ini) return "";
+  if (+fim === +ini) return fmtData.format(ini);
+  const mesmoMes = ini.getMonth() === fim.getMonth() && ini.getFullYear() === fim.getFullYear();
+  return (mesmoMes ? String(ini.getDate()) : fmtData.format(ini)) + " a " + fmtData.format(fim);
+}
+
 function cartao(i) {
   const li = document.createElement("li");
   li.className = "cartao";
@@ -428,6 +438,10 @@ function cartao(i) {
     s.textContent = MARCADORES[m]; extras.push(s);
   }
   info.append(h, orgao, etq, " ", ...extras, areas);
+  if (i.evento && i.evento.inicio) {
+    const ev = document.createElement("p"); ev.className = "areas";
+    ev.textContent = "Evento " + periodoEvento(i.evento); info.append(ev);
+  }
   if (i.objeto) {
     const o = document.createElement("p"); o.className = "objeto";
     o.textContent = i.objeto; info.append(o);

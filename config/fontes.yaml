@@ -1,8 +1,10 @@
 # Fontes monitoradas. Campos:
 #   nome         como aparece no site e na newsletter
 #   url          página de listagem, feed ou busca da API
-#   formato      html (padrão), rss, plone (API de sites Plone, em JSON) ou
-#                wordpress (API wp-json/wp/v2/posts, em JSON)
+#   formato      html (padrão), rss, plone (API de sites Plone, em JSON),
+#                wordpress (API wp-json/wp/v2/posts, em JSON) ou pagina-evento
+#                (evento anual com uma página por edição; "padrao_link" acha a
+#                página do ano e o robô lê "Datas importantes" e áreas temáticas)
 #   padrao_link  opcional, regex que o endereço do item deve conter. Sem ele,
 #                o robô aceita links cujo texto pareça uma oportunidade.
 #   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga, publicacao
@@ -155,6 +157,22 @@ fontes:
     ignorar: newsletter|acesso rapido|associe|facebook|instagram
     tipo_padrao: evento
     area_padrao: biologia
+
+  - nome: ABEIN
+    # Associação Brasileira de Economia Industrial e Inovação. O ENEI de cada ano
+    # tem página própria no menu "Eventos" (ex.: /xi-enei-2027), sem RSS. O coletor
+    # "pagina-evento" pega a página do ENEI do ano atual ou seguinte, o prazo de
+    # submissão em "Datas importantes" e as áreas temáticas. O site só responde em
+    # http (em https o certificado está vencido). O XI ENEI 2027 também está em
+    # config/manuais.yaml; o "casar" de lá evita a duplicação.
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: http://www.abein.org/
+    formato: pagina-evento
+    padrao_link: /[a-z0-9-]*enei[a-z0-9-]*20\d{2}
+    tipo_padrao: evento
+    area_padrao: economia
 
   # ----------------------------------------------------- Computação
   - nome: SBC (JEMS)

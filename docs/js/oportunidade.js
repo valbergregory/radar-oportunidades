@@ -34,6 +34,11 @@ import * as FB from "./firebase.js";
     : "até " + RC.fmtData.format(dPrazo) + " (" + (dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias < 0 ? "encerrado" : "em " + dias + " dias") + ")";
   const prazoClasse = dias === null ? "prazo-sem" : dias <= URGENTE_ATE ? "prazo-urgente" : "prazo-normal";
 
+  // Data do evento (itens com "evento"), ex.: "18 a 21 de mai. de 2027, Presencial na UFES..."
+  const ev = item.evento || {}, evIni = RC.dataLocal(ev.inicio), evFim = RC.dataLocal(ev.fim || ev.inicio);
+  const evento = evIni ? (+evFim === +evIni ? RC.fmtData.format(evIni)
+    : (evIni.getMonth() === evFim.getMonth() && evIni.getFullYear() === evFim.getFullYear() ? String(evIni.getDate()) : RC.fmtData.format(evIni))
+      + " a " + RC.fmtData.format(evFim)) + (ev.local ? ", " + ev.local : "") : null;
   const sanfona = (icone, titulo, aberta, ...miolo) => el("details", { class: "sanfona", open: aberta },
     el("summary", {}, el("span", { class: "ico", html: icone }), el("span", { texto: titulo }), el("span", { html: RC.I.abaixo })),
     el("div", { class: "miolo" }, ...miolo));
@@ -56,6 +61,7 @@ import * as FB from "./firebase.js";
     el("p", { texto: "Para quem: " + ((item.publico || []).length
       ? item.publico.map(p => RC.PUBLICOS[p] || p).join(", ") + " (estimado pelo Radar)"
       : "todos ou não informado") + "." }),
+    ...(evento ? [el("p", {}, el("strong", { texto: "Data do evento " }), el("span", { texto: evento }))] : []),
     ...(item.objeto ? [el("p", {}, el("strong", { texto: "Objeto " }), el("span", { texto: "(resumo do Radar) " + item.objeto }))] : []),
     ...(item.valor ? [el("p", {}, el("strong", { texto: "Valor " }), el("span", { texto: item.valor + ", conforme o edital." }))] : []),
     ...(item.elegibilidade ? [el("p", {}, el("strong", { texto: "Atenção " }), el("span", { texto: item.elegibilidade + "." }))] : []),
@@ -86,6 +92,7 @@ import * as FB from "./firebase.js";
   const lateral = el("aside", { class: "painel resumo-rapido", "aria-labelledby": "rr" }, el("h2", { id: "rr", texto: "Resumo rápido" }),
     el("dl", {}, item2(RC.I.documento, "Organização responsável", item.fonte), item2(RC.I.maleta, "Tipo", tipo),
        item2(RC.I.camadas, "Áreas", areas.join(", ")), item2(RC.I.calendario, "Prazo de inscrição", prazoTexto),
+       evento ? item2(RC.I.calendario, "Data do evento", evento) : null,
        item.alcance ? item2(RC.I.aviao, "Alcance", (RC.ALCANCES[item.alcance] || "Local") + (item.uf ? " (" + item.uf + ")" : "")) : null,
        item.idioma ? item2(RC.I.documento, "Idioma", RC.IDIOMAS[item.idioma] || item.idioma) : null,
        item2(RC.I.aviao, "Inscrição", "No portal de " + item.fonte)));

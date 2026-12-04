@@ -240,6 +240,59 @@ def coletar_html(fonte):
     return itens
 
 
+def secao(sopa, titulo_rx):
+    """Trechos de texto da seção cujo título (h1 a h6, strong ou b) bate com
+    titulo_rx (sem acento), até o próximo título do mesmo tipo. Lista vazia se
+    não houver."""
+    for h in sopa.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "strong", "b"]):
+        if not re.search(titulo_rx, norm(h.get_text(" "))):
+            continue
+        partes = []
+        for irmao in h.find_all_next(string=True):
+            pai = irmao.parent
+            if pai is not h and pai.name == h.name and limpar(irmao):
+                break
+            if pai is not h and limpar(irmao):
+                partes.append(limpar(irmao))
+            if sum(len(x) for x in partes) > 3000:
+                break
+        return partes
+    return []
+
+
+def coletar_pagina_evento(fonte):
+    """Evento anual com página própria por edição (ex.: "XI ENEI 2027" no menu
+    Eventos da ABEIN). Na listagem ("url"), pega os links que batem com
+    "padrao_link" e trazem um ano igual ou posterior ao atual; em cada página,
+    lê o título, a seção "Datas importantes" (prazo) e as áreas temáticas."""
+    sopa = BeautifulSoup(baixar(fonte["url"]), "html.parser")
+    paginas = {}
+    for a in sopa.find_all("a", href=True):
+        link = urljoin(fonte["url"], a["href"]).split("#")[0]
+        texto = limpar(a.get_text(" "))
+        anos = [int(x) for x in re.findall(r"20\d{2}", link + " " + texto)]
+        if re.search(fonte["padrao_link"], link) and anos and max(anos) >= HOJE.year:
+            paginas.setdefault(link, texto)
+    itens = []
+    for link, texto in paginas.items():
+        pagina = BeautifulSoup(baixar(link), "html.parser")
+        h1 = pagina.find("h1")
+        titulo = limpar(h1.get_text(" ")) if h1 else texto
+        if len(titulo) < 8:
+            titulo = texto or limpar(pagina.title.get_text(" ") if pagina.title else "")
+        datas = secao(pagina, r"datas importantes|cronograma|prazos")
+        areas = secao(pagina, r"areas tematicas|eixos tematicos")
+        # Prazo de quem apresenta trabalho: só as linhas de submissão (com a
+        # seguinte, quando a data vem numa célula separada). Sem elas, todas as
+        # datas (extrair_prazo julga cada uma pelo rótulo que a antecede).
+        sub = [i for i, t in enumerate(datas) if "submiss" in norm(t)]
+        if sub:
+            datas = [datas[j] for i in sub for j in (i, i + 1) if j < len(datas)]
+        contexto = ". ".join(x for x in [" ".join(datas), "Áreas temáticas: " + "; ".join(areas) if areas else ""] if x)
+        itens.append({"titulo": titulo, "link": link, "contexto": contexto or titulo})
+    return itens
+
+
 def data_do_feed(entrada):
     """Data que o feedparser não entendeu. Alguns OJS escrevem "%2026-%11-%14UTC"
     (um "%" antes de cada parte): tira os "%" e lê o AAAA-MM-DD do começo."""
@@ -732,11 +785,14 @@ def abrir_db():
     # alterado_em: data e hora (UTC) em que o prazo mudou ou surgiu retificação;
     # marcadores: lista JSON (submissao, chamada-artigos, fomento-evento);
     # valor, objeto, elegibilidade: lidos na página ou no PDF do edital (enriquecer);
-    # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada.
+    # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada;
+    # manual: 1 para itens de config/manuais.yaml (o robô não os relê nem reclassifica);
+    # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver.
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
                        ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
-                       ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT")]:
+                       ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT"), ("manual", "INTEGER"),
+                       ("evento", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -762,7 +818,7 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
     classif = carregar_classificacao()
     linhas = con.execute(
         "SELECT * FROM oportunidades WHERE (encerrado IS NULL OR encerrado = 0) "
-        "AND (prazo IS NULL OR prazo >= ?) "
+        "AND (manual IS NULL OR manual = 0) AND (prazo IS NULL OR prazo >= ?) "
         "AND (detalhe IS NULL OR detalhe BETWEEN -4 AND ? "
         "     OR (prazo IS NULL AND (lido_em IS NULL OR lido_em <= ?))) "
         "ORDER BY detalhe IS NOT NULL, coletado_em DESC LIMIT ?",
@@ -844,7 +900,7 @@ def atualizar_metadados(con, cfg_fontes):
     classif, fontes = carregar_classificacao(), {f["nome"]: f for f in cfg_fontes}
     mudancas = []
     linhas = con.execute("SELECT id, fonte, titulo, link, contexto, tipo, uf, alcance, idioma, marcadores, "
-                         "encerrado, divulgado_por FROM oportunidades").fetchall()
+                         "encerrado, divulgado_por FROM oportunidades WHERE manual IS NULL OR manual = 0").fetchall()
     for l in linhas:
         fonte = fontes.get(l["fonte"], {})
         tipo = "publicacao" if fonte.get("issn") else l["tipo"]
@@ -868,11 +924,93 @@ def atualizar_metadados(con, cfg_fontes):
     return len(mudancas)
 
 
+# ------------------------------------------------- itens cadastrados à mão
+MANUAIS = RAIZ / "config" / "manuais.yaml"
+TIPOS_VALIDOS = {"fomento", "bolsa", "pos-graduacao", "evento", "concurso-vaga", "estagio", "emprego",
+                 "competicao", "publicacao"}
+
+
+def carregar_manuais(caminho=None):
+    """config/manuais.yaml: oportunidades cadastradas à mão (ver o cabeçalho do
+    arquivo). Campo obrigatório ausente ou inválido interrompe com mensagem clara."""
+    caminho = caminho or MANUAIS
+    if not caminho.exists():
+        return []
+    itens = (yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}).get("itens") or []
+    for n, i in enumerate(itens, 1):
+        quem = f"{caminho.name}, item {n} ({(i.get('titulo') or '?')[:40]})"
+        for campo in ("titulo", "fonte", "link", "tipo", "areas"):
+            if not i.get(campo):
+                raise SystemExit(f"{quem}: falta o campo '{campo}'")
+        if not re.match(r"https?://", i["link"]):
+            raise SystemExit(f"{quem}: link precisa começar com http:// ou https://")
+        if i["tipo"] not in TIPOS_VALIDOS:
+            raise SystemExit(f"{quem}: tipo '{i['tipo']}' desconhecido ({', '.join(sorted(TIPOS_VALIDOS))})")
+        for campo in ("prazo", "desde"):
+            if i.get(campo):
+                i[campo] = str(i[campo])
+                dt.date.fromisoformat(i[campo])  # AAAA-MM-DD; erro claro do Python se não for
+        ev = i.get("evento") or {}
+        for campo in ("inicio", "fim"):
+            if ev.get(campo):
+                ev[campo] = str(ev[campo])
+                dt.date.fromisoformat(ev[campo])
+        ruins = [p for p in i.get("publico") or [] if p not in PUBLICOS]
+        if ruins:
+            raise SystemExit(f"{quem}: público desconhecido {ruins} (use {', '.join(PUBLICOS)})")
+    return itens
+
+
+def link_normalizado(link):
+    """Para comparar links: sem http/https, sem www., sem barra final e sem #."""
+    u = urlparse((link or "").split("#")[0])
+    return host(link) + u.path.rstrip("/") + (("?" + u.query) if u.query else "")
+
+
+def aplicar_manuais(con, manuais):
+    """Grava (ou atualiza) os itens manuais no banco. O id é o mesmo de um item
+    coletado com o mesmo link, então nunca há duas linhas para a mesma página.
+    A data de entrada ("desde" ou a primeira gravação) é mantida."""
+    for i in manuais:
+        id_ = hashlib.sha1(i["link"].encode()).hexdigest()[:16]
+        antes = con.execute("SELECT coletado_em FROM oportunidades WHERE id=?", (id_,)).fetchone()
+        reg = {
+            "id": id_, "fonte": i["fonte"], "titulo": i["titulo"], "link": i["link"],
+            "contexto": i.get("objeto") or i["titulo"], "tipo": i["tipo"], "areas": json.dumps(i["areas"]),
+            "prazo": i.get("prazo"), "coletado_em": (antes["coletado_em"] if antes else None) or i.get("desde") or HOJE.isoformat(),
+            "uf": i.get("uf") or None, "alcance": i.get("alcance") or "nacional", "idioma": i.get("idioma") or "pt",
+            "marcadores": json.dumps(sorted(i.get("marcadores") or [])), "valor": i.get("valor"),
+            "publico": json.dumps(i.get("publico") or []), "objeto": i.get("objeto"),
+            "elegibilidade": i.get("elegibilidade"), "divulgado_por": i.get("divulgado_por"),
+            "evento": json.dumps(i["evento"], ensure_ascii=False, default=str) if i.get("evento") else None,
+            "detalhe": VERSAO_LEITURA, "lido_em": HOJE.isoformat(),
+        }
+        colunas = list(reg)
+        con.execute(
+            f"INSERT INTO oportunidades ({', '.join(colunas)}, encerrado, manual) VALUES "
+            f"({', '.join(':' + c for c in colunas)}, 0, 1) ON CONFLICT(id) DO UPDATE SET "
+            + ", ".join(f"{c}=excluded.{c}" for c in colunas if c != "id") + ", encerrado=0, manual=1", reg)
+    con.commit()
+    return len(manuais)
+
+
+def ja_manual(item, fonte, manuais):
+    """O item coletado é o mesmo de um manual: mesmo link (sem http/https, www. e
+    barra final) ou, na mesma fonte, título que bate com o "casar" do manual."""
+    for m in manuais:
+        if link_normalizado(m["link"]) == link_normalizado(item["link"]):
+            return m
+        if m.get("casar") and m["fonte"] == fonte["nome"] and re.search(m["casar"], norm(item["titulo"])):
+            return m
+    return None
+
+
 def hosts_plone(cfg_fontes):
     return {urlparse(f["url"]).netloc for f in cfg_fontes if f.get("formato") == "plone"}
 
 
-COLETORES = {"rss": coletar_rss, "plone": coletar_plone, "wordpress": coletar_wordpress}
+COLETORES = {"rss": coletar_rss, "plone": coletar_plone, "wordpress": coletar_wordpress,
+             "pagina-evento": coletar_pagina_evento}
 
 
 def ler_fonte(fonte):
@@ -914,6 +1052,8 @@ def coletar(cfg_fontes, areas):
     seguidas e, por fonte, o resultado da leitura ({"analisados", "erro"})."""
     con, novos, falhas, persistentes, leitura = abrir_db(), [], [], [], {}
     classif = carregar_classificacao()
+    manuais = carregar_manuais()
+    aplicar_manuais(con, manuais)
     for fonte in cfg_fontes:
         if not fonte.get("ativa", True):
             continue
@@ -943,6 +1083,13 @@ def coletar(cfg_fontes, areas):
                 continue
             if item.get("publicado") and item["publicado"] < corte:
                 continue  # publicado há mais de "dias_max" dias
+            igual = ja_manual(item, fonte, manuais)
+            if igual:  # já cadastrado à mão: não duplica; avisa se o prazo lido for outro
+                lido = extrair_prazo(item["contexto"])
+                aviso = f" (prazo lido no site {lido}, no manuais.yaml {igual.get('prazo')})" \
+                    if lido and lido != igual.get("prazo") else ""
+                print(f"     {fonte['nome']}: \"{item['titulo'][:60]}\" já está em manuais.yaml{aviso}")
+                continue
             texto = norm(item["titulo"] + " " + item["contexto"])
             reg = {
                 "id": hashlib.sha1(item["link"].encode()).hexdigest()[:16],
@@ -998,7 +1145,8 @@ def abertas(con):
             alterado[chave] = l["alterado_em"]
     return [dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
                  marcadores=json.loads(l["marcadores"] or "[]"),
-                 publico=json.loads(l["publico"]) if l["publico"] else None)
+                 publico=json.loads(l["publico"]) if l["publico"] else None,
+                 evento=json.loads(l["evento"]) if l["evento"] else None)
             for k, l in unicos.items()]
 
 
@@ -1043,6 +1191,21 @@ def gerar_newsletter(itens, areas, perfil, escolhidas, dias_novo=7, dias_prazo=2
     print(f"newsletter: {destino} ({len(novos)} novidades, {len(urgentes)} prazos próximos)")
 
 
+def vevento_do_evento(i):
+    """Linhas de um VEVENT para os dias do próprio evento (campo "evento" com
+    "inicio" e "fim"), além do prazo. Lista vazia se o item não tiver datas."""
+    ev = i.get("evento") or {}
+    if not ev.get("inicio"):
+        return []
+    inicio = dt.date.fromisoformat(ev["inicio"])
+    fim = dt.date.fromisoformat(ev.get("fim") or ev["inicio"]) + dt.timedelta(days=1)
+    titulo = i["titulo"].replace("\\", "").replace(",", "\\,").replace(";", "\\;")[:180]
+    local = (ev.get("local") or "").replace("\\", "").replace(",", "\\,").replace(";", "\\;")
+    return ["BEGIN:VEVENT", f"UID:{i['id']}-evento@radar-oportunidades", f"DTSTAMP:{HOJE.strftime('%Y%m%d')}T000000Z",
+            f"DTSTART;VALUE=DATE:{inicio.strftime('%Y%m%d')}", f"DTEND;VALUE=DATE:{fim.strftime('%Y%m%d')}",
+            f"SUMMARY:{titulo}"] + ([f"LOCATION:{local}"] if local else []) + [f"URL:{i['link']}", "END:VEVENT"]
+
+
 def gerar_ics(itens):
     linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar de Oportunidades//PT-BR",
               "X-WR-CALNAME:Radar de Oportunidades (prazos)"]
@@ -1056,6 +1219,7 @@ def gerar_ics(itens):
                    f"DTSTAMP:{HOJE.strftime('%Y%m%d')}T000000Z",
                    f"DTSTART;VALUE=DATE:{dia}", f"DTEND;VALUE=DATE:{fim}",
                    f"SUMMARY:Prazo: {titulo}", f"URL:{i['link']}", "END:VEVENT"]
+        linhas += vevento_do_evento(i)
     linhas.append("END:VCALENDAR")
     (DOCS / "prazos.ics").write_text("\r\n".join(linhas) + "\r\n", encoding="utf-8")
 
@@ -1108,7 +1272,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
               "uf", "alcance", "idioma", "alterado_em", "marcadores", "valor", "objeto",
-              "elegibilidade", "divulgado_por")
+              "elegibilidade", "divulgado_por", "evento")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     classif = carregar_classificacao()
@@ -1228,6 +1392,7 @@ def main():
     if args.comando in ("gerar", "tudo"):
         con = abrir_db()
         cfg_fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
+        aplicar_manuais(con, carregar_manuais())
         atualizar_metadados(con, cfg_fontes)
         itens = abertas(con)
         publicados = gerar_site(itens, areas, cfg_fontes)
