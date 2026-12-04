@@ -740,14 +740,21 @@ def abrir_db():
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
+    # Última leitura de cada fonte (para docs/fontes.json): data e hora (UTC),
+    # itens analisados e mensagem curta de erro (vazia quando deu certo).
+    colunas = [c[1] for c in con.execute("PRAGMA table_info(fontes)")]
+    for nome, tipo in [("lida_em", "TEXT"), ("analisados", "INTEGER"), ("erro", "TEXT")]:
+        if nome not in colunas:
+            con.execute(f"ALTER TABLE fontes ADD COLUMN {nome} {tipo}")
     return con
 
 
-def registrar(con, nome, deu_certo):
-    """Conta as falhas seguidas de cada fonte. Devolve o total atual."""
+def registrar(con, nome, deu_certo, analisados=0, erro=None):
+    """Guarda a leitura da fonte e conta as falhas seguidas. Devolve o total atual."""
     atual = con.execute("SELECT falhas FROM fontes WHERE nome=?", (nome,)).fetchone()
     falhas = 0 if deu_certo else (atual["falhas"] if atual else 0) + 1
-    con.execute("INSERT OR REPLACE INTO fontes VALUES (?, ?)", (nome, falhas))
+    con.execute("INSERT OR REPLACE INTO fontes (nome, falhas, lida_em, analisados, erro) VALUES (?, ?, ?, ?, ?)",
+                (nome, falhas, agora_utc(), analisados, erro))
     return falhas
 
 
@@ -921,14 +928,14 @@ def coletar(cfg_fontes, areas):
         try:
             itens, fonte = ler_fonte(fonte)
         except Exception as erro:  # uma fonte fora do ar não derruba as outras
-            seguidas = registrar(con, nome, False)
+            seguidas = registrar(con, nome, False, 0, erro_curto(erro))
             falhas.append(f"{nome} ({seguidas}ª falha seguida): {erro}")
             leitura[nome] = {"analisados": 0, "erro": erro_curto(erro)}
             if seguidas >= 3:
                 persistentes.append(nome)
             continue
-        registrar(con, nome, True)
         leitura[nome] = {"analisados": len(itens[:fonte.get("max_itens") or None]), "erro": None}
+        registrar(con, nome, True, leitura[nome]["analisados"])
         ignorar = fonte.get("ignorar")  # regex de títulos a descartar (sem acento)
         exigir = fonte.get("exigir")    # regex que o título precisa ter (feeds com notícias)
         corte = (HOJE - dt.timedelta(days=fonte.get("dias_max", 180))).isoformat()
@@ -1058,6 +1065,86 @@ def gerar_ics(itens):
                    f"SUMMARY:Prazo: {titulo}", f"URL:{i['link']}", "END:VEVENT"]
     linhas.append("END:VCALENDAR")
     (DOCS / "prazos.ics").write_text("\r\n".join(linhas) + "\r\n", encoding="utf-8")
+    gerar_ics_individuais(itens)
+
+
+def _ics_texto(t):
+    return (t or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def _ics_dobrar(linha):
+    """Linhas de até 75 octetos (RFC 5545): a continuação começa com espaço."""
+    partes, atual = [], ""
+    for c in linha:
+        if len((atual + c).encode()) > 73:
+            partes.append(atual)
+            atual = " "
+        atual += c
+    return "\r\n".join(partes + [atual])
+
+
+def gerar_ics_individuais(itens):
+    """docs/ics/<id>.ics: um evento no dia do prazo, com lembrete 3 dias antes, para
+    o botão "Outlook/Apple" da página da oportunidade. Arquivos de itens que saíram
+    da lista são apagados."""
+    pasta = DOCS / "ics"
+    pasta.mkdir(exist_ok=True)
+    for velho in pasta.glob("*.ics"):
+        velho.unlink()
+    for i in itens:
+        if not i["prazo"]:
+            continue
+        dia = i["prazo"].replace("-", "")
+        fim = (dt.date.fromisoformat(i["prazo"]) + dt.timedelta(days=1)).strftime("%Y%m%d")
+        linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar de Oportunidades//PT-BR", "BEGIN:VEVENT",
+                  f"UID:{i['id']}@radar-oportunidades", f"DTSTAMP:{HOJE.strftime('%Y%m%d')}T000000Z",
+                  f"DTSTART;VALUE=DATE:{dia}", f"DTEND;VALUE=DATE:{fim}",
+                  "SUMMARY:" + _ics_texto("Prazo: " + i["titulo"][:180]),
+                  "DESCRIPTION:" + _ics_texto("Prazo estimado pelo Radar de Oportunidades. Confira no edital: " + i["link"]),
+                  "URL:" + i["link"], "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY",
+                  "DESCRIPTION:" + _ics_texto("Faltam 3 dias: " + i["titulo"][:150]), "END:VALARM",
+                  "END:VEVENT", "END:VCALENDAR"]
+        (pasta / f"{i['id']}.ics").write_text("\r\n".join(map(_ics_dobrar, linhas)) + "\r\n", encoding="utf-8")
+
+
+COLETA = {"rss": "RSS", "plone": "API", "wordpress": "API", "html": "HTML"}
+
+
+def pagina_da_fonte(fonte):
+    """Página oficial de editais para pessoas (não o feed nem a API): o campo
+    "pagina" da fonte ou, na falta dele, o endereço sem o caminho do feed."""
+    if fonte.get("pagina"):
+        return fonte["pagina"]
+    url = fonte.get("url") or ""
+    if fonte.get("formato") == "rss":
+        url = re.sub(r"/gateway/plugin/AnnouncementFeedGatewayPlugin/\w+$", "/announcement", url)
+        url = re.sub(r"/(feed|rss)/?$", "/", url, flags=re.I)
+    return url
+
+
+def gerar_fontes(con, cfg_fontes, publicados):
+    """docs/fontes.json: por fonte, a página oficial, o tipo de coleta, a última
+    leitura, os itens analisados e os abertos publicados, e o status."""
+    abertos = {}
+    for i in publicados:
+        abertos[i["fonte"]] = abertos.get(i["fonte"], 0) + 1
+    leituras = {l["nome"]: l for l in con.execute("SELECT * FROM fontes")}
+    lista = []
+    for f in cfg_fontes:
+        l = leituras.get(f["nome"])
+        ativa = f.get("ativa", True)
+        status = "desativada" if not ativa else ("sem leitura" if not l or not l["lida_em"]
+                                                  else "erro" if l["erro"] else "ok")
+        lista.append({
+            "nome": f["nome"], "pagina": pagina_da_fonte(f), "coleta": COLETA.get(f.get("formato") or "html", "HTML"),
+            "uf": f.get("uf") or None, "alcance": f.get("alcance") or "nacional",
+            "lida_em": l["lida_em"] if l else None, "analisados": l["analisados"] if l else None,
+            "abertos": abertos.get(f["nome"], 0), "status": status,
+            "erro": (l["erro"] if l and ativa else None) or (f.get("motivo") if not ativa else None),
+            "falhas_seguidas": l["falhas"] if l and ativa else 0,
+        })
+    (DOCS / "fontes.json").write_text(json.dumps({"gerado_em": agora_utc(), "fontes": lista}, ensure_ascii=False,
+                                                 indent=1), encoding="utf-8")
 
 
 ORDEM_QUALIS = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C"]
@@ -1116,6 +1203,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
     itens = [i for i in itens if link_direto(i["link"], fontes.get(i["fonte"], {}))]
     dados = json.dumps({
         "atualizado": HOJE.strftime("%d/%m/%Y"),
+        "atualizado_em": agora_utc(),
         "areas": {s: a["nome"] for s, a in areas.items()},
         "itens": [dict({k: i[k] for k in campos},
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
@@ -1231,6 +1319,7 @@ def main():
         atualizar_metadados(con, cfg_fontes)
         itens = abertas(con)
         publicados = gerar_site(itens, areas, cfg_fontes)
+        gerar_fontes(con, cfg_fontes, publicados)
         gerar_newsletter(itens, areas, args.perfil, escolhidas)
         if leitura:
             relatorio_fontes(leitura, publicados)

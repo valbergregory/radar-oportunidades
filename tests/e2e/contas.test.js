@@ -199,6 +199,22 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          && (await p.getAttribute("#whatsapp", "href")).startsWith("https://wa.me/?text="), "boletim: recorte pelo endereço, seções e texto para WhatsApp");
       await p.selectOption("#boletim-publico", "");
       ok(!p.url().includes("publico="), "boletim: trocar o recorte atualiza o endereço");
+      // Fontes oficiais: tabela a partir de fontes.json (aqui, um arquivo de exemplo)
+      await p.route("**/fontes.json", r => r.fulfill({ contentType: "application/json", body: JSON.stringify({
+        gerado_em: "2026-12-04T09:00:00+00:00", fontes: [
+          { nome: "Fonte OK", pagina: "https://ok.invalid/editais", coleta: "RSS", lida_em: "2026-12-04T09:00:00+00:00", analisados: 10, abertos: 3, status: "ok", erro: null, falhas_seguidas: 0 },
+          { nome: "Fonte Bloqueada", pagina: "javascript:alert(1)", coleta: "HTML", lida_em: "2026-12-04T09:00:00+00:00", analisados: 0, abertos: 0, status: "erro", erro: "HTTP 403", falhas_seguidas: 2 },
+          { nome: "Fonte Desligada", pagina: "https://off.invalid/", coleta: "API", lida_em: null, analisados: null, abertos: 0, status: "desativada", erro: "Erro de certificado", falhas_seguidas: 0 }] }) }));
+      await p.goto(SITE + "fontes.html"); await p.waitForSelector(".tabela-fontes tbody th");
+      const linhasF = await p.$$eval(".tabela-fontes tbody tr", l => l.map(tr => tr.textContent));
+      ok(linhasF.length === 3 && linhasF[0].includes("Fonte Bloqueada") && linhasF[0].includes("HTTP 403 (2 leituras seguidas)")
+         && (await p.textContent("#resumo-fontes")).includes("3 fontes cadastradas"), "fontes: tabela com erro primeiro e resumo");
+      ok(await p.locator('.tabela-fontes a[href^="javascript"]').count() === 0 &&
+         await p.getAttribute('a:has-text("Fonte OK")', "href") === "https://ok.invalid/editais", "fontes: link oficial só http/https");
+      await p.unroute("**/fontes.json");
+      await p.goto(SITE); await p.waitForSelector(".cartao");
+      ok((await p.textContent("#atualizado-topo")).startsWith("Última atualização") && await p.isVisible('#atualizado-topo a[href="fontes.html"]')
+         && await p.isVisible('.rodape a[href="fontes.html"]'), "fontes: link no topo e no rodapé");
       // Onde publicar: busca no Qualis e guia de SI (página aberta, sem conta)
       await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
       ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");
@@ -389,8 +405,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok((await favoritos(uid)).length === 1, "oportunidade: clicar de novo remove");
     ok(await p.isVisible("text=Antes de continuar") && await p.getAttribute("a:has-text('Acessar portal original')", "target") === "_blank",
        "oportunidade: Antes de continuar e portal original em nova aba");
-    const [ics] = await Promise.all([p.waitForEvent("download"), p.click("text=Adicionar prazo ao calendário")]).catch(() => [null]);
-    if (ics) ok(fs.readFileSync(await ics.path(), "utf8").includes("BEGIN:VEVENT"), "oportunidade: prazo vira .ics");
+    const [ics] = await Promise.all([p.waitForEvent("download"), p.click("text=Outlook/Apple")]).catch(() => [null]);
+    ok(ics && fs.readFileSync(await ics.path(), "utf8").includes("BEGIN:VEVENT"), "oportunidade: Outlook/Apple baixa o .ics do prazo");
+    const hrefDe = t => p.getAttribute(`a:has-text("${t}")`, "href");
+    ok((await hrefDe("Enviar no WhatsApp")).startsWith("https://wa.me/?text=") &&
+       decodeURIComponent(await hrefDe("Enviar no WhatsApp")).includes("oportunidade.html?id=" + outroId) &&
+       /action=TEMPLATE&text=.*&dates=\d{8}\/\d{8}/.test(await hrefDe("Google Agenda")) &&
+       (await hrefDe("Avisar erro")).startsWith("https://github.com/valbergregory/radar-oportunidades/issues/new?title=") &&
+       await p.isVisible("button:has-text('Copiar link')"), "oportunidade: WhatsApp, Google Agenda, copiar link e avisar erro");
 
     // acompanhar: liga em uma oportunidade não salva (cria o favorito já acompanhando)
     await p.goto(SITE + "oportunidade.html?id=" + outroId); await p.waitForSelector("#acompanhar");

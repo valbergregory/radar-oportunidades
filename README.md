@@ -21,6 +21,12 @@ guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 - um **boletim da semana** (`docs/boletim.html`): novidades dos últimos 7 dias e prazos
   dos próximos 21, por área e público, para imprimir, salvar em PDF ou mandar no grupo
   da turma (montado no navegador a partir de `dados.json`, sem envio de e-mail)
+- a página **Fontes oficiais** (`docs/fontes.html`, lida de `docs/fontes.json`), com a
+  página de editais de cada fonte, o tipo de coleta (RSS, API ou HTML), a última
+  leitura, os itens analisados, os abertos e a situação (ok, erro ou desligada, com o
+  motivo). O link fica no topo da página inicial, ao lado da data e hora da última
+  atualização, e no rodapé de todas as páginas
+- um **arquivo de agenda por oportunidade** (`docs/ics/<id>.ics`)
 - um **aviso no Telegram** com as novidades (opcional)
 
 Cada pessoa escolhe as próprias áreas. No site, pelos filtros, que ficam salvos no
@@ -74,8 +80,13 @@ O Radar se instala como aplicativo pelo navegador, sem loja:
 O ícone vai para a tela inicial, e o app abre em tela cheia, mesmo sem internet.
 
 Cada oportunidade tem uma página própria (`oportunidade.html?id=…`), com resumo,
-orientações antes da inscrição, o link para o portal original e um botão para
-adicionar o prazo à agenda (arquivo `.ics` com lembrete 3 dias antes). No
+orientações antes da inscrição e o link para o portal original. Na parte
+"Compartilhar e lembrar" ficam os botões
+- **Enviar no WhatsApp**, com título, prazo e link da página no Radar;
+- **Copiar link**;
+- **Google Agenda**, que abre um evento já preenchido no dia do prazo;
+- **Outlook/Apple**, que baixa o `.ics` gerado pelo robô, com lembrete 3 dias antes;
+- **Avisar erro**, que abre uma issue no GitHub já preenchida com o id do item. No
 celular, uma barra inferior leva a Início, Buscar, Calendário e, com contas
 ativas, Salvos e Perfil.
 
