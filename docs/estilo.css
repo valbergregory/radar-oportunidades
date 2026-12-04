@@ -522,3 +522,19 @@ a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 .form select, .campo select { max-width:100%; min-width:0; }
 .lista-revistas > li > div, .revista-topo > strong { min-width:0; overflow-wrap:anywhere; }
 .ver-op { margin-bottom:14px; }
+
+/* ---------- Boletim da semana (boletim.html) */
+.lista-boletim { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:10px; }
+.lista-boletim li { padding:10px 12px; border:1px solid var(--borda); border-radius:12px; overflow-wrap:anywhere; }
+.lista-boletim a { font-weight:700; }
+.boletim h4 { margin:14px 0 8px; }
+.so-imprimir { display:none; }
+@media print {
+  .topo, .abas, .faixa-testes, .rodape, .nao-imprimir, .pular, .dialogo-sugestao, .cabeca-pagina { display:none !important; }
+  body, .painel { background:#fff !important; color:#000; }
+  .painel { border:0; box-shadow:none; padding:0; }
+  .boletim .lista-boletim li { break-inside:avoid; border-color:#999; }
+  .so-imprimir { display:block; font-size:.75rem; }
+  a { color:#000; text-decoration:none; }
+}
+.boletim .painel > .acoes { margin-top:14px; }

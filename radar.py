@@ -416,6 +416,30 @@ def marcadores_do_item(texto, tipo, classif):
     return sorted(nome for nome in achados if tipo in MARCADOR_TIPOS.get(nome, {tipo}))
 
 
+# Tipos que já dizem o público (somados ao que o texto disser).
+PUBLICO_DO_TIPO = {"estagio": {"graduacao"}, "pos-graduacao": {"graduacao", "pos-graduacao"}}
+POS_JUNTO = re.compile(r"\bpos[\s-]+(doutorado|doutoral|graduacao|graduand\w*)")
+
+
+# Eventos, chamadas de revistas e prêmios são para todos: o filtro não os esconde.
+TIPOS_PARA_TODOS = {"evento", "publicacao", "competicao"}
+
+
+def publico_do_item(texto, tipo, classif, fonte=None):
+    """Para quem é (graduacao, pos-graduacao, pesquisadores), pelo texto já
+    normalizado. Lista vazia: público não identificado (aparece para todos).
+    Edital de fomento sem público no texto usa o "publico_padrao" da fonte
+    (ex.: chamadas do CNPq e das FAPs são para pesquisadores)."""
+    if tipo in TIPOS_PARA_TODOS:
+        return []
+    t = POS_JUNTO.sub(lambda m: "pos" + m.group(1), texto)
+    achados = {nome for nome, rx in classif.get("publico", {}).items() if rx.search(t)}
+    achados |= PUBLICO_DO_TIPO.get(tipo, set())
+    if not achados and tipo == "fomento" and (fonte or {}).get("publico_padrao"):
+        achados = set((fonte or {})["publico_padrao"])
+    return sorted(achados)
+
+
 def carregar_classificacao():
     """config/classificacao.yaml: termos de "internacional" e palavras por idioma."""
     cfg = yaml.safe_load((RAIZ / "config" / "classificacao.yaml").read_text(encoding="utf-8"))
@@ -430,8 +454,11 @@ def carregar_classificacao():
     idiomas = cfg.get("idiomas", {})
     marcadores = {nome: re.compile(r"\b(" + "|".join(_padrao(t) for t in termos) + ")")
                   for nome, termos in (cfg.get("marcadores") or {}).items() if termos}
+    publico = {nome: re.compile(r"\b(" + "|".join(_padrao(t) for t in termos) + ")")
+               for nome, termos in (cfg.get("publico") or {}).items() if termos}
     return {
         "marcadores": marcadores,
+        "publico": publico,
         "internacional": re.compile(r"\b(" + "|".join(partes) + ")"),
         "ignorar": re.compile("|".join(ignorar)) if ignorar else None,
         # str(): no YAML, palavras como no/on viram booleanos se não estiverem entre aspas
@@ -862,11 +889,15 @@ def gerar_site(itens, areas, cfg_fontes=()):
               "uf", "alcance", "idioma", "alterado_em", "marcadores")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
+    classif = carregar_classificacao()
     dados = json.dumps({
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "areas": {s: a["nome"] for s, a in areas.items()},
         "itens": [dict({k: i[k] for k in campos},
-                       qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis)) for i in itens],
+                       qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
+                       publico=publico_do_item(norm(i["titulo"] + " " + (i.get("contexto") or "")), i["tipo"], classif,
+                                               fontes.get(i["fonte"])))
+                  for i in itens],
     }, ensure_ascii=False)
     # O aplicativo lê dados.json (atualizável pelo service worker); a cópia
     # embutida no HTML é a reserva quando o arquivo não pode ser lido.

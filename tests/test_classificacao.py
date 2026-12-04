@@ -136,6 +136,34 @@ class Marcadores(unittest.TestCase):
         self.assertEqual(self.m("Arco e flecha no campus", "evento"), [])  # "arc" é palavra inteira
 
 
+class Publico(unittest.TestCase):
+    def p(self, texto, tipo="fomento", fonte=None):
+        return radar.publico_do_item(radar.norm(texto), tipo, CLASSIF, fonte)
+
+    def test_pelo_texto(self):
+        self.assertEqual(self.p("Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq", "bolsa"), ["pesquisadores"])
+        self.assertEqual(self.p("Edital PIBIC 2027: bolsas de iniciação científica", "bolsa"), ["graduacao"])
+        self.assertEqual(self.p("Bolsas para doutorandos na Alemanha DAAD/Confap", "bolsa"), ["pos-graduacao"])
+
+    def test_pos_doutorado_e_pos_graduacao_nao_contam_como_doutorado_e_graduacao(self):
+        self.assertEqual(self.p("Seleção para bolsa de pós-doutorado", "bolsa"), ["pesquisadores"])
+        self.assertEqual(self.p("Programa de Pós-Graduação em Economia: auxílio", "fomento"), ["pos-graduacao"])
+
+    def test_tipo_soma_publico(self):
+        self.assertEqual(self.p("Processo seletivo 2027", "pos-graduacao"), ["graduacao", "pos-graduacao"])
+        self.assertEqual(self.p("Programa de estágio 2027", "estagio"), ["graduacao"])
+
+    def test_eventos_revistas_e_premios_sao_para_todos(self):
+        self.assertEqual(self.p("Encontro de pós-graduandos e pesquisadores", "evento"), [])
+        self.assertEqual(self.p("Dossiê para pesquisadores", "publicacao"), [])
+
+    def test_publico_padrao_da_fonte_so_no_fomento_sem_publico(self):
+        cnpq = {"publico_padrao": ["pesquisadores"]}
+        self.assertEqual(self.p("Chamada CNPq nº 34/2026 - Apoio a eventos", "fomento", cnpq), ["pesquisadores"])
+        self.assertEqual(self.p("Chamada CNPq - bolsas de mestrado", "bolsa", cnpq), ["pos-graduacao"])
+        self.assertEqual(self.p("Chamada CNPq - Centelha", "fomento", {}), [])
+
+
 class Banco(unittest.TestCase):
     def setUp(self):
         self.pasta = tempfile.TemporaryDirectory()
@@ -217,7 +245,7 @@ class Banco(unittest.TestCase):
         finally:
             radar.DOCS = originais[0]
         item = json.loads((docs / "dados.json").read_text(encoding="utf-8"))["itens"][0]
-        for campo in ("uf", "alcance", "idioma", "alterado_em", "marcadores"):
+        for campo in ("uf", "alcance", "idioma", "alterado_em", "marcadores", "publico"):
             self.assertIn(campo, item)
         self.assertEqual(item["marcadores"], [])
 

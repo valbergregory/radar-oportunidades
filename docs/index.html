@@ -59,6 +59,8 @@
       <label><input type="checkbox" id="so-prazo"> <span>Só com prazo informado</span></label>
     </fieldset>
     <fieldset><legend>Minhas áreas</legend><div id="areas"></div></fieldset>
+    <fieldset><legend>Para quem</legend><div id="publicos"></div>
+      <p class="dica-filtro">Eventos, revistas, prêmios e o que não diz o público aparecem sempre.</p></fieldset>
     <fieldset><legend>Tipo</legend><div id="tipos"></div></fieldset>
     <fieldset><legend>Alcance</legend>
       <label class="meu-estado">Meu estado
@@ -88,6 +90,10 @@
       <a class="botao botao-secundario" href="calendario.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
         Assinar calendário de prazos
+      </a>
+      <a class="botao botao-secundario" href="boletim.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        Boletim da semana
       </a>
     </div>
 
@@ -126,7 +132,7 @@
     </p>
     <p>Os prazos são estimados automaticamente a partir da página de origem.</p>
     <p class="sobre-projeto" id="sobre-projeto">Versão de testes. &ldquo;Radar de Oportunidades&rdquo; é um nome provisório. O Radar será submetido como projeto de extensão, e a base de fontes pesquisadas é ampliada semanalmente.</p>
-    <p><a href="publicar.html">Onde publicar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
   </div>
 </footer>
 
@@ -158,6 +164,9 @@ const ALCANCES = { "estadual":"Estadual", "regional":"Regional", "nacional":"Nac
 // Etiquetas do robô (config/classificacao.yaml › marcadores).
 const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
 const IDIOMAS = { "pt":"Português", "en":"Inglês", "es":"Espanhol", "outro":"Outros" };
+// Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
+const PUBLICOS = { "graduacao":"Estudantes de graduação", "pos-graduacao":"Mestrandos e doutorandos",
+                   "pesquisadores":"Docentes e pesquisadores" };
 const REGIOES = { "Norte":["AC","AP","AM","PA","RO","RR","TO"], "Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],
                   "Centro-Oeste":["DF","GO","MT","MS"], "Sudeste":["ES","MG","RJ","SP"], "Sul":["PR","RS","SC"] };
 const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
@@ -212,6 +221,7 @@ const estado = {
   semTipos: new Set(Array.isArray(salvo.semTipos) ? salvo.semTipos : []),
   semAlcances: new Set(Array.isArray(salvo.semAlcances) ? salvo.semAlcances : []),
   semIdiomas: new Set(Array.isArray(salvo.semIdiomas) ? salvo.semIdiomas : []),
+  semPublicos: new Set(Array.isArray(salvo.semPublicos) ? salvo.semPublicos : []),
   ordem: salvo.ordem === "recente" ? "recente" : "prazo",
   uf: regiaoDe(lerArmazenado(CHAVE_UF)) ? lerArmazenado(CHAVE_UF) : "",
 };
@@ -239,7 +249,7 @@ function dataAtualizacao() {
 
 function salvarEstado() {
   gravar(CHAVE, { semAreas:[...estado.semAreas], semTipos:[...estado.semTipos], semAlcances:[...estado.semAlcances],
-                  semIdiomas:[...estado.semIdiomas], ordem:estado.ordem });
+                  semIdiomas:[...estado.semIdiomas], semPublicos:[...estado.semPublicos], ordem:estado.ordem });
 }
 
 // Pontos de extensão usados por js/conta-index.js (só quando há contas):
@@ -248,12 +258,13 @@ window.radar = {
   ganchos: { cartao: [], filtro: [] },
   redesenhar() { if (DADOS) desenhar(); },
   // Preferências da conta viram filtros (listas vazias = não mexe naquele filtro).
-  aplicarInteresses(areas, tipos, alcances = [], idiomas = [], uf) {
+  aplicarInteresses(areas, tipos, alcances = [], idiomas = [], uf, publicos = []) {
     if (!DADOS) return false;
     if (areas.length) estado.semAreas = new Set(Object.keys(DADOS.areas).filter(a => !areas.includes(a)));
     if (tipos.length) estado.semTipos = new Set(Object.keys(TIPOS).filter(t => !tipos.includes(t)));
     if (alcances.length) estado.semAlcances = new Set(Object.keys(ALCANCES).filter(a => !alcances.includes(a)));
     if (idiomas.length) estado.semIdiomas = new Set(Object.keys(IDIOMAS).filter(l => !idiomas.includes(l)));
+    if (publicos.length) estado.semPublicos = new Set(Object.keys(PUBLICOS).filter(p => !publicos.includes(p)));
     if (uf !== undefined) definirUf(regiaoDe(uf) ? uf : "");
     salvarEstado(); montarFiltros(); desenhar();
     return true;
@@ -295,6 +306,7 @@ function montarFiltros() {
   caixas("tipos", TIPOS, estado.semTipos, new Set(Object.keys(TIPOS).filter(t => !comItens.has(t))));
   caixas("alcances", ALCANCES, estado.semAlcances);
   caixas("idiomas", IDIOMAS, estado.semIdiomas);
+  caixas("publicos", PUBLICOS, estado.semPublicos);
   const sel = $("meu-uf");
   if (sel.options.length === 1) {
     for (const uf of Object.values(REGIOES).flat().sort()) sel.add(new Option(uf, uf));
@@ -319,6 +331,9 @@ function filtrar() {
     if ($("so-prazo").checked && dias === null) return false;
     if (estado.semTipos.has(i.tipo)) return false;
     if (estado.semIdiomas.has(i.idioma || "pt")) return false;
+    // Público não identificado aparece sempre; com público, basta um dos marcados.
+    const publico = i.publico || [];
+    if (publico.length && publico.every(p => estado.semPublicos.has(p))) return false;
     const rel = relacaoAlcance(i, estado.uf);
     if (rel === "fora" ? estado.semAlcances.size > 0 : estado.semAlcances.has(rel)) return false;
     const areas = i.areas || [];
@@ -422,14 +437,14 @@ function desenhar() {
     : "Nenhuma oportunidade encontrada com esses filtros.";
   const n = document.createElement("strong"); n.textContent = itens.length;
   $("conta").replaceChildren(n, itens.length === 1 ? " oportunidade aberta" : " oportunidades abertas");
-  const ativos = estado.semAreas.size + estado.semTipos.size + estado.semAlcances.size + estado.semIdiomas.size > 0
+  const ativos = estado.semAreas.size + estado.semTipos.size + estado.semAlcances.size + estado.semIdiomas.size + estado.semPublicos.size > 0
                  || $("so-favoritos").checked || $("so-prazo").checked;
   $("filtros-ativos").textContent = ativos ? " (com filtros)" : "";
   $("ver-resultados").textContent = "Ver " + itens.length + (itens.length === 1 ? " resultado" : " resultados");
 }
 
 function limparFiltros() {
-  estado.semAreas.clear(); estado.semTipos.clear(); estado.semAlcances.clear(); estado.semIdiomas.clear();
+  estado.semAreas.clear(); estado.semTipos.clear(); estado.semAlcances.clear(); estado.semIdiomas.clear(); estado.semPublicos.clear();
   estado.ordem = "prazo";
   $("busca").value = "";
   $("so-prazo").checked = false;
