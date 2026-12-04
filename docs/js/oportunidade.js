@@ -30,7 +30,7 @@ import * as FB from "./firebase.js";
   const tipo = RC.TIPOS[item.tipo] || item.tipo;
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const dPrazo = RC.dataLocal(item.prazo), dias = dPrazo ? Math.round((dPrazo - hoje) / 864e5) : null;
-  const prazoTexto = dias === null ? "não informado: confira no edital"
+  const prazoTexto = dias === null ? "não informado (confira no edital)"
     : "até " + RC.fmtData.format(dPrazo) + " (" + (dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias < 0 ? "encerrado" : "em " + dias + " dias") + ")";
   const prazoClasse = dias === null ? "prazo-sem" : dias <= URGENTE_ATE ? "prazo-urgente" : "prazo-normal";
 
@@ -46,33 +46,40 @@ import * as FB from "./firebase.js";
       el("span", { class: "etq", texto: tipo }),
       ...(item.marcadores || []).filter(m => RC.MARCADORES[m]).map(m => el("span", { class: "etq etq-marcador", texto: RC.MARCADORES[m] })),
       ...(item.qualis || []).map(q => el("span", { class: "etq etq-qualis", texto: `Qualis ${q.estrato} · ${q.area}` })),
+      ...(item.valor ? [el("span", { class: "etq etq-valor", texto: item.valor })] : []),
       el("p", { class: "linha-icone", html: RC.I.calendario }, el("strong", { texto: "Prazo de inscrição:" }),
          el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto }))));
 
   const resumo = sanfona(RC.I.documento, "Resumo da oportunidade", true,
     el("p", { texto: `${tipo}, divulgado por ${item.fonte}. Prazo de inscrição: ${prazoTexto}.` +
                      (item.coletado_em ? ` Encontrada pelo Radar em ${RC.fmtData.format(RC.dataLocal(item.coletado_em))}.` : "") }),
-    el("p", { class: "areas", texto: "Os detalhes (objetivo, valores, público e requisitos) estão no edital original." }));
+    el("p", { texto: "Para quem: " + ((item.publico || []).length
+      ? item.publico.map(p => RC.PUBLICOS[p] || p).join(", ") + " (estimado pelo Radar)"
+      : "todos ou não informado") + "." }),
+    ...(item.objeto ? [el("p", {}, el("strong", { texto: "Objeto " }), el("span", { texto: "(resumo do Radar) " + item.objeto }))] : []),
+    ...(item.valor ? [el("p", {}, el("strong", { texto: "Valor " }), el("span", { texto: item.valor + ", conforme o edital." }))] : []),
+    ...(item.elegibilidade ? [el("p", {}, el("strong", { texto: "Atenção " }), el("span", { texto: item.elegibilidade + "." }))] : []),
+    ...(item.divulgado_por ? [el("p", { texto: `${item.divulgado_por} só repassa esta chamada, isto é, valem as regras do edital publicado no site de origem.` })] : []),
+    el("p", { class: "areas", texto: "Estes dados são lidos automaticamente e podem ter erros. Os detalhes completos estão no edital original." }));
   const areasSec = sanfona(RC.I.camadas, "Áreas relacionadas", false,
     el("div", { class: "chips" }, ...areas.map(a => el("span", { class: "chip", texto: a }))));
   const ok = t => el("li", { html: RC.I.check }, el("span", { texto: t }));
   const antes = sanfona(RC.I.escudo, "Antes de continuar: o que verificar no edital", true,
     el("ul", { class: "lista-ok" }, ok("Leia o edital completo."), ok("Confira quem pode participar e os critérios de elegibilidade."),
-       ok("Verifique os documentos exigidos."), ok("Confirme o prazo final: o daqui é estimado automaticamente.")));
+       ok("Verifique os documentos exigidos."), ok("Confirme o prazo final, porque o daqui é estimado automaticamente.")));
 
   const aviso = el("p", { class: "caixa-info", html: RC.I.info },
     el("span", {}, "O Radar de Oportunidades ", el("strong", { texto: "organiza e divulga" }),
-       " oportunidades. ", el("strong", { texto: "A inscrição oficial é feita no portal original de " + item.fonte + "." }),
+       " oportunidades. ", el("strong", { texto: "A inscrição oficial é feita no portal original" + (item.divulgado_por ? "." : " de " + item.fonte + ".") }),
        " Nenhum dado seu é enviado a ele."));
   // Só http/https: um link "javascript:" vindo de uma fonte nunca vira botão.
   const linkSeguro = /^https?:\/\//i.test(item.link || "") ? item.link : "#";
   const portal = el("a", { class: "botao botao-primario", href: linkSeguro, target: "_blank", rel: "noopener noreferrer",
                            html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Acessar portal original` },
                    el("span", { class: "sr-only", texto: " (abre em nova aba)" }));
-  const agenda = el("button", { type: "button", class: "botao botao-secundario", disabled: !dPrazo || dias < 0, html: RC.I.calendario + "Adicionar prazo ao calendário" });
-  agenda.addEventListener("click", () => RC.baixarIcs(item));
   const favorito = el("div", { id: "lugar-favorito", class: "acoes" });
-  const acoes = el("div", { class: "acoes" }, portal, agenda);
+  const acoes = el("div", { class: "acoes" }, portal);
+  const compartilhar = acoesCompartilhar(item, dPrazo && dias >= 0 ? dPrazo : null);
 
   const item2 = (icone, t, v) => el("div", { class: "item" }, el("span", { html: icone }), el("div", {}, el("dt", { texto: t }), el("dd", { texto: v })));
   const lateral = el("aside", { class: "painel resumo-rapido", "aria-labelledby": "rr" }, el("h2", { id: "rr", texto: "Resumo rápido" }),
@@ -83,7 +90,7 @@ import * as FB from "./firebase.js";
        item2(RC.I.aviao, "Inscrição", "No portal de " + item.fonte)));
 
   area.replaceChildren(el("div", { class: "detalhe-grade" },
-    el("div", {}, destaque, resumo, areasSec, antes, aviso, acoes, favorito,
+    el("div", {}, destaque, resumo, areasSec, antes, aviso, acoes, compartilhar, favorito,
        el("p", {}, el("a", { href: "./", class: "link-botao", texto: "← Voltar para oportunidades" }))), lateral));
   document.getElementById("op-titulo").focus();
 
@@ -136,3 +143,62 @@ import * as FB from "./firebase.js";
   });
   favorito.append(botao, linhaAcomp);
 })();
+
+// ---- Compartilhar, agenda e aviso de erro (sem conta, sem enviar dados ao Radar)
+const REPO = "https://github.com/valbergregory/radar-oportunidades";
+function acoesCompartilhar(item, dPrazo) {
+  const RC = window.RC, el = RC.el;
+  const endereco = new URL("oportunidade.html?id=" + encodeURIComponent(item.id), location.href).href;
+  const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const prazoBr = dPrazo ? RC.fmtData.format(dPrazo) : null;
+  const externo = (texto, href, classe = "botao botao-secundario") =>
+    el("a", { class: classe, href, target: "_blank", rel: "noopener noreferrer", texto }, el("span", { class: "sr-only", texto: " (abre em nova aba)" }));
+
+  const msg = [item.titulo, prazoBr ? "Prazo: " + prazoBr + " (confira no edital)" : "Prazo: veja no edital", endereco].join("\n");
+  const whatsapp = externo("Enviar no WhatsApp", "https://wa.me/?text=" + encodeURIComponent(msg));
+
+  const aviso = el("p", { class: "msg ok", role: "status", hidden: true });
+  const copiar = el("button", { type: "button", class: "botao botao-secundario", texto: "Copiar link" });
+  copiar.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(endereco); ok = true; } catch (e) { /* sem permissão */ }
+    aviso.textContent = ok ? "Link copiado." : "Não deu para copiar. O endereço é " + endereco;
+    aviso.hidden = false;
+  });
+
+  const botoes = [whatsapp, copiar];
+  if (dPrazo) {
+    const fim = new Date(dPrazo); fim.setDate(fim.getDate() + 1);
+    const google = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Prazo: " + item.titulo) +
+      "&dates=" + ymd(dPrazo) + "/" + ymd(fim) +
+      "&details=" + encodeURIComponent("Prazo estimado pelo Radar de Oportunidades. Confira no edital, isto é, em " + item.link + "\n\n" + endereco);
+    // Arquivo gerado pelo robô (docs/ics/<id>.ics); sem ele (sem rede ou dados
+    // antigos), o navegador monta o mesmo evento.
+    const ics = el("a", { class: "botao botao-secundario", href: "ics/" + encodeURIComponent(item.id) + ".ics",
+                          download: "prazo-" + item.id + ".ics", texto: "Outlook/Apple" });
+    ics.addEventListener("click", async ev => {
+      ev.preventDefault();
+      try {
+        const r = await fetch(ics.href, { cache: "no-cache" });
+        const texto = r.ok ? await r.text() : "";
+        if (!texto.includes("BEGIN:VEVENT")) throw new Error("sem arquivo");
+        const url = URL.createObjectURL(new Blob([texto], { type: "text/calendar" }));
+        const a = el("a", { href: url, download: ics.getAttribute("download") });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      } catch (e) { RC.baixarIcs(item); }
+    });
+    botoes.push(externo("Google Agenda", google), ics);
+  }
+  const erro = REPO + "/issues/new?title=" + encodeURIComponent("Erro na oportunidade " + item.id) +
+    "&body=" + encodeURIComponent(["Oportunidade " + item.id, item.titulo, "Página no Radar " + endereco, "Edital " + item.link, "",
+                                   "O que está errado? (prazo, link, área, público, valor...)", ""].join("\n"));
+  botoes.push(externo("Avisar erro", erro, "botao botao-claro"));
+  return el("section", { class: "painel", "aria-labelledby": "titulo-compartilhar" },
+    el("h2", { id: "titulo-compartilhar", texto: "Compartilhar e lembrar" }),
+    el("div", { class: "acoes-compartilhar" }, ...botoes), aviso,
+    el("p", { class: "areas", texto: dPrazo
+      ? "Os botões de agenda criam um evento no dia do prazo. \u201cAvisar erro\u201d abre um formulário no GitHub, e para enviar é preciso ter conta lá."
+      : "Sem prazo identificado, não há evento para a agenda. \u201cAvisar erro\u201d abre um formulário no GitHub, e para enviar é preciso ter conta lá." }));
+}

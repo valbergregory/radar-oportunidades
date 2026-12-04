@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fontes oficiais · Radar de Oportunidades</title>
+<meta name="description" content="As fontes oficiais lidas pelo Radar de Oportunidades e a situação da última leitura de cada uma.">
+<meta name="theme-color" content="#0b4a8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="com-abas">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca-link" href="./">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+        <circle cx="24" cy="24" r="20" stroke-opacity=".55"/><circle cx="24" cy="24" r="12" stroke-opacity=".8"/>
+        <path d="M24 24 L37 11"/><circle cx="24" cy="24" r="3" fill="#fff" stroke="none"/>
+      </svg>
+      <span><strong>Radar de Oportunidades</strong><span>Editais, bolsas, seleções, eventos e vagas em um só lugar</span></span>
+    </a>
+    <div class="acoes-topo">
+      <a class="botao-instalar" id="acao-conta" href="entrar.html" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span id="acao-conta-rotulo">Entrar</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="vista" tabindex="-1">
+<div class="pagina-larga">
+<div class="cabeca-pagina">
+  <div class="ico-grande"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></div>
+  <div><h1 id="titulo" tabindex="-1">Fontes oficiais</h1>
+    <p>De onde vêm as oportunidades do Radar e como foi a última leitura de cada fonte.</p></div>
+</div>
+<section class="painel" aria-labelledby="como">
+  <h2 id="como">Como o Radar lê as fontes</h2>
+  <p>O robô visita só páginas oficiais, uma vez por dia. Ele respeita o robots.txt de cada site e espera entre uma requisição e outra. Quando uma fonte responde com erro, ela fica marcada aqui e o Radar não tenta contornar o bloqueio.</p>
+  <p class="areas">RSS e API são formas de leitura que o próprio site oferece. HTML quer dizer que o robô lê a página de editais.</p>
+  <p class="areas" id="resumo-fontes" role="status"></p>
+</section>
+<section class="painel" aria-labelledby="tabela-titulo">
+  <h2 id="tabela-titulo">Situação de cada fonte</h2>
+  <div class="rolagem-tabela" tabindex="0" role="region" aria-labelledby="tabela-titulo">
+    <table class="tabela-fontes">
+      <thead><tr><th scope="col">Fonte</th><th scope="col">Coleta</th><th scope="col">Última leitura</th>
+        <th scope="col" class="num">Analisados</th><th scope="col" class="num">Abertos</th><th scope="col">Situação</th></tr></thead>
+      <tbody id="linhas-fontes"><tr><td colspan="6">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="areas">"Analisados" são os itens lidos na listagem na última leitura. "Abertos" são os publicados hoje no Radar, isto é, com link direto para a chamada e sem prazo vencido.</p>
+</section>
+</div>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-dentro">
+    <p><a href="./">Oportunidades</a> · <a href="publicar.html">Onde publicar</a> · <a href="fontes.html" aria-current="page">Fontes oficiais</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p>O Radar só reúne e divulga oportunidades. A inscrição é feita no edital original.</p>
+  </div>
+</footer>
+
+<nav class="abas" aria-label="Navegação principal">
+  <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="./#busca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</a>
+  <a href="calendario.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Calendário</a>
+  <a href="entrar.html" id="aba-salvos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvos</a>
+  <a href="entrar.html" id="aba-perfil" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Perfil</a>
+</nav>
+<script src="conta-config.js"></script>
+<script src="js/comum.js"></script>
+<script type="module" src="js/fontes.js"></script>
+<script src="js/sugestao.js"></script>
+</body>
+</html>

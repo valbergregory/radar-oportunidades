@@ -9,16 +9,54 @@ Sergipe, Ceará e Paraíba), associações científicas (ANPEC, SOBER, SBG, SBAP
 ABEPRO, IBCCRIM, SBPC) e revistas (RSP/Enap, Rosa dos Ventos),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
-- um **site com filtros** por área, tipo, alcance (estadual, regional, nacional,
-  internacional, em relação ao estado da pessoa) e idioma (`docs/index.html`, publicado no GitHub Pages),
+- um **site com filtros** por área, tipo, para quem (graduação, iniciação científica,
+  mestrado, doutorado, pós-doutorado, docentes e pesquisadores, técnicos, extensão e
+  instituições, pelos termos de `publico` em `config/classificacao.yaml`), alcance
+  (estadual, regional, nacional, internacional, em relação ao estado da pessoa) e idioma
+  (`docs/index.html`, publicado no GitHub Pages),
   que também é um **aplicativo instalável no celular** (PWA) e abre sem internet
 - os **dados do site** em `docs/dados.json`
 - um **rascunho de newsletter** em Markdown (`saida/newsletter-<perfil>.md`)
 - um **calendário de prazos** assinável (`docs/prazos.ics`)
+- um **boletim da semana** (`docs/boletim.html`): novidades dos últimos 7 dias e prazos
+  dos próximos 21, por área e público, para imprimir, salvar em PDF ou mandar no grupo
+  da turma (montado no navegador a partir de `dados.json`, sem envio de e-mail)
+- a página **Fontes oficiais** (`docs/fontes.html`, lida de `docs/fontes.json`), com a
+  página de editais de cada fonte, o tipo de coleta (RSS, API ou HTML), a última
+  leitura, os itens analisados, os abertos e a situação (ok, erro ou desligada, com o
+  motivo). O link fica no topo da página inicial, ao lado da data e hora da última
+  atualização, e no rodapé de todas as páginas
+- um **arquivo de agenda por oportunidade** (`docs/ics/<id>.ics`)
 - um **aviso no Telegram** com as novidades (opcional)
 
 Cada pessoa escolhe as próprias áreas. No site, pelos filtros, que ficam salvos no
 navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `--areas`.
+
+## O que entra na lista
+
+- Só entra o item com link para a página ou o PDF da chamada (não para a listagem
+  da fonte nem para a página inicial dela).
+- Com prazo identificado, o item vai para a guia **Com prazo**, que mostra a
+  contagem ("Faltam 3 dias", "Termina hoje"). Sem prazo, vai para a guia
+  **Fluxo contínuo e sem prazo**, com o aviso para conferir o prazo no edital.
+- Saem resultados, homologações, convocações, erratas e retificações soltas e
+  notícias sem chamada ("conquista", "parabeniza", "premiados"), em todas as fontes
+  (`DESCARTE` em `radar.py`). Também sai o edital sem prazo com ano antigo no
+  título, mesmo que republicado num endereço novo.
+- Ao ler a página e os PDFs do edital, o robô guarda, quando acha,
+  - `valor` (ex.: "R$ 2.100,00/mês", "até R$ 200 mil"),
+  - `objeto`, uma frase de até 200 caracteres a partir do objetivo do edital,
+  - `elegibilidade`, notas curtas escritas por nós (ex.: "Exige título de doutor"),
+  - `publico`, a lista de públicos,
+  - `divulgado_por`, a fonte que só repassa a chamada de outro órgão (link em outro site).
+- A área vem do título, do resumo e do objeto. Se nada bater, vale a área com pelo
+  menos duas menções no texto do edital, e só então "Geral".
+- O robô respeita o `robots.txt` de cada site e espera 1 segundo entre duas
+  requisições ao mesmo site. Fonte que responde com erro (403, certificado, tempo
+  esgotado) fica registrada com o erro, sem tentativa de contornar.
+- Ao fim de `python radar.py tudo`, uma tabela mostra, por fonte, os itens
+  analisados, os abertos publicados, os sem prazo e o status (também em
+  `saida/leitura-fontes.json`).
 
 ## Rodar no computador
 
@@ -42,8 +80,13 @@ O Radar se instala como aplicativo pelo navegador, sem loja:
 O ícone vai para a tela inicial, e o app abre em tela cheia, mesmo sem internet.
 
 Cada oportunidade tem uma página própria (`oportunidade.html?id=…`), com resumo,
-orientações antes da inscrição, o link para o portal original e um botão para
-adicionar o prazo à agenda (arquivo `.ics` com lembrete 3 dias antes). No
+orientações antes da inscrição e o link para o portal original. Na parte
+"Compartilhar e lembrar" ficam os botões
+- **Enviar no WhatsApp**, com título, prazo e link da página no Radar;
+- **Copiar link**;
+- **Google Agenda**, que abre um evento já preenchido no dia do prazo;
+- **Outlook/Apple**, que baixa o `.ics` gerado pelo robô, com lembrete 3 dias antes;
+- **Avisar erro**, que abre uma issue no GitHub já preenchida com o id do item. No
 celular, uma barra inferior leva a Início, Buscar, Calendário e, com contas
 ativas, Salvos e Perfil.
 
@@ -126,8 +169,6 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 
 ## Limites conhecidos
 
-- Os coletores ainda não foram executados contra os sites reais. A primeira
-  execução serve para calibrar `padrao_link` de cada fonte.
 - O prazo é estimado e deve ser conferido no edital antes de divulgar. O robô abre
   a página de cada edital e, se ela não trouxer o prazo, lê os PDFs de edital,
   retificação ou prorrogação anexos (na UFAL, pela API do site). Vale a maior

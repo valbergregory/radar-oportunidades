@@ -26,13 +26,21 @@
 #                quando o principal falha ou vem vazio
 #   issn         opcional, ISSN da revista (lista): o site mostra o Qualis/CAPES das
 #                chamadas dela nas áreas do item (tabela em docs/qualis)
+#   publico_padrao opcional, para quem são os editais de fomento quando o texto não
+#                diz (graduacao, pos-graduacao, pesquisadores); ver "publico" em
+#                config/classificacao.yaml
 #   ativa        false desliga a fonte sem apagar
+#   motivo       opcional, por que a fonte está desligada (aparece em docs/fontes.html)
+#   pagina       opcional, página oficial de editais para pessoas, quando "url" é
+#                feed ou API (aparece em docs/fontes.html). Sem ela, o robô usa o
+#                endereço do feed sem "/feed/" (ou a página de avisos, nas revistas)
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
 # Sempre que uma fonte vier vazia ou com lixo, ajuste o "padrao_link".
 
 fontes:
   - nome: CNPq
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -50,6 +58,7 @@ fontes:
       ignorar: resultado|apoiara|divulga|selecionad|aprovad
 
   - nome: CAPES
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -65,6 +74,7 @@ fontes:
       ignorar: resultado|lista d|termo d|anexo|declarac|formulario|modelo|cronograma|planilha|comunicado
 
   - nome: Finep
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -75,14 +85,17 @@ fontes:
     padrao_link: /e/chamada-publica/
     tipo_padrao: fomento
     ativa: false
+    motivo: "Lista de chamadas carregada por serviço protegido"
 
   - nome: FAPEAL
+    publico_padrao: [pesquisador]
     uf: "AL"
     alcance: estadual
     idioma: pt
     # API do WordPress (verificada em 28/11/2026): categorias "Editais Vigentes"
     # (48) e "Edital Externo" (1339, chamadas Confap e internacionais), com data.
     url: https://www.fapeal.br/wp-json/wp/v2/posts?categories=48,1339&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://www.fapeal.br/pesquisador/editais/
     formato: wordpress
     dias_max: 400   # editais vigentes podem ser antigos (ex.: credenciamentos)
     ignorar: resultado|lista de|consultores|celebra|lanca
@@ -99,6 +112,7 @@ fontes:
     idioma: pt
     # API aberta do site (Plone): os 40 editais mais recentes, em JSON
     url: https://editais.ufal.br/++api++/@search?portal_type=ufal.edital.edital&sort_on=effective&sort_order=descending&b_size=40&metadata_fields=effective
+    pagina: https://editais.ufal.br/
     formato: plone
     dias_max: 60
     tipo_padrao: fomento
@@ -162,6 +176,7 @@ fontes:
     url: https://jems3.sbc.org.br/events
     tipo_padrao: evento
     ativa: false
+    motivo: "Servidor recusa conexões de fora do Brasil"
 
   # ------------------------------- Associações, revistas e FAPs (verificadas em 28/11/2026)
   # Feeds que misturam notícias com chamadas: "exigir" deixa só o que parece
@@ -222,6 +237,7 @@ fontes:
     # certificado (CERTIFICATE_VERIFY_FAILED). Religar quando o site corrigir;
     # desligar a verificação não é opção (o conteúdo poderia ser adulterado).
     ativa: false
+    motivo: "Erro de certificado (cadeia incompleta)"
     uf: ""
     alcance: nacional
     idioma: pt
@@ -236,6 +252,7 @@ fontes:
     # Desligada em 29/11/2026: o certificado do site expirou (CERTIFICATE_VERIFY_FAILED,
     # "certificate has expired"). Religar quando a Enap renovar.
     ativa: false
+    motivo: "Erro de certificado (expirado)"
     uf: ""
     alcance: nacional
     idioma: pt
@@ -331,6 +348,7 @@ fontes:
     issn: ["2317-6121", "1414-5685"]
 
   - nome: FAPITEC-SE
+    publico_padrao: [pesquisador]
     uf: "SE"
     alcance: estadual
     idioma: pt
@@ -345,6 +363,8 @@ fontes:
   - nome: FUNCAP-CE
     # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
     ativa: false
+    motivo: "Erro de certificado (cadeia incompleta)"
+    publico_padrao: [pesquisador]
     uf: "CE"
     alcance: estadual
     idioma: pt
@@ -357,6 +377,7 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FAPESQ-PB
+    publico_padrao: [pesquisador]
     uf: "PB"
     alcance: estadual
     idioma: pt

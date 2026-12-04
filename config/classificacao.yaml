@@ -212,3 +212,102 @@ marcadores:
     - organizacao de evento
     - auxilio a organizacao de eventos
     - apoio a organizacao de eventos
+
+# Público: para quem a oportunidade é. Vira o filtro "Para quem" do site e não
+# esconde nada que não tenha público identificado (aparece para todos).
+# "pos-doutorado" e "pos-graduacao" viram uma palavra só antes da busca, para
+# "doutorado" e "graduacao" não casarem dentro delas.
+#   graduacao             estudantes de graduação (inclui seleções de mestrado, para concluintes)
+#   iniciacao-cientifica  IC, IT, PIBIC, PIBITI
+#   mestrado / doutorado  mestrandos e doutorandos (ou seleções para esses cursos)
+#   pos-doutorado         pós-doutorado e recém-doutores
+#   pesquisador           docentes e pesquisadores (produtividade, auxílios, Universal)
+#   tecnico               técnicos e técnico-administrativos
+#   extensao              ações, projetos e bolsas de extensão
+#   instituicao           propostas institucionais (a proponente é a instituição ou o programa)
+publico:
+  graduacao:
+    - graduacao
+    - graduandos
+    - graduandas
+    - estudantes de graduacao
+    - alunos de graduacao
+    - universitarios
+    - monitoria
+    - monitores
+    - estagio*
+    - estagiari*
+    - trabalho de conclusao de curso
+    - tcc
+    - calouros
+    - jovens talentos
+    - mobilidade academica
+    - residencia pedagogica
+    - pibid
+  iniciacao-cientifica:
+    - iniciacao cientifica
+    - iniciacao tecnologica
+    - iniciacao a pesquisa
+    - iniciacao em desenvolvimento tecnologico
+    - pibic*
+    - pibiti
+    - pibic-af
+    - bolsas ic
+    - bolsa ic
+  mestrado:
+    - mestrado*
+    - mestrand*
+    - dissertac*
+  doutorado:
+    - doutorado*
+    - doutorand*
+    - sanduiche
+    - pdse
+    - tese
+    - teses
+  pos-doutorado:
+    - posdoutorado
+    - pos-doc
+    - posdoc
+    - recem-doutor*
+    - jovem doutor*
+  pesquisador:
+    - produtividade
+    - pesquisador*
+    - doutores
+    - docentes
+    - professor*
+    - selecao de editores
+    - jovem pesquisador
+    - chamada universal
+    - auxilio a pesquisa
+    - apoio a projetos de pesquisa
+    - grupos de pesquisa
+    - inct
+    - avaliadores
+    - programa editorial
+    - editoracao
+  tecnico:
+    - tecnicos
+    - tecnico-administrativ*
+    - tecnicos administrativos
+    - servidores tecnicos
+    - taes
+  extensao:
+    - extensao
+    - extensionista*
+    - pibex
+    - probex
+    - acoes extensionistas
+  instituicao:
+    - propostas institucionais
+    - proposta institucional
+    - instituicoes de ensino superior
+    - instituicoes cientificas
+    - instituicoes de ciencia
+    - icts
+    - programas de posgraduacao
+    - curso novo
+    - apcn
+    - empresas
+    - startups

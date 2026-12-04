@@ -60,6 +60,22 @@ class Fontes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 radar.baixar(url, tentativas=1)
 
+    def test_respeita_robots_txt(self):
+        class Robots:
+            status_code, text = 200, "User-agent: *\nDisallow: /privado/\n"
+        original = radar.requests.get
+        try:
+            radar.requests.get = lambda *a, **k: Robots()
+            radar._robots.clear()
+            self.assertTrue(radar.permitido("https://site.invalid/editais/1"))
+            self.assertFalse(radar.permitido("https://site.invalid/privado/x"))
+            with self.assertRaises(radar.BloqueadoPorRobots):
+                radar.baixar("https://site.invalid/privado/x", tentativas=1)
+            self.assertEqual(radar.erro_curto(radar.BloqueadoPorRobots("x")), "bloqueado pelo robots.txt")
+        finally:
+            radar.requests.get = original
+            radar._robots.clear()
+
     def test_baixar_recusa_arquivo_grande_demais(self):
         class Resposta:
             def __init__(self, cabecalho, pedacos): self.headers, self.pedacos = cabecalho, pedacos
@@ -123,3 +139,47 @@ class Fontes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Transparencia(unittest.TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        self.originais = radar.DB, radar.DOCS
+        radar.DB, radar.DOCS = Path(self.pasta.name) / "radar.db", Path(self.pasta.name)
+
+    def tearDown(self):
+        radar.DB, radar.DOCS = self.originais
+        self.pasta.cleanup()
+
+    def test_pagina_da_fonte(self):
+        self.assertEqual(radar.pagina_da_fonte({"url": "https://sober.org.br/feed/", "formato": "rss"}), "https://sober.org.br/")
+        self.assertEqual(radar.pagina_da_fonte({"url": "https://x.br/index.php/rev/gateway/plugin/AnnouncementFeedGatewayPlugin/atom",
+                                                "formato": "rss"}), "https://x.br/index.php/rev/announcement")
+        self.assertEqual(radar.pagina_da_fonte({"url": "https://x.br/wp-json/wp/v2/posts", "formato": "wordpress",
+                                                "pagina": "https://x.br/editais/"}), "https://x.br/editais/")
+
+    def test_fontes_json_com_leitura_erro_e_desligada(self):
+        con = radar.abrir_db()
+        radar.registrar(con, "A", True, 12)
+        radar.registrar(con, "B", False, 0, "HTTP 403")
+        radar.registrar(con, "B", False, 0, "HTTP 403")
+        fontes = [{"nome": "A", "url": "https://a.br/feed/", "formato": "rss"},
+                  {"nome": "B", "url": "https://b.br/editais"},
+                  {"nome": "C", "url": "https://c.br/", "ativa": False, "motivo": "Erro de certificado"}]
+        radar.gerar_fontes(con, fontes, [{"fonte": "A"}, {"fonte": "A"}])
+        d = {f["nome"]: f for f in json.loads((radar.DOCS / "fontes.json").read_text())["fontes"]}
+        self.assertEqual((d["A"]["status"], d["A"]["coleta"], d["A"]["analisados"], d["A"]["abertos"]), ("ok", "RSS", 12, 2))
+        self.assertEqual((d["B"]["status"], d["B"]["erro"], d["B"]["falhas_seguidas"], d["B"]["coleta"]), ("erro", "HTTP 403", 2, "HTML"))
+        self.assertEqual((d["C"]["status"], d["C"]["erro"]), ("desativada", "Erro de certificado"))
+        self.assertTrue(d["A"]["lida_em"])
+
+    def test_ics_individual_so_com_prazo(self):
+        itens = [{"id": "a" * 16, "titulo": "Chamada X, com vírgula; e ponto", "link": "https://x.br/1", "prazo": "2027-02-01"},
+                 {"id": "b" * 16, "titulo": "Sem prazo", "link": "https://x.br/2", "prazo": None}]
+        radar.gerar_ics_individuais(itens)
+        arquivos = sorted(p.name for p in (radar.DOCS / "ics").glob("*.ics"))
+        self.assertEqual(arquivos, ["a" * 16 + ".ics"])
+        texto = (radar.DOCS / "ics" / arquivos[0]).read_bytes().decode()
+        self.assertIn("DTSTART;VALUE=DATE:20270201", texto)
+        self.assertIn(r"vírgula\; e", texto.replace("\r\n ", ""))
+        self.assertTrue(all(len(l.encode()) <= 75 for l in texto.split("\r\n")))
