@@ -172,6 +172,8 @@ class CamposDoEdital(unittest.TestCase):
         self.assertEqual(radar.valor_do_texto("apoio de até R$ 200 mil por projeto"), "até R$ 200 mil")
         self.assertEqual(radar.valor_do_texto("taxa de inscrição de R$ 150,00. Bolsa de R$ 700,00"), "R$ 700,00")
         self.assertIsNone(radar.valor_do_texto("inscrição gratuita, taxa de R$ 50"))
+        self.assertEqual(radar.valor_do_texto("recursos de R$ 20.000.000,00, com apoio de até R$ 500 mil por projeto"),
+                         "até R$ 500 mil")
 
     def test_objeto_curto_e_com_acentos(self):
         texto = ("1. A presente chamada tem por objetivo apoiar projetos de pesquisa científica e de inovação "

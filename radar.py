@@ -505,7 +505,11 @@ def valor_do_texto(texto):
     """Primeiro valor em dinheiro com cara de bolsa ou de apoio ("R$ 2.100,00/mês",
     "até R$ 200 mil"). Texto original ou normalizado. None se não houver."""
     t = norm(texto.replace("€", " eur "))
-    for m in VALOR.finditer(t):
+    # Primeiro o valor por pessoa ou projeto (mensal, "até", "bolsa de"); o orçamento
+    # global da chamada (ex.: "R$ 20.000.000,00") só vale se não houver outro.
+    achados = list(VALOR.finditer(t))
+    achados.sort(key=lambda m: not (m.group(5) or (m.group(1) and re.search(r"ate|bolsa", m.group(1)))))
+    for m in achados:
         prefixo, moeda, numero, escala, mensal = m.groups()
         antes = re.split(r"[.;]\s", t[max(0, m.start() - 40):m.start()])[-1]
         if re.search(r"taxa|inscricao|multa|\bgru\b", antes):
@@ -545,6 +549,8 @@ def objeto_do_texto(texto_original):
     if not m:
         return None
     frase = limpar(plano[m.start(1):m.end(1)]).strip(" ,:;-")
+    if re.match(r"(?i)objetiv|\d", frase):
+        return None  # pegou um título de seção ("Objetivos do Programa..."), não a frase
     if len(frase) > 200:
         frase = frase[:200].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     return frase[0].upper() + frase[1:] if frase else None
