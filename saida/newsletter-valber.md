@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 03/12/2026
+# Radar de Oportunidades, edição de 04/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **DERI/UFSM - Concurso Público para Professor da Carreira do Magistério Superior Confira o edital** (ANPEC, 03/12/2026)  
-  https://www.ufsm.br/pro-reitorias/progep/editais/252-2026
 - **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
   https://www.fapeal.br/2026/11/edital-centelha-3-al/
 - **Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC** (CNPq, 04/12/2026)  
@@ -39,6 +37,8 @@
 
 - **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
+- **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
+  https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 
 ## Mestrado e doutorado (novidades)
 
@@ -47,31 +47,15 @@
 
 ## Congressos e eventos (novidades)
 
-- **65º Congresso da SOBER será realizado em Viçosa (MG), de 25 a 29 de julho de 2027** (SOBER, 01/02/2027)  
-  https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-em-vicosa-mg-de-25-a-29-de-julho-de-2027/
+- **EURAM 2027 abre submissões de trabalhos sobre sustentabilidade** (ANPAD, prazo não identificado)  
+  https://anpad.org.br/euram-2027-abre-submissoes-de-trabalhos-sobre-sustentabilidade/
 - **CNEG 2026 – Novo prazo para submissão de artigo** (ABEPRO, prazo não identificado)  
   https://portal.abepro.org.br/abepro2025/cneg-2026-novo-prazo-para-submissao-de-artigo/
-- **XXIX Encontro de Economia da Região Sul** (ANPEC (encontros), prazo não identificado)  
-  https://www.anpec.org.br/novosite/br/xxix-encontro-de-economia-da-regiao-sul
-- **XXXI Encontro Regional de Economia** (ANPEC (encontros), prazo não identificado)  
-  https://www.anpec.org.br/novosite/br/xxxi-encontro-regional-de-economia
-
-## Concursos (novidades)
-
-- **DERI/UFSM - Concurso Público para Professor da Carreira do Magistério Superior Confira o edital** (ANPEC, 03/12/2026)  
-  https://www.ufsm.br/pro-reitorias/progep/editais/252-2026
-- **DAE/FCE/UERJ - Processo Seletivo Simplificado – Professor Substituto Confira o edital** (ANPEC, prazo não identificado)  
-  https://sites.google.com/view/concursodocentedaefce/edital
 
 ## Empregos (novidades)
 
 - **EDITAL Nº 45/2026 - VAGAS REMANESCENTES SELEÇÃO DE PESQUISADOR EXTENSIONISTA PARA O PROGRAMA DE APOIO AO DESENVOLVIMENTO RURAL SUSTENTÁVEL (3ª Chamada do cadastro de reserva)** (FAPESQ-PB, prazo não identificado)  
   https://fapesq.rpp.br/editais/editais-2026/26_11_26-edital-no-45-2026-fapesq_empaer-3a-chamada-do-cadastro-de-reserva.pdf/view
-
-## Competições e prêmios (novidades)
-
-- **Prêmio CAPES de Tese** (CAPES, prazo não identificado)  
-  https://www.gov.br/capes/pt-br/assuntos/premios/premio-capes-de-tese
 
 ## Chamadas para publicação (novidades)
 
