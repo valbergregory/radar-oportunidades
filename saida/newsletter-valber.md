@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 04/12/2026
+# Radar de Oportunidades, edição de 05/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL** (FAPEAL, 04/12/2026)  
-  https://www.fapeal.br/2026/11/edital-centelha-3-al/
-- **Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC** (CNPq, 04/12/2026)  
-  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026
 - **Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO** (CNPq, 08/12/2026)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026
 - **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  

@@ -3,24 +3,8 @@ VERSION:2.0
 PRODID:-//Radar de Oportunidades//PT-BR
 X-WR-CALNAME:Radar de Oportunidades (prazos)
 BEGIN:VEVENT
-UID:8d07e5bc97196c67@radar-oportunidades
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Prazo: Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL
-URL:https://www.fapeal.br/2026/11/edital-centelha-3-al/
-END:VEVENT
-BEGIN:VEVENT
-UID:e70547b72e81b3de@radar-oportunidades
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Prazo: Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos\, Tecnológicos e/ou de Inovação - ARC
-URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026
-END:VEVENT
-BEGIN:VEVENT
 UID:95de50d98c1ab8f9@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Prazo: Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO
@@ -28,7 +12,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:6b70af43071bf590@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Prazo: SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028
@@ -36,7 +20,7 @@ URL:https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-compl
 END:VEVENT
 BEGIN:VEVENT
 UID:24e2accdfe608744@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Prazo: Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI
@@ -44,7 +28,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:96edb845023c1e95@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Prazo: Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026
@@ -52,7 +36,7 @@ URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.p
 END:VEVENT
 BEGIN:VEVENT
 UID:02fae98d2f488a53@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Prazo: FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas
@@ -60,7 +44,7 @@ URL:https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 END:VEVENT
 BEGIN:VEVENT
 UID:939d8ba50a6f934a@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Prazo: Seleção Bolsa PROMISAES
@@ -68,7 +52,7 @@ URL:https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 END:VEVENT
 BEGIN:VEVENT
 UID:73b044dd548b072e@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Prazo: Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
@@ -76,7 +60,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:a694013f9d4ad905@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Prazo: Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidades em Eventos Climáticos Extremos
@@ -84,7 +68,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:035b22270c2c6224@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Prazo: 65º Congresso da SOBER será realizado em Viçosa (MG)\, de 25 a 29 de julho de 2027
@@ -92,7 +76,7 @@ URL:https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-em-vicos
 END:VEVENT
 BEGIN:VEVENT
 UID:a3f5a8586f97cfba@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Prazo: Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii
@@ -100,7 +84,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:20a236aa695fb18a@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Prazo: Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de curta duração em biodiversidade\, no âmbito do Centro Franco-Brasileiro de Biodiversidade Amazônica (CFBBA)
@@ -108,7 +92,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:48c95e78964cd6b8@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Prazo: Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026
@@ -116,7 +100,7 @@ URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
 END:VEVENT
 BEGIN:VEVENT
 UID:4543466c0a28c815@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Prazo: Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência\, na educação e na sociedade brasileiras
@@ -124,7 +108,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:e287221f9e8fe626@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270302
 DTEND;VALUE=DATE:20270303
 SUMMARY:Prazo: CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL
@@ -132,7 +116,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:c931541578c0f7f4@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Prazo: Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia
@@ -140,7 +124,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:7a65d39c6ed34aff@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Prazo: Chamada de Trabalhos 2027/1
@@ -148,7 +132,7 @@ URL:https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
 END:VEVENT
 BEGIN:VEVENT
 UID:363e01ec6c92de7a@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Prazo: Chamada Pública MCTI/CNPq/ANR N° 32/2026
@@ -156,7 +140,7 @@ URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chama
 END:VEVENT
 BEGIN:VEVENT
 UID:f79e34127c28027f@radar-oportunidades
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:Prazo: Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026
