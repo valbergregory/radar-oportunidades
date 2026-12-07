@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 06/12/2026
+# Radar de Oportunidades, edição de 07/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -18,26 +18,18 @@
 
 ## Fomento e editais (novidades)
 
-- **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  
-  https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-complementares-do-ebap-2027-e-2028/
-- **CHAMADA CNPq N° 38/2026 - CIÊNCIA, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL** (CNPq, 02/03/2027)  
-  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
 - **Fapitec/SE lança edital de R$ 1,1 milhão para pesquisas voltadas à gestão dos recursos hídricos e climáticos em Sergipe** (FAPITEC-SE, prazo não identificado)  
   https://fapitec.se.gov.br/fapitec-se-lanca-edital-de-r-11-milhao-para-pesquisas-voltadas-a-gestao-dos-recursos-hidricos-e-climaticos-em-sergipe/
-- **Instituto de Estudos Avançados da USP abre chamada para grupo de estudos em políticas públicas** (ANPAD, prazo não identificado)  
-  https://anpad.org.br/instituto-de-estudos-avancados-da-usp-abre-chamada-para-grupo-de-estudos/
-- **Governo da Paraíba lança edital para levar 22 startups paraibanas ao Web Summit Qatar 2027** (FAPESQ-PB, prazo não identificado)  
-  https://fapesq.rpp.br/noticias/governo-da-paraiba-lanca-edital-para-levar-22-startups-paraibanas-ao-web-summit-qatar-2027
 
 ## Bolsas (novidades)
 
-- **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
-  https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 
 ## Mestrado e doutorado (novidades)
 
+- **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
+  https://www.acep.work/
 - **Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii** (CNPq, 12/02/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026
 
@@ -45,21 +37,3 @@
 
 - **EURAM 2027 abre submissões de trabalhos sobre sustentabilidade** (ANPAD, prazo não identificado)  
   https://anpad.org.br/euram-2027-abre-submissoes-de-trabalhos-sobre-sustentabilidade/
-- **CNEG 2026 – Novo prazo para submissão de artigo** (ABEPRO, prazo não identificado)  
-  https://portal.abepro.org.br/abepro2025/cneg-2026-novo-prazo-para-submissao-de-artigo/
-
-## Empregos (novidades)
-
-- **EDITAL Nº 45/2026 - VAGAS REMANESCENTES SELEÇÃO DE PESQUISADOR EXTENSIONISTA PARA O PROGRAMA DE APOIO AO DESENVOLVIMENTO RURAL SUSTENTÁVEL (3ª Chamada do cadastro de reserva)** (FAPESQ-PB, prazo não identificado)  
-  https://fapesq.rpp.br/editais/editais-2026/26_11_26-edital-no-45-2026-fapesq_empaer-3a-chamada-do-cadastro-de-reserva.pdf/view
-
-## Chamadas para publicação (novidades)
-
-- **Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026** (Informática na Educação (Teoria & Prática), 26/02/2027)  
-  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
-- **Chamada de Trabalhos 2027/1** (#Tear, 31/03/2027)  
-  https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
-- **Chamada de Trabalhos Aberta: 36ª Edição da Revista da CGU** (SBAP, prazo não identificado)  
-  https://sbap.org.br/chamada-de-trabalhos-aberta-36a-edicao-da-revista-da-cgu/
-- **Edição Especial IETP : Novo Marco Regulatório da EaD** (Informática na Educação (Teoria & Prática), prazo não identificado)  
-  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2037
