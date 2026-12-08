@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 07/12/2026
+# Radar de Oportunidades, edição de 08/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -15,11 +15,6 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026
 - **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
   https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.pdf/@@display-file/file
-
-## Fomento e editais (novidades)
-
-- **Fapitec/SE lança edital de R$ 1,1 milhão para pesquisas voltadas à gestão dos recursos hídricos e climáticos em Sergipe** (FAPITEC-SE, prazo não identificado)  
-  https://fapitec.se.gov.br/fapitec-se-lanca-edital-de-r-11-milhao-para-pesquisas-voltadas-a-gestao-dos-recursos-hidricos-e-climaticos-em-sergipe/
 
 ## Bolsas (novidades)
 
