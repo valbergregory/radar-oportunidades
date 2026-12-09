@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 08/12/2026
+# Radar de Oportunidades, edição de 09/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO** (CNPq, 08/12/2026)  
-  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026
 - **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  
   https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-complementares-do-ebap-2027-e-2028/
 - **Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI** (CNPq, 11/12/2026)  
@@ -20,6 +18,8 @@
 
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+- **Processo Seletivo de Estudantes para atuarem como bolsistas CTEC/PAESPE-2027** (UFAL (editais), 31/12/2027)  
+  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuarem-como-bolsistas-ctec-paespe-2027
 
 ## Mestrado e doutorado (novidades)
 
