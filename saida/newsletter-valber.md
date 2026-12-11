@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 09/12/2026
+# Radar de Oportunidades, edição de 11/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,12 +7,17 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **SBAP abre chamada para seleção de Grupos Temáticos complementares do EBAP 2027 e 2028** (SBAP, 10/12/2026)  
-  https://sbap.org.br/sbap-abre-chamada-para-selecao-de-grupos-tematicos-complementares-do-ebap-2027-e-2028/
 - **Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI** (CNPq, 11/12/2026)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026
 - **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
   https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.pdf/@@display-file/file
+- **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
+  https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
+
+## Fomento e editais (novidades)
+
+- **ANPAD abre chamada de trabalhos para o Brazilian Academy of Management Track na AOM 2027** (ANPAD, prazo não identificado)  
+  https://anpad.org.br/anpad-abre-chamada-de-trabalhos-aom-2027/
 
 ## Bolsas (novidades)
 
@@ -25,8 +30,6 @@
 
 - **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
   https://www.acep.work/
-- **Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii** (CNPq, 12/02/2027)  
-  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026
 
 ## Congressos e eventos (novidades)
 
