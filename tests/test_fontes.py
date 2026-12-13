@@ -355,3 +355,17 @@ class FontesNovas(unittest.TestCase):
             ("CNPq", ["CNPq", "Unicamp Grant Office"], "2027-01-07"),  # fica o da fonte de origem
             ("CONFAP", ["CONFAP", "Unicamp Grant Office"], None),      # mesmo link, só repasses
             ("FAPEAL", None, None), ("FAPEAL", None, None)])           # data no título não é número de edital
+
+
+class CrawlDelay(unittest.TestCase):
+    def test_respeita_o_intervalo_pedido_no_robots(self):
+        from unittest import mock
+        from urllib.robotparser import RobotFileParser
+        regras = RobotFileParser()
+        regras.parse(["User-agent: *", "Crawl-delay: 10", "Disallow: /download/"])
+        radar._robots["https://lento.exemplo"] = regras
+        radar._ultimo_pedido["lento.exemplo"] = 1000.0
+        with mock.patch("radar.time.monotonic", return_value=1002.0), mock.patch("radar.time.sleep") as dormir:
+            radar.esperar_vez("https://lento.exemplo/pagina")
+        dormir.assert_called_once_with(8.0)
+        del radar._robots["https://lento.exemplo"], radar._ultimo_pedido["lento.exemplo"]

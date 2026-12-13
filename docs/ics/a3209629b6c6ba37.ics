@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a3209629b6c6ba37@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Bolsa de PD em Biologia Molecular
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/vias-divergentes-e-convergentes-relaci
+ onadas-a-sinalizacao-de-mtor-no-cancer-do-controle-do-metabolismo-celula
+ r-a-oportunidades-terapeuticas/9962/
+URL:https://oportunidades.fapesp.br/vias-divergentes-e-convergentes-relac
+ ionadas-a-sinalizacao-de-mtor-no-cancer-do-controle-do-metabolismo-celul
+ ar-a-oportunidades-terapeuticas/9962/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biologia Molecular
+END:VALARM
+END:VEVENT
+END:VCALENDAR

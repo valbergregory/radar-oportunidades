@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b0d6400031848c77@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Prazo: Bolsa de PD em Fisiologia Celular e Cardiovascular
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/investigacao-translacional-em-doencas-
+ cardiometabolicas-estudos-pre--clinicos-e-clinicos-dos-mecanismos-cardio
+ protetores-de-antidiabeticos/10098/
+URL:https://oportunidades.fapesp.br/investigacao-translacional-em-doencas
+ -cardiometabolicas-estudos-pre--clinicos-e-clinicos-dos-mecanismos-cardi
+ oprotetores-de-antidiabeticos/10098/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Fisiologia Celular e Cardiovasc
+ ular
+END:VALARM
+END:VEVENT
+END:VCALENDAR

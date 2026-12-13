@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:5977e535d8ebd754@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: SBC-EB 2027 – IV Simpósio Brasileiro de Computação na
+  Educação Básica
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/sbc-eb2027
+URL:https://jems3.sbc.org.br/sbc-eb2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBC-EB 2027 – IV Simpósio Brasileiro de Com
+ putação na Educação Básica
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5977e535d8ebd754-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:SBC-EB 2027 – IV Simpósio Brasileiro de Computação na Educa
+ ção Básica
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/sbc-eb2027
+END:VEVENT
+END:VCALENDAR

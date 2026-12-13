@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4d04a8ff08e46fa2@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: Concurso de 2027 da Parceria Europeia One Health – Antim
+ icrobial Resistance (EUP OHAMR)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-one
+ -health-antimicrobial-resistance-eup-ohamr-
+URL:https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-on
+ e-health-antimicrobial-resistance-eup-ohamr-
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Concurso de 2027 da Parceria Europeia One Heal
+ th – Antimicrobial Resistance (EUP OHAMR)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

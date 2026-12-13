@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b82836eaf1269ba2@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Prazo: Escritório de Avaliação de Políticas Públicas para a 
+ Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado
+  em Fortaleza Confira o edital
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.acep.work/
+URL:https://www.acep.work/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Escritório de Avaliação de Políticas Públ
+ icas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de p
+ ós-doutorado em Fortaleza Confira o edi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:5366a5e996303f12@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de Doutorado em Biofísica Molecular e Biotecnologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/desenvolvimento-de-estrategias-avancad
+ as-em-quimica-verde-aplicadas-a-biodegradacao-e-valorizacao-de-polimeros
+ -fosseis/10071/
+URL:https://oportunidades.fapesp.br/desenvolvimento-de-estrategias-avanca
+ das-em-quimica-verde-aplicadas-a-biodegradacao-e-valorizacao-de-polimero
+ s-fosseis/10071/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Doutorado em Biofísica Molecular e B
+ iotecnologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

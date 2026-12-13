@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:5947859fe2ce9e13@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Prazo: EduComp 2027 – VII Simpósio Brasileiro de Educação em
+  Computação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/educomp2027
+URL:https://jems3.sbc.org.br/educomp2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EduComp 2027 – VII Simpósio Brasileiro de E
+ ducação em Computação
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5947859fe2ce9e13-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270605
+SUMMARY:EduComp 2027 – VII Simpósio Brasileiro de Educação em Comput
+ ação
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/educomp2027
+END:VEVENT
+END:VCALENDAR

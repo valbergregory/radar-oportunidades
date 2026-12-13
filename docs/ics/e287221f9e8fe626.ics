@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e287221f9e8fe626@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Prazo: CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOGIA E INOVAÇ
+ ÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONT
+ RA AS MULHERES NO BRASIL
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOG
+ IA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE 
+ GÊNERO CONTRA AS MULHERES NO BRASIL
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d3d6c74c84178622@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de PD em Pesquisa Operacional
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/problemas-de-corte-empacotamento-dimen
+ sionamento-de-lotes-programacao-da-producao-roteamento-e-localizacao-e-s
+ uas-integracoes-em-contextos-industriais-e-logisticos/9993/
+URL:https://oportunidades.fapesp.br/problemas-de-corte-empacotamento-dime
+ nsionamento-de-lotes-programacao-da-producao-roteamento-e-localizacao-e-
+ suas-integracoes-em-contextos-industriais-e-logisticos/9993/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Pesquisa Operacional
+END:VALARM
+END:VEVENT
+END:VCALENDAR

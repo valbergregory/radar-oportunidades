@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:48c95e78964cd6b8@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Prazo: Prorrogado o prazo de submissão da Edição Especial: Tra
+ balhos Selecionados do Master & Doctoral Consortium e melhores trabalhos
+  do Pitch de Pesquisa do InovaEduBr 2026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view
+ /2274
+URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/vie
+ w/2274
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Prorrogado o prazo de submissão da Edição E
+ special: Trabalhos Selecionados do Master & Doctoral Consortium e melhor
+ es trabalhos do Pitch de Pesquisa d
+END:VALARM
+END:VEVENT
+END:VCALENDAR

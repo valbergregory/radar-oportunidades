@@ -349,7 +349,8 @@ class AreasCapes(unittest.TestCase):
                   "Apoio à publicação e tradução de artigo científico",
                   "Bolsa na Faculdade de Medicina de Ribeirão Preto para técnico de laboratório",
                   "Supervisão na Faculdade de Filosofia, Letras e Ciências Humanas da USP",
-                  "Plano de trabalho com revisão de literatura e análise de dados"]:
+                  "Plano de trabalho com revisão de literatura e análise de dados",
+                  "Congreso latinoamericano: sus recursos y desafíos"]:
             self.assertEqual(radar.classificar_areas(radar.norm(t), self.AREAS), ["geral"], t)
 
     def test_areas_novas_sao_reconhecidas(self):

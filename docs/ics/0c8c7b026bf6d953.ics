@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:0c8c7b026bf6d953@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Prazo: Bolsas de PD em Fisiologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/mecanismos-dependentes-de-opsinas-em-f
+ otorrecepcao-termorrecepcao-e-fotoenvelhecimento-na-pele/9905/
+URL:https://oportunidades.fapesp.br/mecanismos-dependentes-de-opsinas-em-
+ fotorrecepcao-termorrecepcao-e-fotoenvelhecimento-na-pele/9905/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsas de PD em Fisiologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9e0aee33aedb65c9@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Bolsa de TT-IV-A em Economia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidencia
+ s-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce/
+ 10105/
+URL:https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidenci
+ as-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce
+ /10105/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV-A em Economia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

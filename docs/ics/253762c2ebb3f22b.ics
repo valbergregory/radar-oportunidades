@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:253762c2ebb3f22b@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Prazo: ERBD 2027 – XXII Escola Regional de Banco de Dados
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/erbd2027
+URL:https://jems3.sbc.org.br/erbd2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: ERBD 2027 – XXII Escola Regional de Banco de
+  Dados
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:253762c2ebb3f22b-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270508
+SUMMARY:ERBD 2027 – XXII Escola Regional de Banco de Dados
+LOCATION:Santa Maria (RS)
+URL:https://jems3.sbc.org.br/erbd2027
+END:VEVENT
+END:VCALENDAR

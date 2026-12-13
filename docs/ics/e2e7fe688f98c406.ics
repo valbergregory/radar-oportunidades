@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e2e7fe688f98c406@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: Bolsa de PD em Genética e Biologia Reprodutiva
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/evolucao-de-cromossomos-sexuais-em-pei
+ xes-characoidei/10095/
+URL:https://oportunidades.fapesp.br/evolucao-de-cromossomos-sexuais-em-pe
+ ixes-characoidei/10095/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Genética e Biologia Reprodutiv
+ a
+END:VALARM
+END:VEVENT
+END:VCALENDAR

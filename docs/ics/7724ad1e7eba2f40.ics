@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:7724ad1e7eba2f40@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Prazo: CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE
+  DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-se
+ de-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovaca
+ o-aberta
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-s
+ ede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovac
+ ao-aberta
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RE
+ SOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

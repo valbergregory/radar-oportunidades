@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:58e8a8ac215e82f1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Prazo: Bolsa de PD em Administração Pública / Ciências Sociai
+ s Aplicadas / Engenharias
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica
+ -no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-
+ de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitari
+ as-/10088/
+URL:https://oportunidades.fapesp.br/co-planejamento-para-justica-climatic
+ a-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada
+ -de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitar
+ ias-/10088/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Administração Pública / Ciê
+ ncias Sociais Aplicadas / Engenharias
+END:VALARM
+END:VEVENT
+END:VCALENDAR

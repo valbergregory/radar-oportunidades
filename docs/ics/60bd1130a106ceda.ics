@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:60bd1130a106ceda@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Prazo: CAPES e AUGM – projetos conjuntos – todas as áreas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/b
+ olsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinaciona
+ l/programa-capes-augm
+URL:https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/
+ bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacion
+ al/programa-capes-augm
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CAPES e AUGM – projetos conjuntos – todas 
+ as áreas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

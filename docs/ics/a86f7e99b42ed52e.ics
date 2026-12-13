@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a86f7e99b42ed52e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Prazo: Bolsa de TT-IV-A em Desenvolvimento de Software
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-computa
+ cionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-i
+ ntegridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
+URL:https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-comput
+ acionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-
+ integridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV-A em Desenvolvimento de Softwar
+ e
+END:VALARM
+END:VEVENT
+END:VCALENDAR

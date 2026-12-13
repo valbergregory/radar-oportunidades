@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4394d7e4c85a42ef@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Prazo: Bolsa de Mestrado em Linguagem\, Direito e Saúde Pública
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/terminologia-do-direito-e-da-saude-pub
+ lica-termodisp-estudo-diacronico-em-prol-da-acessibilidade-terminologica
+ /10091/
+URL:https://oportunidades.fapesp.br/terminologia-do-direito-e-da-saude-pu
+ blica-termodisp-estudo-diacronico-em-prol-da-acessibilidade-terminologic
+ a/10091/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Mestrado em Linguagem\, Direito e Sa
+ úde Pública
+END:VALARM
+END:VEVENT
+END:VCALENDAR

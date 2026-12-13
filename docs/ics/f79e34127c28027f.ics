@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:f79e34127c28027f@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Prazo: Estudo de Ingressantes das Licenciaturas - Edital CAPES/IN
+ EP nº 26/2026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_290
+ 4194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_29
+ 04194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Estudo de Ingressantes das Licenciaturas - Edi
+ tal CAPES/INEP nº 26/2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR
