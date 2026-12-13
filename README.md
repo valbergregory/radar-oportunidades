@@ -56,6 +56,13 @@ Authentication, com e-mail e senha ou link por e-mail) para:
 - escolher a frequência e os canais de alerta. O envio de alertas ainda não
   existe: por enquanto a preferência só fica guardada.
 
+Com a pessoa logada, o botão do cabeçalho mostra um círculo com as iniciais e o
+primeiro nome dela (do perfil ou, sem nome, o começo do e-mail). Ao clicar, abre a
+lista das abas da conta (Perfil, Interesses, Acompanhando, Meus favoritos, Meus
+grupos, Alertas, Privacidade e dados, Segurança) e "Sair". O menu funciona pelo
+teclado (setas, Home, End e Esc). Não há foto, porque guardar imagens exigiria o
+Cloud Storage, que hoje pede o plano pago.
+
 Só o e-mail é obrigatório, e ele não é copiado para o banco. A newsletter tem
 consentimento separado e datado. A pessoa baixa os próprios dados (JSON) e
 exclui a conta sozinha, na hora. Perfis e favoritos ficam no Cloud Firestore,

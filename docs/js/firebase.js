@@ -388,15 +388,116 @@ export async function montarTopo() {
   const pagina = location.pathname.split("/").pop() + location.search;
   const botao = document.getElementById("acao-conta");
   if (botao) {
-    botao.hidden = false;
     botao.href = u ? "conta.html" : "entrar.html?voltar=" + encodeURIComponent(pagina || "./");
     const r = document.getElementById("acao-conta-rotulo");
     if (r) r.textContent = u ? "Minha conta" : "Entrar";
+    if (u) await menuDaConta(botao, u).catch(() => {});  // sem o menu, fica o link para conta.html
+    botao.hidden = false;  // só aparece pronto (sem trocar "Minha conta" pelo nome na frente da pessoa)
   }
   const salvos = document.getElementById("aba-salvos"), perfil = document.getElementById("aba-perfil");
   if (salvos) { salvos.hidden = false; salvos.href = u ? "./?favoritos=1" : "entrar.html?voltar=" + encodeURIComponent("./?favoritos=1"); }
   if (perfil) { perfil.hidden = false; perfil.href = u ? "conta.html" : "entrar.html"; }
   return u;
+}
+
+// Itens do menu da conta no cabeçalho (as mesmas abas de conta.html).
+export const MENU_CONTA = [
+  ["Perfil", "conta.html?aba=perfil"], ["Interesses", "conta.html?aba=interesses"],
+  ["Acompanhando", "conta.html?aba=acompanhando"], ["Meus favoritos", "./?favoritos=1"],
+  ["Meus grupos", "grupos.html"], ["Alertas", "conta.html?aba=notificacoes"],
+  ["Privacidade e dados", "conta.html?aba=privacidade"], ["Segurança", "conta.html?aba=seguranca"],
+];
+
+// Nome curto para o cabeçalho: o primeiro nome do perfil ou o começo do e-mail.
+export function nomeCurto(perfil, u) {
+  const nome = ((perfil && perfil.nome_exibicao) || (u && u.displayName) || "").trim();
+  if (nome) return nome.split(/\s+/)[0].slice(0, 20);
+  return ((u && u.email) || "Conta").split("@")[0].slice(0, 20);
+}
+
+// Iniciais para o círculo do avatar ("Maria Souza" -> "MS").
+export function iniciais(perfil, u) {
+  const nome = ((perfil && perfil.nome_exibicao) || (u && u.displayName) || "").trim();
+  const partes = nome ? nome.split(/\s+/) : [((u && u.email) || "?")[0]];
+  return (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
+}
+
+// Com a pessoa logada, o botão "Minha conta" mostra o avatar e o nome dela e,
+// ao clicar, abre a lista das abas da conta (com "Sair"). Sem JavaScript, o
+// link continua levando a conta.html.
+async function menuDaConta(botao, u) {
+  let perfil = null;
+  try { perfil = await lerPerfil(u.uid); } catch (e) { /* sem rede: fica o e-mail */ }
+  const criar = (tag, attrs = {}, texto) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (texto != null) n.textContent = texto;
+    return n;
+  };
+  const nome = nomeCurto(perfil, u);
+  const avatar = criar("span", { class: "avatar", "aria-hidden": "true" }, iniciais(perfil, u));
+  const rotulo = criar("span", { id: "acao-conta-rotulo", class: "nome-conta" }, nome);
+  const seta = criar("span", { class: "seta-conta", "aria-hidden": "true" }, "▾");
+  botao.replaceChildren(avatar, rotulo, seta);
+  botao.classList.add("conta-logada");
+  botao.setAttribute("aria-haspopup", "menu");
+  botao.setAttribute("aria-expanded", "false");
+  botao.setAttribute("aria-label", `Minha conta, ${nome}. Abrir menu`);
+  botao.setAttribute("aria-controls", "menu-conta");
+
+  const menu = criar("div", { class: "menu-conta", id: "menu-conta", role: "menu", hidden: "" });
+  const cab = criar("div", { class: "menu-conta-cab", role: "presentation" });
+  const quem = criar("div");
+  quem.append(criar("strong", {}, (perfil && perfil.nome_exibicao) || nome), criar("span", {}, u.email || ""));
+  cab.append(criar("span", { class: "avatar avatar-grande", "aria-hidden": "true" }, iniciais(perfil, u)), quem);
+  menu.append(cab);
+  const aqui = location.pathname.split("/").pop() + location.search;
+  for (const [t, href] of MENU_CONTA) {
+    const a = criar("a", { href, role: "menuitem", tabindex: "-1" }, t);
+    if (href === aqui || (href === "conta.html?aba=perfil" && aqui === "conta.html")) a.setAttribute("aria-current", "page");
+    menu.append(a);
+  }
+  menu.append(criar("hr", { role: "separator" }));
+  const sairBotao = criar("button", { type: "button", role: "menuitem", tabindex: "-1", class: "menu-sair" }, "Sair");
+  sairBotao.addEventListener("click", async () => {
+    sairBotao.disabled = true;
+    await sair();
+    location.replace("entrar.html?motivo=saiu");
+  });
+  menu.append(sairBotao);
+  const caixa = criar("div", { class: "caixa-conta" });
+  botao.replaceWith(caixa);
+  caixa.append(botao, menu);
+
+  const itens = () => [...menu.querySelectorAll("[role=menuitem]")];
+  const abrir = (foco) => {
+    menu.hidden = false; botao.setAttribute("aria-expanded", "true");
+    // Alinhado à direita do botão; se assim sair da tela (botão à esquerda, no celular), à esquerda.
+    menu.classList.remove("menu-esquerda");
+    if (menu.getBoundingClientRect().left < 8) menu.classList.add("menu-esquerda");
+    if (foco != null) itens().at(foco).focus();
+  };
+  const fechar = (devolver) => {
+    if (menu.hidden) return;
+    menu.hidden = true; botao.setAttribute("aria-expanded", "false");
+    if (devolver) botao.focus();
+  };
+  botao.addEventListener("click", e => { e.preventDefault(); menu.hidden ? abrir() : fechar(); });
+  botao.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === " ") { e.preventDefault(); abrir(0); }
+    if (e.key === "ArrowUp") { e.preventDefault(); abrir(-1); }
+    if (e.key === "Escape") fechar(true);
+  });
+  menu.addEventListener("keydown", e => {
+    const l = itens(), i = l.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); fechar(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); l[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); l[l.length - 1].focus(); }
+    else if (e.key === "Tab") fechar(false);
+  });
+  document.addEventListener("click", e => { if (!caixa.contains(e.target)) fechar(false); });
 }
 
 // Página que exige login: manda para entrar.html e volta depois.
