@@ -824,6 +824,71 @@ fontes:
     ativa: false
     motivo: "Servidor recusa a conexão (13/12/2026)"
 
+  - nome: SBM (eventos)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Matemática: eventos promovidos (5), apoiados (23)
+    # e com submissão (33). O robots.txt pede 10 s entre pedidos.
+    url: https://sbm.org.br/wp-json/wp/v2/posts?categories=5,23,33&per_page=30&_fields=date,title,link,excerpt
+    pagina: https://sbm.org.br/
+    formato: wordpress
+    ignorar: resultado|homologa|falecimento|nota de|gabarito
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: matematica
+
+  - nome: SBM (concursos e vagas)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Categoria Concursos (6): vagas de docente e pós-doutorado divulgadas pela SBM.
+    url: https://sbm.org.br/wp-json/wp/v2/posts?categories=6&per_page=20&_fields=date,title,link,excerpt
+    pagina: https://sbm.org.br/
+    formato: wordpress
+    ignorar: resultado|homologa|gabarito
+    dias_max: 90
+    tipo_padrao: concurso-vaga
+    area_padrao: matematica
+
+  - nome: ANPUR
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Planejamento Urbano e Regional: chamadas (29), editais (2), premiações (3)
+    # e eventos (17).
+    url: https://anpur.org.br/wp-json/wp/v2/posts?categories=29,2,3,17&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://anpur.org.br/
+    formato: wordpress
+    ignorar: resultado|homologa|falecimento|nota de|assembleia|posse
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: planejamento-urbano
+
+  - nome: ANPEPP
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.anpepp.org.br/
+    formato: html
+    area_padrao: psicologia
+    ativa: false
+    motivo: "robots.txt bloqueia robôs (Disallow: /) (13/12/2026)"
+
+  - nome: SBF (Física)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.sbfisica.org.br/
+    formato: html
+    area_padrao: fisica
+    ativa: false
+    motivo: "Servidor não responde (13/12/2026)"
+
+  # Avaliadas em 13/12/2026 e ainda sem fonte: ANPOF, ANPEGE, ABEn e SBCS (sites
+  # sem feed nem API aberta, falta achar uma página de lista estável), ABEQ (sem
+  # notícias publicadas) e ABA (avisos misturados com notas, sem categoria de editais).
+
   # Avaliada no Bloco D2 e deixada de fora: SBBq (sbbq.org.br), página inicial
   # quase estática; a Reunião Anual fica em www2.sbbq.org.br, um site por edição.
 

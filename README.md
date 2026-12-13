@@ -8,7 +8,7 @@ Robô que visita diariamente portais públicos (CNPq, CAPES, Ipea, FAPEAL, UFAL 
 ASI/Ufal, FAPs de Sergipe, Ceará, Paraíba, Bahia, São Paulo, Rio de Janeiro e Minas
 Gerais, CONFAP, Unicamp Grant Office), associações científicas (ANPEC, SOBER, SBG,
 SBAP, ANPAD, ABEPRO, IBCCRIM, SBPC, ABEIN e, de outras grandes áreas, SBQ, ABRASCO,
-ANPEd, ABRALIN, ANPUH e CONPEDI), revistas (RSP/Enap, Rosa dos Ventos) e
+ANPEd, ABRALIN, ANPUH, CONPEDI, SBM e ANPUR), revistas (RSP/Enap, Rosa dos Ventos) e
 programas de bolsas no exterior (GCUB, Fulbright, FCT, Campus France, MSCA),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
@@ -82,7 +82,7 @@ corresponde.
   a etiqueta **Bolsas no exterior** e o alcance internacional. Não é um tipo novo
   porque a lista de tipos do perfil está nas regras do Firestore, que ficam como estão.
 - O robô respeita o `robots.txt` de cada site e espera 1 segundo entre duas
-  requisições ao mesmo site. Fonte que responde com erro (403, certificado, tempo
+  requisições ao mesmo site, ou o `Crawl-delay` que o site pedir (até 30 s). Fonte que responde com erro (403, certificado, tempo
   esgotado) fica registrada com o erro, sem tentativa de contornar.
 - Ao fim de `python radar.py tudo`, uma tabela mostra, por fonte, os itens
   analisados, os abertos publicados, os sem prazo e o status (também em
@@ -256,8 +256,8 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
   O GitHub Actions acessa qualquer site, mas alguns (JEMS/SBC, SBPC, Maratona)
   recusam conexões de fora do Brasil. Esses entram à mão, por `config/manuais.yaml`.
 - Desligadas, com o motivo em `docs/fontes.html`: FACEPE (erro de certificado),
-  Chevening (o site não responde), Intercom (HTTP 403), SBZ (o robots.txt proíbe a
-  coleta), ABCM (o servidor recusa a conexão) e DAAD (as páginas de bolsas só apresentam os
+  Chevening (o site não responde), Intercom (HTTP 403), SBZ e ANPEPP (o robots.txt proíbe a
+  coleta), ABCM (o servidor recusa a conexão), SBF (o servidor não responde) e DAAD (as páginas de bolsas só apresentam os
   programas; os prazos ficam na busca do DAAD, que depende de JavaScript).
 - Páginas que dependem de JavaScript (como o SIGAA) não são lidas por este coletor.
 - O LinkedIn não é fonte do robô, pois os termos de uso proíbem coleta
