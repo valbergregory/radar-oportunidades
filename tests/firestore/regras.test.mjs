@@ -108,6 +108,12 @@ await negado("ORCID como endereço (só o identificador)", updateDoc(doc(ana, "p
 await negado("Lattes com letras", updateDoc(doc(ana, "perfis/ana"), at({ lattes: "12345678901234AB" })));
 await negado("Lattes como endereço", updateDoc(doc(ana, "perfis/ana"), at({ lattes: "http://lattes.cnpq.br/1234567890123456" })));
 await negado("LinkedIn como endereço", updateDoc(doc(ana, "perfis/ana"), at({ linkedin: "https://www.linkedin.com/in/pessoa" })));
+const FOTO = "data:image/jpeg;base64," + "A".repeat(2000);
+await permitido("foto pequena em JPEG", updateDoc(doc(ana, "perfis/ana"), at({ foto: FOTO })));
+await permitido("apagar a foto (nula)", updateDoc(doc(ana, "perfis/ana"), at({ foto: null })));
+await negado("foto grande demais", updateDoc(doc(ana, "perfis/ana"), at({ foto: "data:image/jpeg;base64," + "A".repeat(60000) })));
+await negado("foto como endereço externo", updateDoc(doc(ana, "perfis/ana"), at({ foto: "https://exemplo.invalid/foto.jpg" })));
+await negado("foto em SVG (pode ter script)", updateDoc(doc(ana, "perfis/ana"), at({ foto: "data:image/svg+xml;base64,PHN2Zz4=" })));
 await negado("LinkedIn com script", updateDoc(doc(ana, "perfis/ana"), at({ linkedin: "<script>" })));
 await negado("ORCID que não é texto", updateDoc(doc(ana, "perfis/ana"), at({ orcid: 123 })));
 await negado("tipo fora da lista", updateDoc(doc(ana, "perfis/ana"), { tipos: ["freelance"], atualizado_em: serverTimestamp() }));

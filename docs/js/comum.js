@@ -129,6 +129,69 @@ window.RC = (() => {
     return dadosPendente;
   }
 
+  const listaE = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
+  const semAcento = t => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const escaparRegex = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // Áreas cujos termos (dados.json › areas_termos, já sem acento) aparecem no texto.
+  function areasDoTexto(texto, termos) {
+    const t = semAcento(texto);
+    return Object.entries(termos).filter(([, lista]) =>
+      lista.some(x => new RegExp("(^|[^a-z0-9])" + escaparRegex(x) + "($|[^a-z0-9])").test(t))).map(([slug]) => slug);
+  }
+
+  // Foto do perfil: recorta o centro, reduz para 160x160 e devolve um data URL JPEG
+  // que cabe no limite das regras (60 mil caracteres).
+  const FOTO_LADO = 160, FOTO_MAX = 58000;
+  async function reduzirFoto(arquivo) {
+    if (!/^image\/(jpeg|png|webp)$/.test(arquivo.type)) throw new Error("Use uma imagem JPEG, PNG ou WebP.");
+    if (arquivo.size > 15e6) throw new Error("Imagem grande demais (máximo 15 MB).");
+    let img;
+    try { img = await createImageBitmap(arquivo); } catch (e) { throw new Error("Não foi possível abrir essa imagem."); }
+    const lado = Math.min(img.width, img.height);
+    const tela = document.createElement("canvas");
+    tela.width = tela.height = FOTO_LADO;
+    const ctx = tela.getContext("2d");
+    ctx.fillStyle = "#fff";  // PNG transparente vira fundo branco no JPEG
+    ctx.fillRect(0, 0, FOTO_LADO, FOTO_LADO);
+    ctx.drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, FOTO_LADO, FOTO_LADO);
+    if (img.close) img.close();
+    for (let q = 0.85; q >= 0.3; q -= 0.1) {
+      const url = tela.toDataURL("image/jpeg", q);
+      if (url.startsWith("data:image/jpeg;base64,") && url.length <= FOTO_MAX) return url;
+    }
+    throw new Error("Não foi possível reduzir a imagem. Tente outra.");
+  }
+
+  // ORCID: registro público em pub.orcid.org (API aberta, sem chave). Só o que
+  // interessa ao formulário e às sugestões de área.
+  async function lerOrcid(id) {
+    let r;
+    try {
+      r = await fetch("https://pub.orcid.org/v3.0/" + encodeURIComponent(id) + "/record",
+                      { headers: { Accept: "application/json" }, credentials: "omit", referrerPolicy: "no-referrer" });
+    } catch (e) { throw new Error("Sem conexão com o ORCID. Tente de novo mais tarde."); }
+    if (r.status === 404) throw new Error("ORCID não encontrado. Confira o número.");
+    if (!r.ok) throw new Error("O ORCID não respondeu (HTTP " + r.status + "). Tente de novo mais tarde.");
+    const d = await r.json(), pessoa = d.person || {}, nome = pessoa.name || {};
+    const valor = x => (x && x.value) || "";
+    const nomeCompleto = valor(nome["credit-name"]) || [valor(nome["given-names"]), valor(nome["family-name"])].filter(Boolean).join(" ");
+    const atividades = d["activities-summary"] || {};
+    const empregos = ((atividades.employments || {})["affiliation-group"] || [])
+      .flatMap(g => (g.summaries || []).map(s => s["employment-summary"])).filter(Boolean);
+    const atual = empregos.find(e => !e["end-date"]) || empregos[0];
+    const instituicao = atual && atual.organization ? atual.organization.name : "";
+    const vinculo = atual ? [atual["role-title"], instituicao].filter(Boolean).join(", ") : "";
+    const palavras = ((pessoa.keywords || {}).keyword || []).map(k => k.content).filter(Boolean).slice(0, 20);
+    const grupos = (atividades.works || {}).group || [];
+    const titulos = grupos.slice(0, 100).map(g => {
+      const w = (g["work-summary"] || [])[0];
+      return valor(w && w.title && w.title.title);
+    }).filter(Boolean);
+    return { id, nome: nomeCompleto.slice(0, 120), instituicao: (instituicao || "").slice(0, 120), vinculo,
+             palavras, titulos, producoes: grupos.length };
+  }
+
   // O index aplica as preferências da conta aos filtros quando elas mudam.
   function preferenciasMudaram() { try { localStorage.removeItem("radar-perfil-aplicado"); } catch (e) { /* ok */ } }
 
@@ -334,7 +397,7 @@ window.RC = (() => {
 
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
            lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
-           relacaoAlcance, I, el, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas,
+           relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas,
            marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };
 })();
 

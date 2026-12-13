@@ -70,8 +70,13 @@ coletado.
   1. Authentication › Usuários: copie o "UID do usuário" da sua conta.
   2. Firestore Database › Dados › Iniciar coleção `admins` › ID do documento =
      esse UID › um campo qualquer, por exemplo `desde` (string) = a data de hoje.
-  3. Abra `ideias.html`: aparece "Você administra o mural". Para tirar alguém,
-     apague o documento dessa pessoa em `admins`.
+  3. Abra `ideias.html`: aparece "Você administra o mural". O menu da conta
+     ganha o item "Administração do mural". Para tirar alguém, apague o
+     documento dessa pessoa em `admins`.
+- `perfis/{uid}.foto` (opcional): data URL JPEG ou WebP de até 60 mil
+  caracteres, reduzida a 160x160 no navegador. As regras recusam outro formato
+  (SVG, link https) e imagens maiores. Exige publicar a versão de
+  `firestore.rules` que inclui `foto` em `camposPerfil()`.
 
 ## Estado da configuração (projeto `radar-oportunidades-88442`, novembro de 2026)
 
