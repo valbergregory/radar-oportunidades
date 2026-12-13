@@ -203,9 +203,13 @@ export async function alterarPerfil(uid, campos, antes) {
 function limpar(c) {
   const ok = ["nome_exibicao", "vinculo", "curso_area", "areas", "tipos", "frequencia", "canais",
               "quer_newsletter", "termos_versao", "uf", "alcances", "idiomas", "sugestao_aplicada",
-              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin"];
+              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin", "foto"];
   const r = {};
-  for (const k of ok) if (k in c) r[k] = typeof c[k] === "string" ? (c[k].trim().slice(0, 120) || null) : c[k];
+  for (const k of ok) {
+    if (!(k in c)) continue;
+    if (k === "foto") { r.foto = c.foto || null; continue; }  // data URL: não corta em 120
+    r[k] = typeof c[k] === "string" ? (c[k].trim().slice(0, 120) || null) : c[k];
+  }
   return r;
 }
 
@@ -422,6 +426,27 @@ export function iniciais(perfil, u) {
   return (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
 }
 
+// Foto do perfil (data URL guardada no próprio perfil) ou, sem ela, as iniciais.
+function preencherAvatar(alvo, perfil, u) {
+  const foto = perfil && perfil.foto;
+  if (foto && /^data:image\/(jpeg|webp);base64,/.test(foto)) {
+    const img = document.createElement("img");
+    img.src = foto; img.alt = ""; img.width = 160; img.height = 160;
+    alvo.replaceChildren(img); alvo.classList.add("com-foto");
+  } else {
+    alvo.replaceChildren(iniciais(perfil, u)); alvo.classList.remove("com-foto");
+  }
+}
+
+// Depois de trocar a foto ou o nome em conta.html: atualiza o cabeçalho sem recarregar.
+export function atualizarAvatar(perfil, u) {
+  for (const a of document.querySelectorAll(".caixa-conta .avatar")) preencherAvatar(a, perfil, u);
+  const r = document.getElementById("acao-conta-rotulo");
+  if (r && u) r.textContent = nomeCurto(perfil, u);
+  const forte = document.querySelector(".menu-conta-cab strong");
+  if (forte && u) forte.textContent = (perfil && perfil.nome_exibicao) || nomeCurto(perfil, u);
+}
+
 // Com a pessoa logada, o botão "Minha conta" mostra o avatar e o nome dela e,
 // ao clicar, abre a lista das abas da conta (com "Sair"). Sem JavaScript, o
 // link continua levando a conta.html.
@@ -435,7 +460,8 @@ async function menuDaConta(botao, u) {
     return n;
   };
   const nome = nomeCurto(perfil, u);
-  const avatar = criar("span", { class: "avatar", "aria-hidden": "true" }, iniciais(perfil, u));
+  const avatar = criar("span", { class: "avatar", "aria-hidden": "true" });
+  preencherAvatar(avatar, perfil, u);
   const rotulo = criar("span", { id: "acao-conta-rotulo", class: "nome-conta" }, nome);
   const seta = criar("span", { class: "seta-conta", "aria-hidden": "true" }, "▾");
   botao.replaceChildren(avatar, rotulo, seta);
@@ -449,13 +475,22 @@ async function menuDaConta(botao, u) {
   const cab = criar("div", { class: "menu-conta-cab", role: "presentation" });
   const quem = criar("div");
   quem.append(criar("strong", {}, (perfil && perfil.nome_exibicao) || nome), criar("span", {}, u.email || ""));
-  cab.append(criar("span", { class: "avatar avatar-grande", "aria-hidden": "true" }, iniciais(perfil, u)), quem);
+  const grande = criar("span", { class: "avatar avatar-grande", "aria-hidden": "true" });
+  preencherAvatar(grande, perfil, u);
+  cab.append(grande, quem);
   menu.append(cab);
   const aqui = location.pathname.split("/").pop() + location.search;
   for (const [t, href] of MENU_CONTA) {
     const a = criar("a", { href, role: "menuitem", tabindex: "-1" }, t);
     if (href === aqui || (href === "conta.html?aba=perfil" && aqui === "conta.html")) a.setAttribute("aria-current", "page");
     menu.append(a);
+  }
+  let admin = false;
+  try { admin = await souAdmin(u.uid); } catch (e) { /* sem rede: sem o item */ }
+  if (admin) {
+    const a = criar("a", { href: "ideias.html", role: "menuitem", tabindex: "-1", class: "menu-admin" }, "Administração do mural");
+    if (aqui.startsWith("ideias.html")) a.setAttribute("aria-current", "page");
+    menu.append(criar("hr", { role: "separator" }), a);
   }
   menu.append(criar("hr", { role: "separator" }));
   const sairBotao = criar("button", { type: "button", role: "menuitem", tabindex: "-1", class: "menu-sair" }, "Sair");

@@ -518,6 +518,9 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await q.fill(".moderacao textarea", "Vamos fazer no próximo mês.");
       await q.click(".moderacao button[type=submit]");
       ok(await espera(q, "Ideia atualizada."), "ideias: administrador muda a situação e responde");
+      await q.click("#acao-conta");
+      ok(await q.getAttribute("#menu-conta a.menu-admin", "href") === "ideias.html", "menu da conta: administrador vê \"Administração do mural\"");
+      await q.keyboard.press("Escape");
       ok(c2.erros.length === 0, "ideias (colega): sem erros no console " + JSON.stringify(c2.erros));
       await c2.close();
     }
@@ -589,6 +592,63 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await p.isVisible("text=ainda não foi confirmado"), "conta: avisa que o e-mail não foi confirmado");
     await p.fill("input[name=nome_exibicao]", "Pessoa Teste"); await p.click("text=Salvar alterações");
     ok(await espera(p, "Dados salvos."), "conta/perfil: salvo");
+
+    // foto opcional: o navegador recorta e reduz; vai para o perfil como data URL
+    ok(await p.locator(".bloco-foto .avatar img").count() === 0 && await p.isHidden(".bloco-foto button:has-text('Remover foto')"),
+       "foto: sem foto, mostra as iniciais e esconde Remover");
+    const png = Buffer.from(await p.evaluate(() => {
+      const c = document.createElement("canvas"); c.width = 900; c.height = 600;
+      const x = c.getContext("2d");
+      for (let i = 0; i < 900; i += 3) { x.fillStyle = `hsl(${i % 360},70%,50%)`; x.fillRect(i, 0, 3, 600); }  // listras: imagem "pesada"
+      return c.toDataURL("image/png").split(",")[1];
+    }), "base64");
+    await p.setInputFiles("#arquivo-foto", { name: "eu.png", mimeType: "image/png", buffer: png });
+    ok(await espera(p, "Foto salva."), "foto: salva ao escolher o arquivo");
+    pf = await perfil(uid);
+    ok(/^data:image\/jpeg;base64,/.test(valor(pf.foto)) && valor(pf.foto).length <= 60000,
+       "foto: gravada como JPEG pequeno " + (valor(pf.foto) || "").length);
+    ok(await p.evaluate(() => { const i = document.querySelector(".bloco-foto .avatar img"); return i && i.naturalWidth === 160 && i.naturalHeight === 160; }),
+       "foto: reduzida para 160x160");
+    ok(await p.locator("#acao-conta .avatar img").count() === 1 && await p.locator("#menu-conta .menu-conta-cab .avatar img").count() === 1,
+       "foto: aparece na bolinha do botão e do menu sem recarregar");
+    await p.setInputFiles("#arquivo-foto", { name: "nota.txt", mimeType: "text/plain", buffer: Buffer.from("oi") });
+    ok(await espera(p, "Use uma imagem JPEG, PNG ou WebP."), "foto: recusa arquivo que não é imagem");
+
+    // ORCID: registro público (simulado aqui); nada é salvo sem confirmar
+    let pedidosOrcid = 0;
+    await p.route("https://pub.orcid.org/**", r => { pedidosOrcid++; r.fulfill({ contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({
+        person: { name: { "given-names": { value: "Josiah" }, "family-name": { value: "Carberry" } },
+                  keywords: { keyword: [{ content: "LGPD" }, { content: "Sistemas de informação" }] } },
+        "activities-summary": {
+          employments: { "affiliation-group": [{ summaries: [{ "employment-summary": { "role-title": "Professor",
+            organization: { name: "Universidade Federal de Alagoas" }, "end-date": null } }] }] },
+          works: { group: [{ "work-summary": [{ title: { title: { value: "Proteção de dados no setor público" } } }] }] } } }) }); });
+    await p.route("**/dados.json", async r => {
+      const d = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
+      d.areas_termos = { direito: ["direito", "lgpd"], "sistemas-de-informacao": ["sistemas de informacao"] };
+      r.fulfill({ contentType: "application/json", body: JSON.stringify(d) });
+    });
+    await p.reload(); await p.waitForSelector("input[name=nome_exibicao]");
+    const areasAntes = valor((await perfil(uid)).areas);
+    await p.click("text=Buscar dados públicos do ORCID");
+    await p.waitForSelector(".orcid-resumo");
+    const resumo = await p.textContent(".orcid-resumo");
+    await p.screenshot({ path: "/tmp/e2e-fb-orcid.png", fullPage: true }).catch(() => {});
+    ok(pedidosOrcid === 1 && resumo.includes("Josiah Carberry") && resumo.includes("Professor, Universidade Federal de Alagoas") &&
+       resumo.includes("LGPD, Sistemas de informação") && resumo.includes("Produções públicas1"),
+       "orcid: mostra nome, vínculo, palavras-chave e produções");
+    await p.click("text=Usar nome e instituição no formulário");
+    ok(await p.inputValue("input[name=nome_exibicao]") === "Josiah Carberry" && await p.inputValue("input[name=instituicao]") === "Universidade Federal de Alagoas" &&
+       valor((await perfil(uid)).nome_exibicao) === "Pessoa Teste", "orcid: preenche o formulário sem salvar");
+    const sugerir = p.locator(".orcid-areas button");
+    await sugerir.waitFor();
+    ok((await sugerir.textContent()) === "Incluir Sistemas de informação nos interesses", "orcid: sugere só as áreas que faltam " + await sugerir.textContent());
+    await sugerir.click(); await espera(p, "Áreas incluídas nos seus interesses.");
+    ok(valor((await perfil(uid)).areas).join() === [...areasAntes, "sistemas-de-informacao"].join(), "orcid: inclui a área sugerida ao confirmar");
+    await api(`${DOCS_FS}/perfis/${uid}?updateMask.fieldPaths=areas`, { method: "PATCH",
+      body: JSON.stringify({ fields: { areas: { arrayValue: { values: areasAntes.map(v => ({ stringValue: v })) } } } }) });
+    await p.unroute("https://pub.orcid.org/**"); await p.unroute("**/dados.json");
     await p.goto(SITE + "conta.html?aba=notificacoes"); await p.waitForSelector("text=O Radar não envia e-mails");
     ok(await p.locator("input[name=quer_newsletter], input[name=canal]").count() === 0 && !(await p.isVisible("text=Retirar autorização")),
        "conta/alertas: sem newsletter; explica onde os avisos aparecem");
@@ -605,6 +665,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(exp.conta.email === "pessoa@exemplo.invalid" && exp.perfil.nome_exibicao === "Pessoa Teste" && exp.favoritos.length === 2 && exp.favoritos.some(f => f.acompanhar) && exp.favoritos.some(f => f.visto_em) &&
        exp.perfil.uf === "AL" && exp.perfil.idiomas.join() === "pt,en,es" &&
        exp.perfil.consentimento_em, "conta/privacidade: exportação JSON completa");
+    ok(/^data:image\/jpeg;base64,/.test(exp.perfil.foto || ""), "conta/privacidade: exportação traz a foto");
     ok(Array.isArray(exp.grupos) && exp.grupos.length === 1 && exp.grupos[0].nome === "Grupo de Estudos em Economia Regional",
        "conta/privacidade: exportação traz os grupos");
     ok(exp.ideias_escritas.length === 1 && exp.ideias_escritas[0].titulo === "Filtro por curso" && Array.isArray(exp.ideias_apoiadas),
@@ -647,7 +708,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await p.textContent("#acao-conta-rotulo") === "Pessoa", "link por e-mail: sessão ativa, com o nome no cabeçalho");
 
     // menu da conta no cabeçalho: avatar, nome, abas da conta e Sair
-    ok(await p.textContent("#acao-conta .avatar") === "PT", "menu da conta: avatar com as iniciais");
+    ok(await p.locator("#acao-conta .avatar img").count() === 1, "menu da conta: avatar com a foto do perfil");
     ok(await p.isHidden("#menu-conta"), "menu da conta: fechado ao carregar");
     await p.click("#acao-conta");
     ok(await p.isVisible("#menu-conta") && await p.getAttribute("#acao-conta", "aria-expanded") === "true",
@@ -657,6 +718,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     const itensMenu = await p.locator("#menu-conta [role=menuitem]").allTextContents();
     ok(["Perfil", "Interesses", "Acompanhando", "Meus favoritos", "Meus grupos", "Alertas", "Privacidade e dados",
         "Segurança", "Sair"].every(t => itensMenu.includes(t)), "menu da conta: lista as abas da conta " + itensMenu.join("|"));
+    await p.screenshot({ path: "/tmp/e2e-fb-menu-foto.png" }).catch(() => {});
+    ok(!itensMenu.includes("Administração do mural"), "menu da conta: sem o item de administração para quem não administra");
+    ok(await p.evaluate(() => { const [a, n] = [".menu-conta-cab .avatar", ".menu-conta-cab strong"].map(s => document.querySelector(s).getBoundingClientRect());
+                                return a.bottom <= n.top; }), "menu da conta: foto em cima do nome");
     ok((await p.textContent("#menu-conta")).includes("pessoa@exemplo.invalid"), "menu da conta: mostra o e-mail de quem entrou");
     await p.keyboard.press("Escape");
     ok(await p.isHidden("#menu-conta"), "menu da conta: Esc fecha");
@@ -672,6 +737,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     for (const v of livres) await p.click(`.areas-agrupadas input[value="${v}"]`);
     ok(await p.locator(".areas-agrupadas input[name=area]:checked").count() === 20 &&
        await p.isVisible("text=Escolha no máximo 20 áreas."), "conta/interesses: no máximo 20 áreas (limite das regras), com aviso");
+    await p.goto(SITE + "conta.html"); await p.waitForSelector(".bloco-foto");
+    await p.click("text=Remover foto"); await espera(p, "Foto removida.");
+    ok(valor((await perfil(uid)).foto) === null && await p.textContent("#acao-conta .avatar") === "PT",
+       "foto: remover volta às iniciais");
 
     // link por e-mail, outro aparelho (pede o e-mail) e pessoa nova (aceite cria o perfil)
     {
