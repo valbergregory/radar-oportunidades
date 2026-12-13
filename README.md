@@ -4,9 +4,11 @@
 > será submetido como projeto de extensão, e a base de fontes pesquisadas é
 > ampliada semanalmente.
 
-Robô que visita diariamente portais públicos (CNPq, CAPES, FAPEAL, UFAL, FAPs de
-Sergipe, Ceará e Paraíba), associações científicas (ANPEC, SOBER, SBG, SBAP, ANPAD,
-ABEPRO, IBCCRIM, SBPC) e revistas (RSP/Enap, Rosa dos Ventos),
+Robô que visita diariamente portais públicos (CNPq, CAPES, Ipea, FAPEAL, UFAL e
+ASI/Ufal, FAPs de Sergipe, Ceará, Paraíba, Bahia, São Paulo, Rio de Janeiro e Minas
+Gerais, CONFAP, Unicamp Grant Office), associações científicas (ANPEC, SOBER, SBG,
+SBAP, ANPAD, ABEPRO, IBCCRIM, SBPC, ABEIN), revistas (RSP/Enap, Rosa dos Ventos) e
+programas de bolsas no exterior (GCUB, Fulbright, FCT, Campus France, MSCA),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
 - um **site com filtros** por área, tipo, para quem (graduação, iniciação científica,
@@ -51,6 +53,14 @@ navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `
   - `divulgado_por`, a fonte que só repassa a chamada de outro órgão (link em outro site).
 - A área vem do título, do resumo e do objeto. Se nada bater, vale a área com pelo
   menos duas menções no texto do edital, e só então "Geral".
+- O mesmo edital vindo de duas fontes (ex.: chamada do CNPq repassada pela Unicamp)
+  vira um item só. O robô reconhece o edital pelo link (sem http/https, www e barra
+  final) ou pelo órgão e número no título ("CNPq nº 33/2026" é o mesmo que "CNPq
+  033/2026"). Fica o item da fonte de origem, e o cartão mostra "Divulgado por: CNPq
+  e Unicamp Grant Office".
+- Bolsas e programas fora do Brasil (GCUB, Fulbright, FCT, Campus France, MSCA) levam
+  a etiqueta **Bolsas no exterior** e o alcance internacional. Não é um tipo novo
+  porque a lista de tipos do perfil está nas regras do Firestore, que ficam como estão.
 - O robô respeita o `robots.txt` de cada site e espera 1 segundo entre duas
   requisições ao mesmo site. Fonte que responde com erro (403, certificado, tempo
   esgotado) fica registrada com o erro, sem tentativa de contornar.
@@ -178,6 +188,15 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
   página de listagem. Se vier lixo, restrinja com `padrao_link`.
   Cada fonte tem `uf`, `alcance` (local, estadual, nacional, internacional) e
   `idioma` padrão; há um bloco comentado com modelos de fontes de estágio e emprego.
+  Os coletores, por ordem de preferência, são RSS, API (Plone, WordPress) e HTML.
+  Para páginas em HTML há também
+  - `blocos`, para listas com um cartão por chamada (FAPESP, Unicamp, FCT),
+  - `nuxt`, para sites que montam a lista no navegador mas trazem os dados na
+    própria página (FAPEMIG),
+  - `programa`, para a página única de um programa (Eiffel, MSCA). O item só entra
+    com a chamada aberta e prazo futuro, isto é, uma chamada anunciada para depois
+    não aparece. Datas em inglês ("January 6, 2027") são lidas.
+  - `pagina-evento`, para eventos anuais com uma página por edição (ENEI).
 - **Alcance internacional e idioma** em `config/classificacao.yaml`: termos que
   tornam um item internacional e palavras usadas para detectar o idioma.
 - **Tipos**: fomento, bolsa, pós-graduação, evento, concurso, estágio, emprego,
@@ -200,6 +219,9 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 - Prazos que ficam em sites externos (ex.: chamadas internacionais divulgadas
   pela FAPEAL) não são encontrados e aparecem como "não informado".
 - A classificação por área usa palavras-chave e erra em títulos genéricos.
+- Desligadas, com o motivo em `docs/fontes.html`: FACEPE (erro de certificado),
+  Chevening (o site não responde) e DAAD (as páginas de bolsas só apresentam os
+  programas; os prazos ficam na busca do DAAD, que depende de JavaScript).
 - Páginas que dependem de JavaScript (como o SIGAA) não são lidas por este coletor.
 - O LinkedIn não é fonte do robô, pois os termos de uso proíbem coleta
   automatizada. A newsletter é colada e publicada lá manualmente.

@@ -55,7 +55,8 @@ DATA = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})\b|"
 HOJE = dt.date.today()
 # Uma data só vale como prazo se o trecho entre ela e a data anterior tiver um
 # destes termos. Datas de "publicado em" ou "atualizado em" não são prazo.
-PRAZO_FORTE = re.compile(r"inscric|submiss|envio d|recebimento d|data[- ]limite")
+PRAZO_FORTE = re.compile(r"inscric|submiss|envio d|recebimento d|data[- ]limite|deadline|closing date|"
+                         r"applications? (close|due)|apply by")
 PRAZO_FRACO = re.compile(r"prazo|\bate\b|encerra|termino")
 OUTRA_ETAPA = re.compile(r"resultad|recurso|homolog|divulg|julgament|contrat|vigenc|execu|"
                          r"analise|avaliac|entrevist|matricul|pagament")
@@ -236,8 +237,23 @@ def coletar_html(fonte):
             if len(bloco) > 600 or outras:
                 break
             contexto, no = bloco, no.parent
+        if fonte.get("contexto_seguinte"):  # cronograma logo abaixo do link (ex.: FAPERJ)
+            contexto = limpar(contexto + ". " + texto_seguinte(a, ancoras))
         itens.append({"titulo": titulo, "link": link, "contexto": contexto})
     return itens
+
+
+def texto_seguinte(a, ancoras, limite=1500):
+    """Texto depois do link até o próximo item da lista (ou "limite" caracteres)."""
+    partes = []
+    for t in a.find_all_next(string=True):
+        if any(id(p) in ancoras for p in t.parents) and a not in t.parents:
+            break
+        if a not in t.parents and limpar(t):
+            partes.append(limpar(t))
+        if sum(len(x) for x in partes) > limite:
+            break
+    return " ".join(partes)
 
 
 def secao(sopa, titulo_rx):
@@ -344,6 +360,180 @@ def coletar_plone(fonte):
         itens.append({"titulo": titulo, "link": i.get("@id"), "publicado": pub,
                       "contexto": " ".join(p for p in partes if p)[:600]})
     return [i for i in itens if len(i["titulo"]) >= 10 and i["link"]]
+
+
+def coletar_blocos(fonte):
+    """Listas em que cada oportunidade é um bloco (cartão) com título, datas e
+    link: "seletor_item" acha os blocos (CSS), "seletor_titulo" o título dentro
+    de cada um. O link é o do próprio bloco (se ele for um <a>) ou o primeiro
+    <a> do bloco cujo texto bate com "texto_link" (sem acento); sem
+    "texto_link", o primeiro <a>. O contexto é o texto do bloco inteiro.
+    "digito_imagem" (opcional) troca imagens de algarismos pelo algarismo
+    (ex.: FCT, que desenha o dia do prazo com um SVG por dígito)."""
+    sopa = BeautifulSoup(baixar(fonte["url"]), "html.parser")
+    if fonte.get("digito_imagem"):  # "3" e "0" lado a lado viram "30"
+        digitos = [(img, re.search(fonte["digito_imagem"], img["src"])) for img in sopa.find_all("img", src=True)]
+        digitos = [(img, m.group(1)) for img, m in digitos if m]
+        for n, (img, d) in enumerate(digitos):
+            anterior = digitos[n - 1][0] if n else None
+            if anterior is not None and img.find_previous_sibling("img") is anterior:
+                continue  # já entrou no número do anterior
+            numero, irmao = d, img.find_next_sibling("img")
+            while irmao is not None and any(irmao is x for x, _ in digitos):
+                numero += next(dd for x, dd in digitos if x is irmao)
+                irmao = irmao.find_next_sibling("img")
+            img.insert_before(numero)
+        for img, _ in digitos:
+            img.decompose()
+    itens, vistos = [], set()
+    for bloco in sopa.select(fonte["seletor_item"]):
+        no_titulo = bloco.select_one(fonte["seletor_titulo"]) if fonte.get("seletor_titulo") else bloco
+        titulo = limpar(no_titulo.get_text(" ")) if no_titulo else ""
+        if bloco.name == "a" and bloco.get("href"):
+            a = bloco
+        else:
+            links = bloco.find_all("a", href=True)
+            rx = fonte.get("texto_link")
+            a = next((x for x in links if not rx or re.search(rx, norm(x.get_text(" ")))), None)
+        if not a or len(titulo) < 10:
+            continue
+        link = urljoin(fonte["url"], a["href"]).split("#")[0]
+        if link in vistos:
+            continue
+        vistos.add(link)
+        itens.append({"titulo": titulo, "link": link, "contexto": limpar(bloco.get_text(" "))[:1500]})
+    return itens
+
+
+NUXT_EMBRULHO = {"Reactive", "ShallowReactive", "Ref", "ShallowRef", "EmptyRef", "EmptyShallowRef"}
+
+
+def dados_nuxt(texto_html):
+    """Objetos do bloco __NUXT_DATA__ (sites em Nuxt, como o da FAPEMIG, que
+    montam a página no navegador). O bloco é uma lista em que cada valor aponta
+    para outros pelo índice; aqui os índices são trocados pelos valores."""
+    no = BeautifulSoup(texto_html, "html.parser").find("script", id="__NUXT_DATA__")
+    if not no or not no.string:
+        raise RuntimeError("página sem __NUXT_DATA__ (o site pode ter mudado)")
+    lista = json.loads(no.string)
+
+    def valor(i, fundo=0):
+        v = lista[i] if isinstance(i, int) and 0 <= i < len(lista) else i
+        if fundo > 15:
+            return None
+        if isinstance(v, dict):
+            return {k: valor(x, fundo + 1) for k, x in v.items()}
+        if isinstance(v, list):
+            if v and isinstance(v[0], str) and v[0] in NUXT_EMBRULHO:
+                return valor(v[1], fundo + 1) if len(v) > 1 else None
+            return [valor(x, fundo + 1) for x in v]
+        return v
+    return [valor(n) for n, v in enumerate(lista) if isinstance(v, dict)]
+
+
+def reais(numero):
+    """80000000.00 -> "R$ 80.000.000,00"."""
+    try:
+        return "R$ " + f"{float(numero):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except (TypeError, ValueError):
+        return ""
+
+
+def coletar_nuxt(fonte):
+    """Chamadas da FAPEMIG: a listagem é montada no navegador, mas os dados vêm
+    na própria página (__NUXT_DATA__). Pega as chamadas com status "aberta";
+    o link é "link_modelo" com o slug de cada uma."""
+    chamadas = {}
+    for o in dados_nuxt(baixar(fonte["url"])):
+        if not (o.get("cronograma") is not None and o.get("slug") and o.get("titulo")):
+            continue
+        if norm(str(o.get("status_chamada"))) != "aberta":
+            continue
+        fim = str(o.get("data_fim_submissao") or "")[:10]
+        prazo = f"Submissão de propostas até {fim[8:10]}/{fim[5:7]}/{fim[:4]}. " if re.match(r"\d{4}-\d{2}-\d{2}", fim) else ""
+        partes = [prazo, f"Valor global de {reais(o['valor'])}. " if o.get("valor") else "",
+                  BeautifulSoup(str(o.get("descricao_chamada") or ""), "html.parser").get_text(" "),
+                  "Quem pode participar: " + BeautifulSoup(str(o.get("quem_pode_participar") or ""), "html.parser").get_text(" ")]
+        chamadas[o["slug"]] = {"titulo": limpar(o["titulo"]), "link": fonte["link_modelo"].format(slug=o["slug"]),
+                               "contexto": limpar(" ".join(partes))[:1500],
+                               "publicado": str(o.get("data_publicacao") or "")[:10]}
+    return list(chamadas.values())
+
+
+# Datas por extenso que a DATA não pega: "January 6, 2027", "8 September 2027",
+# "6th January 2027" e "30 dez 2027" (sem o "de"). Viram dd/mm/aaaa.
+MES_EN = {"jan": 1, "feb": 2, "fev": 2, "mar": 3, "apr": 4, "abr": 4, "may": 5, "mai": 5, "jun": 6, "jul": 7,
+          "aug": 8, "ago": 8, "sep": 9, "set": 9, "oct": 10, "out": 10, "nov": 11, "dec": 12, "dez": 12}
+_MES_EN = r"(january|february|march|april|may|june|july|august|september|sept|october|november|december|" \
+          r"jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\.?"
+_MES_DIA_ANO = re.compile(r"\b" + _MES_EN + r" (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})\b")
+_DIA_MES_ANO = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)? (" + "|".join(MES_EN) + r")[a-z]*\.?,? (\d{4})\b")
+
+
+def datas_por_extenso(texto):
+    """Texto já normalizado, com as datas por extenso trocadas por dd/mm/aaaa."""
+    def mes_dia_ano(m):
+        return f"{int(m.group(2)):02d}/{MES_EN[m.group(1)[:3]]:02d}/{m.group(3)}"
+
+    def dia_mes_ano(m):
+        return f"{int(m.group(1)):02d}/{MES_EN[m.group(2)]:02d}/{m.group(3)}"
+    return _DIA_MES_ANO.sub(dia_mes_ano, _MES_DIA_ANO.sub(mes_dia_ano, texto))
+
+
+PRAZO_PROGRAMA = re.compile(r"deadline|closing date|applications? (close|due)|apply by|prazo|data[- ]limite|"
+                            r"inscric|submiss|candidatura")
+ABERTURA = re.compile(r"launch|opening|opens|abertura|lancamento|publicacao da chamada")
+
+
+def datas_do_programa(texto):
+    """Prazos e aberturas numa página de programa (texto normalizado, datas já
+    em dd/mm/aaaa). O rótulo de cada data é o texto antes dela ("Deadline:
+    January 6, 2027") ou, se a data vier seguida de dois-pontos ou travessão,
+    o texto depois ("8 September 2027: deadline for submitting proposals")."""
+    prazos, aberturas = [], []
+    achados = list(DATA.finditer(texto))
+    for n, m in enumerate(achados):
+        data = montar_data(m.groups())
+        if not data:
+            continue
+        depois_fim = achados[n + 1].start() if n + 1 < len(achados) else len(texto)
+        depois = texto[m.end():min(depois_fim, m.end() + 100)]
+        # Vale o termo mais perto da data: o último antes dela ou o primeiro depois.
+        if re.match(r"\s*(\(tbc\)\s*)?[:–-]", depois):
+            rotulo, perto = re.split(r"[.;]\s", depois)[0], min
+        else:
+            inicio = max(achados[n - 1].end() if n else 0, m.start() - 120)
+            rotulo, perto = re.split(r"[.;]\s", texto[inicio:m.start()].rstrip(" .:;-"))[-1], max
+        termos = [(x.start(), "prazo") for x in PRAZO_PROGRAMA.finditer(rotulo)] + \
+                 [(x.start(), "abertura") for x in ABERTURA.finditer(rotulo)] + \
+                 [(x.start(), "outra") for x in OUTRA_ETAPA.finditer(rotulo)]
+        if termos:
+            qual = perto(termos)[1]
+            (prazos if qual == "prazo" else aberturas if qual == "abertura" else []).append(data)
+    return prazos, aberturas
+
+
+def coletar_programa(fonte):
+    """Página única de um programa (bolsa no exterior, por exemplo), sem lista
+    de editais. Vira um item só quando a chamada está aberta: a página diz isso
+    ("aberto", regex opcional) ou traz um prazo futuro sem abertura futura. O
+    título é o "titulo" da fonte (ou o h1) e o link é a própria página.
+    Chamada ainda não aberta ou sem prazo devolve lista vazia, sem erro."""
+    sopa = BeautifulSoup(baixar(fonte["url"]), "html.parser")
+    for lixo in sopa(["script", "style", "nav", "header", "footer", "noscript"]):
+        lixo.decompose()
+    texto = limpar(sopa.get_text(" "))
+    plano = datas_por_extenso(norm(texto))
+    prazos, aberturas = datas_do_programa(plano)
+    futuros = sorted(d for d in prazos if d >= HOJE)
+    aberto = bool(fonte.get("aberto") and re.search(fonte["aberto"], plano))
+    if not futuros or (not aberto and any(d > HOJE for d in aberturas)):
+        return []
+    h1 = sopa.find("h1")
+    titulo = fonte.get("titulo") or (limpar(h1.get_text(" ")) if h1 else fonte["nome"])
+    resumo = texto[:1200]
+    return [{"titulo": titulo, "link": fonte["url"],
+             "contexto": f"Inscrições até {futuros[0].strftime('%d/%m/%Y')}. {resumo}"}]
 
 
 _aviso_pdf = []
@@ -460,7 +650,7 @@ def rotulo_do_trecho(trecho):
 def extrair_prazo(contexto):
     """Maior data ligada a inscrição ou submissão; na falta, a "prazo" ou "até".
     Datas de publicação não contam. É uma estimativa: confira no edital."""
-    texto, achadas = norm(contexto), {"forte": [], "fraco": []}
+    texto, achadas = datas_por_extenso(norm(contexto)), {"forte": [], "fraco": []}
     fim_anterior, rotulo_anterior = None, None
     for achado in DATA.finditer(texto):
         data = montar_data(achado.groups())
@@ -657,6 +847,8 @@ def link_direto(link, fonte):
     if u.scheme not in ("http", "https") or not u.netloc:
         return False
     listagens = {(fonte.get("url") or "").rstrip("/"), ((fonte.get("reserva") or {}).get("url") or "").rstrip("/")}
+    if fonte.get("formato") == "programa":
+        return True  # página única do programa: a própria página é a chamada
     if link.rstrip("/") in listagens:
         return False
     return not (u.path in ("", "/") and host(link) == host(fonte.get("url")))
@@ -787,12 +979,13 @@ def abrir_db():
     # valor, objeto, elegibilidade: lidos na página ou no PDF do edital (enriquecer);
     # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada;
     # manual: 1 para itens de config/manuais.yaml (o robô não os relê nem reclassifica);
-    # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver.
+    # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver;
+    # tambem_em: JSON com as outras fontes que publicaram o mesmo link.
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
                        ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
                        ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT"), ("manual", "INTEGER"),
-                       ("evento", "TEXT")]:
+                       ("evento", "TEXT"), ("tambem_em", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -866,7 +1059,8 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
         idioma = detectar_idioma(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:3000]),
                                  fonte.get("idioma"), classif)
         tipo = tipo_do_item(norm(l["titulo"]), fonte, l["tipo"])
-        marcas = marcadores_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:4000]), tipo, classif)
+        marcas = sorted(set(marcadores_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + pagina["texto"][:4000]),
+                                               tipo, classif)) | set(fonte.get("marcadores") or []))
         # Público pelo título, resumo e objeto; o texto inteiro cita "pesquisador"
         # (orientador) até em edital de iniciação científica.
         publico = publico_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + (objeto or "")), tipo, classif, fonte) \
@@ -884,6 +1078,7 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
              json.dumps(marcas), valor, objeto, elegivel, json.dumps(publico), l["id"]))
         con.commit()  # uma página por vez: uma interrupção não perde o que já foi lido
         time.sleep(0.5)
+    con.commit()  # as marcas de falha (detalhe negativo) também
     print(f"detalhes: {lidas} páginas lidas de {len(linhas)} pendentes "
           f"({com_prazo} com prazo, {encerradas} já encerradas)")
 
@@ -920,7 +1115,7 @@ def atualizar_metadados(con, cfg_fontes):
         idioma = l["idioma"] or detectar_idioma(texto, fonte.get("idioma"), classif)
         # Marcadores pelo título e resumo; os achados na página (enriquecer) ficam.
         marcas = json.dumps(sorted(set(json.loads(l["marcadores"] or "[]"))
-                                   | set(marcadores_do_item(texto, tipo, classif))))
+                                   | set(marcadores_do_item(texto, tipo, classif)) | set(fonte.get("marcadores") or [])))
         repasse = divulgado_por(l["link"], fonte) if fonte else l["divulgado_por"]
         novo = (uf, alcance, idioma, marcas, tipo, encerrado, repasse)
         if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"], l["divulgado_por"]):
@@ -1017,7 +1212,8 @@ def hosts_plone(cfg_fontes):
 
 
 COLETORES = {"rss": coletar_rss, "plone": coletar_plone, "wordpress": coletar_wordpress,
-             "pagina-evento": coletar_pagina_evento}
+             "pagina-evento": coletar_pagina_evento, "blocos": coletar_blocos, "nuxt": coletar_nuxt,
+             "programa": coletar_programa}
 
 
 def ler_fonte(fonte):
@@ -1029,7 +1225,7 @@ def ler_fonte(fonte):
     for cfg in tentativas:
         try:
             itens = COLETORES.get(cfg.get("formato"), coletar_html)(cfg)
-            if itens:
+            if itens or cfg.get("formato") == "programa":  # programa fechado: lista vazia é normal
                 if cfg is not fonte:
                     print(f"     {fonte['nome']}: principal falhou ({erro}); usada a reserva")
                 return itens, cfg
@@ -1098,6 +1294,8 @@ def coletar(cfg_fontes, areas):
                 print(f"     {fonte['nome']}: \"{item['titulo'][:60]}\" já está em manuais.yaml{aviso}")
                 continue
             texto = norm(item["titulo"] + " " + item["contexto"])
+            if fonte.get("so_areas") and classificar_areas(norm(item["titulo"]), areas) == ["geral"]:
+                continue  # fonte muito ampla (ex.: FAPESP): só o que tem uma área cadastrada no título
             reg = {
                 "id": hashlib.sha1(item["link"].encode()).hexdigest()[:16],
                 "fonte": fonte["nome"], "titulo": item["titulo"], "link": item["link"],
@@ -1110,18 +1308,22 @@ def coletar(cfg_fontes, areas):
                 "alcance": alcance_do_item(texto, fonte, classif),
                 "idioma": detectar_idioma(texto, fonte.get("idioma"), classif),
                 "divulgado_por": divulgado_por(item["link"], fonte),
+                "marcadores": json.dumps(sorted(fonte.get("marcadores") or [])),
             }
             if antigo(reg["titulo"], reg["prazo"], reg["link"]):
                 continue
             cur = con.execute(
                 "INSERT OR IGNORE INTO oportunidades "
-                "(id,fonte,titulo,link,contexto,tipo,areas,prazo,coletado_em,uf,alcance,idioma,divulgado_por) VALUES "
+                "(id,fonte,titulo,link,contexto,tipo,areas,prazo,coletado_em,uf,alcance,idioma,divulgado_por,"
+                "marcadores) VALUES "
                 "(:id,:fonte,:titulo,:link,:contexto,:tipo,:areas,:prazo,:coletado_em,:uf,:alcance,:idioma,"
-                ":divulgado_por)",
+                ":divulgado_por,:marcadores)",
                 reg)
             if cur.rowcount:
                 novos.append(reg)
                 marcar_retificacao(con, reg)
+            else:
+                anotar_outra_fonte(con, reg["id"], fonte["nome"])
         print(f"ok   {fonte['nome']}: {len(itens)} itens")
     con.commit()
     enriquecer(con, areas, cfg_fontes)
@@ -1132,6 +1334,17 @@ def coletar(cfg_fontes, areas):
     print(f"{len(novos)} oportunidades novas, {len(falhas)} fontes com falha "
           f"({len(persistentes)} há 3 execuções ou mais)")
     return novos, persistentes, leitura
+
+
+def anotar_outra_fonte(con, id_, nome):
+    """O link já está no banco por outra fonte (ex.: chamada do CNPq repassada pela
+    Unicamp): guarda o nome desta em "tambem_em", para o site listar as duas."""
+    l = con.execute("SELECT fonte, tambem_em FROM oportunidades WHERE id=?", (id_,)).fetchone()
+    if not l or l["fonte"] == nome:
+        return
+    outras = json.loads(l["tambem_em"] or "[]")
+    if nome not in outras:
+        con.execute("UPDATE oportunidades SET tambem_em=? WHERE id=?", (json.dumps(outras + [nome]), id_))
 
 
 def abertas(con):
@@ -1150,11 +1363,64 @@ def abertas(con):
             unicos[chave] = l
         if l["alterado_em"] and l["alterado_em"] > (alterado.get(chave) or ""):
             alterado[chave] = l["alterado_em"]
-    return [dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
-                 marcadores=json.loads(l["marcadores"] or "[]"),
-                 publico=json.loads(l["publico"]) if l["publico"] else None,
-                 evento=json.loads(l["evento"]) if l["evento"] else None)
-            for k, l in unicos.items()]
+    return juntar_fontes([dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
+                               marcadores=json.loads(l["marcadores"] or "[]"),
+                               publico=json.loads(l["publico"]) if l["publico"] else None,
+                               evento=json.loads(l["evento"]) if l["evento"] else None, divulgadores=None,
+                               tambem_em=json.loads(l["tambem_em"] or "[]"))
+                          for k, l in unicos.items()])
+
+
+# Órgãos cujo número de chamada identifica o edital ("Chamada CNPq nº 33/2026").
+ORGAOS = re.compile(r"\b(cnpq|capes|finep|fapesp|fapemig|faperj|fapesb|facepe|fapeal|fapitec|fapesq|funcap|"
+                    r"fapern|fapepi|fapema|confap|embrapii|sebrae|mcti|ipea|daad|fulbright|gcub|serrapilheira)\b")
+NUMERO_CHAMADA = re.compile(r"(?<![/\d])(\d{1,3})\s*/\s*(20\d{2})\b")
+
+
+def chaves_do_edital(item):
+    """Como reconhecer o mesmo edital vindo de fontes diferentes: o link (sem
+    http/https, www. e barra final) e, se o título tiver órgão e número
+    ("CNPq ... 33/2026"), o par órgão + número."""
+    chaves = {("link", link_normalizado(item["link"]))}
+    titulo = norm(item["titulo"])
+    numero = NUMERO_CHAMADA.search(titulo)
+    if numero:
+        for orgao in ORGAOS.findall(titulo):
+            chaves.add(("numero", orgao, int(numero.group(1)), numero.group(2)))
+    return chaves
+
+
+def juntar_fontes(itens):
+    """O mesmo edital publicado por duas fontes (ex.: chamada do CNPq repassada
+    pela Unicamp) vira um item só. Fica o da fonte de origem (sem
+    "divulgado_por"), ou, entre repasses, o primeiro; "divulgadores" lista todas
+    as fontes, a que ficou primeiro. Sem prazo no que ficou, vale o do outro."""
+    grupos, dono = [], {}  # dono: chave -> índice do grupo
+    for item in itens:
+        chaves = chaves_do_edital(item)
+        achados = sorted({dono[c] for c in chaves if c in dono})
+        if not achados:
+            grupos.append([item])
+            n = len(grupos) - 1
+        else:
+            n = achados[0]
+            grupos[n].append(item)
+            for outro in achados[1:]:  # o item liga dois grupos: viram um só
+                grupos[n] += grupos[outro]
+                grupos[outro] = []
+                dono.update({c: n for c, g in dono.items() if g == outro})
+        for c in chaves:
+            dono[c] = n
+    saida = []
+    for grupo in (g for g in grupos if g):
+        fica = min(grupo, key=lambda i: (bool(i["divulgado_por"]), i.get("manual") != 1, not i["prazo"]))
+        nomes = [fica["fonte"]] + [i["fonte"] for i in grupo if i is not fica] \
+            + [n for i in grupo for n in i.get("tambem_em") or []]
+        fica = dict(fica, divulgadores=list(dict.fromkeys(nomes)) if len(set(nomes)) > 1 else None)
+        if not fica["prazo"]:
+            fica["prazo"] = next((i["prazo"] for i in grupo if i["prazo"]), None)
+        saida.append(fica)
+    return saida
 
 
 # ----------------------------------------------------------------- saídas
@@ -1267,11 +1533,12 @@ def gerar_ics_individuais(itens):
                   "DESCRIPTION:" + _ics_texto("Prazo estimado pelo Radar de Oportunidades. Confira no edital: " + i["link"]),
                   "URL:" + i["link"], "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY",
                   "DESCRIPTION:" + _ics_texto("Faltam 3 dias: " + i["titulo"][:150]), "END:VALARM",
-                  "END:VEVENT", "END:VCALENDAR"]
+                  "END:VEVENT"] + vevento_do_evento(i) + ["END:VCALENDAR"]
         (pasta / f"{i['id']}.ics").write_text("\r\n".join(map(_ics_dobrar, linhas)) + "\r\n", encoding="utf-8")
 
 
-COLETA = {"rss": "RSS", "plone": "API", "wordpress": "API", "html": "HTML"}
+COLETA = {"rss": "RSS", "plone": "API", "wordpress": "API", "html": "HTML", "blocos": "HTML",
+          "nuxt": "HTML (dados da página)", "programa": "HTML (página do programa)", "pagina-evento": "HTML"}
 
 
 def pagina_da_fonte(fonte):
@@ -1359,7 +1626,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
               "uf", "alcance", "idioma", "alterado_em", "marcadores", "valor", "objeto",
-              "elegibilidade", "divulgado_por", "evento")
+              "elegibilidade", "divulgado_por", "evento", "divulgadores")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     classif = carregar_classificacao()

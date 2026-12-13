@@ -55,8 +55,11 @@ import * as FB from "./firebase.js";
       el("p", { class: "linha-icone", html: RC.I.calendario }, el("strong", { texto: "Prazo de inscrição:" }),
          el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto }))));
 
+  // Mesmo edital em mais de uma fonte: "CNPq e Unicamp Grant Office".
+  const nomes = item.divulgadores || [item.fonte];
+  const quem = nomes.length > 1 ? nomes.slice(0, -1).join(", ") + " e " + nomes[nomes.length - 1] : nomes[0];
   const resumo = sanfona(RC.I.documento, "Resumo da oportunidade", true,
-    el("p", { texto: `${tipo}, divulgado por ${item.fonte}. Prazo de inscrição: ${prazoTexto}.` +
+    el("p", { texto: `${tipo}, divulgado por ${quem}. Prazo de inscrição: ${prazoTexto}.` +
                      (item.coletado_em ? ` Encontrada pelo Radar em ${RC.fmtData.format(RC.dataLocal(item.coletado_em))}.` : "") }),
     el("p", { texto: "Para quem: " + ((item.publico || []).length
       ? item.publico.map(p => RC.PUBLICOS[p] || p).join(", ") + " (estimado pelo Radar)"

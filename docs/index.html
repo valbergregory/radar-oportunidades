@@ -164,7 +164,8 @@ const TIPOS = { "fomento":"Fomento e editais", "bolsa":"Bolsas", "pos-graduacao"
                 "publicacao":"Chamadas para publicação" };
 const ALCANCES = { "estadual":"Estadual", "regional":"Regional", "nacional":"Nacional", "internacional":"Internacional" };
 // Etiquetas do robô (config/classificacao.yaml › marcadores).
-const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
+const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos",
+                     "exterior": "Bolsas no exterior" };
 const IDIOMAS = { "pt":"Português", "en":"Inglês", "es":"Espanhol", "outro":"Outros" };
 // Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
 const PUBLICOS = { "graduacao":"Graduação", "iniciacao-cientifica":"Iniciação científica", "mestrado":"Mestrado",
@@ -172,6 +173,8 @@ const PUBLICOS = { "graduacao":"Graduação", "iniciacao-cientifica":"Iniciaçã
                    "tecnico":"Técnicos", "extensao":"Extensão", "instituicao":"Instituições e programas" };
 const REGIOES = { "Norte":["AC","AP","AM","PA","RO","RR","TO"], "Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],
                   "Centro-Oeste":["DF","GO","MT","MS"], "Sudeste":["ES","MG","RJ","SP"], "Sul":["PR","RS","SC"] };
+// "A, B e C"
+const listaE = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
 const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
 // Alcance do item para a pessoa: estadual (mesmo estado), regional (mesma
 // região), nacional, internacional, ou "fora" (estadual de outra região: só
@@ -415,7 +418,7 @@ function cartao(i) {
   }
   h.append(a);
   const orgao = document.createElement("p"); orgao.className = "orgao";
-  orgao.textContent = "Divulgado por: " + (i.divulgado_por || i.fonte);
+  orgao.textContent = "Divulgado por: " + (i.divulgadores ? listaE(i.divulgadores) : (i.divulgado_por || i.fonte));
   const etq = document.createElement("span"); etq.className = "etq";
   etq.textContent = TIPOS[i.tipo] || i.tipo;
   const areas = document.createElement("p"); areas.className = "areas";
