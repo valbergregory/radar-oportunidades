@@ -1,8 +1,17 @@
 # Fontes monitoradas. Campos:
 #   nome         como aparece no site e na newsletter
 #   url          página de listagem, feed ou busca da API
-#   formato      html (padrão), rss, plone (API de sites Plone, em JSON) ou
-#                wordpress (API wp-json/wp/v2/posts, em JSON)
+#   formato      html (padrão), rss, plone (API de sites Plone, em JSON),
+#                wordpress (API wp-json/wp/v2/posts, em JSON), pagina-evento
+#                (evento anual com uma página por edição; "padrao_link" acha a
+#                página do ano e o robô lê "Datas importantes" e áreas temáticas),
+#                blocos (um cartão por chamada: "seletor_item" e "seletor_titulo"
+#                em CSS; "texto_link" escolhe o link do cartão pelo texto;
+#                "digito_imagem" lê algarismos desenhados em imagem), nuxt
+#                (dados embutidos em sites Nuxt, como a FAPEMIG; "link_modelo"
+#                monta o link com {slug}) ou programa (página única de um
+#                programa: vira item só com chamada aberta e prazo futuro;
+#                "titulo" dá o nome e "aberto", regex opcional, confirma a abertura)
 #   padrao_link  opcional, regex que o endereço do item deve conter. Sem ele,
 #                o robô aceita links cujo texto pareça uma oportunidade.
 #   tipo_padrao  opcional: fomento, bolsa, pos-graduacao, evento, concurso-vaga, publicacao
@@ -26,13 +35,27 @@
 #                quando o principal falha ou vem vazio
 #   issn         opcional, ISSN da revista (lista): o site mostra o Qualis/CAPES das
 #                chamadas dela nas áreas do item (tabela em docs/qualis)
+#   publico_padrao opcional, para quem são os editais de fomento quando o texto não
+#                diz (graduacao, pos-graduacao, pesquisadores); ver "publico" em
+#                config/classificacao.yaml
+#   contexto_seguinte opcional (html), true junta ao item o texto logo abaixo do
+#                link, até o próximo item (ex.: cronograma da FAPERJ)
+#   so_areas     true deixa só os itens com uma área de config/areas.yaml no título
+#                (fontes muito amplas, como a FAPESP)
+#   marcadores   etiquetas fixas de todos os itens da fonte (ex.: [exterior],
+#                "Bolsas no exterior")
 #   ativa        false desliga a fonte sem apagar
+#   motivo       opcional, por que a fonte está desligada (aparece em docs/fontes.html)
+#   pagina       opcional, página oficial de editais para pessoas, quando "url" é
+#                feed ou API (aparece em docs/fontes.html). Sem ela, o robô usa o
+#                endereço do feed sem "/feed/" (ou a página de avisos, nas revistas)
 #
 # Calibrado em 25/11/2026 com a primeira execução contra os sites reais.
 # Sempre que uma fonte vier vazia ou com lixo, ajuste o "padrao_link".
 
 fontes:
   - nome: CNPq
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -50,6 +73,7 @@ fontes:
       ignorar: resultado|apoiara|divulga|selecionad|aprovad
 
   - nome: CAPES
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -65,6 +89,7 @@ fontes:
       ignorar: resultado|lista d|termo d|anexo|declarac|formulario|modelo|cronograma|planilha|comunicado
 
   - nome: Finep
+    publico_padrao: [pesquisador]
     uf: ""
     alcance: nacional
     idioma: pt
@@ -75,14 +100,17 @@ fontes:
     padrao_link: /e/chamada-publica/
     tipo_padrao: fomento
     ativa: false
+    motivo: "Lista de chamadas carregada por serviço protegido"
 
   - nome: FAPEAL
+    publico_padrao: [pesquisador]
     uf: "AL"
     alcance: estadual
     idioma: pt
     # API do WordPress (verificada em 28/11/2026): categorias "Editais Vigentes"
     # (48) e "Edital Externo" (1339, chamadas Confap e internacionais), com data.
     url: https://www.fapeal.br/wp-json/wp/v2/posts?categories=48,1339&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://www.fapeal.br/pesquisador/editais/
     formato: wordpress
     dias_max: 400   # editais vigentes podem ser antigos (ex.: credenciamentos)
     ignorar: resultado|lista de|consultores|celebra|lanca
@@ -99,6 +127,7 @@ fontes:
     idioma: pt
     # API aberta do site (Plone): os 40 editais mais recentes, em JSON
     url: https://editais.ufal.br/++api++/@search?portal_type=ufal.edital.edital&sort_on=effective&sort_order=descending&b_size=40&metadata_fields=effective
+    pagina: https://editais.ufal.br/
     formato: plone
     dias_max: 60
     tipo_padrao: fomento
@@ -149,6 +178,22 @@ fontes:
     tipo_padrao: evento
     area_padrao: biologia
 
+  - nome: ABEIN
+    # Associação Brasileira de Economia Industrial e Inovação. O ENEI de cada ano
+    # tem página própria no menu "Eventos" (ex.: /xi-enei-2027), sem RSS. O coletor
+    # "pagina-evento" pega a página do ENEI do ano atual ou seguinte, o prazo de
+    # submissão em "Datas importantes" e as áreas temáticas. O site só responde em
+    # http (em https o certificado está vencido). O XI ENEI 2027 também está em
+    # config/manuais.yaml; o "casar" de lá evita a duplicação.
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: http://www.abein.org/
+    formato: pagina-evento
+    padrao_link: /[a-z0-9-]*enei[a-z0-9-]*20\d{2}
+    tipo_padrao: evento
+    area_padrao: economia
+
   # ----------------------------------------------------- Computação
   - nome: SBC (JEMS)
     uf: ""
@@ -162,6 +207,7 @@ fontes:
     url: https://jems3.sbc.org.br/events
     tipo_padrao: evento
     ativa: false
+    motivo: "Servidor recusa conexões de fora do Brasil"
 
   # ------------------------------- Associações, revistas e FAPs (verificadas em 28/11/2026)
   # Feeds que misturam notícias com chamadas: "exigir" deixa só o que parece
@@ -222,6 +268,7 @@ fontes:
     # certificado (CERTIFICATE_VERIFY_FAILED). Religar quando o site corrigir;
     # desligar a verificação não é opção (o conteúdo poderia ser adulterado).
     ativa: false
+    motivo: "Erro de certificado (cadeia incompleta)"
     uf: ""
     alcance: nacional
     idioma: pt
@@ -236,6 +283,7 @@ fontes:
     # Desligada em 29/11/2026: o certificado do site expirou (CERTIFICATE_VERIFY_FAILED,
     # "certificate has expired"). Religar quando a Enap renovar.
     ativa: false
+    motivo: "Erro de certificado (expirado)"
     uf: ""
     alcance: nacional
     idioma: pt
@@ -331,6 +379,7 @@ fontes:
     issn: ["2317-6121", "1414-5685"]
 
   - nome: FAPITEC-SE
+    publico_padrao: [pesquisador]
     uf: "SE"
     alcance: estadual
     idioma: pt
@@ -345,6 +394,8 @@ fontes:
   - nome: FUNCAP-CE
     # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
     ativa: false
+    motivo: "Erro de certificado (cadeia incompleta)"
+    publico_padrao: [pesquisador]
     uf: "CE"
     alcance: estadual
     idioma: pt
@@ -357,6 +408,7 @@ fontes:
     tipo_padrao: fomento
 
   - nome: FAPESQ-PB
+    publico_padrao: [pesquisador]
     uf: "PB"
     alcance: estadual
     idioma: pt
@@ -368,6 +420,264 @@ fontes:
     ignorar: resultado|aprovad|homologa|classificad|convoca|lista d|conquista|reconhece|premiad|vencedor|homenag
     dias_max: 120
     tipo_padrao: fomento
+
+  # ------------------------------- Bloco C: Nordeste e fundações estaduais (P1)
+  # Verificadas em 04/12/2026 nas páginas oficiais, com robots.txt conferido.
+
+  - nome: ASI/Ufal (informes)
+    # Assessoria de Intercâmbio Internacional da Ufal. A página de informes mistura
+    # notícias, resultados e chamadas; ficam só chamadas, editais, bolsas e seleções.
+    publico_padrao: [graduacao, mestrado, doutorado]
+    uf: "AL"
+    alcance: internacional
+    idioma: pt
+    url: https://asi.ufal.br/pt-br/informes
+    padrao_link: /pt-br/informes/[a-z0-9-]+$
+    # Ficam só títulos que começam como chamada ("Chamadas FALE ISF...", "Edital...",
+    # "Seleção de..."); notícias ("ASI/Ufal garante...", "OAS divulga bolsas...") saem.
+    exigir: ^(chamadas?|edital|selecao|processo seletivo|inscricoes)
+    ignorar: resultado|homologa|classificad|convoca|retifica|lista d|ausencia de recursos|webinar
+
+  - nome: FACEPE
+    # Desligada em 04/12/2026: o site responde com certificado inválido (falha na
+    # verificação TLS). Não desligamos a verificação; volta quando o site corrigir.
+    ativa: false
+    motivo: "Erro de certificado"
+    publico_padrao: [pesquisador]
+    uf: "PE"
+    alcance: estadual
+    idioma: pt
+    url: https://www.facepe.br/editais/todos/?c=aberto
+    padrao_link: facepe\.br/editais?/
+
+  - nome: FAPESB
+    # O endereço antigo (fapesb.ba.gov.br) leva ao portal do governo da Bahia. A
+    # lista de editais fica em /fapesb/editais; o menu "Editais e Chamadas" aponta
+    # para um servidor de homologação (homologa.ba.gov.br), que não usamos.
+    publico_padrao: [pesquisador]
+    uf: "BA"
+    alcance: estadual
+    idioma: pt
+    url: https://www.ba.gov.br/fapesb/editais
+    padrao_link: ^https://www\.ba\.gov\.br/fapesb/(?!editais$|noticias|institucional)[a-z0-9-]+$
+    exigir: edital|chamada|diretrizes|selecao|bolsa|premio
+    ignorar: resultado|homologa|classificad|convoca|lista d|tabela de valores
+    tipo_padrao: fomento
+
+  - nome: Ipea (bolsas de pesquisa)
+    # Programa de bolsas do Ipea (PIPA e outros): cada chamada tem página própria.
+    publico_padrao: [pesquisador]
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.ipea.gov.br/portal/bolsas-de-pesquisa
+    padrao_link: /portal/bolsas-de-pesquisa-lista/\d+
+    ignorar: resultado|homologa|classificad|convoca|lista d
+    tipo_padrao: bolsa
+
+  # --------------------------------------- Bloco C: nacionais e outros estados (P2)
+
+  - nome: FAPESP (oportunidades)
+    # oportunidades.fapesp.br: vagas de bolsa (PD, DR, MS, TT, IC) abertas por
+    # pesquisadores com projetos da FAPESP. São muitas (cerca de 80) e de todas
+    # as áreas; "so_areas" deixa só as que têm no título ("Bolsa de PD em ...") uma
+    # área de config/areas.yaml.
+    publico_padrao: [pos-doutorado]
+    uf: "SP"
+    alcance: estadual
+    idioma: pt
+    url: https://oportunidades.fapesp.br/
+    formato: blocos
+    seletor_item: a.link_col
+    seletor_titulo: strong.title
+    so_areas: true
+    tipo_padrao: bolsa
+
+  - nome: CONFAP
+    # Conselho Nacional das FAPs: chamadas internacionais conjuntas (Horizon Europe,
+    # DAAD, Newton...). A lista "em andamento" tem um cartão "Ver detalhes" por chamada.
+    publico_padrao: [pesquisador]
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://confap.org.br/pt/editais/status=em-andamento
+    padrao_link: /pt/editais/\d+/
+    tipo_padrao: fomento
+
+  - nome: Unicamp Grant Office
+    # Lista de chamadas abertas de várias agências (FINEP, CNPq, FAPESP,
+    # Serrapilheira, fundações estrangeiras). Cada bloco tem título, órgão, período
+    # de inscrição e o link "Chamada" para o site do órgão: o item sai com
+    # "Divulgado por: Unicamp Grant Office" e, se o órgão também for fonte
+    # (CNPq, FAPESP), vira um item só (mesmo link ou mesmo órgão e número).
+    publico_padrao: [pesquisador]
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://prp.unicamp.br/grant-office/oportunidades/chamadas-abertas/
+    formato: blocos
+    seletor_item: div.collapsible
+    seletor_titulo: span.edital__title
+    texto_link: chamada|edital|call
+    tipo_padrao: fomento
+
+  - nome: GCUB
+    # Grupo Coimbra de Universidades Brasileiras: programas de mobilidade ativos.
+    # O feed traz também benefícios (vouchers, cursos de idioma) e resultados.
+    publico_padrao: [graduacao, mestrado, doutorado]
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://www.gcub.org.br/category/programas/ativos/feed/
+    pagina: https://www.gcub.org.br/category/programas/ativos/
+    formato: rss
+    exigir: edital|chamada|call|programa|mobilidade|bolsa|selecao|inscric
+    ignorar: resultado|voucher|beneficio|save the date|assembleia|curso .*lingua
+    tipo_padrao: bolsa
+    marcadores: [exterior]
+
+  - nome: FAPERJ
+    # "Lista de editais/chamadas" do ano: links diretos para os PDFs. A mesma lista
+    # tem os PDFs de resultado; ficam só os arquivos "Edital_...". O prazo sai do PDF.
+    publico_padrao: [pesquisador]
+    uf: "RJ"
+    alcance: estadual
+    idioma: pt
+    url: https://www.faperj.br/?id=28.5.7
+    padrao_link: /downloads/Edital_
+    ignorar: resultado|confira a lista|veja a lista|selecionad|homologa
+    # A página lista os editais do ano, cada um seguido do cronograma (lançamento,
+    # submissão, resultados): o prazo sai dali; o que já venceu fica de fora.
+    contexto_seguinte: true
+    tipo_padrao: fomento
+
+  - nome: FAPEMIG
+    # O site monta a lista no navegador (Nuxt), mas os dados de cada chamada
+    # (título, status, fim da submissão, valor) vêm na própria página.
+    publico_padrao: [pesquisador]
+    uf: "MG"
+    alcance: estadual
+    idioma: pt
+    url: https://fapemig.br/oportunidades/chamadas-e-editais?status=aberta
+    pagina: https://fapemig.br/oportunidades/chamadas-e-editais?status=aberta
+    formato: nuxt
+    link_modelo: https://fapemig.br/oportunidades/chamadas-e-editais/{slug}
+    tipo_padrao: fomento
+
+  # ------------------------------------------- Bloco C: bolsas no exterior (P3)
+  # Etiqueta "Bolsas no exterior" (marcadores: [exterior]). Um tipo novo exigiria
+  # mudar as regras do Firestore (lista de tipos do perfil), o que fica para depois.
+
+  - nome: Fulbright Brasil
+    # Feed das páginas de programas para brasileiros. As páginas não têm data de
+    # publicação útil no feed; o prazo vem da página de cada programa.
+    publico_padrao: [mestrado, doutorado, pesquisador]
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://fulbright.org.br/bolsas-para-brasileiros/feed/
+    pagina: https://fulbright.org.br/bolsas-para-brasileiros/
+    formato: rss
+    tipo_padrao: bolsa
+    marcadores: [exterior]
+
+  - nome: DAAD (doutorado)
+    # Desligada em 04/12/2026: a página apresenta o programa, sem chamada nem
+    # prazo; os prazos ficam na busca de bolsas do DAAD (www2.daad.de), que monta
+    # os resultados no navegador. O mesmo vale para /master/ e /pesquisa/.
+    ativa: false
+    motivo: "Página de apresentação, sem chamada nem prazo (prazos só na busca dinâmica do DAAD)"
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://www.daad-brasil.org/pt/bolsas/doutorado/
+    formato: programa
+    titulo: Bolsas DAAD de doutorado na Alemanha
+    tipo_padrao: bolsa
+    marcadores: [exterior]
+
+  - nome: DAAD (mestrado)
+    ativa: false
+    motivo: "Página de apresentação, sem chamada nem prazo (prazos só na busca dinâmica do DAAD)"
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://www.daad-brasil.org/pt/bolsas/master/
+    formato: programa
+    titulo: Bolsas DAAD de mestrado na Alemanha
+    tipo_padrao: bolsa
+    marcadores: [exterior]
+
+  - nome: DAAD (pesquisa)
+    ativa: false
+    motivo: "Página de apresentação, sem chamada nem prazo (prazos só na busca dinâmica do DAAD)"
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://www.daad-brasil.org/pt/bolsas/pesquisa/
+    formato: programa
+    titulo: Bolsas DAAD de pesquisa na Alemanha
+    tipo_padrao: bolsa
+    marcadores: [exterior]
+
+  - nome: FCT (Portugal)
+    # Fundação para a Ciência e a Tecnologia: concursos abertos. O dia da "Data
+    # Limite" é desenhado com uma imagem por algarismo (number-3.svg...).
+    publico_padrao: [pesquisador]
+    uf: ""
+    alcance: internacional
+    idioma: pt
+    url: https://www.fct.pt/concursos/?tab=open&paged=1
+    pagina: https://www.fct.pt/concursos/
+    formato: blocos
+    seletor_item: a[href*="/concursos/"]:has(.calendar__title)
+    seletor_titulo: .calendar__title
+    digito_imagem: number-(\d)\.svg
+    tipo_padrao: fomento
+    marcadores: [exterior]
+
+  - nome: Chevening
+    # Desligada em 04/12/2026: o site não respondeu em 30 s em nenhuma tentativa
+    # (nem o robots.txt). Religar e conferir quando abrir a chamada de 2027/28.
+    ativa: false
+    motivo: "Tempo esgotado (o site não respondeu)"
+    uf: ""
+    alcance: internacional
+    idioma: en
+    url: https://www.chevening.org/scholarship/brazil/
+    formato: programa
+    titulo: Bolsas Chevening (Reino Unido) para brasileiros
+    aberto: applications? (are )?(now )?open
+    tipo_padrao: bolsa
+    publico_padrao: [mestrado]
+    marcadores: [exterior]
+
+  - nome: Campus France (Eiffel)
+    # Bolsa de excelência Eiffel (mestrado e doutorado na França). A candidatura é
+    # feita pela instituição francesa, não pelo estudante.
+    uf: ""
+    alcance: internacional
+    idioma: en
+    url: https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+    formato: programa
+    titulo: Bolsas de mestrado e doutorado Eiffel (França)
+    aberto: call for applications? \d{4} is open
+    tipo_padrao: bolsa
+    publico_padrao: [mestrado, doutorado]
+    marcadores: [exterior]
+
+  - nome: MSCA (pós-doutorado)
+    # Marie Skłodowska-Curie Postdoctoral Fellowships 2027 (Comissão Europeia). A
+    # página dá a abertura e o prazo previstos; o item só entra depois da abertura.
+    uf: ""
+    alcance: internacional
+    idioma: en
+    url: https://marie-sklodowska-curie-actions.ec.europa.eu/funding/msca-postdoctoral-fellowships-2027
+    formato: programa
+    titulo: MSCA Postdoctoral Fellowships 2027 (Europa)
+    tipo_padrao: bolsa
+    publico_padrao: [pos-doutorado]
+    marcadores: [exterior]
 
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site

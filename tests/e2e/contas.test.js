@@ -107,7 +107,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   await new Promise(r => setTimeout(r, 800));
   const navegador = await chromium.launch();
   const dados = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
-  const umId = dados.itens[0].id, outroId = dados.itens[1].id;
+  // Só itens ainda abertos hoje: o site esconde os de prazo vencido (dados.json é de ontem até o robô rodar).
+  const hojeIso = new Date().toLocaleDateString("sv-SE");
+  const abertos = dados.itens.filter(i => !i.prazo || i.prazo >= hojeIso);
+  const umId = abertos[0].id, outroId = abertos[1].id;
   await limparTudo();
   try {
     // ------------------------------------------------- 1. sem configuração
@@ -166,14 +169,52 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "alcance: SE + Regional mostra os itens de Alagoas (mesma região)");
       const longe = await so("SP", ["estadual", "regional"]);
       ok(longe.length === 0, "alcance: SP + Estadual/Regional não mostra itens de Alagoas");
-      const todos = await so("SP", ["estadual", "regional", "nacional", "internacional"]);
-      ok(todos.length === dados.itens.filter(i => !i.prazo || i.prazo >= new Date().toISOString().slice(0, 10)).length,
+      // As duas guias (com prazo e sem prazo) juntas, pelos contadores
+      const nasGuias = () => p.evaluate(() => ["n-prazo", "n-sem-prazo"]
+        .reduce((s, id) => s + parseInt(document.getElementById(id).textContent.replace(/\D/g, ""), 10), 0));
+      await so("SP", ["estadual", "regional", "nacional", "internacional"]);
+      ok(await nasGuias() === dados.itens.filter(i => !i.prazo || i.prazo >= new Date().toISOString().slice(0, 10)).length,
          "alcance: com todos marcados, aparece tudo (inclusive estadual de outra região)");
       ok(await p.evaluate(() => localStorage.getItem("radar-uf")) === '"SP"', "alcance: Meu estado fica guardado no aparelho");
-      const inter = await so("", ["internacional"]);
-      ok(inter.length === dados.itens.filter(i => i.alcance === "internacional").length && inter.length > 0,
+      await so("", ["internacional"]);
+      const inter = await nasGuias();
+      ok(inter === dados.itens.filter(i => i.alcance === "internacional").length && inter > 0,
          "alcance: só Internacional mostra os itens internacionais");
       await p.click("#limpar"); await p.keyboard.press("Escape");
+      // Filtro "Para quem" e boletim da semana (páginas abertas, sem conta)
+      await p.goto(SITE); await p.waitForSelector(".cartao");
+      ok(await p.locator("#publicos input").count() === 9, "filtros: \"Para quem\" com 9 públicos");
+      // Guias: "Com prazo" só com prazo; "Fluxo contínuo e sem prazo" com o aviso para conferir no edital
+      const semPrazoN = dados.itens.filter(i => !i.prazo).length;
+      ok(await p.$$eval(".cartao .prazo", l => l.every(e => !e.classList.contains("prazo-sem")))
+         && await p.isHidden("#aviso-sem-prazo"), "guias: Com prazo não mostra item sem prazo");
+      await p.click("#guia-sem-prazo");
+      ok(await p.locator(".cartao").count() === semPrazoN && await p.isVisible("#aviso-sem-prazo")
+         && await p.getAttribute("#guia-sem-prazo", "aria-selected") === "true", "guias: Fluxo contínuo e sem prazo com o aviso");
+      await p.reload(); await p.waitForSelector("#guia-sem-prazo[aria-selected=true]");
+      ok(true, "guias: a guia escolhida fica guardada");
+      await p.click("#guia-prazo");
+      await p.goto(SITE + "boletim.html?publico=graduacao"); await p.waitForSelector("#titulo-boletim");
+      ok(await p.inputValue("#boletim-publico") === "graduacao" && (await p.textContent("#boletim")).includes("Prazos nos próximos 21 dias")
+         && (await p.getAttribute("#whatsapp", "href")).startsWith("https://wa.me/?text="), "boletim: recorte pelo endereço, seções e texto para WhatsApp");
+      await p.selectOption("#boletim-publico", "");
+      ok(!p.url().includes("publico="), "boletim: trocar o recorte atualiza o endereço");
+      // Fontes oficiais: tabela a partir de fontes.json (aqui, um arquivo de exemplo)
+      await p.route("**/fontes.json", r => r.fulfill({ contentType: "application/json", body: JSON.stringify({
+        gerado_em: "2026-12-04T09:00:00+00:00", fontes: [
+          { nome: "Fonte OK", pagina: "https://ok.invalid/editais", coleta: "RSS", lida_em: "2026-12-04T09:00:00+00:00", analisados: 10, abertos: 3, status: "ok", erro: null, falhas_seguidas: 0 },
+          { nome: "Fonte Bloqueada", pagina: "javascript:alert(1)", coleta: "HTML", lida_em: "2026-12-04T09:00:00+00:00", analisados: 0, abertos: 0, status: "erro", erro: "HTTP 403", falhas_seguidas: 2 },
+          { nome: "Fonte Desligada", pagina: "https://off.invalid/", coleta: "API", lida_em: null, analisados: null, abertos: 0, status: "desativada", erro: "Erro de certificado", falhas_seguidas: 0 }] }) }));
+      await p.goto(SITE + "fontes.html"); await p.waitForSelector(".tabela-fontes tbody th");
+      const linhasF = await p.$$eval(".tabela-fontes tbody tr", l => l.map(tr => tr.textContent));
+      ok(linhasF.length === 3 && linhasF[0].includes("Fonte Bloqueada") && linhasF[0].includes("HTTP 403 (2 leituras seguidas)")
+         && (await p.textContent("#resumo-fontes")).includes("3 fontes cadastradas"), "fontes: tabela com erro primeiro e resumo");
+      ok(await p.locator('.tabela-fontes a[href^="javascript"]').count() === 0 &&
+         await p.getAttribute('a:has-text("Fonte OK")', "href") === "https://ok.invalid/editais", "fontes: link oficial só http/https");
+      await p.unroute("**/fontes.json");
+      await p.goto(SITE); await p.waitForSelector(".cartao");
+      ok((await p.textContent("#atualizado-topo")).startsWith("Última atualização") && await p.isVisible('#atualizado-topo a[href="fontes.html"]')
+         && await p.isVisible('.rodape a[href="fontes.html"]'), "fontes: link no topo e no rodapé");
       // Onde publicar: busca no Qualis e guia de SI (página aberta, sem conta)
       await p.goto(SITE + "publicar.html?area=sistemas-de-informacao"); await p.waitForSelector("text=revistas classificadas em Computação");
       ok(await p.locator("#qualis-lista li").count() === 0, "onde publicar: sem busca, não despeja a lista inteira da área");
@@ -364,8 +405,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok((await favoritos(uid)).length === 1, "oportunidade: clicar de novo remove");
     ok(await p.isVisible("text=Antes de continuar") && await p.getAttribute("a:has-text('Acessar portal original')", "target") === "_blank",
        "oportunidade: Antes de continuar e portal original em nova aba");
-    const [ics] = await Promise.all([p.waitForEvent("download"), p.click("text=Adicionar prazo ao calendário")]).catch(() => [null]);
-    if (ics) ok(fs.readFileSync(await ics.path(), "utf8").includes("BEGIN:VEVENT"), "oportunidade: prazo vira .ics");
+    const [ics] = await Promise.all([p.waitForEvent("download"), p.click("text=Outlook/Apple")]).catch(() => [null]);
+    ok(ics && fs.readFileSync(await ics.path(), "utf8").includes("BEGIN:VEVENT"), "oportunidade: Outlook/Apple baixa o .ics do prazo");
+    const hrefDe = t => p.getAttribute(`a:has-text("${t}")`, "href");
+    ok((await hrefDe("Enviar no WhatsApp")).startsWith("https://wa.me/?text=") &&
+       decodeURIComponent(await hrefDe("Enviar no WhatsApp")).includes("oportunidade.html?id=" + outroId) &&
+       /action=TEMPLATE&text=.*&dates=\d{8}\/\d{8}/.test(await hrefDe("Google Agenda")) &&
+       (await hrefDe("Avisar erro")).startsWith("https://github.com/valbergregory/radar-oportunidades/issues/new?title=") &&
+       await p.isVisible("button:has-text('Copiar link')"), "oportunidade: WhatsApp, Google Agenda, copiar link e avisar erro");
 
     // acompanhar: liga em uma oportunidade não salva (cria o favorito já acompanhando)
     await p.goto(SITE + "oportunidade.html?id=" + outroId); await p.waitForSelector("#acompanhar");

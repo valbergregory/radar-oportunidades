@@ -28,8 +28,13 @@ window.RC = (() => {
   const UFS = Object.values(REGIOES).flat().sort();
   const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
   const ALCANCES = { "estadual": "Estadual", "regional": "Regional", "nacional": "Nacional", "internacional": "Internacional" };
-  const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
+  const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos",
+                       "exterior": "Bolsas no exterior" };
   const IDIOMAS = { "pt": "Português", "en": "Inglês", "es": "Espanhol", "outro": "Outros" };
+  // Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
+  const PUBLICOS = { "graduacao": "Graduação", "iniciacao-cientifica": "Iniciação científica", "mestrado": "Mestrado",
+                     "doutorado": "Doutorado", "pos-doutorado": "Pós-doutorado", "pesquisador": "Docentes e pesquisadores",
+                     "tecnico": "Técnicos", "extensao": "Extensão", "instituicao": "Instituições e programas" };
 
   // Alcance do item em relação ao estado da pessoa:
   //   internacional/nacional: como o item; local ou estadual: "estadual" se for
@@ -328,7 +333,7 @@ window.RC = (() => {
   }
 
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
-           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS,
+           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
            relacaoAlcance, I, el, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas,
            marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };
 })();

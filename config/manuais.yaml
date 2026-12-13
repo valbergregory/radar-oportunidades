@@ -1,0 +1,54 @@
+# Oportunidades cadastradas à mão. O radar.py lê este arquivo a cada execução
+# ("coletar", "gerar" e "tudo") e grava os itens no banco com os mesmos campos dos
+# coletados. Saem do site sozinhos quando o prazo passa. O robô não relê nem
+# reclassifica estes itens: o que está aqui vale.
+#
+# Campos
+#   titulo         obrigatório
+#   fonte          obrigatório; aparece como "Divulgado por: <fonte>". Use o mesmo
+#                  nome da fonte em fontes.yaml, se houver, para não duplicar
+#   link           obrigatório, página oficial (http ou https)
+#   tipo           obrigatório: fomento, bolsa, pos-graduacao, evento, concurso-vaga,
+#                  estagio, emprego, competicao ou publicacao
+#   areas          obrigatório, lista de áreas de config/areas.yaml (ou [geral])
+#   prazo          AAAA-MM-DD, prazo de inscrição ou submissão (sem ele, vai para
+#                  a guia "Fluxo contínuo e sem prazo")
+#   publico        lista: graduacao, iniciacao-cientifica, mestrado, doutorado,
+#                  pos-doutorado, pesquisador, tecnico, extensao, instituicao
+#   marcadores     lista: submissao ("Recebe trabalhos"), chamada-artigos, fomento-evento
+#   alcance        local, estadual, nacional (padrão) ou internacional; uf para estadual
+#   idioma         pt (padrão), en, es ou outro
+#   objeto         resumo nosso, até ~200 caracteres
+#   valor          texto livre (ex.: "R$ 2.100,00/mês"); omita quando não se aplica
+#   elegibilidade  nota curta sobre restrições ou custos
+#   evento         datas do evento: inicio, fim (AAAA-MM-DD) e local. Entra também
+#                  no calendário (prazos.ics), além do prazo
+#   casar          opcional, regex (sem acento, minúsculas) do título coletado na
+#                  mesma fonte que é este mesmo item: o coletado não é gravado de novo
+#   desde          opcional, data de entrada no Radar (padrão: o dia do cadastro)
+#
+# Itens cadastrados e conferidos na página oficial pela curadoria.
+
+itens:
+  - titulo: "XI ENEI 2027 – Encontro Nacional de Economia Industrial e Inovação"
+    fonte: ABEIN
+    link: http://www.abein.org/xi-enei-2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [economia, administracao-publica]
+    publico: [graduacao, mestrado, doutorado, pesquisador]
+    prazo: 2027-02-01
+    objeto: >-
+      Encontro anual da ABEIN, com o tema "Capacidades Produtivas e Inovação: Caminhos para uma
+      Economia mais Complexa e Sustentável". Aceita artigos para sessões paralelas e tem minicursos,
+      visitas técnicas e lançamento de livros.
+    elegibilidade: Há taxas de inscrição (veja "Taxas e valores" na página do evento)
+    evento:
+      inicio: 2027-05-18
+      fim: 2027-05-21
+      local: "Presencial na UFES, Campus Goiabeiras, Vitória (ES)"
+    casar: \benei\b.*2027|2027.*\benei\b
+    desde: 2026-12-04
