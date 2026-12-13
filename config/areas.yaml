@@ -9,6 +9,8 @@
 areas:
   administracao-publica:
     nome: Administração pública
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO"]
     termos: [administração pública, gestão pública, políticas públicas, governo digital,
              governança, setor público, serviço público, finanças públicas, orçamento público,
              controle externo, municípios, inovação no setor público]
@@ -17,6 +19,8 @@ areas:
                     administracao governamental, planejamento e orcamento]
   economia:
     nome: Economia
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["ECONOMIA"]
     termos: [economia, econômico, econômica, economistas, desenvolvimento regional,
              econometria, bioeconomia, economia azul, pesca, agricultura familiar,
              mercado de trabalho, ANPEC, finanças]
@@ -24,11 +28,15 @@ areas:
                     comercio internacional]
   direito:
     nome: Direito
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["DIREITO"]
     termos: [direito, jurídico, jurídica, justiça, judiciário, legislação, regulação,
              proteção de dados, LGPD, direitos humanos, advocacia, magistratura, CONPEDI]
     termos_extras: [ciencias juridicas, jurimetria, criminologia, resolucao de conflitos, jurisdicao, direitos fundamentais]
   sistemas-de-informacao:
     nome: Sistemas de informação
+    grande_area: Ciências Exatas e da Terra
+    capes: ["COMPUTAÇÃO"]
     termos: [sistemas de informação, computação, informática, tecnologia da informação,
              software, inteligência artificial, ciência de dados, dados abertos,
              cibersegurança, segurança da informação, transformação digital, TIC, TICs,
@@ -38,11 +46,15 @@ areas:
                     sistemas inteligentes]
   turismo:
     nome: Turismo
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO"]
     termos: [turismo, turístico, turística, hotelaria, hospitalidade, eventos turísticos]
     termos_extras: [turismologia, ecoturismo, enoturismo, gastronomia, destinos turisticos, patrimonio cultural,
                     patrimonio historico, roteiros turisticos]
   engenharia-de-pesca:
     nome: Engenharia de pesca
+    grande_area: Ciências Agrárias
+    capes: ["ZOOTECNIA / RECURSOS PESQUEIROS"]
     termos: [pesca, aquicultura, pescado, recursos pesqueiros, oceano, marinho, marinha,
              recursos hídricos]
     termos_extras: [piscicultura, carcinicultura, maricultura, malacocultura, ostreicultura, algicultura,
@@ -50,6 +62,8 @@ areas:
                     ciencias pesqueiras]
   engenharia-de-producao:
     nome: Engenharia de produção
+    grande_area: Engenharias
+    capes: ["ENGENHARIAS III"]
     termos: [engenharia de produção, gestão da produção, gestão de operações, logística,
              cadeia de suprimentos, pesquisa operacional, engenharia da qualidade,
              gestão da qualidade, ergonomia, manufatura, indústria 4.0, lean,
@@ -58,14 +72,255 @@ areas:
                     engenharia de metodos, engenharia de processos, gestao de estoques, engenharia de confiabilidade, otimizacao de processos, ppgep]
   biologia:
     nome: Biologia
+    grande_area: Ciências Biológicas
+    capes: ["BIODIVERSIDADE", "CIÊNCIAS BIOLÓGICAS I", "CIÊNCIAS BIOLÓGICAS II", "CIÊNCIAS BIOLÓGICAS III"]
     termos: [biologia, biológicas, ciências biológicas, biodiversidade, ecologia, zoologia,
              botânica, genética, microbiologia, biotecnologia, bioinformática, evolução,
              conservação da natureza, ecossistemas, fauna, flora]
     termos_extras: [genomica, micologia, parasitologia, imunologia, fisiologia, bioquimica,
                     taxonomia, sistematica biologica, limnologia, ecotoxicologia, conservacao ambiental, icmbio]
 
+  # ---- Áreas de avaliação da CAPES (dezembro de 2026). Termos escolhidos para
+  # não casar com o texto comum de editais: nada de "física" sozinha (pessoa
+  # física), "educação" sozinha (Ministério da Educação), "ética" (comitê de ética)
+  # ou "comunicação" sozinha (assessoria de comunicação).
+  computacao:
+    nome: Ciência da computação
+    grande_area: Ciências Exatas e da Terra
+    capes: ["COMPUTAÇÃO"]
+    termos: [ciência da computação, engenharia de computação, computação em nuvem, computação quântica,
+             linguagens de programação, engenharia de software, visão computacional, processamento de linguagem natural,
+             computação de alto desempenho, teoria da computação]
+  matematica:
+    nome: Matemática e estatística
+    grande_area: Ciências Exatas e da Terra
+    capes: ["MATEMÁTICA / PROBABILIDADE E ESTATÍSTICA"]
+    termos: [matemática, matemática aplicada, estatística, probabilidade, IMPA, SBM, OBMEP, PROFMAT,
+             modelagem matemática, análise numérica, ciência atuarial]
+  fisica:
+    nome: Física e astronomia
+    grande_area: Ciências Exatas e da Terra
+    capes: ["ASTRONOMIA / FÍSICA"]
+    termos: [astronomia, astrofísica, física teórica, física aplicada, física experimental, física da matéria condensada,
+             física nuclear, física de partículas, física médica, óptica, fotônica, cosmologia, SBF, pós-graduação em física]
+  quimica:
+    nome: Química
+    grande_area: Ciências Exatas e da Terra
+    capes: ["QUÍMICA"]
+    termos: [química, química analítica, química orgânica, química inorgânica, físico-química, química verde,
+             química medicinal, SBQ, pós-graduação em química]
+  geociencias:
+    nome: Geociências
+    grande_area: Ciências Exatas e da Terra
+    capes: ["GEOCIÊNCIAS"]
+    termos: [geociências, geologia, geofísica, oceanografia, meteorologia, climatologia, sensoriamento remoto,
+             geoquímica, hidrogeologia, paleontologia, ciências atmosféricas]
+  engenharia-civil:
+    nome: Engenharia civil, sanitária e de transportes
+    grande_area: Engenharias
+    capes: ["ENGENHARIAS I"]
+    termos: [engenharia civil, engenharia sanitária, saneamento, engenharia de transportes, construção civil,
+             geotecnia, estruturas de concreto, infraestrutura urbana, engenharia hidráulica]
+  engenharia-quimica-minas:
+    nome: Engenharia química, de minas e nuclear
+    grande_area: Engenharias
+    capes: ["ENGENHARIAS II"]
+    termos: [engenharia química, engenharia de minas, mineração, engenharia metalúrgica, metalurgia, engenharia nuclear,
+             petróleo e gás, engenharia de petróleo, processos químicos]
+  engenharia-mecanica:
+    nome: Engenharia mecânica, naval e aeroespacial
+    grande_area: Engenharias
+    capes: ["ENGENHARIAS III"]
+    termos: [engenharia mecânica, engenharia aeroespacial, engenharia aeronáutica, engenharia naval, engenharia oceânica,
+             mecatrônica, engenharia automotiva, ABCM, mecânica dos fluidos]
+  engenharia-eletrica:
+    nome: Engenharia elétrica e biomédica
+    grande_area: Engenharias
+    capes: ["ENGENHARIAS IV"]
+    termos: [engenharia elétrica, engenharia eletrônica, eletrônica, telecomunicações, engenharia biomédica,
+             sistemas de potência, energia elétrica, smart grid, robótica, sistemas embarcados, processamento de sinais]
+  materiais:
+    nome: Materiais e nanotecnologia
+    grande_area: Engenharias
+    capes: ["MATERIAIS"]
+    termos: [ciência dos materiais, engenharia de materiais, nanotecnologia, nanomateriais, polímeros, biomateriais,
+             materiais avançados, cerâmicas, compósitos]
+  medicina:
+    nome: Medicina
+    grande_area: Ciências da Saúde
+    capes: ["MEDICINA I", "MEDICINA II", "MEDICINA III"]
+    termos: [medicina, ciências médicas, clínica médica, cirurgia, oncologia, cardiologia, pediatria, neurologia,
+             residência médica, doenças infecciosas, pesquisa clínica, ensaios clínicos, câncer]
+  odontologia:
+    nome: Odontologia
+    grande_area: Ciências da Saúde
+    capes: ["ODONTOLOGIA"]
+    termos: [odontologia, odontológica, odontológico, saúde bucal, ortodontia, periodontia]
+  farmacia:
+    nome: Farmácia
+    grande_area: Ciências da Saúde
+    capes: ["FARMÁCIA"]
+    termos: [farmácia, ciências farmacêuticas, farmacologia, fármacos, assistência farmacêutica, farmacêutica,
+             desenvolvimento de medicamentos, farmacovigilância]
+  enfermagem:
+    nome: Enfermagem
+    grande_area: Ciências da Saúde
+    capes: ["ENFERMAGEM"]
+    termos: [enfermagem, cuidados de enfermagem, ABEn]
+  saude-coletiva:
+    nome: Saúde coletiva
+    grande_area: Ciências da Saúde
+    capes: ["SAÚDE COLETIVA"]
+    termos: [saúde coletiva, saúde pública, epidemiologia, vigilância em saúde, SUS, atenção primária, atenção básica,
+             saúde da família, ABRASCO, políticas de saúde, Fiocruz]
+  nutricao:
+    nome: Nutrição
+    grande_area: Ciências da Saúde
+    capes: ["NUTRIÇÃO"]
+    termos: [nutrição, nutrição humana, segurança alimentar e nutricional, alimentação saudável, dietética, obesidade]
+  educacao-fisica:
+    nome: Educação física, fisioterapia, fonoaudiologia e terapia ocupacional
+    grande_area: Ciências da Saúde
+    capes: ["EDUCAÇÃO FÍSICA, FISIOTERAPIA, FONOAUDIOLOGIA E TERAPIA OCUPACIONAL"]
+    termos: [educação física, fisioterapia, fonoaudiologia, terapia ocupacional, ciências do esporte, ciências do movimento,
+             atividade física, reabilitação, esporte, esportes]
+  agronomia:
+    nome: Agronomia e ciências florestais
+    grande_area: Ciências Agrárias
+    capes: ["CIÊNCIAS AGRÁRIAS I"]
+    termos: [agronomia, ciências agrárias, engenharia agrícola, engenharia florestal, ciências florestais, fitotecnia,
+             ciência do solo, irrigação, agroecologia, fitopatologia, Embrapa, agronegócio, agricultura]
+  zootecnia:
+    nome: Zootecnia
+    grande_area: Ciências Agrárias
+    capes: ["ZOOTECNIA / RECURSOS PESQUEIROS"]
+    termos: [zootecnia, produção animal, nutrição animal, bovinocultura, avicultura, suinocultura, forragicultura,
+             melhoramento animal]
+  medicina-veterinaria:
+    nome: Medicina veterinária
+    grande_area: Ciências Agrárias
+    capes: ["MEDICINA VETERINÁRIA"]
+    termos: [medicina veterinária, veterinária, veterinário, saúde animal, sanidade animal, zoonoses, saúde única]
+  ciencia-de-alimentos:
+    nome: Ciência e tecnologia de alimentos
+    grande_area: Ciências Agrárias
+    capes: ["CIÊNCIA DE ALIMENTOS"]
+    termos: [ciência de alimentos, ciência dos alimentos, tecnologia de alimentos, engenharia de alimentos,
+             segurança dos alimentos, alimentos funcionais, SBCTA]
+  administracao-e-contabilidade:
+    nome: Administração de empresas e contabilidade
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO"]
+    termos: [administração de empresas, gestão empresarial, ciências contábeis, contabilidade, auditoria,
+             empreendedorismo, marketing, gestão de pessoas, estratégia empresarial, ANPAD, EnANPAD, finanças corporativas]
+  arquitetura-urbanismo-design:
+    nome: Arquitetura, urbanismo e design
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["ARQUITETURA, URBANISMO E DESIGN"]
+    termos: [arquitetura e urbanismo, urbanismo, paisagismo, design, design gráfico, design de produto,
+             projeto arquitetônico, patrimônio arquitetônico, ANPARQ]
+  planejamento-urbano:
+    nome: Planejamento urbano e regional e demografia
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["PLANEJAMENTO URBANO E REGIONAL / DEMOGRAFIA"]
+    termos: [planejamento urbano, planejamento regional, desenvolvimento urbano, demografia, estudos populacionais,
+             mobilidade urbana, ANPUR, estudos urbanos]
+  comunicacao-informacao:
+    nome: Comunicação, ciência da informação e museologia
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["COMUNICAÇÃO E INFORMAÇÃO E MUSEOLOGIA"]
+    termos: [jornalismo, comunicação social, publicidade, relações públicas, ciência da informação, biblioteconomia,
+             arquivologia, museologia, museus, Intercom, Compós, divulgação científica]
+  servico-social:
+    nome: Serviço social
+    grande_area: Ciências Sociais Aplicadas
+    capes: ["SERVIÇO SOCIAL"]
+    termos: [serviço social, assistência social, ABEPSS, políticas sociais, proteção social]
+  psicologia:
+    nome: Psicologia
+    grande_area: Ciências Humanas
+    capes: ["PSICOLOGIA"]
+    termos: [psicologia, psicológica, psicológico, saúde mental, ANPEPP, neuropsicologia]
+  educacao:
+    nome: Educação
+    grande_area: Ciências Humanas
+    capes: ["EDUCAÇÃO"]
+    termos: [pesquisa em educação, pós-graduação em educação, formação de professores, formação docente,
+             políticas educacionais, pedagogia, educação inclusiva, educação especial, educação do campo,
+             educação de jovens e adultos, ANPEd, educação infantil, alfabetização]
+  sociologia:
+    nome: Sociologia
+    grande_area: Ciências Humanas
+    capes: ["SOCIOLOGIA"]
+    termos: [sociologia, sociológica, ciências sociais, SBS, ANPOCS, estudos sociais, desigualdades sociais]
+  antropologia-arqueologia:
+    nome: Antropologia e arqueologia
+    grande_area: Ciências Humanas
+    capes: ["ANTROPOLOGIA / ARQUEOLOGIA"]
+    termos: [antropologia, antropológica, arqueologia, arqueológica, etnografia, etnologia, ABA]
+  historia:
+    nome: História
+    grande_area: Ciências Humanas
+    capes: ["HISTÓRIA"]
+    termos: [história, historiografia, ANPUH, história do Brasil, história social, história da ciência]
+  geografia:
+    nome: Geografia
+    grande_area: Ciências Humanas
+    capes: ["GEOGRAFIA"]
+    termos: [geografia, geógrafo, geógrafa, AGB, cartografia, geoprocessamento, ANPEGE]
+  ciencia-politica:
+    nome: Ciência política e relações internacionais
+    grande_area: Ciências Humanas
+    capes: ["CIÊNCIA POLÍTICA E RELAÇÕES INTERNACIONAIS"]
+    termos: [ciência política, relações internacionais, ABCP, ABRI, democracia, eleições, política externa,
+             estudos estratégicos, defesa nacional]
+  filosofia:
+    nome: Filosofia
+    grande_area: Ciências Humanas
+    capes: ["FILOSOFIA"]
+    termos: [filosofia, filosófica, filosófico, ANPOF, epistemologia]
+  ciencias-da-religiao:
+    nome: Ciências da religião e teologia
+    grande_area: Ciências Humanas
+    capes: ["CIÊNCIAS DA RELIGIÃO E TEOLOGIA"]
+    termos: [ciências da religião, ciência da religião, teologia, estudos da religião, religiões]
+  letras-linguistica:
+    nome: Letras e linguística
+    grande_area: Linguística, Letras e Artes
+    capes: ["LINGUíSTICA E LITERATURA"]
+    termos: [linguística, letras, literatura, língua portuguesa, estudos literários, estudos da tradução, ANPOLL,
+             estudos da linguagem, linguística aplicada]
+  artes:
+    nome: Artes
+    grande_area: Linguística, Letras e Artes
+    capes: ["ARTES"]
+    termos: [artes, artes visuais, artes cênicas, música, dança, teatro, cinema, audiovisual, Funarte,
+             produção cultural, artes plásticas]
+  interdisciplinar:
+    nome: Interdisciplinar
+    grande_area: Multidisciplinar
+    capes: ["INTERDISCIPLINAR"]
+    termos: [interdisciplinar, interdisciplinaridade, transdisciplinar, estudos interdisciplinares]
+  ensino:
+    nome: Ensino de ciências e matemática
+    grande_area: Multidisciplinar
+    capes: ["ENSINO", "CIÊNCIAS E HUMANIDADES PARA A EDUCAÇÃO BÁSICA"]
+    termos: [ensino de ciências, ensino de matemática, educação matemática, ensino de física, ensino de química,
+             ensino de biologia, educação em ciências, mestrado profissional em ensino, ensino de história,
+             ensino de línguas, educação básica]
+  ciencias-ambientais:
+    nome: Ciências ambientais
+    grande_area: Multidisciplinar
+    capes: ["CIÊNCIAS AMBIENTAIS"]
+    termos: [ciências ambientais, meio ambiente, gestão ambiental, mudanças climáticas, mudança do clima,
+             desenvolvimento sustentável, sustentabilidade, educação ambiental, licenciamento ambiental]
+  biotecnologia:
+    nome: Biotecnologia
+    grande_area: Multidisciplinar
+    capes: ["BIOTECNOLOGIA"]
+    termos: [biotecnologia, bioprocessos, engenharia genética, biofármacos, biologia sintética, biotecnológico, biotecnológica]
+
 perfis:
   valber: [administracao-publica, economia, direito, sistemas-de-informacao]
   bsi: [sistemas-de-informacao]
-  todos: [administracao-publica, economia, direito, sistemas-de-informacao, turismo,
-          engenharia-de-pesca, engenharia-de-producao, biologia]
+  # todos: as 49 áreas (o robô monta a lista sozinho com --perfil todos)

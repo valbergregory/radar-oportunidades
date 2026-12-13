@@ -99,7 +99,9 @@ async function principal() {
     if (perfil.termos_versao !== FB.VERSAO_TERMOS) {
       aviso("Atualizamos os termos.", false, RC.el("a", { href: "conta.html?aba=privacidade&aceitar=1", texto: "Revise e aceite" }));
     }
-    const marca = perfil.atualizado_em && perfil.atualizado_em.toMillis ? String(perfil.atualizado_em.toMillis()) : "";
+    // O sufixo reaplica o perfil uma vez quando a lista de áreas muda (dez/2026: 49
+    // áreas CAPES), para as áreas novas não entrarem marcadas para quem já escolheu as suas.
+    const marca = (perfil.atualizado_em && perfil.atualizado_em.toMillis ? String(perfil.atualizado_em.toMillis()) : "") + "|areas-capes";
     let aplicado = null;
     try { aplicado = localStorage.getItem("radar-perfil-aplicado"); } catch (e) { /* ok */ }
     const temUf = typeof perfil.uf === "string";

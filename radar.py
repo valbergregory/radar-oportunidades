@@ -951,12 +951,19 @@ def areas_pelo_texto(texto, areas, minimo=2):
         n = sum(len(re.findall(r"\b" + re.escape(norm(t)) + r"\b", texto)) for t in a["termos"])
         if n >= minimo:
             achadas.append(slug)
-    return achadas or ["geral"]
+    return achadas if 0 < len(achadas) <= MAX_AREAS else ["geral"]
+
+
+# Com 49 áreas, chamada que cita muitas delas ("todas as áreas: medicina, direito,
+# engenharia…") é chamada aberta a todos, não de cada uma das citadas.
+MAX_AREAS = 6
 
 
 def classificar_areas(texto, areas):
     achadas = [slug for slug, a in areas.items()
                if any(re.search(r"\b" + re.escape(norm(t)) + r"\b", texto) for t in a["termos"])]
+    if len(achadas) > MAX_AREAS:
+        return ["geral"]
     return achadas or ["geral"]  # sem área específica = interessa a todos
 
 
@@ -1094,15 +1101,29 @@ def marcar_retificacao(con, novo):
         con.executemany("UPDATE oportunidades SET alterado_em=? WHERE id=?", [(quando, i) for i in irmaos])
 
 
-def atualizar_metadados(con, cfg_fontes):
+def areas_somadas(atuais, texto, areas):
+    """Áreas novas de config/areas.yaml em itens já gravados: soma as achadas pelo
+    título e resumo às que o item tem (da fonte ou da página lida), sem tirar nada.
+    Um item "geral" passa a específico só se o texto apontar até MAX_AREAS áreas."""
+    novas = [a for a in classificar_areas(texto, areas) if a != "geral"]
+    if not novas:
+        return atuais
+    if atuais == ["geral"]:
+        return novas
+    soma = list(dict.fromkeys(atuais + novas))
+    return soma if len(soma) <= MAX_AREAS else atuais
+
+
+def atualizar_metadados(con, cfg_fontes, areas=None):
     """Preenche uf, alcance e idioma de itens antigos (migração) e segue as
     mudanças de uf/alcance em fontes.yaml. Um item já marcado como internacional
     (inclusive pela página lida) continua internacional. Também acerta o tipo dos
-    avisos de revistas e encerra itens que um "ignorar" novo da fonte descarta."""
+    avisos de revistas e encerra itens que um "ignorar" novo da fonte descarta.
+    Com "areas", soma as áreas novas que o título e o resumo indicarem."""
     classif, fontes = carregar_classificacao(), {f["nome"]: f for f in cfg_fontes}
     mudancas = []
     linhas = con.execute("SELECT id, fonte, titulo, link, contexto, tipo, uf, alcance, idioma, marcadores, "
-                         "encerrado, divulgado_por FROM oportunidades WHERE manual IS NULL OR manual = 0").fetchall()
+                         "encerrado, divulgado_por, areas FROM oportunidades WHERE manual IS NULL OR manual = 0").fetchall()
     for l in linhas:
         fonte = fontes.get(l["fonte"], {})
         tipo = "publicacao" if fonte.get("issn") else l["tipo"]
@@ -1117,11 +1138,14 @@ def atualizar_metadados(con, cfg_fontes):
         marcas = json.dumps(sorted(set(json.loads(l["marcadores"] or "[]"))
                                    | set(marcadores_do_item(texto, tipo, classif)) | set(fonte.get("marcadores") or [])))
         repasse = divulgado_por(l["link"], fonte) if fonte else l["divulgado_por"]
-        novo = (uf, alcance, idioma, marcas, tipo, encerrado, repasse)
-        if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"], l["divulgado_por"]):
+        atuais = json.loads(l["areas"] or '["geral"]')
+        areas_item = json.dumps(areas_somadas(atuais, texto, areas)) if areas else l["areas"]
+        novo = (uf, alcance, idioma, marcas, tipo, encerrado, repasse, areas_item)
+        if novo != (l["uf"], l["alcance"], l["idioma"], l["marcadores"], l["tipo"], l["encerrado"], l["divulgado_por"],
+                    l["areas"]):
             mudancas.append((*novo, l["id"]))
     con.executemany("UPDATE oportunidades SET uf=?, alcance=?, idioma=?, marcadores=?, tipo=?, encerrado=?, "
-                    "divulgado_por=? WHERE id=?", mudancas)
+                    "divulgado_por=?, areas=? WHERE id=?", mudancas)
     con.commit()
     return len(mudancas)
 
@@ -1617,6 +1641,21 @@ def qualis_do_item(item, fonte, areas, qualis):
     return saida
 
 
+# Ordem das grandes áreas na tabela da CAPES (o site agrupa os filtros assim).
+GRANDES_AREAS = ["Ciências Exatas e da Terra", "Ciências Biológicas", "Engenharias", "Ciências da Saúde",
+                 "Ciências Agrárias", "Ciências Sociais Aplicadas", "Ciências Humanas",
+                 "Linguística, Letras e Artes", "Multidisciplinar"]
+
+
+def grandes_areas(areas):
+    """Grande área (config/areas.yaml) -> áreas em ordem alfabética do nome."""
+    grupos = {}
+    for slug, a in sorted(areas.items(), key=lambda x: norm(x[1]["nome"])):
+        grupos.setdefault(a.get("grande_area") or "Outras", []).append(slug)
+    ordem = GRANDES_AREAS + sorted(g for g in grupos if g not in GRANDES_AREAS)
+    return {g: grupos[g] for g in ordem if g in grupos}
+
+
 def gerar_site(itens, areas, cfg_fontes=()):
     """docs/index.html (modelo_site.html com os dados embutidos), docs/dados.json e
     docs/prazos.ics. As demais páginas de docs/ (conta, oportunidade, privacidade)
@@ -1636,6 +1675,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "atualizado_em": agora_utc(),
         "areas": {s: a["nome"] for s, a in areas.items()},
+        "grandes_areas": grandes_areas(areas),
         "itens": [dict({k: i[k] for k in campos},
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
                        publico=i.get("publico") if i.get("publico") is not None else
@@ -1731,7 +1771,8 @@ def main():
 
     cfg = yaml.safe_load((RAIZ / "config" / "areas.yaml").read_text(encoding="utf-8"))
     areas = juntar_termos(cfg["areas"])
-    escolhidas = args.areas.split(",") if args.areas else cfg["perfis"][args.perfil]
+    escolhidas = (args.areas.split(",") if args.areas else
+                  list(areas) if args.perfil == "todos" else cfg["perfis"][args.perfil])
     desconhecidas = [a for a in escolhidas if a not in areas]
     if desconhecidas:
         sys.exit(f"Áreas não cadastradas em config/areas.yaml: {desconhecidas}")
@@ -1748,7 +1789,7 @@ def main():
         con = abrir_db()
         cfg_fontes = yaml.safe_load((RAIZ / args.fontes).read_text(encoding="utf-8"))["fontes"]
         aplicar_manuais(con, carregar_manuais())
-        atualizar_metadados(con, cfg_fontes)
+        atualizar_metadados(con, cfg_fontes, areas)
         itens = abertas(con)
         publicados = gerar_site(itens, areas, cfg_fontes)
         gerar_fontes(con, cfg_fontes, publicados)

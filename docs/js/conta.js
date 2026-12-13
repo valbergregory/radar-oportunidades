@@ -124,12 +124,12 @@ async function principal() {
   }
 
   async function abaInteresses() {
-    let areas = {}, emBreve = new Set();
-    try { const d = await RC.dados(); areas = d.areas || {}; emBreve = RC.tiposEmBreve(d); } catch (e) { /* segue com o que houver */ }
+    let dadosAreas = {}, emBreve = new Set();
+    try { const d = await RC.dados(); dadosAreas = d; emBreve = RC.tiposEmBreve(d); } catch (e) { /* segue com o que houver */ }
     const salvar = el("button", { type: "submit", class: "botao botao-primario", html: RC.I.check + "Salvar interesses" });
     const form = el("form", { class: "form" },
       titulo(RC.I.alvo, "Interesses", "Áreas, tipos, alcance e idioma viram os filtros da lista de oportunidades."),
-      RC.grupoPilulas("Áreas de interesse", "area", areas, p.areas, "checkbox", RC.I.camadas),
+      RC.grupoAreas("Áreas de interesse", dadosAreas, p.areas, RC.I.camadas),
       RC.grupoPilulas("Tipos de oportunidades", "tipo", RC.TIPOS, p.tipos, "checkbox", RC.I.maleta, null, emBreve),
       RC.grupoPilulas("Alcance", "alcance", RC.ALCANCES, p.alcances || [], "checkbox", RC.I.aviao,
         p.uf && p.uf !== "nao-informado" ? "Em relação ao seu estado (" + p.uf + ")." : "Sem estado no perfil, Estadual e Regional não se aplicam."),

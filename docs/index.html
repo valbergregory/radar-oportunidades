@@ -314,8 +314,49 @@ function caixas(destino, opcoes, desmarcadas, vazios = new Set()) {
   }
 }
 
+// 49 áreas: agrupadas pela grande área (dados.json › grandes_areas), cada grupo
+// recolhido, com a contagem do que está marcado e "Todas"/"Nenhuma".
+function caixasAreas() {
+  const grupos = DADOS.grandes_areas;
+  if (!grupos) return caixas("areas", DADOS.areas, estado.semAreas);
+  const div = $("areas");
+  div.textContent = "";
+  for (const [grande, slugs] of Object.entries(grupos)) {
+    const lista = slugs.filter(s => DADOS.areas[s]);
+    if (!lista.length) continue;
+    const d = document.createElement("details"), resumo = document.createElement("summary");
+    d.className = "grupo-areas";
+    const nome = document.createElement("span"), conta = document.createElement("span");
+    nome.textContent = grande; conta.className = "conta-areas";
+    resumo.append(nome, conta);
+    const atualizar = () => {
+      const n = lista.filter(s => !estado.semAreas.has(s)).length;
+      conta.textContent = n === lista.length ? "todas" : n === 0 ? "nenhuma" : n + " de " + lista.length;
+    };
+    const acoes = document.createElement("div"); acoes.className = "acoes-grupo";
+    for (const [rotulo, marcar] of [["Todas", true], ["Nenhuma", false]]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "link-botao"; b.textContent = rotulo;
+      b.setAttribute("aria-label", rotulo + " de " + grande);
+      b.addEventListener("click", () => {
+        for (const s of lista) { if (marcar) estado.semAreas.delete(s); else estado.semAreas.add(s); }
+        for (const c of d.querySelectorAll("input")) c.checked = marcar;
+        atualizar(); salvarEstado(); desenhar();
+      });
+      acoes.append(b);
+    }
+    const caixa = document.createElement("div"), id = "areas-" + lista[0];
+    caixa.id = id;
+    d.append(resumo, acoes, caixa);
+    div.append(d);
+    caixas(id, Object.fromEntries(lista.map(s => [s, DADOS.areas[s]])), estado.semAreas);
+    caixa.addEventListener("change", atualizar);
+    atualizar();
+  }
+}
+
 function montarFiltros() {
-  caixas("areas", DADOS.areas, estado.semAreas);
+  caixasAreas();
   const comItens = new Set(DADOS.itens.map(i => i.tipo));
   caixas("tipos", TIPOS, estado.semTipos, new Set(Object.keys(TIPOS).filter(t => !comItens.has(t))));
   caixas("alcances", ALCANCES, estado.semAlcances);

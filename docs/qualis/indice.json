@@ -7,12 +7,6 @@
     "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
    }
   ],
-  "turismo": [
-   {
-    "area": "ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO",
-    "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
-   }
-  ],
   "economia": [
    {
     "area": "ECONOMIA",
@@ -29,6 +23,12 @@
    {
     "area": "COMPUTAÇÃO",
     "arquivo": "computacao.json"
+   }
+  ],
+  "turismo": [
+   {
+    "area": "ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO",
+    "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
    }
   ],
   "engenharia-de-pesca": [
@@ -60,6 +60,384 @@
     "area": "CIÊNCIAS BIOLÓGICAS III",
     "arquivo": "ciencias-biologicas-iii.json"
    }
+  ],
+  "computacao": [
+   {
+    "area": "COMPUTAÇÃO",
+    "arquivo": "computacao.json"
+   }
+  ],
+  "matematica": [
+   {
+    "area": "MATEMÁTICA / PROBABILIDADE E ESTATÍSTICA",
+    "arquivo": "matematica-probabilidade-e-estatistica.json"
+   }
+  ],
+  "fisica": [
+   {
+    "area": "ASTRONOMIA / FÍSICA",
+    "arquivo": "astronomia-fisica.json"
+   }
+  ],
+  "quimica": [
+   {
+    "area": "QUÍMICA",
+    "arquivo": "quimica.json"
+   }
+  ],
+  "geociencias": [
+   {
+    "area": "GEOCIÊNCIAS",
+    "arquivo": "geociencias.json"
+   }
+  ],
+  "engenharia-civil": [
+   {
+    "area": "ENGENHARIAS I",
+    "arquivo": "engenharias-i.json"
+   }
+  ],
+  "engenharia-quimica-minas": [
+   {
+    "area": "ENGENHARIAS II",
+    "arquivo": "engenharias-ii.json"
+   }
+  ],
+  "engenharia-mecanica": [
+   {
+    "area": "ENGENHARIAS III",
+    "arquivo": "engenharias-iii.json"
+   }
+  ],
+  "engenharia-eletrica": [
+   {
+    "area": "ENGENHARIAS IV",
+    "arquivo": "engenharias-iv.json"
+   }
+  ],
+  "materiais": [
+   {
+    "area": "MATERIAIS",
+    "arquivo": "materiais.json"
+   }
+  ],
+  "medicina": [
+   {
+    "area": "MEDICINA I",
+    "arquivo": "medicina-i.json"
+   },
+   {
+    "area": "MEDICINA II",
+    "arquivo": "medicina-ii.json"
+   },
+   {
+    "area": "MEDICINA III",
+    "arquivo": "medicina-iii.json"
+   }
+  ],
+  "odontologia": [
+   {
+    "area": "ODONTOLOGIA",
+    "arquivo": "odontologia.json"
+   }
+  ],
+  "farmacia": [
+   {
+    "area": "FARMÁCIA",
+    "arquivo": "farmacia.json"
+   }
+  ],
+  "enfermagem": [
+   {
+    "area": "ENFERMAGEM",
+    "arquivo": "enfermagem.json"
+   }
+  ],
+  "saude-coletiva": [
+   {
+    "area": "SAÚDE COLETIVA",
+    "arquivo": "saude-coletiva.json"
+   }
+  ],
+  "nutricao": [
+   {
+    "area": "NUTRIÇÃO",
+    "arquivo": "nutricao.json"
+   }
+  ],
+  "educacao-fisica": [
+   {
+    "area": "EDUCAÇÃO FÍSICA, FISIOTERAPIA, FONOAUDIOLOGIA E TERAPIA OCUPACIONAL",
+    "arquivo": "educacao-fisica-fisioterapia-fonoaudiologia-e-terapia-ocupacional.json"
+   }
+  ],
+  "agronomia": [
+   {
+    "area": "CIÊNCIAS AGRÁRIAS I",
+    "arquivo": "ciencias-agrarias-i.json"
+   }
+  ],
+  "zootecnia": [
+   {
+    "area": "ZOOTECNIA / RECURSOS PESQUEIROS",
+    "arquivo": "zootecnia-recursos-pesqueiros.json"
+   }
+  ],
+  "medicina-veterinaria": [
+   {
+    "area": "MEDICINA VETERINÁRIA",
+    "arquivo": "medicina-veterinaria.json"
+   }
+  ],
+  "ciencia-de-alimentos": [
+   {
+    "area": "CIÊNCIA DE ALIMENTOS",
+    "arquivo": "ciencia-de-alimentos.json"
+   }
+  ],
+  "administracao-e-contabilidade": [
+   {
+    "area": "ADMINISTRAÇÃO PÚBLICA E DE EMPRESAS, CIÊNCIAS CONTÁBEIS E TURISMO",
+    "arquivo": "administracao-publica-e-de-empresas-ciencias-contabeis-e-turismo.json"
+   }
+  ],
+  "arquitetura-urbanismo-design": [
+   {
+    "area": "ARQUITETURA, URBANISMO E DESIGN",
+    "arquivo": "arquitetura-urbanismo-e-design.json"
+   }
+  ],
+  "planejamento-urbano": [
+   {
+    "area": "PLANEJAMENTO URBANO E REGIONAL / DEMOGRAFIA",
+    "arquivo": "planejamento-urbano-e-regional-demografia.json"
+   }
+  ],
+  "comunicacao-informacao": [
+   {
+    "area": "COMUNICAÇÃO E INFORMAÇÃO E MUSEOLOGIA",
+    "arquivo": "comunicacao-e-informacao-e-museologia.json"
+   }
+  ],
+  "servico-social": [
+   {
+    "area": "SERVIÇO SOCIAL",
+    "arquivo": "servico-social.json"
+   }
+  ],
+  "psicologia": [
+   {
+    "area": "PSICOLOGIA",
+    "arquivo": "psicologia.json"
+   }
+  ],
+  "educacao": [
+   {
+    "area": "EDUCAÇÃO",
+    "arquivo": "educacao.json"
+   }
+  ],
+  "sociologia": [
+   {
+    "area": "SOCIOLOGIA",
+    "arquivo": "sociologia.json"
+   }
+  ],
+  "antropologia-arqueologia": [
+   {
+    "area": "ANTROPOLOGIA / ARQUEOLOGIA",
+    "arquivo": "antropologia-arqueologia.json"
+   }
+  ],
+  "historia": [
+   {
+    "area": "HISTÓRIA",
+    "arquivo": "historia.json"
+   }
+  ],
+  "geografia": [
+   {
+    "area": "GEOGRAFIA",
+    "arquivo": "geografia.json"
+   }
+  ],
+  "ciencia-politica": [
+   {
+    "area": "CIÊNCIA POLÍTICA E RELAÇÕES INTERNACIONAIS",
+    "arquivo": "ciencia-politica-e-relacoes-internacionais.json"
+   }
+  ],
+  "filosofia": [
+   {
+    "area": "FILOSOFIA",
+    "arquivo": "filosofia.json"
+   }
+  ],
+  "ciencias-da-religiao": [
+   {
+    "area": "CIÊNCIAS DA RELIGIÃO E TEOLOGIA",
+    "arquivo": "ciencias-da-religiao-e-teologia.json"
+   }
+  ],
+  "letras-linguistica": [
+   {
+    "area": "LINGUíSTICA E LITERATURA",
+    "arquivo": "linguistica-e-literatura.json"
+   }
+  ],
+  "artes": [
+   {
+    "area": "ARTES",
+    "arquivo": "artes.json"
+   }
+  ],
+  "interdisciplinar": [
+   {
+    "area": "INTERDISCIPLINAR",
+    "arquivo": "interdisciplinar.json"
+   }
+  ],
+  "ensino": [
+   {
+    "area": "ENSINO",
+    "arquivo": "ensino.json"
+   },
+   {
+    "area": "CIÊNCIAS E HUMANIDADES PARA A EDUCAÇÃO BÁSICA",
+    "arquivo": "ciencias-e-humanidades-para-a-educacao-basica.json"
+   }
+  ],
+  "ciencias-ambientais": [
+   {
+    "area": "CIÊNCIAS AMBIENTAIS",
+    "arquivo": "ciencias-ambientais.json"
+   }
+  ],
+  "biotecnologia": [
+   {
+    "area": "BIOTECNOLOGIA",
+    "arquivo": "biotecnologia.json"
+   }
+  ]
+ },
+ "nomes": {
+  "administracao-publica": "Administração pública",
+  "economia": "Economia",
+  "direito": "Direito",
+  "sistemas-de-informacao": "Sistemas de informação",
+  "turismo": "Turismo",
+  "engenharia-de-pesca": "Engenharia de pesca",
+  "engenharia-de-producao": "Engenharia de produção",
+  "biologia": "Biologia",
+  "computacao": "Ciência da computação",
+  "matematica": "Matemática e estatística",
+  "fisica": "Física e astronomia",
+  "quimica": "Química",
+  "geociencias": "Geociências",
+  "engenharia-civil": "Engenharia civil, sanitária e de transportes",
+  "engenharia-quimica-minas": "Engenharia química, de minas e nuclear",
+  "engenharia-mecanica": "Engenharia mecânica, naval e aeroespacial",
+  "engenharia-eletrica": "Engenharia elétrica e biomédica",
+  "materiais": "Materiais e nanotecnologia",
+  "medicina": "Medicina",
+  "odontologia": "Odontologia",
+  "farmacia": "Farmácia",
+  "enfermagem": "Enfermagem",
+  "saude-coletiva": "Saúde coletiva",
+  "nutricao": "Nutrição",
+  "educacao-fisica": "Educação física, fisioterapia, fonoaudiologia e terapia ocupacional",
+  "agronomia": "Agronomia e ciências florestais",
+  "zootecnia": "Zootecnia",
+  "medicina-veterinaria": "Medicina veterinária",
+  "ciencia-de-alimentos": "Ciência e tecnologia de alimentos",
+  "administracao-e-contabilidade": "Administração de empresas e contabilidade",
+  "arquitetura-urbanismo-design": "Arquitetura, urbanismo e design",
+  "planejamento-urbano": "Planejamento urbano e regional e demografia",
+  "comunicacao-informacao": "Comunicação, ciência da informação e museologia",
+  "servico-social": "Serviço social",
+  "psicologia": "Psicologia",
+  "educacao": "Educação",
+  "sociologia": "Sociologia",
+  "antropologia-arqueologia": "Antropologia e arqueologia",
+  "historia": "História",
+  "geografia": "Geografia",
+  "ciencia-politica": "Ciência política e relações internacionais",
+  "filosofia": "Filosofia",
+  "ciencias-da-religiao": "Ciências da religião e teologia",
+  "letras-linguistica": "Letras e linguística",
+  "artes": "Artes",
+  "interdisciplinar": "Interdisciplinar",
+  "ensino": "Ensino de ciências e matemática",
+  "ciencias-ambientais": "Ciências ambientais",
+  "biotecnologia": "Biotecnologia"
+ },
+ "grandes_areas": {
+  "Ciências Exatas e da Terra": [
+   "computacao",
+   "fisica",
+   "geociencias",
+   "matematica",
+   "quimica",
+   "sistemas-de-informacao"
+  ],
+  "Ciências Biológicas": [
+   "biologia"
+  ],
+  "Engenharias": [
+   "engenharia-civil",
+   "engenharia-de-producao",
+   "engenharia-eletrica",
+   "engenharia-mecanica",
+   "engenharia-quimica-minas",
+   "materiais"
+  ],
+  "Ciências da Saúde": [
+   "educacao-fisica",
+   "enfermagem",
+   "farmacia",
+   "medicina",
+   "nutricao",
+   "odontologia",
+   "saude-coletiva"
+  ],
+  "Ciências Agrárias": [
+   "agronomia",
+   "ciencia-de-alimentos",
+   "engenharia-de-pesca",
+   "medicina-veterinaria",
+   "zootecnia"
+  ],
+  "Ciências Sociais Aplicadas": [
+   "administracao-e-contabilidade",
+   "administracao-publica",
+   "arquitetura-urbanismo-design",
+   "comunicacao-informacao",
+   "direito",
+   "economia",
+   "planejamento-urbano",
+   "servico-social",
+   "turismo"
+  ],
+  "Ciências Humanas": [
+   "antropologia-arqueologia",
+   "ciencia-politica",
+   "ciencias-da-religiao",
+   "educacao",
+   "filosofia",
+   "geografia",
+   "historia",
+   "psicologia",
+   "sociologia"
+  ],
+  "Linguística, Letras e Artes": [
+   "artes",
+   "letras-linguistica"
+  ],
+  "Multidisciplinar": [
+   "biotecnologia",
+   "ciencias-ambientais",
+   "ensino",
+   "interdisciplinar"
   ]
  }
 }

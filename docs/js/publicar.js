@@ -3,9 +3,6 @@
 // (docs/publicar/guia-si.json, curadoria docente). Página aberta, sem conta.
 import * as FB from "./firebase.js";
 const RC = window.RC, el = RC.el, $ = id => document.getElementById(id);
-const NOMES = { "administracao-publica": "Administração pública", "economia": "Economia", "direito": "Direito",
-  "sistemas-de-informacao": "Sistemas de informação", "turismo": "Turismo", "engenharia-de-pesca": "Engenharia de pesca",
-  "engenharia-de-producao": "Engenharia de produção", "biologia": "Biologia" };
 const MAX = 80;  // resultados mostrados de uma vez
 const norm = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 // "REVISTA DE SISTEMAS DE INFORMAÇÃO" -> "Revista de Sistemas de Informação"; "CIÊNCIAS BIOLÓGICAS II" mantém o II.
@@ -31,7 +28,8 @@ async function busca() {
   let indice;
   try { indice = await (await fetch("qualis/indice.json")).json(); }
   catch (e) { total.textContent = "Não foi possível carregar o Qualis. Verifique a conexão."; return; }
-  area.append(...Object.keys(indice.areas).map(a => el("option", { value: a, texto: NOMES[a] || a })));
+  const nomes = indice.nomes || Object.fromEntries(Object.keys(indice.areas).map(a => [a, a]));
+  area.append(...RC.opcoesAreas(nomes, indice.grandes_areas));
   const pedida = new URLSearchParams(location.search).get("area");
   // Sem área no endereço, abre em Sistemas de informação (a do guia abaixo).
   if (pedida && indice.areas[pedida]) area.value = pedida;

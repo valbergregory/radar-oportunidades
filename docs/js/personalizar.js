@@ -9,11 +9,11 @@ async function principal() {
   if (!u) return;
   await FB.montarTopo();
   const painel = $("painel");
-  let p, areas = {}, emBreve = new Set();
+  let p, dadosAreas = {}, emBreve = new Set();
   try {
     p = await FB.lerPerfil(u.uid);
     const d = await RC.dados();
-    areas = d.areas || {}; emBreve = RC.tiposEmBreve(d);
+    dadosAreas = d; emBreve = RC.tiposEmBreve(d);
   } catch (e) {
     return RC.mensagem(painel, FB.traduzErro(e));
   }
@@ -43,7 +43,7 @@ async function principal() {
 
   const salvar = el("button", { type: "submit", class: "botao botao-primario", texto: "Salvar preferências" });
   const form = el("form", { class: "form" },
-    RC.grupoPilulas("Áreas de interesse", "area", areas, p.areas, "checkbox", RC.I.camadas, "Selecione uma ou mais áreas."),
+    RC.grupoAreas("Áreas de interesse", dadosAreas, p.areas, RC.I.camadas, "Selecione uma ou mais áreas."),
     aviso,
     RC.grupoPilulas("Tipos de oportunidades", "tipo", RC.TIPOS, inicial("tipos"), "checkbox", RC.I.maleta, "O que você quer acompanhar.", emBreve),
     RC.grupoPilulas("Alcance", "alcance", RC.ALCANCES, inicial("alcances"), "checkbox", RC.I.camadas,
