@@ -785,9 +785,12 @@ fontes:
     idioma: pt
     # Conselho Nacional de Pesquisa e Pós-Graduação em Direito: cada evento
     # (Congresso Nacional, Encontro Virtual, Encontro Internacional) tem um hotsite.
-    url: https://conpedi.org.br/eventos/
-    formato: html
-    padrao_link: ^https://conpedi\.org\.br/hotsite/
+    # A API de hotsites traz a data de publicação, ou seja, congressos de anos
+    # anteriores saem pelo dias_max (a página /eventos/ lista todos sem data).
+    url: https://conpedi.org.br/wp-json/wp/v2/hotsite?per_page=20&_fields=date,title,link
+    pagina: https://conpedi.org.br/eventos/
+    formato: wordpress
+    dias_max: 120
     tipo_padrao: evento
     area_padrao: direito
 
