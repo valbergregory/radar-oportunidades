@@ -52,3 +52,304 @@ itens:
       local: "Presencial na UFES, Campus Goiabeiras, Vitória (ES)"
     casar: \benei\b.*2027|2027.*\benei\b
     desde: 2026-12-04
+
+  # ---------------------------------------------- Eventos SBC no JEMS (conferidos em 13/12/2026)
+  - titulo: "SBSC 2027 – Artigos de Pesquisa, Desenho de Pesquisa e Ideias Inovadoras"
+    fonte: SBC (JEMS)
+    link: https://sbsc.sbc.org.br/2027/?trilha=artigos
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador]
+    prazo: 2026-12-15
+    objeto: >-
+      XXII Simpósio Brasileiro de Sistemas Colaborativos (CIn-UFPE e UFPB). Recebe artigos de
+      pesquisa, propostas de desenho de pesquisa e ideias inovadoras com resultados emergentes.
+    elegibilidade: Ao menos uma pessoa autora inscrita no evento até 08/03/2027
+    evento:
+      inicio: 2027-06-07
+      fim: 2027-06-11
+      local: "Recife (PE)"
+    casar: \bsbsc\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "SBSC 2027 – Colaboração na Extensão, Colaboração na Prática, Concurso de Teses, Dissertações e TCCs e Minicursos"
+    fonte: SBC (JEMS)
+    link: https://sbsc.sbc.org.br/2027/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador, extensao]
+    prazo: 2027-02-01
+    objeto: >-
+      Trilhas do XXII Simpósio Brasileiro de Sistemas Colaborativos voltadas a relatos de extensão
+      e de prática, ao concurso de teses, dissertações e TCCs e a propostas de minicursos.
+    elegibilidade: Ao menos uma pessoa autora inscrita no evento até 24/03/2027
+    evento:
+      inicio: 2027-06-07
+      fim: 2027-06-11
+      local: "Recife (PE)"
+    desde: 2026-12-13
+
+  - titulo: "SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos"
+    fonte: SBC (JEMS)
+    link: https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [mestrado, doutorado, pesquisador]
+    prazo: 2027-01-11
+    objeto: >-
+      Trilha principal com registro de artigos até 11/01/2027 e envio até 18/01/2027. Propostas de
+      minicursos vão até 15/12/2026. Tema "Conectando soberania digital, energia limpa e
+      desenvolvimento sustentável".
+    evento:
+      inicio: 2027-05-17
+      fim: 2027-05-21
+      local: "Presencial em Foz do Iguaçu (PR)"
+    casar: \bsbrc\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "EduComp 2027 – Concurso de Teses, Dissertações e TCCs em Educação em Computação"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/ctdtcc2027
+    tipo: competicao
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado]
+    prazo: 2027-01-11
+    objeto: >-
+      Concurso do VII Simpósio Brasileiro de Educação em Computação para TCCs, dissertações e teses
+      defendidos. Pede ficha de pesquisa, texto completo, ata de defesa e carta de recomendação.
+    evento:
+      inicio: 2027-05-31
+      fim: 2027-06-04
+      local: "Curitiba (PR)"
+    desde: 2026-12-13
+
+  - titulo: "EduComp 2027 – VII Simpósio Brasileiro de Educação em Computação"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/educomp2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador]
+    prazo: 2027-01-18
+    objeto: >-
+      Recebe artigos de pesquisa, relatos de experiência, recursos e ambientes educacionais e
+      ensaios, além do Laboratório de Ideias, mesas temáticas, minicursos e Workshop de Teses e
+      Dissertações.
+    evento:
+      inicio: 2027-05-31
+      fim: 2027-06-04
+      local: "Curitiba (PR)"
+    casar: \beducomp\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "WTICIFES 2027 – XIX Congresso de TIC das Instituições Federais de Ensino Superior"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/wticifes2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao, administracao-publica]
+    publico: [tecnico, graduacao, pesquisador]
+    prazo: 2027-01-24
+    objeto: >-
+      Congresso da área de tecnologia da informação das universidades federais. Recebe artigos
+      completos sobre gestão e soluções de TIC nas instituições federais de ensino.
+    evento:
+      inicio: 2027-06-01
+      fim: 2027-06-03
+      local: "Barbalha (CE)"
+    casar: \bwticifes\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "SBSI 2027 – Trilhas de Novas Ideias, Indústria e Inovação e Concurso de Teses, Dissertações e TCCs em SI"
+    fonte: SBC (JEMS)
+    link: https://sbsi.sbc.org.br/2027/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao, administracao-publica]
+    publico: [graduacao, mestrado, doutorado, pesquisador]
+    prazo: 2027-01-29
+    objeto: >-
+      XXIII Simpósio Brasileiro de Sistemas de Informação, com o tema "Sistemas de Informação para
+      Transições Sustentáveis". Abertas a trilha NIRE-SI, a trilha de Indústria e Inovação e o
+      CTDG-SI, que aceita TCCs.
+    evento:
+      inicio: 2027-05-17
+      fim: 2027-05-20
+      local: "UFMS, Campo Grande (MS)"
+    casar: \bsbsi\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "SBC-EB 2027 – IV Simpósio Brasileiro de Computação na Educação Básica"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/sbc-eb2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador, extensao]
+    prazo: 2027-02-15
+    objeto: >-
+      Recebe manuscritos nas trilhas Práticas Pedagógicas e Produtos Educacionais sobre o ensino de
+      computação na educação básica. Acontece junto com o EduComp 2027.
+    evento:
+      inicio: 2027-06-02
+      fim: 2027-06-04
+      local: "Curitiba (PR)"
+    casar: sbc-?eb.*2027
+    desde: 2026-12-13
+
+  - titulo: "ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regional de Alto Desempenho"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/eradrs2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [mestrado, doutorado]
+    prazo: 2027-02-28
+    objeto: >-
+      XXVII Escola Regional de Alto Desempenho da Região Sul. O Fórum de Pós-Graduação recebe
+      artigos sobre computação de alto desempenho e áreas afins.
+    evento:
+      inicio: 2027-05-12
+      fim: 2027-05-14
+      local: "Joinville (SC)"
+    casar: \berad\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "SBCAS 2027 – Trilha de Ferramentas e Aplicações"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/sbcas_fa2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador]
+    prazo: 2027-03-01
+    objeto: >-
+      XXVII Simpósio Brasileiro de Computação Aplicada à Saúde. A trilha recebe artigos que
+      apresentam ferramentas e aplicações de computação para a saúde.
+    evento:
+      inicio: 2027-06-08
+      fim: 2027-06-11
+      local: "Salvador (BA)"
+    casar: \bsbcas\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "ERBD 2027 – XXII Escola Regional de Banco de Dados"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/erbd2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, iniciacao-cientifica, mestrado, pesquisador]
+    prazo: 2027-03-12
+    objeto: >-
+      Recebe artigos nas trilhas de Pesquisa e de Aplicações e Experiências em banco de dados e
+      ciência de dados.
+    evento:
+      inicio: 2027-05-05
+      fim: 2027-05-07
+      local: "Santa Maria (RS)"
+    casar: \berbd\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "SBBD 2027 – Simpósio Brasileiro de Banco de Dados"
+    fonte: SBC (JEMS)
+    link: https://jems3.sbc.org.br/sbbd2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [mestrado, doutorado, pesquisador]
+    prazo: 2027-03-19
+    objeto: >-
+      Trilhas Research e Vision com registro até 19/03/2027 e envio do manuscrito até 28/03/2027.
+      Artigos curtos, demos, workshops e WTDBD ainda sem chamada aberta.
+    evento:
+      inicio: 2027-10-20
+      fim: 2027-10-23
+      local: "Porto Alegre (RS)"
+    casar: \bsbbd\b.*2027
+    desde: 2026-12-13
+
+  - titulo: "32º CIAED 2027 – Congresso Internacional ABED de Educação a Distância"
+    fonte: ABED
+    link: https://www.abed.org.br/hotsite/32-ciaed/atividades/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, mestrado, doutorado, pesquisador, instituicao]
+    prazo: 2027-01-31
+    objeto: >-
+      Tema "Interiorização, Inclusão e Sustentabilidade". Recebe artigos, pôsteres, minicursos,
+      demos e outras atividades sobre educação a distância e digital.
+    elegibilidade: >-
+      Esta chamada vale para quem ainda não tem trabalho aprovado no 32º CIAED e para autores
+      estrangeiros. Há taxa de inscrição
+    evento:
+      inicio: 2027-04-14
+      fim: 2027-04-17
+      local: "Centro de Convenções Vasco Vasques, Manaus (AM)"
+    casar: \bciaed\b
+    desde: 2026-12-13
+
+  - titulo: "XIX Escola Supercomputador Santos Dumont (ESDumont 2027)"
+    fonte: LNCC
+    link: https://www.verao.lncc.br/esdumont/
+    tipo: evento
+    alcance: nacional
+    uf: ""
+    idioma: pt
+    areas: [sistemas-de-informacao]
+    publico: [graduacao, iniciacao-cientifica, mestrado, doutorado, pesquisador]
+    prazo: 2027-01-08
+    objeto: >-
+      Escola de computação de alto desempenho e inteligência artificial do Programa de Verão do
+      LNCC. Inscrições para participar abertas até 08/01/2027 (o envio de trabalhos já encerrou).
+    valor: "Inscrição de R$ 30,00"
+    elegibilidade: Gratuita para membros e bolsistas PIBIC/PIBIT do LNCC
+    evento:
+      inicio: 2027-01-25
+      fim: 2027-02-05
+      local: "Híbrido, LNCC em Petrópolis (RJ) e Zoom"
+    casar: esdumont|santos dumont
+    desde: 2026-12-13
