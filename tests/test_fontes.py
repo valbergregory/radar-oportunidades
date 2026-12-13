@@ -329,6 +329,14 @@ class FontesNovas(unittest.TestCase):
         linhas = con.execute("SELECT fonte, marcadores FROM oportunidades").fetchall()
         self.assertEqual([tuple(l) for l in linhas], [("Ampla", '["exterior"]')])  # sem biologia, nada da "Ampla 2"
 
+    def test_mesmo_link_em_outra_fonte_fica_anotado(self):
+        cnpq = {"nome": "CNPq", "url": "file:tests/amostras/blocos-chamadas.html", "formato": "blocos",
+                "seletor_item": "div.collapsible", "seletor_titulo": "span.edital__title", "texto_link": "chamada"}
+        radar.coletar([cnpq, dict(cnpq, nome="Unicamp Grant Office")], AREAS)
+        con = radar.abrir_db()
+        itens = radar.abertas(con)
+        self.assertEqual([(i["fonte"], i["divulgadores"]) for i in itens], [("CNPq", ["CNPq", "Unicamp Grant Office"])])
+
     def test_mesmo_edital_em_duas_fontes_vira_um_item(self):
         base = {"prazo": None, "divulgado_por": None, "manual": 0}
         itens = radar.juntar_fontes([

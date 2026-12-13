@@ -979,12 +979,13 @@ def abrir_db():
     # valor, objeto, elegibilidade: lidos na página ou no PDF do edital (enriquecer);
     # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada;
     # manual: 1 para itens de config/manuais.yaml (o robô não os relê nem reclassifica);
-    # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver.
+    # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver;
+    # tambem_em: JSON com as outras fontes que publicaram o mesmo link.
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
                        ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
                        ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT"), ("manual", "INTEGER"),
-                       ("evento", "TEXT")]:
+                       ("evento", "TEXT"), ("tambem_em", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -1321,6 +1322,8 @@ def coletar(cfg_fontes, areas):
             if cur.rowcount:
                 novos.append(reg)
                 marcar_retificacao(con, reg)
+            else:
+                anotar_outra_fonte(con, reg["id"], fonte["nome"])
         print(f"ok   {fonte['nome']}: {len(itens)} itens")
     con.commit()
     enriquecer(con, areas, cfg_fontes)
@@ -1331,6 +1334,17 @@ def coletar(cfg_fontes, areas):
     print(f"{len(novos)} oportunidades novas, {len(falhas)} fontes com falha "
           f"({len(persistentes)} há 3 execuções ou mais)")
     return novos, persistentes, leitura
+
+
+def anotar_outra_fonte(con, id_, nome):
+    """O link já está no banco por outra fonte (ex.: chamada do CNPq repassada pela
+    Unicamp): guarda o nome desta em "tambem_em", para o site listar as duas."""
+    l = con.execute("SELECT fonte, tambem_em FROM oportunidades WHERE id=?", (id_,)).fetchone()
+    if not l or l["fonte"] == nome:
+        return
+    outras = json.loads(l["tambem_em"] or "[]")
+    if nome not in outras:
+        con.execute("UPDATE oportunidades SET tambem_em=? WHERE id=?", (json.dumps(outras + [nome]), id_))
 
 
 def abertas(con):
@@ -1352,7 +1366,8 @@ def abertas(con):
     return juntar_fontes([dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
                                marcadores=json.loads(l["marcadores"] or "[]"),
                                publico=json.loads(l["publico"]) if l["publico"] else None,
-                               evento=json.loads(l["evento"]) if l["evento"] else None, divulgadores=None)
+                               evento=json.loads(l["evento"]) if l["evento"] else None, divulgadores=None,
+                               tambem_em=json.loads(l["tambem_em"] or "[]"))
                           for k, l in unicos.items()])
 
 
@@ -1398,11 +1413,9 @@ def juntar_fontes(itens):
             dono[c] = n
     saida = []
     for grupo in (g for g in grupos if g):
-        if len(grupo) == 1:
-            saida.append(dict(grupo[0], divulgadores=None))
-            continue
         fica = min(grupo, key=lambda i: (bool(i["divulgado_por"]), i.get("manual") != 1, not i["prazo"]))
-        nomes = [fica["fonte"]] + [i["fonte"] for i in grupo if i is not fica]
+        nomes = [fica["fonte"]] + [i["fonte"] for i in grupo if i is not fica] \
+            + [n for i in grupo for n in i.get("tambem_em") or []]
         fica = dict(fica, divulgadores=list(dict.fromkeys(nomes)) if len(set(nomes)) > 1 else None)
         if not fica["prazo"]:
             fica["prazo"] = next((i["prazo"] for i in grupo if i["prazo"]), None)

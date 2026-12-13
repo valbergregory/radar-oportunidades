@@ -433,8 +433,10 @@ fontes:
     idioma: pt
     url: https://asi.ufal.br/pt-br/informes
     padrao_link: /pt-br/informes/[a-z0-9-]+$
-    exigir: chamada|edital|bolsa|selecao
-    ignorar: resultado|homologa|classificad|convoca|retifica|lista d
+    # Ficam só títulos que começam como chamada ("Chamadas FALE ISF...", "Edital...",
+    # "Seleção de..."); notícias ("ASI/Ufal garante...", "OAS divulga bolsas...") saem.
+    exigir: ^(chamadas?|edital|selecao|processo seletivo|inscricoes)
+    ignorar: resultado|homologa|classificad|convoca|retifica|lista d|ausencia de recursos|webinar
 
   - nome: FACEPE
     # Desligada em 04/12/2026: o site responde com certificado inválido (falha na
