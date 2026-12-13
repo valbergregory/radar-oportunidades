@@ -1636,6 +1636,8 @@ def gerar_site(itens, areas, cfg_fontes=()):
         "atualizado": HOJE.strftime("%d/%m/%Y"),
         "atualizado_em": agora_utc(),
         "areas": {s: a["nome"] for s, a in areas.items()},
+        # Termos de cada área (sem acento): o site sugere áreas a partir do ORCID.
+        "areas_termos": {s: sorted({norm(t) for t in a["termos"]}) for s, a in areas.items()},
         "itens": [dict({k: i[k] for k in campos},
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
                        publico=i.get("publico") if i.get("publico") is not None else

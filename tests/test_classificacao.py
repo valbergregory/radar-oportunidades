@@ -297,10 +297,12 @@ class Banco(unittest.TestCase):
         originais = radar.DOCS, radar.RAIZ
         radar.DOCS = docs
         try:
-            radar.gerar_site(radar.abertas(con), {})
+            radar.gerar_site(radar.abertas(con), {"direito": {"nome": "Direito", "termos": ["Jurídico", "LGPD", "lgpd"]}})
         finally:
             radar.DOCS = originais[0]
-        item = json.loads((docs / "dados.json").read_text(encoding="utf-8"))["itens"][0]
+        dados = json.loads((docs / "dados.json").read_text(encoding="utf-8"))
+        self.assertEqual(dados["areas_termos"], {"direito": ["juridico", "lgpd"]}, "termos sem acento e sem repetição (ORCID)")
+        item = dados["itens"][0]
         for campo in ("uf", "alcance", "idioma", "alterado_em", "marcadores", "publico"):
             self.assertIn(campo, item)
         self.assertEqual(item["marcadores"], [])
