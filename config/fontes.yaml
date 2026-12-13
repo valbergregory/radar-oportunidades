@@ -660,7 +660,7 @@ fontes:
     idioma: en
     url: https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
     formato: programa
-    titulo: Bolsa de excelência Eiffel (França), mestrado e doutorado
+    titulo: Bolsas de mestrado e doutorado Eiffel (França)
     aberto: call for applications? \d{4} is open
     tipo_padrao: bolsa
     publico_padrao: [mestrado, doutorado]
