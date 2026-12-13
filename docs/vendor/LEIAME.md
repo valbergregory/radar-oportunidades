@@ -27,3 +27,26 @@ done
 
 Depois troque a versão em `docs/js/firebase.js` e em `docs/sw.js` e atualize
 esta tabela.
+
+## PDF.js 6.4.299 (Mozilla), leitura de PDF em "Meus estudos"
+
+| Arquivo | Origem no pacote npm `pdfjs-dist@6.4.299` | SHA-256 |
+|---|---|---|
+| `pdfjs-6.4.299/pdf.min.mjs` | `build/pdf.min.mjs` | `57456c8e0c81e46be31174b499ef77f2b9f5ee46d04412ba627320a36755d4c2` |
+| `pdfjs-6.4.299/pdf.worker.min.mjs` | `build/pdf.worker.min.mjs` | `9536359f1b8367850d485731ca1d5e45c159a7b7a0912325e539937aa21ceb18` |
+| `pdfjs-6.4.299/LICENSE` | `LICENSE` | |
+
+- Publicado em 03/10/2026. Licença **Apache-2.0** (arquivo `LICENSE` ao lado).
+- Sem ajustes. Só é baixado quando a pessoa escolhe um PDF em "Meus estudos";
+  o arquivo é lido no próprio navegador e não vai para servidor nenhum.
+
+Para atualizar:
+
+```bash
+npm pack pdfjs-dist@<versão>
+tar xzf pdfjs-dist-<versão>.tgz
+mkdir -p docs/vendor/pdfjs-<versão>
+cp package/build/pdf.min.mjs package/build/pdf.worker.min.mjs package/LICENSE docs/vendor/pdfjs-<versão>/
+```
+
+Depois troque a versão em `docs/js/estudos-importar.js` e atualize esta tabela.

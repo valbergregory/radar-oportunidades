@@ -166,6 +166,51 @@ export async function apagarGrupo(uid, id) {
   await f.S.deleteDoc(f.S.doc(refGrupos(f, uid), id));
 }
 
+// ------------------------------------------------------------- meus estudos
+// Privados (perfis/{uid}/estudos): trabalhos da pessoa, importados do ORCID, do
+// Lattes (XML) ou de um arquivo, ou escritos à mão. A correspondência com os
+// eventos acontece no navegador (js/estudos-regras.js).
+const refEstudos = (f, uid) => f.S.collection(f.db, "perfis", uid, "estudos");
+const CAMPOS_ESTUDO = ["titulo", "situacao", "papel", "tipo", "ano", "idioma", "onde", "resumo", "palavras",
+                       "areas", "grupo", "origem", "alertas"];
+export async function listarEstudos(uid) {
+  const f = await iniciar();
+  return (await f.S.getDocs(refEstudos(f, uid))).docs.map(d => ({ id: d.id, ...d.data() }));
+}
+function camposEstudo(c) {
+  return Object.fromEntries(CAMPOS_ESTUDO.filter(k => k in c).map(k => [k, typeof c[k] === "string" ? (c[k].trim() || null) : c[k]]));
+}
+export async function salvarEstudo(uid, id, campos) {
+  const f = await iniciar(), agora = f.S.serverTimestamp();
+  if (id) return f.S.updateDoc(f.S.doc(refEstudos(f, uid), id), { ...camposEstudo(campos), atualizado_em: agora });
+  const ref = f.S.doc(refEstudos(f, uid));
+  await f.S.setDoc(ref, { ...camposEstudo(campos), visto_em: agora, criado_em: agora, atualizado_em: agora });
+  return ref.id;
+}
+// Importação: grava vários de uma vez (lotes de até 400 escritas).
+export async function salvarEstudosEmLote(uid, lista) {
+  const f = await iniciar(), agora = f.S.serverTimestamp();
+  for (let i = 0; i < lista.length; i += 400) {
+    const lote = f.S.writeBatch(f.db);
+    for (const c of lista.slice(i, i + 400)) {
+      lote.set(f.S.doc(refEstudos(f, uid)), { ...camposEstudo(c), visto_em: agora, criado_em: agora, atualizado_em: agora });
+    }
+    await lote.commit();
+  }
+}
+export async function marcarEstudosVistos(uid, ids) {
+  const f = await iniciar(), agora = f.S.serverTimestamp();
+  for (let i = 0; i < ids.length; i += 400) {
+    const lote = f.S.writeBatch(f.db);
+    for (const id of ids.slice(i, i + 400)) lote.update(f.S.doc(refEstudos(f, uid), id), { visto_em: agora, atualizado_em: agora });
+    await lote.commit();
+  }
+}
+export async function apagarEstudo(uid, id) {
+  const f = await iniciar();
+  await f.S.deleteDoc(f.S.doc(refEstudos(f, uid), id));
+}
+
 // ------------------------------------------------------------------ perfil
 const refPerfil = (f, uid) => f.S.doc(f.db, "perfis", uid);
 const refFavoritos = (f, uid) => f.S.collection(f.db, "perfis", uid, "favoritos");
@@ -203,7 +248,7 @@ export async function alterarPerfil(uid, campos, antes) {
 function limpar(c) {
   const ok = ["nome_exibicao", "vinculo", "curso_area", "areas", "tipos", "frequencia", "canais",
               "quer_newsletter", "termos_versao", "uf", "alcances", "idiomas", "sugestao_aplicada",
-              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin", "foto"];
+              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin", "foto", "linhas"];
   const r = {};
   for (const k of ok) {
     if (!(k in c)) continue;
@@ -316,6 +361,12 @@ export async function excluirConta(senha) {
   }
   await apagarIdeiasEApoios(f, u.uid);
   for (const g of await listarGrupos(u.uid)) await apagarGrupo(u.uid, g.id);
+  const estudos = await f.S.getDocs(refEstudos(f, u.uid));
+  for (let i = 0; i < estudos.docs.length; i += 400) {
+    const lote = f.S.writeBatch(f.db);
+    for (const d of estudos.docs.slice(i, i + 400)) lote.delete(d.ref);
+    await lote.commit();
+  }
   const favs = await f.S.getDocs(refFavoritos(f, u.uid));
   for (let i = 0; i < favs.docs.length; i += 400) {
     const lote = f.S.writeBatch(f.db);
@@ -343,6 +394,7 @@ export async function exportar() {
   }
   const apoios = [...await meusApoios(u.uid)];
   const grupos = (await listarGrupos(u.uid)).map(g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, iso(v)])));
+  const estudos = (await listarEstudos(u.uid)).map(g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, iso(v)])));
   let filtros = null, uf = null;
   try { filtros = JSON.parse(localStorage.getItem("radar-filtros")); } catch (e) { /* ok */ }
   try { uf = JSON.parse(localStorage.getItem("radar-uf")); } catch (e) { /* ok */ }
@@ -355,6 +407,7 @@ export async function exportar() {
     ideias_escritas: ideias,
     ideias_apoiadas: apoios,
     grupos,
+    estudos,
     neste_aparelho: { filtros, meu_estado: uf },
   };
 }
@@ -408,7 +461,7 @@ export async function montarTopo() {
 export const MENU_CONTA = [
   ["Perfil", "conta.html?aba=perfil"], ["Interesses", "conta.html?aba=interesses"],
   ["Acompanhando", "conta.html?aba=acompanhando"], ["Meus favoritos", "./?favoritos=1"],
-  ["Meus grupos", "grupos.html"], ["Alertas", "conta.html?aba=notificacoes"],
+  ["Meus estudos", "estudos.html"], ["Meus grupos", "grupos.html"], ["Alertas", "conta.html?aba=notificacoes"],
   ["Privacidade e dados", "conta.html?aba=privacidade"], ["Segurança", "conta.html?aba=seguranca"],
 ];
 

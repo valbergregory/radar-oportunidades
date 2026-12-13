@@ -65,6 +65,16 @@ coletado.
   atualizado_em. A correspondência com as oportunidades roda no navegador
   (`docs/js/grupos-regras.js`), usando os `marcadores` que o robô grava em
   `dados.json` (termos em `config/classificacao.yaml` › marcadores).
+- `perfis/{uid}/estudos/{id}`: **Meus estudos** (página `estudos.html`), privados.
+  titulo, situacao (em-desenvolvimento, concluido, apresentado, publicado), papel
+  (autor, coautor, orientador, coorientador, banca), tipo (artigo, resumo, capitulo,
+  livro, tcc, dissertacao, tese, projeto, relatorio, poster, outro), ano (inteiro),
+  idioma (pt, en, es, outro), onde, resumo (até 3000), palavras (até 15), areas,
+  grupo (id de um grupo), origem (manual, orcid, lattes, arquivo), alertas
+  (booleano), visto_em (servidor), criado_em, atualizado_em. Sem nomes de terceiros.
+  O perfil ganhou `linhas` (linhas de pesquisa, até 10). A correspondência roda no
+  navegador (`docs/js/estudos-regras.js`) com a `leitura` que o robô grava em
+  `dados.json` (regras de submissão, termos em `config/classificacao.yaml` › submissao).
 - `admins/{uid}`: quem administra o mural (muda status, responde, marca
   repetidas, remove). **Criado à mão no console**, nunca pelo site:
   1. Authentication › Usuários: copie o "UID do usuário" da sua conta.

@@ -47,6 +47,34 @@ async function principal() {
     secao.hidden = false;
   }
 
+  // Seção "Para os seus estudos": eventos e chamadas que combinam com os
+  // trabalhos da pessoa (js/estudos-regras.js), com as novas desde a última
+  // visita a "Meus estudos".
+  async function desenharEstudos() {
+    const dados = radar.dados();
+    if (!dados) return setTimeout(desenharEstudos, 500);
+    let estudos = [], perfil = null;
+    try {
+      await new Promise(ok => { const s = document.createElement("script"); s.src = "js/estudos-regras.js"; s.onload = s.onerror = ok; document.head.append(s); });
+      [estudos, perfil] = await Promise.all([FB.listarEstudos(u.uid), FB.lerPerfil(u.uid)]);
+    } catch (e) { return; }
+    const E = window.RADAR_ESTUDOS, secao = $("para-estudos");
+    if (!E || !secao || !estudos.length) return;  // index antigo (antes da próxima coleta) não tem a seção
+    const nomes = { ...dados.areas, geral: "Geral" }, linhas = (perfil && perfil.linhas) || [];
+    const itens = estudos.map(e => {
+      const c = E.combinar(dados.itens, e, linhas, nomes), novas = c.filter(x => E.nova(x.item, e)).length;
+      return c.length ? { e, c, novas } : null;
+    }).filter(Boolean).sort((a, b) => b.novas - a.novas || b.c[0].pontos - a.c[0].pontos).slice(0, 5);
+    if (!itens.length) return;
+    secao.replaceChildren(RC.el("h2", { id: "titulo-estudos", html: RC.I.livro }, "Para os seus estudos"),
+      RC.el("ul", { class: "lista-acompanhando" }, ...itens.map(({ e, c, novas }) => RC.el("li", {},
+        RC.el("div", {}, RC.el("a", { href: "estudos.html#estudo-" + e.id, texto: e.titulo }),
+          novas ? RC.el("span", {}, " ", RC.el("span", { class: "selo-mudou", texto: novas === 1 ? "1 nova" : novas + " novas" })) : null,
+          RC.el("div", { class: "areas", texto: c.slice(0, 2).map(x => x.item.titulo).join(" · ") + (c.length > 2 ? " · …" : "") })),
+        RC.el("span", { class: "contagem longe", texto: c.length + (c.length === 1 ? " oportunidade" : " oportunidades") })))));
+    secao.hidden = false;
+  }
+
   // Seção "Acompanhando" no topo da lista
   const secao = $("acompanhando");
   async function desenharAcompanhando() {
@@ -120,6 +148,7 @@ async function principal() {
   radar.redesenhar();
   desenharAcompanhando();
   desenharGrupos();
+  desenharEstudos();
 }
 
 // "Para quem" pelo que a pessoa é (vazio = não mexe no filtro). Só estudantes

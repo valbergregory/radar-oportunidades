@@ -149,7 +149,7 @@ Authentication, com e-mail e senha ou link por e-mail) para:
 Com a pessoa logada, o botão do cabeçalho mostra um círculo com as iniciais e o
 primeiro nome dela (do perfil ou, sem nome, o começo do e-mail). Ao clicar, abre a
 lista das abas da conta (Perfil, Interesses, Acompanhando, Meus favoritos, Meus
-grupos, Alertas, Privacidade e dados, Segurança) e "Sair". O menu funciona pelo
+estudos, Meus grupos, Alertas, Privacidade e dados, Segurança) e "Sair". O menu funciona pelo
 teclado (setas, Home, End e Esc). Quem administra o mural vê também o item
 "Administração do mural".
 
@@ -164,7 +164,41 @@ vínculo atual, palavras-chave e número de produções, preenche nome e institu
 se a pessoa quiser e sugere áreas de interesse pelos termos de
 `config/areas.yaml` (o robô grava `areas_termos` em `dados.json`). Lattes não tem
 consulta aberta (o CNPq exige captcha ou convênio) e o LinkedIn proíbe coleta
-automática nos termos de uso, por isso os dois ficam só como link.
+automática nos termos de uso, por isso os dois ficam só como link no perfil. O
+currículo Lattes pode ser importado em "Meus estudos", a partir do XML que a
+própria pessoa baixa.
+
+### Meus estudos
+
+A página `estudos.html` lista os trabalhos da pessoa em cinco grupos (em
+desenvolvimento, concluídos, apresentados ou publicados, orientações e bancas),
+com as linhas de pesquisa do perfil. Há quatro jeitos de adicionar.
+
+- **Lattes**: o XML que a Plataforma Lattes exporta (o .zip ou o .xml de dentro
+  dele). Entram artigos, trabalhos em eventos, capítulos, livros, projetos,
+  formação, orientações e bancas. Nomes de orientandos e de bancas ficam de fora.
+- **ORCID**: as produções públicas do registro (`pub.orcid.org/v3.0/{id}/works`).
+- **Arquivo do trabalho**: PDF com texto, DOCX ou TXT. O navegador procura título,
+  resumo e palavras-chave (PDF.js em `docs/vendor/`, só baixado nessa hora).
+- **À mão**, com sugestão de áreas pelo texto.
+
+Páginas de sistemas acadêmicos que pedem login (como os perfis do SIGAA) não são
+lidas, porque o navegador não pode buscá-las em outro domínio e elas dependem de
+sessão. O Lattes costuma reunir a mesma produção.
+
+O robô lê no edital as regras de submissão (`leitura` em `dados.json`), isto é,
+se pede trabalho inédito, se aceita versão estendida, idiomas, modalidades
+(resumo, resumo expandido, artigo completo, pôster etc.), eixos temáticos e as
+palavras mais frequentes. O navegador cruza isso com cada estudo
+(`docs/js/estudos-regras.js`) e mostra as oportunidades por relevância, com o
+motivo e ideias de adaptação (eixo, modalidade, recorte inédito, tradução). Um
+trabalho já apresentado só volta a aparecer em evento que não pede trabalho
+inédito ou que aceita versão estendida. As bancas não geram alertas e servem para
+apontar as "áreas potenciais", que a pessoa pode somar aos interesses.
+
+As ideias vêm de regras, não de IA. O botão "Pedir ideias a uma IA" copia um
+pedido pronto (trabalho, edital, regras lidas) para a pessoa colar no assistente
+que preferir, ou seja, sem chave, sem custo e sem enviar dados a terceiros.
 
 Só o e-mail é obrigatório, e ele não é copiado para o banco. A newsletter tem
 consentimento separado e datado. A pessoa baixa os próprios dados (JSON) e

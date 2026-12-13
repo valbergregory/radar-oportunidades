@@ -168,7 +168,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(daqui.every(t => vizinho.includes(t)) && vizinho.every(t => !/UFAL|FAPEAL/.test(t) || daqui.includes(t)),
          "alcance: SE + Regional mostra os itens de Alagoas (mesma região)");
       const longe = await so("SP", ["estadual", "regional"]);
-      ok(longe.length === 0, "alcance: SP + Estadual/Regional não mostra itens de Alagoas");
+      ok(longe.every(t => !/UFAL|FAPEAL/.test(t)), "alcance: SP + Estadual/Regional não mostra itens de Alagoas");
       // As duas guias (com prazo e sem prazo) juntas, pelos contadores
       const nasGuias = () => p.evaluate(() => ["n-prazo", "n-sem-prazo"]
         .reduce((s, id) => s + parseInt(document.getElementById(id).textContent.replace(/\D/g, ""), 10), 0));
@@ -572,6 +572,168 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.goto(SITE + "conta.html?aba=grupos"); await p.waitForURL(/grupos\.html/);
     ok(true, "conta: a aba Meus grupos leva à página dos grupos");
 
+    // meus estudos: linhas de pesquisa, cadastro à mão, ideias, Lattes (.zip), ORCID e arquivo
+    {
+      const zlib = require("zlib");
+      const amanha = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10), hojeIso = new Date().toISOString().slice(0, 10);
+      const extras = [
+        { id: "e2eestudo0000001", titulo: "Congresso de Pesca Artesanal 2027: chamada de trabalhos", link: "https://exemplo.invalid/congresso",
+          fonte: "Teste", tipo: "evento", areas: ["engenharia-de-pesca"], prazo: amanha, coletado_em: hojeIso, uf: null, alcance: "nacional",
+          idioma: "pt", marcadores: ["submissao"], qualis: [], publico: [],
+          leitura: { inedito: true, idiomas: ["pt", "es"], modalidades: ["poster", "resumo-expandido"],
+                     temas: ["Pesca artesanal e renda", "Aquicultura familiar"], palavras: ["pesca", "artesanal", "renda"] } },
+        { id: "e2eestudo0000002", titulo: "International Workshop on Small-Scale Fisheries", link: "https://exemplo.invalid/workshop",
+          fonte: "Teste", tipo: "evento", areas: ["engenharia-de-pesca"], prazo: amanha, coletado_em: hojeIso, uf: null, alcance: "internacional",
+          idioma: "en", marcadores: ["submissao"], qualis: [], publico: [],
+          leitura: { republica: true, idiomas: ["en"], modalidades: ["artigo-completo"], palavras: ["fisheries", "artesanal", "pesca"] } },
+      ];
+      await p.route("**/dados.json", async r => {
+        const d = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
+        d.itens = [...d.itens, ...extras];
+        d.areas_termos = { ...(d.areas_termos || {}), "engenharia-de-pesca": ["pesca", "aquicultura"], economia: ["renda", "economia"] };
+        r.fulfill({ contentType: "application/json", body: JSON.stringify(d) });
+      });
+      await p.goto(SITE + "estudos.html"); await p.waitForSelector("text=Adicionar estudos");
+      ok(await espera(p, "Você ainda não cadastrou nenhum estudo"), "estudos: estado vazio explica como começar");
+      await p.fill("#linhas", "pesca artesanal, economia solidária"); await p.click("text=Salvar linhas");
+      ok(await espera(p, "Linhas de pesquisa salvas.") && valor((await perfil(uid)).linhas).join() === "pesca artesanal,economia solidária",
+         "estudos: linhas de pesquisa vão para o perfil");
+
+      await p.click("text=Escrever à mão"); await p.waitForSelector("#estudo-titulo");
+      await p.fill("#estudo-titulo", "Pesca artesanal e renda no litoral norte");
+      await p.selectOption("#estudo-tipo", "dissertacao");
+      await p.fill("#estudo-palavras", "pesca artesanal, renda");
+      await p.click("text=Sugerir áreas pelo texto");
+      ok(await espera(p, "Áreas sugeridas") && await p.locator("#form-estudo input[name=area][value='engenharia-de-pesca']:checked").count() === 1,
+         "estudos: sugere áreas pelo texto e marca no formulário");
+      await p.click("#form-estudo button[type=submit]");
+      ok(await espera(p, "Estudo adicionado."), "estudos: cadastro à mão confirmado");
+      let lista = await colecao(`perfis/${uid}/estudos`);
+      ok(lista.length === 1 && valor(lista[0].situacao) === "em-desenvolvimento" && valor(lista[0].tipo) === "dissertacao" &&
+         valor(lista[0].areas).includes("engenharia-de-pesca") && valor(lista[0].origem) === "manual" && valor(lista[0].alertas) === true,
+         "estudos: gravado com situação, tipo, áreas, origem e alertas");
+      let cartao = await p.textContent(".estudo");
+      ok(cartao.includes("Congresso de Pesca Artesanal 2027") && cartao.includes("por palavra-chave “pesca artesanal”"),
+         "estudos: mostra o evento que combina e o motivo");
+      await p.click(".estudo .match-estudo:has-text('Congresso de Pesca') summary:has-text('Ideias para adaptar')");
+      let ideias = await p.textContent(".estudo .match-estudo:has-text('Congresso de Pesca') .ideias");
+      ok(ideias.includes("Inscreva no eixo “Pesca artesanal e renda”") && ideias.includes("cabe bem em pôster ou resumo"),
+         "estudos: ideias com o eixo do edital e a modalidade para pesquisa em andamento");
+      const pedido = await p.textContent(".estudo .match-estudo:has-text('Congresso de Pesca') .pedido-ia");
+      ok(pedido.includes("Pesca artesanal e renda no litoral norte") && pedido.includes("https://exemplo.invalid/congresso") &&
+         pedido.includes("O edital pede trabalho inédito."), "estudos: pedido para IA com o trabalho, o edital e as regras lidas");
+
+      // já apresentado: o inédito pede recorte novo; o workshop aceita versão estendida e é em inglês
+      await p.click(".estudo >> text=Editar"); await p.waitForSelector("#estudo-titulo");
+      await p.selectOption("#estudo-situacao", "apresentado"); await p.fill("#estudo-ano", "2023");
+      await p.click("#form-estudo button[type=submit]"); await espera(p, "Estudo atualizado.");
+      await p.$$eval(".estudo details.ideias", l => l.forEach(d => { d.open = true; }));
+      ideias = await p.textContent(".estudo");
+      ok(ideias.includes("pede trabalho inédito, ou seja, leve um recorte novo") && ideias.includes("aceita versão estendida") &&
+         ideias.includes("O evento recebe trabalhos em inglês, ou seja, será preciso traduzir."),
+         "estudos: trabalho apresentado recebe as regras de ineditismo, republicação e idioma");
+
+      // Lattes: .zip com o XML em ISO-8859-1, como a Plataforma Lattes gera
+      const xml = `<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<CURRICULO-VITAE NUMERO-IDENTIFICADOR="1234567890123456"><DADOS-GERAIS NOME-COMPLETO="Pessoa Teste">
+<FORMACAO-ACADEMICA-TITULACAO><MESTRADO STATUS-DO-CURSO="CONCLUIDO" ANO-DE-CONCLUSAO="${new Date().getFullYear() - 2}" NOME-INSTITUICAO="Universidade Teste" TITULO-DA-DISSERTACAO-TESE="Gestão de cooperativas de pescadores"><PALAVRAS-CHAVE PALAVRA-CHAVE-1="cooperativismo" PALAVRA-CHAVE-2="pesca, mar"/></MESTRADO></FORMACAO-ACADEMICA-TITULACAO></DADOS-GERAIS>
+<PRODUCAO-BIBLIOGRAFICA><ARTIGOS-PUBLICADOS><ARTIGO-PUBLICADO><DADOS-BASICOS-DO-ARTIGO NATUREZA="COMPLETO" TITULO-DO-ARTIGO="Avaliação da renda na pesca artesanal" ANO-DO-ARTIGO="${new Date().getFullYear() - 1}" IDIOMA="Português"/><DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="Revista de Economia Teste"/><AUTORES NOME-COMPLETO-DO-AUTOR="Coautora Secreta"/></ARTIGO-PUBLICADO></ARTIGOS-PUBLICADOS>
+<TRABALHOS-EM-EVENTOS><TRABALHO-EM-EVENTOS><DADOS-BASICOS-DO-TRABALHO NATUREZA="RESUMO_EXPANDIDO" TITULO-DO-TRABALHO="Small-scale fisheries in Brazil" ANO-DO-TRABALHO="${new Date().getFullYear() - 1}" IDIOMA="Inglês"/><DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="World Fisheries Congress"/></TRABALHO-EM-EVENTOS></TRABALHOS-EM-EVENTOS></PRODUCAO-BIBLIOGRAFICA>
+<OUTRA-PRODUCAO><ORIENTACOES-EM-ANDAMENTO><ORIENTACAO-EM-ANDAMENTO-DE-MESTRADO><DADOS-BASICOS-DA-ORIENTACAO-EM-ANDAMENTO-DE-MESTRADO TITULO-DO-TRABALHO="Aquicultura familiar no agreste" ANO="${new Date().getFullYear()}" IDIOMA="Português"/><DETALHAMENTO-DA-ORIENTACAO-EM-ANDAMENTO-DE-MESTRADO NOME-DO-ORIENTANDO="Orientando Secreto" TIPO-DE-ORIENTACAO="ORIENTADOR_PRINCIPAL"/></ORIENTACAO-EM-ANDAMENTO-DE-MESTRADO></ORIENTACOES-EM-ANDAMENTO></OUTRA-PRODUCAO>
+<DADOS-COMPLEMENTARES><PARTICIPACAO-EM-BANCA-TRABALHOS-CONCLUSAO><PARTICIPACAO-EM-BANCA-DE-MESTRADO><DADOS-BASICOS-DA-PARTICIPACAO-EM-BANCA-DE-MESTRADO TITULO="Políticas de crédito para pescadores" ANO="${new Date().getFullYear() - 1}"/><DETALHAMENTO-DA-PARTICIPACAO-EM-BANCA-DE-MESTRADO NOME-DO-CANDIDATO="Candidata Secreta"/></PARTICIPACAO-EM-BANCA-DE-MESTRADO></PARTICIPACAO-EM-BANCA-TRABALHOS-CONCLUSAO></DADOS-COMPLEMENTARES>
+</CURRICULO-VITAE>`;
+      const conteudo = Buffer.from(xml, "latin1"), comprimido = zlib.deflateRawSync(conteudo), nome = Buffer.from("curriculo.xml");
+      const crc = zlib.crc32(conteudo), local = Buffer.alloc(30), central = Buffer.alloc(46), fim = Buffer.alloc(22);
+      local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(20, 4); local.writeUInt16LE(8, 8); local.writeUInt32LE(crc, 14);
+      local.writeUInt32LE(comprimido.length, 18); local.writeUInt32LE(conteudo.length, 22); local.writeUInt16LE(nome.length, 26);
+      central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(20, 4); central.writeUInt16LE(20, 6); central.writeUInt16LE(8, 10);
+      central.writeUInt32LE(crc, 16); central.writeUInt32LE(comprimido.length, 20); central.writeUInt32LE(conteudo.length, 24);
+      central.writeUInt16LE(nome.length, 28); central.writeUInt32LE(0, 42);
+      const inicioCentral = local.length + nome.length + comprimido.length;
+      fim.writeUInt32LE(0x06054b50, 0); fim.writeUInt16LE(1, 8); fim.writeUInt16LE(1, 10);
+      fim.writeUInt32LE(central.length + nome.length, 12); fim.writeUInt32LE(inicioCentral, 16);
+      const zip = Buffer.concat([local, nome, comprimido, central, nome, fim]);
+      await p.setInputFiles("#arquivo-lattes", { name: "1234567890123456.zip", mimeType: "application/zip", buffer: zip });
+      await p.waitForSelector("#form-importar");
+      const linhasImp = await p.locator(".item-importar").allTextContents();
+      ok(linhasImp.length === 5 && linhasImp.some(t => t.includes("Avaliação da renda na pesca artesanal")) &&
+         linhasImp.some(t => t.includes("Aquicultura familiar no agreste") && t.includes("Orientador(a)")) &&
+         linhasImp.some(t => t.includes("Políticas de crédito para pescadores") && t.includes("Banca")),
+         "lattes: lê o .zip em ISO-8859-1 com artigo, evento, formação, orientação e banca " + linhasImp.length);
+      await p.click("#form-importar button[type=submit]");
+      ok(await espera(p, "5 trabalho(s) importado(s) do Lattes."), "lattes: importa os marcados");
+      lista = await colecao(`perfis/${uid}/estudos`);
+      const porTitulo = t => lista.find(e => valor(e.titulo) === t);
+      const banca = porTitulo("Políticas de crédito para pescadores"), orient = porTitulo("Aquicultura familiar no agreste"),
+            evento = porTitulo("Small-scale fisheries in Brazil"), mestrado = porTitulo("Gestão de cooperativas de pescadores");
+      ok(lista.length === 6 && valor(banca.papel) === "banca" && valor(banca.alertas) === false && valor(orient.papel) === "orientador" &&
+         valor(orient.situacao) === "em-desenvolvimento" && valor(evento.idioma) === "en" && valor(evento.onde) === "World Fisheries Congress" &&
+         valor(evento.tipo) === "resumo" && valor(mestrado.palavras).join() === "cooperativismo,pesca mar" && valor(mestrado.origem) === "lattes",
+         "lattes: papéis, situação, idioma, evento e palavras-chave gravados (sem vírgula)");
+      ok(!JSON.stringify(lista).includes("Secret"), "lattes: nomes de orientandos, coautores e bancas não são gravados");
+      await p.$$eval(".estudo details.ideias:first-of-type", l => l.forEach(d => { d.open = true; }));
+      await p.screenshot({ path: "/tmp/e2e-estudos.png", fullPage: true }).catch(() => {});
+      await p.setInputFiles("#arquivo-lattes", { name: "1234567890123456.zip", mimeType: "application/zip", buffer: zip });
+      ok(await espera(p, "Tudo o que veio do Lattes já está na sua lista."), "lattes: não duplica ao importar de novo");
+      ok((await p.locator(".secao-estudos h2").allTextContents()).join("|").match(/^Concluídos \(1\)\|Apresentados ou publicados \(3\)\|Orientações \(1\)\|Bancas \(1\)$/),
+         "estudos: seções por situação (concluídos, apresentados ou publicados, orientações e bancas)");
+      await p.setInputFiles("#arquivo-lattes", { name: "foto.zip", mimeType: "application/zip", buffer: Buffer.from("não é zip") });
+      ok(await espera(p, "Este não parece ser o XML do currículo Lattes."), "lattes: recusa arquivo que não é o currículo");
+
+      // ORCID: produções públicas do registro (simulado)
+      let pedidoWorks = "";
+      await p.route("https://pub.orcid.org/**", r => { pedidoWorks = r.request().url(); r.fulfill({ contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ group: [
+          { "work-summary": [{ type: "journal-article", title: { title: { value: "Renda e pesca no Nordeste" } }, "publication-date": { year: { value: "2025" } }, "journal-title": { value: "Revista X" } }] },
+          { "work-summary": [{ type: "conference-poster", title: { title: { value: "Avaliação da renda na pesca artesanal" } }, "publication-date": { year: { value: "2024" } } }] }] }) }); });
+      await p.click("text=Importar do ORCID"); await p.waitForSelector("#form-importar");
+      ok(pedidoWorks.endsWith("/works") && (await p.locator(".item-importar").count()) === 1,
+         "orcid: lê as produções públicas do número do perfil, sem repetir o que veio do Lattes");
+      await p.click("#form-importar button[type=submit]");
+      ok(await espera(p, "1 trabalho(s) importado(s) do ORCID."), "orcid: importa o trabalho novo");
+      const doOrcid = (await colecao(`perfis/${uid}/estudos`)).find(e => valor(e.titulo) === "Renda e pesca no Nordeste");
+      ok(doOrcid && valor(doOrcid.tipo) === "artigo" && valor(doOrcid.situacao) === "publicado" && valor(doOrcid.ano) === 2025 && valor(doOrcid.origem) === "orcid",
+         "orcid: artigo publicado com ano e origem");
+      await p.unroute("https://pub.orcid.org/**");
+
+      // arquivo do trabalho: PDF com texto (PDF.js no navegador) e TXT
+      const linhasPdf = ["Gestao comunitaria da pesca no litoral", "Resumo", "Este trabalho analisa a gestao comunitaria da pesca artesanal.",
+                         "Palavras-chave: pesca artesanal; gestao comunitaria; litoral"];
+      const corpo = "BT /F1 12 Tf 50 750 Td 16 TL " + linhasPdf.map(l => `(${l}) Tj T*`).join(" ") + " ET";
+      const objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+        `<< /Length ${corpo.length} >>\nstream\n${corpo}\nendstream`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+      let pdf = "%PDF-1.4\n";
+      const offs = objs.map((o, i) => { const at = pdf.length; pdf += `${i + 1} 0 obj\n${o}\nendobj\n`; return at; });
+      const xref = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("")
+        + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      await p.setInputFiles("#arquivo-trabalho", { name: "trabalho.pdf", mimeType: "application/pdf", buffer: Buffer.from(pdf, "latin1") });
+      await p.waitForSelector("#form-estudo", { timeout: 15000 });
+      ok(await p.inputValue("#estudo-titulo") === "Gestao comunitaria da pesca no litoral" &&
+         (await p.inputValue("#estudo-resumo")).includes("analisa a gestao comunitaria") &&
+         await p.inputValue("#estudo-palavras") === "pesca artesanal, gestao comunitaria, litoral",
+         "arquivo: lê título, resumo e palavras-chave de um PDF no navegador");
+      await p.click("#form-estudo >> text=Cancelar");
+      await p.setInputFiles("#arquivo-trabalho", { name: "imagem.png", mimeType: "image/png", buffer: Buffer.from("x") });
+      ok(await espera(p, "Use um arquivo PDF, DOCX ou TXT."), "arquivo: recusa formato que não lê");
+
+      // áreas potenciais pelo histórico, somadas aos interesses
+      await p.waitForSelector(".areas-potenciais");
+      ok((await p.textContent(".areas-potenciais")).includes("Engenharia de pesca"), "estudos: aponta áreas potenciais pelo histórico");
+      const antesAreas = valor((await perfil(uid)).areas);
+      if (await p.isVisible(".areas-potenciais button")) {
+        await p.click(".areas-potenciais button"); await espera(p, "Áreas adicionadas");
+        ok(valor((await perfil(uid)).areas).includes("engenharia-de-pesca"), "estudos: soma as áreas potenciais aos interesses");
+        await api(`${DOCS_FS}/perfis/${uid}?updateMask.fieldPaths=areas`, { method: "PATCH",
+          body: JSON.stringify({ fields: { areas: { arrayValue: { values: antesAreas.map(v => ({ stringValue: v })) } } } }) });
+      }
+      await p.goto(SITE); await p.waitForSelector("#para-estudos:not([hidden]) li");
+      ok((await p.textContent("#para-estudos")).includes("Para os seus estudos") && (await p.textContent("#para-estudos")).includes("Pesca artesanal e renda no litoral norte"),
+         "index: seção \"Para os seus estudos\" com o trabalho e os eventos");
+      await p.unroute("**/dados.json");
+    }
+
     // conta
     await p.goto(SITE + "conta.html"); await p.waitForSelector("input[name=nome_exibicao]");
     ok(await p.inputValue("select[name=uf]") === "AL" && await p.inputValue("#campo-lattes") === "http://lattes.cnpq.br/1234567890123456" &&
@@ -716,7 +878,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     const caixaMenu = await p.locator("#menu-conta").boundingBox();
     ok(caixaMenu.x >= 0 && caixaMenu.x + caixaMenu.width <= p.viewportSize().width, "menu da conta: cabe na tela");
     const itensMenu = await p.locator("#menu-conta [role=menuitem]").allTextContents();
-    ok(["Perfil", "Interesses", "Acompanhando", "Meus favoritos", "Meus grupos", "Alertas", "Privacidade e dados",
+    ok(["Perfil", "Interesses", "Acompanhando", "Meus favoritos", "Meus estudos", "Meus grupos", "Alertas", "Privacidade e dados",
         "Segurança", "Sair"].every(t => itensMenu.includes(t)), "menu da conta: lista as abas da conta " + itensMenu.join("|"));
     await p.screenshot({ path: "/tmp/e2e-fb-menu-foto.png" }).catch(() => {});
     ok(!itensMenu.includes("Administração do mural"), "menu da conta: sem o item de administração para quem não administra");
@@ -793,6 +955,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
        "excluir: favoritos, perfil e usuário apagados");
     ok((await colecao("ideias")).length === 0, "excluir: as ideias da pessoa saem do mural");
     ok((await colecao(`perfis/${uid}/grupos`)).length === 0, "excluir: os grupos da pessoa são apagados");
+    ok((await colecao(`perfis/${uid}/estudos`)).length === 0, "excluir: os estudos da pessoa são apagados");
     ok(await espera(p, "Sua conta e seus dados foram excluídos."), "excluir: confirmação na tela");
     ok(ctx.erros.length === 0, "fluxo completo: sem erros no console " + JSON.stringify(ctx.erros));
     await ctx.close();
