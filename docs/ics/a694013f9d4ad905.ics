@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a694013f9d4ad905@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnera
+ bilidades em Eventos Climáticos Extremos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-27-2026/chamada-publica-cnpq-N-27-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026
+  – Vulnerabilidades em Eventos Climáticos Extremos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

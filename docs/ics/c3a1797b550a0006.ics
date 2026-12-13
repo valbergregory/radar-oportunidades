@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c3a1797b550a0006@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regi
+ onal de Alto Desempenho
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/eradrs2027
+URL:https://jems3.sbc.org.br/eradrs2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: ERAD/RS 2027 – Fórum de Pós-Graduação da
+  Escola Regional de Alto Desempenho
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c3a1797b550a0006-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270515
+SUMMARY:ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regional de
+  Alto Desempenho
+LOCATION:Joinville (SC)
+URL:https://jems3.sbc.org.br/eradrs2027
+END:VEVENT
+END:VCALENDAR

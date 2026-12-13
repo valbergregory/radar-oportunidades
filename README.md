@@ -150,8 +150,21 @@ Com a pessoa logada, o botão do cabeçalho mostra um círculo com as iniciais e
 primeiro nome dela (do perfil ou, sem nome, o começo do e-mail). Ao clicar, abre a
 lista das abas da conta (Perfil, Interesses, Acompanhando, Meus favoritos, Meus
 grupos, Alertas, Privacidade e dados, Segurança) e "Sair". O menu funciona pelo
-teclado (setas, Home, End e Esc). Não há foto, porque guardar imagens exigiria o
-Cloud Storage, que hoje pede o plano pago.
+teclado (setas, Home, End e Esc). Quem administra o mural vê também o item
+"Administração do mural".
+
+A foto é opcional (Minha conta › Perfil). O navegador recorta o centro, reduz
+para 160x160 em JPEG e grava o data URL no próprio perfil (campo `foto`, até 60
+mil caracteres pelas regras), ou seja, sem Cloud Storage, que pediria o plano
+pago. Sem foto, a bolinha mostra as iniciais.
+
+No mesmo formulário, "Buscar dados públicos do ORCID" lê o registro público em
+`pub.orcid.org` (API aberta, sem chave) direto do navegador. Mostra nome,
+vínculo atual, palavras-chave e número de produções, preenche nome e instituição
+se a pessoa quiser e sugere áreas de interesse pelos termos de
+`config/areas.yaml` (o robô grava `areas_termos` em `dados.json`). Lattes não tem
+consulta aberta (o CNPq exige captcha ou convênio) e o LinkedIn proíbe coleta
+automática nos termos de uso, por isso os dois ficam só como link.
 
 Só o e-mail é obrigatório, e ele não é copiado para o banco. A newsletter tem
 consentimento separado e datado. A pessoa baixa os próprios dados (JSON) e

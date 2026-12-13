@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c513b39989c925b1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de PD em Inteligência Artificial / Computação Cie
+ ntífica
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-excelencia-em-pesquisa-aplic
+ ada-em-inteligencia-artificial-para-a-industria/10004/
+URL:https://oportunidades.fapesp.br/centro-de-excelencia-em-pesquisa-apli
+ cada-em-inteligencia-artificial-para-a-industria/10004/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Inteligência Artificial / Comp
+ utação Científica
+END:VALARM
+END:VEVENT
+END:VCALENDAR

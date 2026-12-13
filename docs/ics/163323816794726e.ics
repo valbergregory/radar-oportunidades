@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:163323816794726e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - Chamada Insti
+ tucional de Fomento à Internacionalização da CT&I Mineira (2027-2031)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-19
+ -2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internaciona
+ lizacao-da-cti-mineira-2027-2031
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-1
+ 9-2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internacion
+ alizacao-da-cti-mineira-2027-2031
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - C
+ hamada Institucional de Fomento à Internacionalização da CT&I Mineira
+  (2027-2031)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

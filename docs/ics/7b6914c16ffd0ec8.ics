@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:7b6914c16ffd0ec8@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Concurso de 2027 da Parceria Europeia EP PerMed
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep-
+ permed
+URL:https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep
+ -permed
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Concurso de 2027 da Parceria Europeia EP PerMe
+ d
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:682fcf85f9f2e91d@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: EduComp 2027 – Concurso de Teses\, Dissertações e TCCs
+  em Educação em Computação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/ctdtcc2027
+URL:https://jems3.sbc.org.br/ctdtcc2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EduComp 2027 – Concurso de Teses\, Disserta
+ ções e TCCs em Educação em Computação
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:682fcf85f9f2e91d-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270605
+SUMMARY:EduComp 2027 – Concurso de Teses\, Dissertações e TCCs em Edu
+ cação em Computação
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/ctdtcc2027
+END:VEVENT
+END:VCALENDAR

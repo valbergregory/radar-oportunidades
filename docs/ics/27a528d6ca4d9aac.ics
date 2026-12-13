@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:27a528d6ca4d9aac@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Biologia Funcional e Estrutural
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/biologia-estrutural-de-proteinas-aplic
+ ada-na-compreensao-da-sinalizacao-c-di-gmp-e-de-sistemas-secretorios-bac
+ terianos/10052/
+URL:https://oportunidades.fapesp.br/biologia-estrutural-de-proteinas-apli
+ cada-na-compreensao-da-sinalizacao-c-di-gmp-e-de-sistemas-secretorios-ba
+ cterianos/10052/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biologia Funcional e Estrutural
+END:VALARM
+END:VEVENT
+END:VCALENDAR

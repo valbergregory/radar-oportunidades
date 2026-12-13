@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:6096e72790fd630e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de Doutorado Direto em Biotecnologia Molecular
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/degradacao-enzimatica-de-exopolissacar
+ ideos-de-biofilmes-microbianos-abordagens-de-biofisica-estrutural-biotec
+ nologia-molecular-e-bioquimica-sintetica-em-estudos-de-cazymes-em-busca-
+ de-novas-ferramentas-enzimaticas-para-tratamentos-antimicrobianos/8960/
+URL:https://oportunidades.fapesp.br/degradacao-enzimatica-de-exopolissaca
+ rideos-de-biofilmes-microbianos-abordagens-de-biofisica-estrutural-biote
+ cnologia-molecular-e-bioquimica-sintetica-em-estudos-de-cazymes-em-busca
+ -de-novas-ferramentas-enzimaticas-para-tratamentos-antimicrobianos/8960/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Doutorado Direto em Biotecnologia Mol
+ ecular
+END:VALARM
+END:VEVENT
+END:VCALENDAR

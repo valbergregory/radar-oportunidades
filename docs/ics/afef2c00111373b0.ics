@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:afef2c00111373b0@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Prazo: Processo Seletivo de Estudantes para atuarem como bolsista
+ s CTEC/PAESPE-2027
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-
+ atuarem-como-bolsistas-ctec-paespe-2027
+URL:https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para
+ -atuarem-como-bolsistas-ctec-paespe-2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo Seletivo de Estudantes para atuarem c
+ omo bolsistas CTEC/PAESPE-2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

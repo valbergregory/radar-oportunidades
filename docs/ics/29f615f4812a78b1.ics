@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:29f615f4812a78b1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: XI ENEI 2027 – Encontro Nacional de Economia Industrial 
+ e Inovação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : http://www.abein.org/xi-enei-2027
+URL:http://www.abein.org/xi-enei-2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: XI ENEI 2027 – Encontro Nacional de Economia
+  Industrial e Inovação
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:29f615f4812a78b1-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270522
+SUMMARY:XI ENEI 2027 – Encontro Nacional de Economia Industrial e Inova
+ ção
+LOCATION:Presencial na UFES\, Campus Goiabeiras\, Vitória (ES)
+URL:http://www.abein.org/xi-enei-2027
+END:VEVENT
+END:VCALENDAR

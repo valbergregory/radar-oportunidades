@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:68bf41e5604b9be4@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Prazo: FAPESP e Organização Europeia para a Pesquisa Nuclear (C
+ ERN) – Projetos colaborativos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
+URL:https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FAPESP e Organização Europeia para a Pesquis
+ a Nuclear (CERN) – Projetos colaborativos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:36535cde31997ce6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Prazo: 007/2026 - Organização de Eventos de Caráter Técnico-C
+ ientífico - OET 3ª Entrada
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapemig.br/oportunidades/chamadas-e-editais/007-2026-organizac
+ ao-de-eventos-de-carater-tecnico-cientifico-oet-3a-entrada
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/007-2026-organiza
+ cao-de-eventos-de-carater-tecnico-cientifico-oet-3a-entrada
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: 007/2026 - Organização de Eventos de Caráte
+ r Técnico-Científico - OET 3ª Entrada
+END:VALARM
+END:VEVENT
+END:VCALENDAR

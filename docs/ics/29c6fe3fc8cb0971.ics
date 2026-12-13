@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:29c6fe3fc8cb0971@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Bolsa de PD em Liderança Empresarial e Governança das Mu
+ danças Climáticas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-glob
+ ais-fgvearth/9991/
+URL:https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-glo
+ bais-fgvearth/9991/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Liderança Empresarial e Govern
+ ança das Mudanças Climáticas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

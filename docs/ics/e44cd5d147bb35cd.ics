@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e44cd5d147bb35cd@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Ciência da Computação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-internacional-de-pesquisa--cip-
+ worlds-in-transitions-cnrs-usp/10061/
+URL:https://oportunidades.fapesp.br/centro-internacional-de-pesquisa--cip
+ -worlds-in-transitions-cnrs-usp/10061/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Ciência da Computação
+END:VALARM
+END:VEVENT
+END:VCALENDAR

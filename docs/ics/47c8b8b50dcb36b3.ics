@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:47c8b8b50dcb36b3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: Bolsa de TT-IV em Genômica Comparada
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/interacoes-bioticas-como-motor-da-inov
+ acao-fenotipica-integrando-genomica-comparativa-e-eco-evo-devo/10075/
+URL:https://oportunidades.fapesp.br/interacoes-bioticas-como-motor-da-ino
+ vacao-fenotipica-integrando-genomica-comparativa-e-eco-evo-devo/10075/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV em Genômica Comparada
+END:VALARM
+END:VEVENT
+END:VCALENDAR

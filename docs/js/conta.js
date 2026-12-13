@@ -88,6 +88,7 @@ async function principal() {
     const salvar = el("button", { type: "submit", class: "botao botao-primario", html: RC.I.check + "Salvar alterações" });
     const form = el("form", { class: "form" },
       titulo(RC.I.pessoa, "Dados básicos", "Informações para personalizar o Radar."),
+      blocoFoto(),
       el("label", { class: "campo" }, "E-mail", el("input", { value: u.email, readonly: true })),
       u.emailVerified ? null : verificar(),
       el("div", { class: "grade-campos" },
@@ -99,6 +100,7 @@ async function principal() {
       el("div", { class: "grade-campos" },
         el("label", { class: "campo" }, el("span", {}, "Seu estado ", el("span", { class: "obrigatorio", "aria-hidden": "true", texto: "*" })), uf)),
       RC.camposAcademicos(p),
+      blocoOrcid(),
       el("p", { class: "caixa-info", html: RC.I.info },
          el("span", {}, el("strong", { texto: "Obrigatórios: e-mail e seu estado (vale \u201cPrefiro não informar\u201d)." }),
             " Os demais campos são opcionais. O que você é e seu estado servem para sugerir filtros e para o alcance (Estadual, Regional)." )),
@@ -112,6 +114,92 @@ async function principal() {
                                          "Dados salvos.", RC.preferenciasMudaram));
     });
     return form;
+  }
+
+  // Foto opcional: o navegador recorta o centro, reduz para 160x160 e guarda no
+  // próprio perfil (sem Cloud Storage). Salva na hora, sem esperar o botão.
+  function blocoFoto() {
+    const previa = el("span", { class: "avatar avatar-foto", "aria-hidden": "true" });
+    const mostrar = () => {
+      previa.replaceChildren(p && p.foto ? el("img", { src: p.foto, alt: "", width: "160", height: "160" })
+                                         : document.createTextNode(FB.iniciais(p, u)));
+      remover.hidden = !(p && p.foto);
+    };
+    const arquivo = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", id: "arquivo-foto", class: "sr-only" });
+    const escolher = el("label", { for: "arquivo-foto", class: "botao botao-secundario", texto: "Escolher foto" });
+    const remover = el("button", { type: "button", class: "link-botao", texto: "Remover foto" });
+    arquivo.addEventListener("change", async () => {
+      const f = arquivo.files && arquivo.files[0];
+      arquivo.value = "";
+      if (!f) return;
+      let foto;
+      try { foto = await RC.reduzirFoto(f); } catch (e) { return RC.mensagem(painel, e.message); }
+      await alterar({ foto }, "Foto salva.");
+      mostrar(); FB.atualizarAvatar(p, u);
+    });
+    remover.addEventListener("click", () => RC.ocupado(remover, async () => {
+      await alterar({ foto: null }, "Foto removida.");
+      mostrar(); FB.atualizarAvatar(p, u);
+    }));
+    const caixa = el("div", { class: "bloco-foto" }, previa,
+      el("div", {}, el("strong", {}, "Foto ", el("span", { class: "opcional", texto: "Opcional" })),
+        el("span", { class: "areas", style: "display:block",
+                     texto: "Aparece na bolinha do menu da conta, só para você. JPEG, PNG ou WebP; o site reduz para 160x160." }),
+        el("div", { class: "acoes" }, arquivo, escolher, remover)));
+    mostrar();
+    return caixa;
+  }
+
+  // ORCID: o registro público (pub.orcid.org, sem chave) traz nome, vínculo atual,
+  // palavras-chave e produções. A consulta parte do navegador e só quando a pessoa pede.
+  function blocoOrcid() {
+    const botao = el("button", { type: "button", class: "botao botao-secundario", texto: "Buscar dados públicos do ORCID" });
+    const saida = el("div", { class: "orcid-saida", "aria-live": "polite" });
+    botao.addEventListener("click", () => RC.ocupado(botao, async () => {
+      const form = botao.closest("form"), id = RC.PERFIS_EXTERNOS.orcid.normalizar(form.elements.orcid.value);
+      if (!id) { saida.replaceChildren(el("p", { class: "alerta-laranja", texto: "Preencha um ORCID válido antes de buscar." })); return; }
+      let r;
+      try { r = await RC.lerOrcid(id); }
+      catch (e) { saida.replaceChildren(el("p", { class: "alerta-laranja", texto: e.message })); return; }
+      saida.replaceChildren(resumoOrcid(r, form));
+    }));
+    return el("div", { class: "bloco-orcid" }, botao,
+      el("span", { class: "areas", style: "display:block",
+                   texto: "Preenche nome e instituição e sugere áreas de interesse. Nada é salvo sem você confirmar. Lattes e LinkedIn não oferecem consulta aberta, por isso ficam só como link." }),
+      saida);
+  }
+
+  function resumoOrcid(r, form) {
+    const linhas = [["Nome", r.nome], ["Vínculo atual", r.vinculo], ["Palavras-chave", r.palavras.join(", ")],
+                    ["Produções públicas", r.producoes ? String(r.producoes) : ""]].filter(l => l[1]);
+    const lista = el("dl", { class: "orcid-dados" }, ...linhas.flatMap(([k, v]) => [el("dt", { texto: k }), el("dd", { texto: v })]));
+    const acoes = [];
+    if (r.nome || r.instituicao) {
+      const b = el("button", { type: "button", class: "botao botao-secundario", texto: "Usar nome e instituição no formulário" });
+      b.addEventListener("click", () => {
+        if (r.nome) form.elements.nome_exibicao.value = r.nome;
+        if (r.instituicao) form.elements.instituicao.value = r.instituicao;
+        RC.mensagem(painel, "Campos preenchidos. Confira e clique em Salvar alterações.", true);
+      });
+      acoes.push(b);
+    }
+    const sugestao = el("div", { class: "orcid-areas" });
+    acoes.push(sugestao);
+    RC.dados().then(d => {
+      const nomes = d.areas || {}, atuais = new Set(p && p.areas || []);
+      const achadas = RC.areasDoTexto([...r.palavras, ...r.titulos].join(" . "), d.areas_termos || {})
+                        .filter(a => !atuais.has(a));
+      if (!achadas.length) return;
+      const b = el("button", { type: "button", class: "botao botao-secundario",
+                               texto: "Incluir " + RC.listaE(achadas.map(a => nomes[a] || a)) + " nos interesses" });
+      b.addEventListener("click", () => RC.ocupado(b, async () => {
+        await alterar({ areas: [...atuais, ...achadas].slice(0, 20) }, "Áreas incluídas nos seus interesses.", RC.preferenciasMudaram);
+        b.remove();
+      }));
+      sugestao.replaceChildren(b);
+    }).catch(() => {});
+    return el("div", { class: "caixa-info orcid-resumo" }, el("strong", { texto: "Dados públicos do ORCID " + r.id }), lista,
+              el("div", { class: "acoes" }, ...acoes));
   }
 
   function verificar() {

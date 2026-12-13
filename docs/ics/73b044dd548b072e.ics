@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:73b044dd548b072e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Prazo: Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada CNPq nº 33/2026 - Bolsas de Produtivi
+ dade do CNPq
+END:VALARM
+END:VEVENT
+END:VCALENDAR

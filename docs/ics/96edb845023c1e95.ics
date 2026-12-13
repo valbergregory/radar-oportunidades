@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:96edb845023c1e95@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Prazo: Chamada Pública para Envio de Proposta de Curso Novo - Ed
+ ital nº 20/2026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_284
+ 4920.pdf/@@display-file/file
+URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_28
+ 44920.pdf/@@display-file/file
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada Pública para Envio de Proposta de Cur
+ so Novo - Edital nº 20/2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:20a236aa695fb18a@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de
+  curta duração em biodiversidade\, no âmbito do Centro Franco-Brasile
+ iro de Biodiversidade Amazônica (CFBBA)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-36-2026/chamada-publica-cnpq-N-36-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-36-2026/chamada-publica-cnpq-N-36-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada Pública CNPq/MCTI N° 36/2026 - Apoio
+  a cursos de curta duração em biodiversidade\, no âmbito do Centro Fr
+ anco-Brasileiro de Biodiversidade Amaz
+END:VALARM
+END:VEVENT
+END:VCALENDAR

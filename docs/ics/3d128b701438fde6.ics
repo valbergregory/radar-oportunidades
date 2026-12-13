@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:3d128b701438fde6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: Serrapilheira – 10ª chamada pública de apoio à ciênc
+ ia – algumas áreas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://serrapilheira.org/ano/chamada-publica-no-10-2026-ciencia/
+URL:https://serrapilheira.org/ano/chamada-publica-no-10-2026-ciencia/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Serrapilheira – 10ª chamada pública de apo
+ io à ciência – algumas áreas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

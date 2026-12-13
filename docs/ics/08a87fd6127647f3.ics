@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:08a87fd6127647f3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Prazo: FAPESP/MCTI/MCom/CGI.br – Plataformas Digitais Baseadas 
+ em Software Livre e Protocolos Abertos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapesp.br/18444/chamada-de-propostas-fapespmctimcomcgibr-2026-
+ para-auxilio-a-pesquisa-regular-apr-e-projeto-tematico
+URL:https://fapesp.br/18444/chamada-de-propostas-fapespmctimcomcgibr-2026
+ -para-auxilio-a-pesquisa-regular-apr-e-projeto-tematico
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FAPESP/MCTI/MCom/CGI.br – Plataformas Digita
+ is Baseadas em Software Livre e Protocolos Abertos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

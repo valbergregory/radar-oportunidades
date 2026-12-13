@@ -3,12 +3,149 @@ VERSION:2.0
 PRODID:-//Radar de Oportunidades//PT-BR
 X-WR-CALNAME:Radar de Oportunidades (prazos)
 BEGIN:VEVENT
+UID:40616d42559bce38@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Prazo: SBSC 2027 – Artigos de Pesquisa\, Desenho de Pesquisa e Ideias Inovadoras
+URL:https://sbsc.sbc.org.br/2027/?trilha=artigos
+END:VEVENT
+BEGIN:VEVENT
+UID:40616d42559bce38-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBSC 2027 – Artigos de Pesquisa\, Desenho de Pesquisa e Ideias Inovadoras
+LOCATION:Recife (PE)
+URL:https://sbsc.sbc.org.br/2027/?trilha=artigos
+END:VEVENT
+BEGIN:VEVENT
+UID:93456a677536e351@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Prazo: Bolsa de PD em Genética Molecular de Fungos
+URL:https://oportunidades.fapesp.br/fotoantimicrobianos-aspectos-funcionais-e-aplicacoes-para-o-controle-de-patogenos-e-deteriorantes/10013/
+END:VEVENT
+BEGIN:VEVENT
+UID:3e502452ea82cc23@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Prazo: Bolsa de PD em Direito
+URL:https://oportunidades.fapesp.br/centro-multidisciplinar-de-estrategia-pesquisa-e-inovacao-da-procuradoria-geral-do-estado-de-sao-paulo-cemepi-pge/10058/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1b25db2b771ee39@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Prazo: Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)
+URL:https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf
+END:VEVENT
+BEGIN:VEVENT
 UID:96edb845023c1e95@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Prazo: Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026
 URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.pdf/@@display-file/file
+END:VEVENT
+BEGIN:VEVENT
+UID:509a9230e01faccb@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Prazo: Bolsa de PD em Biologia Celular
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-xenotransplante-ccd-xtx/10086/
+END:VEVENT
+BEGIN:VEVENT
+UID:58e8a8ac215e82f1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Prazo: Bolsa de PD em Administração Pública / Ciências Sociais Aplicadas / Engenharias
+URL:https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
+END:VEVENT
+BEGIN:VEVENT
+UID:5027d75c675f8464@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Prazo: Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de Pesquisa do Cone Sul
+URL:https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_35_2026_–_Programa_de_Atração_de_Grupos_de_Pesquisa_do_Cone_Sul_edital_retificado_em_04_12_2026.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:7724ad1e7eba2f40@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Prazo: CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
+END:VEVENT
+BEGIN:VEVENT
+UID:9e8c72deaffc3560@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Prazo: Bolsa de PD em Ciência de Dados
+URL:https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
+END:VEVENT
+BEGIN:VEVENT
+UID:4722f5611665c391@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Prazo: Bolsa de PD em Imunologia Celular
+URL:https://oportunidades.fapesp.br/interface-asma-neuroinflamacao-e-comportamento-depressivo-uma-via-de-mao-dupla/10094/
+END:VEVENT
+BEGIN:VEVENT
+UID:b0d6400031848c77@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Prazo: Bolsa de PD em Fisiologia Celular e Cardiovascular
+URL:https://oportunidades.fapesp.br/investigacao-translacional-em-doencas-cardiometabolicas-estudos-pre--clinicos-e-clinicos-dos-mecanismos-cardioprotetores-de-antidiabeticos/10098/
+END:VEVENT
+BEGIN:VEVENT
+UID:6096e72790fd630e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de Doutorado Direto em Biotecnologia Molecular
+URL:https://oportunidades.fapesp.br/degradacao-enzimatica-de-exopolissacarideos-de-biofilmes-microbianos-abordagens-de-biofisica-estrutural-biotecnologia-molecular-e-bioquimica-sintetica-em-estudos-de-cazymes-em-busca-de-novas-ferramentas-enzimaticas-para-tratamentos-antimicrobianos/8960/
+END:VEVENT
+BEGIN:VEVENT
+UID:367c49ac1c92b3f6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de PD em Inteligência Artificial
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3209629b6c6ba37@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Bolsa de PD em Biologia Molecular
+URL:https://oportunidades.fapesp.br/vias-divergentes-e-convergentes-relacionadas-a-sinalizacao-de-mtor-no-cancer-do-controle-do-metabolismo-celular-a-oportunidades-terapeuticas/9962/
+END:VEVENT
+BEGIN:VEVENT
+UID:29c6fe3fc8cb0971@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas
+URL:https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-globais-fgvearth/9991/
+END:VEVENT
+BEGIN:VEVENT
+UID:6c021faae0619f11@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Chamada FAPEMIG 004/2026 - Participação Coletiva em Eventos Técnicos no País - 3ª Entrada
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 END:VEVENT
 BEGIN:VEVENT
 UID:02fae98d2f488a53@radar-oportunidades
@@ -27,12 +164,61 @@ SUMMARY:Prazo: Seleção Bolsa PROMISAES
 URL:https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 END:VEVENT
 BEGIN:VEVENT
+UID:a86f7e99b42ed52e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Prazo: Bolsa de TT-IV-A em Desenvolvimento de Software
+URL:https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-computacionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-integridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
+END:VEVENT
+BEGIN:VEVENT
+UID:ae308ceda1b3fb6c@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Prazo: Bolsas de mestrado e doutorado Eiffel (França)
+URL:https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+END:VEVENT
+BEGIN:VEVENT
 UID:73b044dd548b072e@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Prazo: Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:3e60bb28b6d96551@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: XIX Escola Supercomputador Santos Dumont (ESDumont 2027)
+URL:https://www.verao.lncc.br/esdumont/
+END:VEVENT
+BEGIN:VEVENT
+UID:3e60bb28b6d96551-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270206
+SUMMARY:XIX Escola Supercomputador Santos Dumont (ESDumont 2027)
+LOCATION:Híbrido\, LNCC em Petrópolis (RJ) e Zoom
+URL:https://www.verao.lncc.br/esdumont/
+END:VEVENT
+BEGIN:VEVENT
+UID:e2e7fe688f98c406@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: Bolsa de PD em Genética e Biologia Reprodutiva
+URL:https://oportunidades.fapesp.br/evolucao-de-cromossomos-sexuais-em-peixes-characoidei/10095/
+END:VEVENT
+BEGIN:VEVENT
+UID:0c8c7b026bf6d953@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Prazo: Bolsas de PD em Fisiologia
+URL:https://oportunidades.fapesp.br/mecanismos-dependentes-de-opsinas-em-fotorrecepcao-termorrecepcao-e-fotoenvelhecimento-na-pele/9905/
 END:VEVENT
 BEGIN:VEVENT
 UID:b82836eaf1269ba2@radar-oportunidades
@@ -43,6 +229,253 @@ SUMMARY:Prazo: Escritório de Avaliação de Políticas Públicas para a Inclus�
 URL:https://www.acep.work/
 END:VEVENT
 BEGIN:VEVENT
+UID:f15b896be4e1ac37@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos
+URL:https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+END:VEVENT
+BEGIN:VEVENT
+UID:f15b896be4e1ac37-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270522
+SUMMARY:SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos
+LOCATION:Presencial em Foz do Iguaçu (PR)
+URL:https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+END:VEVENT
+BEGIN:VEVENT
+UID:682fcf85f9f2e91d@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: EduComp 2027 – Concurso de Teses\, Dissertações e TCCs em Educação em Computação
+URL:https://jems3.sbc.org.br/ctdtcc2027
+END:VEVENT
+BEGIN:VEVENT
+UID:682fcf85f9f2e91d-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270605
+SUMMARY:EduComp 2027 – Concurso de Teses\, Dissertações e TCCs em Educação em Computação
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/ctdtcc2027
+END:VEVENT
+BEGIN:VEVENT
+UID:9e0aee33aedb65c9@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Bolsa de TT-IV-A em Economia
+URL:https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidencias-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce/10105/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f6cdd48095f5706@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Edital FAPERJ Nº 37/2026 – Programa Bolsa de Pós-Doutorado Sênior (PDS)
+URL:https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_37_2026_–_Bolsa_de_Pós-Doutorado_Sênior_(PDS).pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:d3d6c74c84178622@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de PD em Pesquisa Operacional
+URL:https://oportunidades.fapesp.br/problemas-de-corte-empacotamento-dimensionamento-de-lotes-programacao-da-producao-roteamento-e-localizacao-e-suas-integracoes-em-contextos-industriais-e-logisticos/9993/
+END:VEVENT
+BEGIN:VEVENT
+UID:c513b39989c925b1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de PD em Inteligência Artificial / Computação Científica
+URL:https://oportunidades.fapesp.br/centro-de-excelencia-em-pesquisa-aplicada-em-inteligencia-artificial-para-a-industria/10004/
+END:VEVENT
+BEGIN:VEVENT
+UID:d26cabf787e3f21f@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Prazo: Bolsa de TT-V em Controle de Qualidade
+URL:https://oportunidades.fapesp.br/escalonamento-e-validacao-tecnologica-do-coffeecoa-ingrediente-sustentavel-a-base-de-casca-de-cafe-cascara-para-substituicao-do-cacau-e-reducao-de-impactos-ambientais/10044/
+END:VEVENT
+BEGIN:VEVENT
+UID:5947859fe2ce9e13@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Prazo: EduComp 2027 – VII Simpósio Brasileiro de Educação em Computação
+URL:https://jems3.sbc.org.br/educomp2027
+END:VEVENT
+BEGIN:VEVENT
+UID:5947859fe2ce9e13-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270605
+SUMMARY:EduComp 2027 – VII Simpósio Brasileiro de Educação em Computação
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/educomp2027
+END:VEVENT
+BEGIN:VEVENT
+UID:a4514404b8778af7@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: Concurso de Projetos de Computação Avançada (7ª ed) - A0 | A1 (lote B)
+URL:https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a0-a1-lote-b-
+END:VEVENT
+BEGIN:VEVENT
+UID:75ae780f02ccdc31@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida
+URL:https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
+END:VEVENT
+BEGIN:VEVENT
+UID:7b6914c16ffd0ec8@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Concurso de 2027 da Parceria Europeia EP PerMed
+URL:https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep-permed
+END:VEVENT
+BEGIN:VEVENT
+UID:5366a5e996303f12@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de Doutorado em Biofísica Molecular e Biotecnologia
+URL:https://oportunidades.fapesp.br/desenvolvimento-de-estrategias-avancadas-em-quimica-verde-aplicadas-a-biodegradacao-e-valorizacao-de-polimeros-fosseis/10071/
+END:VEVENT
+BEGIN:VEVENT
+UID:4b145c4ebdfb9c7e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de PD em Fisiologia Vascular e do Tecido Adiposo Perivascular
+URL:https://oportunidades.fapesp.br/papel-do-tecido-adiposo-perivascular-no-tonus-miogenico-e-remodelamento-de-arterias-de-resistencia-no-envelhecimento/10110/
+END:VEVENT
+BEGIN:VEVENT
+UID:4394d7e4c85a42ef@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Prazo: Bolsa de Mestrado em Linguagem\, Direito e Saúde Pública
+URL:https://oportunidades.fapesp.br/terminologia-do-direito-e-da-saude-publica-termodisp-estudo-diacronico-em-prol-da-acessibilidade-terminologica/10091/
+END:VEVENT
+BEGIN:VEVENT
+UID:2fd2989b92c8f366@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Prazo: WTICIFES 2027 – XIX Congresso de TIC das Instituições Federais de Ensino Superior
+URL:https://jems3.sbc.org.br/wticifes2027
+END:VEVENT
+BEGIN:VEVENT
+UID:2fd2989b92c8f366-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270604
+SUMMARY:WTICIFES 2027 – XIX Congresso de TIC das Instituições Federais de Ensino Superior
+LOCATION:Barbalha (CE)
+URL:https://jems3.sbc.org.br/wticifes2027
+END:VEVENT
+BEGIN:VEVENT
+UID:36535cde31997ce6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Prazo: 007/2026 - Organização de Eventos de Caráter Técnico-Científico - OET 3ª Entrada
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/007-2026-organizacao-de-eventos-de-carater-tecnico-cientifico-oet-3a-entrada
+END:VEVENT
+BEGIN:VEVENT
+UID:d2b936cee0bb7bf9@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: SBSI 2027 – Trilhas de Novas Ideias\, Indústria e Inovação e Concurso de Teses\, Dissertações e TCCs em SI
+URL:https://sbsi.sbc.org.br/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:d2b936cee0bb7bf9-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270521
+SUMMARY:SBSI 2027 – Trilhas de Novas Ideias\, Indústria e Inovação e Concurso de Teses\, Dissertações e TCCs em SI
+LOCATION:UFMS\, Campo Grande (MS)
+URL:https://sbsi.sbc.org.br/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:b5fb92bdc996a2b3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: 32º CIAED 2027 – Congresso Internacional ABED de Educação a Distância
+URL:https://www.abed.org.br/hotsite/32-ciaed/atividades/
+END:VEVENT
+BEGIN:VEVENT
+UID:b5fb92bdc996a2b3-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270418
+SUMMARY:32º CIAED 2027 – Congresso Internacional ABED de Educação a Distância
+LOCATION:Centro de Convenções Vasco Vasques\, Manaus (AM)
+URL:https://www.abed.org.br/hotsite/32-ciaed/atividades/
+END:VEVENT
+BEGIN:VEVENT
+UID:27a528d6ca4d9aac@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Biologia Funcional e Estrutural
+URL:https://oportunidades.fapesp.br/biologia-estrutural-de-proteinas-aplicada-na-compreensao-da-sinalizacao-c-di-gmp-e-de-sistemas-secretorios-bacterianos/10052/
+END:VEVENT
+BEGIN:VEVENT
+UID:e44cd5d147bb35cd@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Ciência da Computação
+URL:https://oportunidades.fapesp.br/centro-internacional-de-pesquisa--cip-worlds-in-transitions-cnrs-usp/10061/
+END:VEVENT
+BEGIN:VEVENT
+UID:c39748aa4e2947d0@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Bioinformática
+URL:https://oportunidades.fapesp.br/papel-dos-canais-de-panx1-e-hemicanais-de-cx43-como-novos-alvos-terapeuticos-no-circuito-de-sinalizacao-paracrina-entre-as-celulas-estreladas-hepaticas-e-as-celulas-do-carcinoma-hepatocelular-na-esteatohepatite-associada-a-disfuncao-metabolica/10101/
+END:VEVENT
+BEGIN:VEVENT
+UID:9d9f94de8db10d6d@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: SBSC 2027 – Colaboração na Extensão\, Colaboração na Prática\, Concurso de Teses\, Dissertações e TCCs e Minicursos
+URL:https://sbsc.sbc.org.br/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:9d9f94de8db10d6d-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBSC 2027 – Colaboração na Extensão\, Colaboração na Prática\, Concurso de Teses\, Dissertações e TCCs e Minicursos
+LOCATION:Recife (PE)
+URL:https://sbsc.sbc.org.br/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d04a8ff08e46fa2@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: Concurso de 2027 da Parceria Europeia One Health – Antimicrobial Resistance (EUP OHAMR)
+URL:https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-one-health-antimicrobial-resistance-eup-ohamr-
+END:VEVENT
+BEGIN:VEVENT
 UID:a694013f9d4ad905@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
@@ -51,12 +484,37 @@ SUMMARY:Prazo: Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidad
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:29f615f4812a78b1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: XI ENEI 2027 – Encontro Nacional de Economia Industrial e Inovação
+URL:http://www.abein.org/xi-enei-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:29f615f4812a78b1-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270522
+SUMMARY:XI ENEI 2027 – Encontro Nacional de Economia Industrial e Inovação
+LOCATION:Presencial na UFES\, Campus Goiabeiras\, Vitória (ES)
+URL:http://www.abein.org/xi-enei-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:035b22270c2c6224@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Prazo: 65º Congresso da SOBER será realizado em Viçosa (MG)\, de 25 a 29 de julho de 2027
 URL:https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-em-vicosa-mg-de-25-a-29-de-julho-de-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:163323816794726e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - Chamada Institucional de Fomento à Internacionalização da CT&I Mineira (2027-2031)
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-19-2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internacionalizacao-da-cti-mineira-2027-2031
 END:VEVENT
 BEGIN:VEVENT
 UID:a3f5a8586f97cfba@radar-oportunidades
@@ -75,12 +533,103 @@ SUMMARY:Prazo: Chamada Pública CNPq/MCTI N° 36/2026 - Apoio a cursos de curta 
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-36-2026/chamada-publica-cnpq-N-36-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:5977e535d8ebd754@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: SBC-EB 2027 – IV Simpósio Brasileiro de Computação na Educação Básica
+URL:https://jems3.sbc.org.br/sbc-eb2027
+END:VEVENT
+BEGIN:VEVENT
+UID:5977e535d8ebd754-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:SBC-EB 2027 – IV Simpósio Brasileiro de Computação na Educação Básica
+LOCATION:Curitiba (PR)
+URL:https://jems3.sbc.org.br/sbc-eb2027
+END:VEVENT
+BEGIN:VEVENT
+UID:3d128b701438fde6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: Serrapilheira – 10ª chamada pública de apoio à ciência – algumas áreas
+URL:https://serrapilheira.org/ano/chamada-publica-no-10-2026-ciencia/
+END:VEVENT
+BEGIN:VEVENT
+UID:b96e2798f66b67de@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Prazo: FAPESP – SPRINT – Eixos estratégicos
+URL:https://fapesp.br/sprint/chamada2026
+END:VEVENT
+BEGIN:VEVENT
+UID:08a87fd6127647f3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Prazo: FAPESP/MCTI/MCom/CGI.br – Plataformas Digitais Baseadas em Software Livre e Protocolos Abertos
+URL:https://fapesp.br/18444/chamada-de-propostas-fapespmctimcomcgibr-2026-para-auxilio-a-pesquisa-regular-apr-e-projeto-tematico
+END:VEVENT
+BEGIN:VEVENT
+UID:14aa2b8955fbe0a1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Prazo: EDITAL Nº 019/2026 – CIÊNCIA NA MESA 5: BASE DE DADOS E SISTEMAS DE INFORMAÇÕES PARA TOMADA DE DECISÃO EM SOBERANIA ALIMENTAR E NUTRICIONAL
+URL:https://www.ba.gov.br/fapesb/edital-no-0192026-ciencia-na-mesa-5-base-de-dados-e-sistemas-de-informacoes-para-tomada-de-decisao-em-soberania-alimentar-e-nutricional
+END:VEVENT
+BEGIN:VEVENT
 UID:48c95e78964cd6b8@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Prazo: Prorrogado o prazo de submissão da Edição Especial: Trabalhos Selecionados do Master & Doctoral Consortium e melhores trabalhos do Pitch de Pesquisa do InovaEduBr 2026
 URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
+END:VEVENT
+BEGIN:VEVENT
+UID:c3a1797b550a0006@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regional de Alto Desempenho
+URL:https://jems3.sbc.org.br/eradrs2027
+END:VEVENT
+BEGIN:VEVENT
+UID:c3a1797b550a0006-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270515
+SUMMARY:ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regional de Alto Desempenho
+LOCATION:Joinville (SC)
+URL:https://jems3.sbc.org.br/eradrs2027
+END:VEVENT
+BEGIN:VEVENT
+UID:47c8b8b50dcb36b3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: Bolsa de TT-IV em Genômica Comparada
+URL:https://oportunidades.fapesp.br/interacoes-bioticas-como-motor-da-inovacao-fenotipica-integrando-genomica-comparativa-e-eco-evo-devo/10075/
+END:VEVENT
+BEGIN:VEVENT
+UID:6dd2386127f88e6b@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Prazo: SBCAS 2027 – Trilha de Ferramentas e Aplicações
+URL:https://jems3.sbc.org.br/sbcas_fa2027
+END:VEVENT
+BEGIN:VEVENT
+UID:6dd2386127f88e6b-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBCAS 2027 – Trilha de Ferramentas e Aplicações
+LOCATION:Salvador (BA)
+URL:https://jems3.sbc.org.br/sbcas_fa2027
 END:VEVENT
 BEGIN:VEVENT
 UID:4543466c0a28c815@radar-oportunidades
@@ -99,12 +648,62 @@ SUMMARY:Prazo: CHAMADA CNPq N° 38/2026 - CIÊNCIA\, TECNOLOGIA E INOVAÇÃO PAR
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:764527b9b6b1e774@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Prazo: FINEP – Pesquisa Não Clínica e Clínica Estratégica para o SUS
+URL:https://www.finep.gov.br/e/chamada-publica/222684/1171625
+END:VEVENT
+BEGIN:VEVENT
+UID:253762c2ebb3f22b@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Prazo: ERBD 2027 – XXII Escola Regional de Banco de Dados
+URL:https://jems3.sbc.org.br/erbd2027
+END:VEVENT
+BEGIN:VEVENT
+UID:253762c2ebb3f22b-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270508
+SUMMARY:ERBD 2027 – XXII Escola Regional de Banco de Dados
+LOCATION:Santa Maria (RS)
+URL:https://jems3.sbc.org.br/erbd2027
+END:VEVENT
+BEGIN:VEVENT
 UID:c931541578c0f7f4@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Prazo: Chamada Pública MCTI/CNPq/CISB/SAAB AB Nº 37/2026 - Cooperação Brasil-Suécia
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamada-publica-cnpq-N-37-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:ef6338cbdbbbea4c@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Prazo: SBBD 2027 – Simpósio Brasileiro de Banco de Dados
+URL:https://jems3.sbc.org.br/sbbd2027
+END:VEVENT
+BEGIN:VEVENT
+UID:ef6338cbdbbbea4c-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271024
+SUMMARY:SBBD 2027 – Simpósio Brasileiro de Banco de Dados
+LOCATION:Porto Alegre (RS)
+URL:https://jems3.sbc.org.br/sbbd2027
+END:VEVENT
+BEGIN:VEVENT
+UID:68bf41e5604b9be4@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Prazo: FAPESP e Organização Europeia para a Pesquisa Nuclear (CERN) – Projetos colaborativos
+URL:https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:7a65d39c6ed34aff@radar-oportunidades
@@ -123,12 +722,28 @@ SUMMARY:Prazo: Chamada Pública MCTI/CNPq/ANR N° 32/2026
 URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-32-2026/chamada-publica-cnpq-N-32-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:60bd1130a106ceda@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Prazo: CAPES e AUGM – projetos conjuntos – todas as áreas
+URL:https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-capes-augm
+END:VEVENT
+BEGIN:VEVENT
 UID:f79e34127c28027f@radar-oportunidades
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:Prazo: Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026
 URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2904194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+END:VEVENT
+BEGIN:VEVENT
+UID:dcf42a58c2c56a30@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:Prazo: Programa Portugal-Berkeley
+URL:https://www.fct.pt/concursos/programa-portugal-berkeley-1
 END:VEVENT
 BEGIN:VEVENT
 UID:afef2c00111373b0@radar-oportunidades

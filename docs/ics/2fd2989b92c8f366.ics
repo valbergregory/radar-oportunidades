@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:2fd2989b92c8f366@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Prazo: WTICIFES 2027 – XIX Congresso de TIC das Instituições 
+ Federais de Ensino Superior
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/wticifes2027
+URL:https://jems3.sbc.org.br/wticifes2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: WTICIFES 2027 – XIX Congresso de TIC das Ins
+ tituições Federais de Ensino Superior
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2fd2989b92c8f366-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270604
+SUMMARY:WTICIFES 2027 – XIX Congresso de TIC das Instituições Federai
+ s de Ensino Superior
+LOCATION:Barbalha (CE)
+URL:https://jems3.sbc.org.br/wticifes2027
+END:VEVENT
+END:VCALENDAR

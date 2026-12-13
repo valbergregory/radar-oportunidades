@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:6dd2386127f88e6b@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Prazo: SBCAS 2027 – Trilha de Ferramentas e Aplicações
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/sbcas_fa2027
+URL:https://jems3.sbc.org.br/sbcas_fa2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBCAS 2027 – Trilha de Ferramentas e Aplica
+ ções
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6dd2386127f88e6b-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBCAS 2027 – Trilha de Ferramentas e Aplicações
+LOCATION:Salvador (BA)
+URL:https://jems3.sbc.org.br/sbcas_fa2027
+END:VEVENT
+END:VCALENDAR
