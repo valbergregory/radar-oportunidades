@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9d9f94de8db10d6d@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: SBSC 2027 – Colaboração na Extensão\, Colaboração n
+ a Prática\, Concurso de Teses\, Dissertações e TCCs e Minicursos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sbsc.sbc.org.br/2027/
+URL:https://sbsc.sbc.org.br/2027/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBSC 2027 – Colaboração na Extensão\, Col
+ aboração na Prática\, Concurso de Teses\, Dissertações e TCCs e Min
+ icursos
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9d9f94de8db10d6d-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBSC 2027 – Colaboração na Extensão\, Colaboração na Prát
+ ica\, Concurso de Teses\, Dissertações e TCCs e Minicursos
+LOCATION:Recife (PE)
+URL:https://sbsc.sbc.org.br/2027/
+END:VEVENT
+END:VCALENDAR

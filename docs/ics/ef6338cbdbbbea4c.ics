@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ef6338cbdbbbea4c@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Prazo: SBBD 2027 – Simpósio Brasileiro de Banco de Dados
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://jems3.sbc.org.br/sbbd2027
+URL:https://jems3.sbc.org.br/sbbd2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBBD 2027 – Simpósio Brasileiro de Banco de
+  Dados
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ef6338cbdbbbea4c-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271024
+SUMMARY:SBBD 2027 – Simpósio Brasileiro de Banco de Dados
+LOCATION:Porto Alegre (RS)
+URL:https://jems3.sbc.org.br/sbbd2027
+END:VEVENT
+END:VCALENDAR

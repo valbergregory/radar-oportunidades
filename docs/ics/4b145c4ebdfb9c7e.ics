@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4b145c4ebdfb9c7e@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de PD em Fisiologia Vascular e do Tecido Adiposo Per
+ ivascular
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/papel-do-tecido-adiposo-perivascular-n
+ o-tonus-miogenico-e-remodelamento-de-arterias-de-resistencia-no-envelhec
+ imento/10110/
+URL:https://oportunidades.fapesp.br/papel-do-tecido-adiposo-perivascular-
+ no-tonus-miogenico-e-remodelamento-de-arterias-de-resistencia-no-envelhe
+ cimento/10110/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Fisiologia Vascular e do Tecido
+  Adiposo Perivascular
+END:VALARM
+END:VEVENT
+END:VCALENDAR

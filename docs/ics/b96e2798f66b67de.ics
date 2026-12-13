@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b96e2798f66b67de@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Prazo: FAPESP – SPRINT – Eixos estratégicos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapesp.br/sprint/chamada2026
+URL:https://fapesp.br/sprint/chamada2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FAPESP – SPRINT – Eixos estratégicos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:dcf42a58c2c56a30@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:Prazo: Programa Portugal-Berkeley
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/programa-portugal-berkeley-1
+URL:https://www.fct.pt/concursos/programa-portugal-berkeley-1
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Programa Portugal-Berkeley
+END:VALARM
+END:VEVENT
+END:VCALENDAR

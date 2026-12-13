@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:367c49ac1c92b3f6@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de PD em Inteligência Artificial
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimen
+ to-em-agricultura-digital---ccd-ad-semear/9964/
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvime
+ nto-em-agricultura-digital---ccd-ad-semear/9964/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Inteligência Artificial
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:93456a677536e351@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Prazo: Bolsa de PD em Genética Molecular de Fungos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/fotoantimicrobianos-aspectos-funcionai
+ s-e-aplicacoes-para-o-controle-de-patogenos-e-deteriorantes/10013/
+URL:https://oportunidades.fapesp.br/fotoantimicrobianos-aspectos-funciona
+ is-e-aplicacoes-para-o-controle-de-patogenos-e-deteriorantes/10013/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Genética Molecular de Fungos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

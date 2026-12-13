@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:035b22270c2c6224@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: 65º Congresso da SOBER será realizado em Viçosa (MG)\, 
+ de 25 a 29 de julho de 2027
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-em
+ -vicosa-mg-de-25-a-29-de-julho-de-2027/
+URL:https://sober.org.br/noticias/65o-congresso-da-sober-sera-realizado-e
+ m-vicosa-mg-de-25-a-29-de-julho-de-2027/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: 65º Congresso da SOBER será realizado em Vi
+ çosa (MG)\, de 25 a 29 de julho de 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

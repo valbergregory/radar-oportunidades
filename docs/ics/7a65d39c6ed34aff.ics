@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:7a65d39c6ed34aff@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Prazo: Chamada de Trabalhos 2027/1
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
+URL:https://periodicos.ifrs.edu.br/index.php/tear/announcement/view/189
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada de Trabalhos 2027/1
+END:VALARM
+END:VEVENT
+END:VCALENDAR

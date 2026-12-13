@@ -1,0 +1,172 @@
+{
+ "CNPq": {
+  "analisados": 11,
+  "erro": null,
+  "abertos": 8
+ },
+ "CAPES": {
+  "analisados": 6,
+  "erro": null,
+  "abertos": 3
+ },
+ "FAPEAL": {
+  "analisados": 24,
+  "erro": null,
+  "abertos": 3
+ },
+ "UFAL (editais)": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 2
+ },
+ "ANPEC": {
+  "analisados": 6,
+  "erro": null,
+  "abertos": 2
+ },
+ "ANPEC (encontros)": {
+  "analisados": 23,
+  "erro": null,
+  "abertos": 2
+ },
+ "SOBER": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 1
+ },
+ "SBG (Genética)": {
+  "analisados": 6,
+  "erro": null,
+  "abertos": 2
+ },
+ "ABEIN": {
+  "analisados": 2,
+  "erro": null,
+  "abertos": 2
+ },
+ "SBAP": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 1
+ },
+ "ANPAD": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 4
+ },
+ "ABEPRO": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 2
+ },
+ "IBCCRIM": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "Rosa dos Ventos (UCS)": {
+  "analisados": 0,
+  "erro": "bloqueado pelo robots.txt",
+  "abertos": 0
+ },
+ "Tecnologias, Sociedade e Conhecimento": {
+  "analisados": 9,
+  "erro": null,
+  "abertos": 0
+ },
+ "Texto Livre": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "Informática na Educação (Teoria & Prática)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 2
+ },
+ "#Tear": {
+  "analisados": 1,
+  "erro": null,
+  "abertos": 1
+ },
+ "RBIE (SBC)": {
+  "analisados": 6,
+  "erro": null,
+  "abertos": 0
+ },
+ "FAPITEC-SE": {
+  "analisados": 0,
+  "erro": "tempo esgotado",
+  "abertos": 1
+ },
+ "FAPESQ-PB": {
+  "analisados": 0,
+  "erro": "tempo esgotado",
+  "abertos": 2
+ },
+ "ASI/Ufal (informes)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 2
+ },
+ "FAPESB": {
+  "analisados": 53,
+  "erro": null,
+  "abertos": 3
+ },
+ "Ipea (bolsas de pesquisa)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "FAPESP (oportunidades)": {
+  "analisados": 71,
+  "erro": null,
+  "abertos": 25
+ },
+ "CONFAP": {
+  "analisados": 1,
+  "erro": null,
+  "abertos": 1
+ },
+ "Unicamp Grant Office": {
+  "analisados": 19,
+  "erro": null,
+  "abertos": 14
+ },
+ "GCUB": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "FAPERJ": {
+  "analisados": 56,
+  "erro": null,
+  "abertos": 3
+ },
+ "FAPEMIG": {
+  "analisados": 4,
+  "erro": null,
+  "abertos": 4
+ },
+ "Fulbright Brasil": {
+  "analisados": 5,
+  "erro": null,
+  "abertos": 2
+ },
+ "FCT (Portugal)": {
+  "analisados": 5,
+  "erro": null,
+  "abertos": 5
+ },
+ "Campus France (Eiffel)": {
+  "analisados": 1,
+  "erro": null,
+  "abertos": 1
+ },
+ "MSCA (pós-doutorado)": {
+  "analisados": 0,
+  "erro": null,
+  "abertos": 0
+ }
+}

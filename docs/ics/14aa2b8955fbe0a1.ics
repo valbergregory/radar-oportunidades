@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:14aa2b8955fbe0a1@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Prazo: EDITAL Nº 019/2026 – CIÊNCIA NA MESA 5: BASE DE DADOS 
+ E SISTEMAS DE INFORMAÇÕES PARA TOMADA DE DECISÃO EM SOBERANIA ALIMENT
+ AR E NUTRICIONAL
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.ba.gov.br/fapesb/edital-no-0192026-ciencia-na-mesa-5-base-
+ de-dados-e-sistemas-de-informacoes-para-tomada-de-decisao-em-soberania-a
+ limentar-e-nutricional
+URL:https://www.ba.gov.br/fapesb/edital-no-0192026-ciencia-na-mesa-5-base
+ -de-dados-e-sistemas-de-informacoes-para-tomada-de-decisao-em-soberania-
+ alimentar-e-nutricional
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL Nº 019/2026 – CIÊNCIA NA MESA 5: BA
+ SE DE DADOS E SISTEMAS DE INFORMAÇÕES PARA TOMADA DE DECISÃO EM SOBER
+ ANIA ALIMENTAR E NUTRICIONAL
+END:VALARM
+END:VEVENT
+END:VCALENDAR

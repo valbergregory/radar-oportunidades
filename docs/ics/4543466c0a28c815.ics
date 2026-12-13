@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4543466c0a28c815@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Prazo: Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de
+  fomento a pesquisas sobre desigualdades étnico-raciais na ciência\, n
+ a educação e na sociedade brasileiras
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-23-2026/chamada-publica-cnpq-N-23-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada CNPq/MIR Nº 23/2026 - Programa Lélia
+  Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na 
+ ciência\, na educação e na sociedade
+END:VALARM
+END:VEVENT
+END:VCALENDAR

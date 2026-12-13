@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a4514404b8778af7@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: Concurso de Projetos de Computação Avançada (7ª ed) - 
+ A0 | A1 (lote B)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avanca
+ da-7-ed-a0-a1-lote-b-
+URL:https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avanc
+ ada-7-ed-a0-a1-lote-b-
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Concurso de Projetos de Computação Avançada
+  (7ª ed) - A0 | A1 (lote B)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

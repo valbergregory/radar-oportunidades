@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d26cabf787e3f21f@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Prazo: Bolsa de TT-V em Controle de Qualidade
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/escalonamento-e-validacao-tecnologica-
+ do-coffeecoa-ingrediente-sustentavel-a-base-de-casca-de-cafe-cascara-par
+ a-substituicao-do-cacau-e-reducao-de-impactos-ambientais/10044/
+URL:https://oportunidades.fapesp.br/escalonamento-e-validacao-tecnologica
+ -do-coffeecoa-ingrediente-sustentavel-a-base-de-casca-de-cafe-cascara-pa
+ ra-substituicao-do-cacau-e-reducao-de-impactos-ambientais/10044/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-V em Controle de Qualidade
+END:VALARM
+END:VEVENT
+END:VCALENDAR

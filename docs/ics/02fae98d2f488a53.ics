@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:02fae98d2f488a53@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: FGV EAESP abre seleção para bolsa de pós-doutorado em L
+ iderança Empresarial e Governança das Mudanças Climáticas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorad
+ o/
+URL:https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutora
+ do/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FGV EAESP abre seleção para bolsa de pós-do
+ utorado em Liderança Empresarial e Governança das Mudanças Climática
+ s
+END:VALARM
+END:VEVENT
+END:VCALENDAR

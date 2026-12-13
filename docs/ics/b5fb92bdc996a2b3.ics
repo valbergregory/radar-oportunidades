@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b5fb92bdc996a2b3@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: 32º CIAED 2027 – Congresso Internacional ABED de Educa
+ ção a Distância
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.abed.org.br/hotsite/32-ciaed/atividades/
+URL:https://www.abed.org.br/hotsite/32-ciaed/atividades/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: 32º CIAED 2027 – Congresso Internacional AB
+ ED de Educação a Distância
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b5fb92bdc996a2b3-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270418
+SUMMARY:32º CIAED 2027 – Congresso Internacional ABED de Educação a 
+ Distância
+LOCATION:Centro de Convenções Vasco Vasques\, Manaus (AM)
+URL:https://www.abed.org.br/hotsite/32-ciaed/atividades/
+END:VEVENT
+END:VCALENDAR

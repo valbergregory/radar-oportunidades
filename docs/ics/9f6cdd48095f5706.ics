@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9f6cdd48095f5706@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Edital FAPERJ Nº 37/2026 – Programa Bolsa de Pós-Douto
+ rado Sênior (PDS)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_37_2026_–_Bolsa
+ _de_Pós-Doutorado_Sênior_(PDS).pdf
+URL:https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_37_2026_–_Bols
+ a_de_Pós-Doutorado_Sênior_(PDS).pdf
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital FAPERJ Nº 37/2026 – Programa Bolsa d
+ e Pós-Doutorado Sênior (PDS)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

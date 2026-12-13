@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:f15b896be4e1ac37@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: SBRC 2027 – 45º Simpósio Brasileiro de Redes de Comput
+ adores e Sistemas Distribuídos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+URL:https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBRC 2027 – 45º Simpósio Brasileiro de Red
+ es de Computadores e Sistemas Distribuídos
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f15b896be4e1ac37-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270522
+SUMMARY:SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores 
+ e Sistemas Distribuídos
+LOCATION:Presencial em Foz do Iguaçu (PR)
+URL:https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
+END:VEVENT
+END:VCALENDAR

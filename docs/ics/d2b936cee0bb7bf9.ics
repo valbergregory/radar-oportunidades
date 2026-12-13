@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d2b936cee0bb7bf9@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: SBSI 2027 – Trilhas de Novas Ideias\, Indústria e Inova
+ ção e Concurso de Teses\, Dissertações e TCCs em SI
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sbsi.sbc.org.br/2027/
+URL:https://sbsi.sbc.org.br/2027/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBSI 2027 – Trilhas de Novas Ideias\, Indús
+ tria e Inovação e Concurso de Teses\, Dissertações e TCCs em SI
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d2b936cee0bb7bf9-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270521
+SUMMARY:SBSI 2027 – Trilhas de Novas Ideias\, Indústria e Inovação e
+  Concurso de Teses\, Dissertações e TCCs em SI
+LOCATION:UFMS\, Campo Grande (MS)
+URL:https://sbsi.sbc.org.br/2027/
+END:VEVENT
+END:VCALENDAR

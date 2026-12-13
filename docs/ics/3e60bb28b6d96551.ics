@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:3e60bb28b6d96551@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: XIX Escola Supercomputador Santos Dumont (ESDumont 2027)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.verao.lncc.br/esdumont/
+URL:https://www.verao.lncc.br/esdumont/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: XIX Escola Supercomputador Santos Dumont (ESDu
+ mont 2027)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3e60bb28b6d96551-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270206
+SUMMARY:XIX Escola Supercomputador Santos Dumont (ESDumont 2027)
+LOCATION:Híbrido\, LNCC em Petrópolis (RJ) e Zoom
+URL:https://www.verao.lncc.br/esdumont/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a3f5a8586f97cfba@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de M
+ estrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-39-2026/chamada-publica-cnpq-N-39-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada Pública CNPq/Embrapii nº 39/2026 - P
+ rograma de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:939d8ba50a6f934a@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Prazo: Seleção Bolsa PROMISAES
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+URL:https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Seleção Bolsa PROMISAES
+END:VALARM
+END:VEVENT
+END:VCALENDAR

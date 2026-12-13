@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:40616d42559bce38@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Prazo: SBSC 2027 – Artigos de Pesquisa\, Desenho de Pesquisa e 
+ Ideias Inovadoras
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sbsc.sbc.org.br/2027/?trilha=artigos
+URL:https://sbsc.sbc.org.br/2027/?trilha=artigos
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: SBSC 2027 – Artigos de Pesquisa\, Desenho de
+  Pesquisa e Ideias Inovadoras
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:40616d42559bce38-evento@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270612
+SUMMARY:SBSC 2027 – Artigos de Pesquisa\, Desenho de Pesquisa e Ideias 
+ Inovadoras
+LOCATION:Recife (PE)
+URL:https://sbsc.sbc.org.br/2027/?trilha=artigos
+END:VEVENT
+END:VCALENDAR

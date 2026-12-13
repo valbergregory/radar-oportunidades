@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c39748aa4e2947d0@radar-oportunidades
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Bolsa de PD em Bioinformática
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/papel-dos-canais-de-panx1-e-hemicanais
+ -de-cx43-como-novos-alvos-terapeuticos-no-circuito-de-sinalizacao-paracr
+ ina-entre-as-celulas-estreladas-hepaticas-e-as-celulas-do-carcinoma-hepa
+ tocelular-na-esteatohepatite-associada-a-disfuncao-metabolica/10101/
+URL:https://oportunidades.fapesp.br/papel-dos-canais-de-panx1-e-hemicanai
+ s-de-cx43-como-novos-alvos-terapeuticos-no-circuito-de-sinalizacao-parac
+ rina-entre-as-celulas-estreladas-hepaticas-e-as-celulas-do-carcinoma-hep
+ atocelular-na-esteatohepatite-associada-a-disfuncao-metabolica/10101/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Bioinformática
+END:VALARM
+END:VEVENT
+END:VCALENDAR
