@@ -626,7 +626,28 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.goto(linkDeEntrada(linkMesmo)); await p.waitForURL(u => !u.toString().includes("entrar.html"));
     ok(true, "link por e-mail: login concluído em entrar.html");
     await p.waitForSelector("#acao-conta:not([hidden])");
-    ok(await p.textContent("#acao-conta-rotulo") === "Minha conta", "link por e-mail: sessão ativa");
+    ok(await p.textContent("#acao-conta-rotulo") === "Pessoa", "link por e-mail: sessão ativa, com o nome no cabeçalho");
+
+    // menu da conta no cabeçalho: avatar, nome, abas da conta e Sair
+    ok(await p.textContent("#acao-conta .avatar") === "PT", "menu da conta: avatar com as iniciais");
+    ok(await p.isHidden("#menu-conta"), "menu da conta: fechado ao carregar");
+    await p.click("#acao-conta");
+    ok(await p.isVisible("#menu-conta") && await p.getAttribute("#acao-conta", "aria-expanded") === "true",
+       "menu da conta: abre ao clicar");
+    const caixaMenu = await p.locator("#menu-conta").boundingBox();
+    ok(caixaMenu.x >= 0 && caixaMenu.x + caixaMenu.width <= p.viewportSize().width, "menu da conta: cabe na tela");
+    const itensMenu = await p.locator("#menu-conta [role=menuitem]").allTextContents();
+    ok(["Perfil", "Interesses", "Acompanhando", "Meus favoritos", "Meus grupos", "Alertas", "Privacidade e dados",
+        "Segurança", "Sair"].every(t => itensMenu.includes(t)), "menu da conta: lista as abas da conta " + itensMenu.join("|"));
+    ok((await p.textContent("#menu-conta")).includes("pessoa@exemplo.invalid"), "menu da conta: mostra o e-mail de quem entrou");
+    await p.keyboard.press("Escape");
+    ok(await p.isHidden("#menu-conta"), "menu da conta: Esc fecha");
+    await p.focus("#acao-conta"); await p.keyboard.press("ArrowDown");
+    ok(await p.evaluate(() => document.activeElement.textContent) === "Perfil", "menu da conta: seta para baixo abre no primeiro item");
+    await p.keyboard.press("Escape");
+    await p.click("#acao-conta"); await p.click("#menu-conta >> text=Interesses");
+    await p.waitForURL(/aba=interesses/);
+    ok(true, "menu da conta: o item leva à aba da conta");
 
     // link por e-mail, outro aparelho (pede o e-mail) e pessoa nova (aceite cria o perfil)
     {

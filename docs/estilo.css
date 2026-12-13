@@ -389,6 +389,33 @@ input.interruptor:checked::after { transform:translateX(22px); }
 .texto-legal li { margin:6px 0; }
 a.botao-instalar { text-decoration:none; }
 
+/* Conta logada no cabeçalho: avatar, nome e menu das abas da conta */
+.caixa-conta { position:relative; }
+.conta-logada { padding:4px 14px 4px 4px; }
+.avatar { display:inline-grid; place-items:center; width:36px; height:36px; border-radius:50%; flex:none;
+          background:#0b4a8b; color:#fff; font-size:.85rem; font-weight:700; letter-spacing:.02em; }
+.avatar-grande { width:44px; height:44px; font-size:1rem; }
+.nome-conta { max-width:14ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.seta-conta { font-size:.8rem; transition:transform .15s; }
+.conta-logada[aria-expanded="true"] .seta-conta { transform:rotate(180deg); }
+.menu-conta { position:absolute; right:0; top:calc(100% + 8px); z-index:50; min-width:260px; padding:8px;
+              background:#fff; color:#1f2937; border-radius:14px; box-shadow:0 12px 32px rgba(15,23,42,.22);
+              display:flex; flex-direction:column; }
+.menu-conta[hidden] { display:none; }
+.menu-conta.menu-esquerda { right:auto; left:0; }
+.menu-conta-cab { display:flex; gap:10px; align-items:center; padding:8px 10px 12px; border-bottom:1px solid #e5e7eb;
+                  margin-bottom:6px; }
+.menu-conta-cab div { display:flex; flex-direction:column; min-width:0; }
+.menu-conta-cab span:not(.avatar) { font-size:.85rem; color:#4b5563; overflow:hidden; text-overflow:ellipsis; }
+.menu-conta a, .menu-conta button { display:block; width:100%; text-align:left; padding:10px 12px; border-radius:8px;
+              min-height:44px; color:#0b4a8b; font:inherit; font-weight:600; text-decoration:none; background:none; border:0;
+              cursor:pointer; }
+.menu-conta a:hover, .menu-conta button:hover, .menu-conta a:focus-visible, .menu-conta button:focus-visible { background:#e8f0fb; }
+.menu-conta a[aria-current="page"] { background:#e8f0fb; }
+.menu-conta hr { border:0; border-top:1px solid #e5e7eb; margin:6px 0; width:100%; }
+.menu-conta .menu-sair { color:#9a3412; }
+@media (max-width:520px) { .menu-conta { min-width:0; width:min(300px, calc(100vw - 32px)); } .nome-conta { max-width:10ch; } }
+
 /* Mensagem de erro de campo (validação sem o balão do navegador) */
 .erro-campo { margin:4px 0 0; color:var(--urg-texto); font-size:.9rem; font-weight:600; }
 .erro-campo::before { content:"⚠ "; }
