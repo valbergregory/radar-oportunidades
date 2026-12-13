@@ -326,6 +326,17 @@ window.RC = (() => {
     const id = m && m[1];
     return id && /^[A-Za-z0-9_%-]{3,100}$/.test(id) ? id : null;
   }
+  // Página pessoal: qualquer endereço https (sem espaço), até 200 caracteres.
+  // Sem "https://", o site completa; http:// não é aceito (o perfil só guarda links seguros).
+  function normalizarPagina(t) {
+    let s = String(t || "").trim();
+    if (!s) return null;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s.replace(/^\/+/, "");
+    try {
+      const u = new URL(s);
+      return u.protocol === "https:" && u.hostname.includes(".") && !/\s/.test(s) && u.href.length <= 200 ? u.href : null;
+    } catch (e) { return null; }
+  }
   const PERFIS_EXTERNOS = {
     orcid: { rotulo: "ORCID", dica: "Ex.: 0000-0002-1825-0097 ou https://orcid.org/…", normalizar: normalizarOrcid,
              erro: "ORCID inválido. Confira os 16 caracteres (o último pode ser X).", url: v => "https://orcid.org/" + v },
@@ -335,9 +346,12 @@ window.RC = (() => {
     linkedin: { rotulo: "LinkedIn", dica: "Endereço do perfil, ex.: https://www.linkedin.com/in/seu-nome",
                 normalizar: normalizarLinkedin, erro: "Use o endereço do perfil (linkedin.com/in/…).",
                 url: v => "https://www.linkedin.com/in/" + v },
+    pagina: { rotulo: "Página pessoal", dica: "Site, blog ou portfólio, ex.: https://seusite.com.br",
+              normalizar: normalizarPagina, erro: "Use um endereço que comece com https:// (sites http:// não são aceitos).",
+              url: v => v },
   };
 
-  // Titulação, instituição, ORCID, Lattes e LinkedIn (todos opcionais).
+  // Titulação, instituição, ORCID, Lattes, LinkedIn e página pessoal (todos opcionais).
   function camposAcademicos(p = {}) {
     const opc = t => el("span", {}, t + " ", el("span", { class: "opcional", texto: "Opcional" }));
     const tit = el("select", { name: "titulacao", id: "titulacao" }, el("option", { value: "", texto: "Selecione" }),
@@ -442,7 +456,7 @@ window.RC = (() => {
   }
 
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
-           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
+           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, normalizarPagina, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
            relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas, grupoAreas, opcoesAreas,
            marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };
 })();

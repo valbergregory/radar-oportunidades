@@ -73,7 +73,7 @@ ANO = re.compile(r"\b(20\d{2})\b")
 DOC_EDITAL = re.compile(r"edital|chamada|retifica|prorroga|errata|cronograma|alterac")
 DOC_ENCERRADO = re.compile(r"resultado|homologac|encerrament|classificac|convocac|"
                            r"recursos esgotados")
-VERSAO_LEITURA = 7  # suba quando a leitura ou a classificação melhorar: tudo é relido
+VERSAO_LEITURA = 8  # suba quando a leitura ou a classificação melhorar: tudo é relido
 RELER_APOS_DIAS = 7  # itens sem prazo são relidos (pode surgir prorrogação ou resultado)
 
 # Usado quando a fonte não define "padrao_link": o texto do link precisa
@@ -828,6 +828,69 @@ def elegibilidade_do_texto(texto):
     return " · ".join(notas[:2]) or None
 
 
+IDIOMAS_TRABALHO = {"pt": r"portugues|portuguese", "en": r"ingles|english", "es": r"espanhol|spanish|espanol"}
+CABECA_TEMAS = re.compile(
+    r"(eixos?\s+tematicos?|grupos?\s+de\s+trabalho|\bgts\b|trilhas?\s+tematicas?|areas?\s+tematicas?|"
+    r"linhas?\s+tematicas?|simposios?\s+tematicos?|topicos\s+de\s+interesse|topics\s+of\s+interest|"
+    r"temas?\s+de\s+interesse|dossie\s+tematico)\s*:?", re.I)
+CORTE_TEMAS = re.compile(r"inscric|prazo|\bdatas?\b|submiss|normas|envio|valores|taxa|programac|cronograma|contato", re.I)
+PARADAS = set("""a o as os de da do das dos e em no na nos nas um uma uns umas para por com sem sobre entre ate
+que se ao aos à às ou como mais menos seu sua seus suas este esta estes estas esse essa isso the and for with from
+of to in on at by an be are is will this that edital chamada evento eventos trabalho trabalhos inscricao inscricoes
+prazo prazos data datas pagina site acesso clique aqui sera serao deve devem pode podem sobre ano anos dia dias
+mais todos todas cada outros outras pelo pela pelos pelas onde quando qual quais nao sim tambem apos antes ainda
+universidade federal instituto programa nacional brasil brasileira brasileiro congresso edicao oficial areas
+submissao revista artigo artigos publicacao numero volume profa professor professora autores autor""".split())
+
+
+def leitura_do_edital(texto, classif=None):
+    """Regras de submissão e temas do edital, para comparar com os estudos de
+    cada pessoa. texto: página (e anexos) sem normalizar. None se nada achar."""
+    if not texto:
+        return None
+    t = norm(texto)
+    sub = (classif or carregar_classificacao()).get("submissao") or {}
+    achou = lambda chave: bool(sub.get(chave) and sub[chave].search(t))
+    modal = sorted(nome for nome, rx in (sub.get("modalidades") or {}).items() if rx.search(t))
+    idiomas = []
+    trechos = re.findall(r"(?:idioma|lingua|language|redigid|escrit|submetid|aceit|written)\w*.{0,120}", t)
+    trechos += re.findall(r"\b(?:em|in)\s+(?:portugues|ingles|espanhol|english|portuguese|spanish)\w*"
+                          r"(?:\s*(?:,|ou|e|or|and)\s*(?:portugues|ingles|espanhol|english|portuguese|spanish))*", t)
+    for trecho in trechos:
+        idiomas += [k for k, rx in IDIOMAS_TRABALHO.items() if re.search(rx, trecho) and k not in idiomas]
+    temas = []
+    # Mesma posição no texto original e no normalizado (um caractere por caractere).
+    alinhado = "".join((norm(c) or c)[:1] for c in texto[:30000])
+    m = CABECA_TEMAS.search(alinhado)
+    inicio = m.end() if m else None
+    if inicio is None and (g := re.search(r"\bgt\s*\d", alinhado)):
+        inicio = g.start()
+    if inicio is not None:
+        trecho = texto[inicio:inicio + 700]
+        for parte in re.split(r"\s*(?:;|•|·|\u2013|\s-\s|\b(?:gt|eixo|trilha)\s*\d+\s*[:.\-]?|\s\d{1,2}\s*[.)]\s)\s*", trecho, flags=re.I):
+            parte = limpar(parte)
+            fim = re.search(r"\.\s|:", parte)  # o tema acaba no ponto; depois vem outro assunto
+            cabeca = (parte[:fim.start()] if fim else parte).strip(" .,:")
+            corte = CORTE_TEMAS.search("".join((norm(c) or c)[:1] for c in cabeca))
+            if corte:  # "Economia solidária Prazo de submissão": fica só o tema
+                fim, cabeca = True, cabeca[:corte.start()].strip(" .,:-")
+            if 4 <= len(cabeca) <= 90 and cabeca not in temas:
+                temas.append(cabeca)
+            if fim or len(temas) == 12:
+                break
+        if len(temas) < 2:
+            temas = []
+    contagem = {}
+    for palavra in re.findall(r"[a-z]{5,}", t[:20000]):
+        if palavra not in PARADAS:
+            contagem[palavra] = contagem.get(palavra, 0) + 1
+    palavras = [p for p, n in sorted(contagem.items(), key=lambda x: (-x[1], x[0])) if n >= 2][:25]
+    leitura = {"inedito": achou("inedito") or None, "republica": achou("republicacao") or None,
+               "idiomas": idiomas, "modalidades": modal, "temas": temas, "palavras": palavras}
+    leitura = {k: v for k, v in leitura.items() if v}
+    return leitura or None
+
+
 def host(url):
     return urlparse(url or "").netloc.lower().removeprefix("www.")
 
@@ -874,9 +937,14 @@ def carregar_classificacao():
                   for nome, termos in (cfg.get("marcadores") or {}).items() if termos}
     publico = {nome: re.compile(r"\b(" + "|".join(_padrao(t) for t in termos) + ")")
                for nome, termos in (cfg.get("publico") or {}).items() if termos}
+    rx = lambda termos: re.compile(r"\b(" + "|".join(_padrao(t) for t in termos) + ")") if termos else None
+    sub = cfg.get("submissao") or {}
+    submissao = {"inedito": rx(sub.get("inedito")), "republicacao": rx(sub.get("republicacao")),
+                 "modalidades": {k: rx(v) for k, v in (sub.get("modalidades") or {}).items() if v}}
     return {
         "marcadores": marcadores,
         "publico": publico,
+        "submissao": submissao,
         "internacional": re.compile(r"\b(" + "|".join(partes) + ")"),
         "ignorar": re.compile("|".join(ignorar)) if ignorar else None,
         # str(): no YAML, palavras como no/on viram booleanos se não estiverem entre aspas
@@ -991,12 +1059,13 @@ def abrir_db():
     # publico: lista JSON (ver PUBLICOS); divulgado_por: fonte que só repassa a chamada;
     # manual: 1 para itens de config/manuais.yaml (o robô não os relê nem reclassifica);
     # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver;
-    # tambem_em: JSON com as outras fontes que publicaram o mesmo link.
+    # tambem_em: JSON com as outras fontes que publicaram o mesmo link;
+    # leitura: JSON com as regras de submissão e os temas do edital (leitura_do_edital).
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
                        ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
                        ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT"), ("manual", "INTEGER"),
-                       ("evento", "TEXT"), ("tambem_em", "TEXT")]:
+                       ("evento", "TEXT"), ("tambem_em", "TEXT"), ("leitura", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -1077,16 +1146,19 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
         publico = publico_do_item(norm(l["titulo"] + " " + l["contexto"] + " " + (objeto or "")), tipo, classif, fonte) \
             or publico_do_item(norm(pagina["texto"][:1500]), tipo, classif, fonte)
         elegivel = elegibilidade_do_texto(completo[:30000])
+        leitura = leitura_do_edital(pagina["texto"] + ". " + (anexos or ""), classif) \
+            if tipo in ("evento", "publicacao", "competicao") or set(marcas) & {"submissao", "chamada-artigos"} else None
         # "Mudou": o prazo mudou numa releitura da MESMA versão do leitor (uma
         # versão nova do leitor relê tudo e não deve marcar mudança para todos).
         mudou = (l["detalhe"] == VERSAO_LEITURA and l["lido_em"] and prazo and prazo != l["prazo"])
         con.execute(
             "UPDATE oportunidades SET prazo=?, areas=?, tipo=?, detalhe=?, encerrado=?, "
             "lido_em=?, alcance=?, idioma=?, alterado_em=?, marcadores=?, valor=?, objeto=?, "
-            "elegibilidade=?, publico=? WHERE id=?",
+            "elegibilidade=?, publico=?, leitura=? WHERE id=?",
             (prazo, json.dumps(novas), tipo, VERSAO_LEITURA, encerrado,
              HOJE.isoformat(), alcance, idioma, agora_utc() if mudou else l["alterado_em"],
-             json.dumps(marcas), valor, objeto, elegivel, json.dumps(publico), l["id"]))
+             json.dumps(marcas), valor, objeto, elegivel, json.dumps(publico),
+             json.dumps(leitura, ensure_ascii=False) if leitura else None, l["id"]))
         con.commit()  # uma página por vez: uma interrupção não perde o que já foi lido
         time.sleep(0.5)
     con.commit()  # as marcas de falha (detalhe negativo) também
@@ -1395,6 +1467,7 @@ def abertas(con):
                                marcadores=json.loads(l["marcadores"] or "[]"),
                                publico=json.loads(l["publico"]) if l["publico"] else None,
                                evento=json.loads(l["evento"]) if l["evento"] else None, divulgadores=None,
+                               leitura=json.loads(l["leitura"]) if l["leitura"] else None,
                                tambem_em=json.loads(l["tambem_em"] or "[]"))
                           for k, l in unicos.items()])
 
@@ -1669,7 +1742,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
               "uf", "alcance", "idioma", "alterado_em", "marcadores", "valor", "objeto",
-              "elegibilidade", "divulgado_por", "evento", "divulgadores")
+              "elegibilidade", "divulgado_por", "evento", "divulgadores", "leitura")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     classif = carregar_classificacao()
@@ -1682,7 +1755,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
         "grandes_areas": grandes_areas(areas),
         # Termos de cada área (sem acento): o site sugere áreas a partir do ORCID.
         "areas_termos": {s: sorted({norm(t) for t in a["termos"]}) for s, a in areas.items()},
-        "itens": [dict({k: i[k] for k in campos},
+        "itens": [dict({k: i.get(k) for k in campos},
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
                        publico=i.get("publico") if i.get("publico") is not None else
                        publico_do_item(norm(i["titulo"] + " " + (i.get("contexto") or "")), i["tipo"], classif,

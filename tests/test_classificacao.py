@@ -376,3 +376,32 @@ class AreasCapes(unittest.TestCase):
         g = radar.grandes_areas(self.AREAS)
         self.assertEqual(list(g), radar.GRANDES_AREAS)
         self.assertEqual(sum(len(v) for v in g.values()), len(self.AREAS))
+
+
+class LeituraDoEdital(unittest.TestCase):
+    def test_regras_de_submissao(self):
+        texto = ("Chamada de trabalhos. Os trabalhos devem ser inéditos e podem ser redigidos em português, "
+                 "inglês ou espanhol. Modalidades: resumo expandido (até 4 páginas) e pôster. "
+                 "Eixos temáticos: Educação ambiental; Políticas públicas de saúde; Tecnologias educacionais. "
+                 "Inscrições até 10 de março.")
+        l = radar.leitura_do_edital(texto)
+        self.assertTrue(l["inedito"])
+        self.assertNotIn("republica", l)
+        self.assertEqual(l["idiomas"], ["pt", "en", "es"])
+        self.assertEqual(l["modalidades"], ["poster", "resumo-expandido"])
+        self.assertEqual(l["temas"], ["Educação ambiental", "Políticas públicas de saúde", "Tecnologias educacionais"])
+
+    def test_republicacao_e_versao_estendida(self):
+        l = radar.leitura_do_edital("Call for papers. Extended versions of papers previously presented "
+                                    "at conferences are welcome. Full papers in English.")
+        self.assertTrue(l["republica"])
+        self.assertIn("artigo-completo", l["modalidades"])
+        self.assertEqual(l["idiomas"], ["en"])
+
+    def test_temas_param_no_corte(self):
+        l = radar.leitura_do_edital("GT 1 - Pesca artesanal GT 2 - Aquicultura familiar GT 3 - Economia solidária "
+                                    "Prazo de submissão: 5 de abril")
+        self.assertEqual(l["temas"], ["Pesca artesanal", "Aquicultura familiar", "Economia solidária"])
+
+    def test_texto_sem_nada(self):
+        self.assertIsNone(radar.leitura_do_edital(""))

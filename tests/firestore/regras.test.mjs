@@ -115,6 +115,11 @@ await negado("foto grande demais", updateDoc(doc(ana, "perfis/ana"), at({ foto: 
 await negado("foto como endereço externo", updateDoc(doc(ana, "perfis/ana"), at({ foto: "https://exemplo.invalid/foto.jpg" })));
 await negado("foto em SVG (pode ter script)", updateDoc(doc(ana, "perfis/ana"), at({ foto: "data:image/svg+xml;base64,PHN2Zz4=" })));
 await negado("LinkedIn com script", updateDoc(doc(ana, "perfis/ana"), at({ linkedin: "<script>" })));
+await permitido("página pessoal https", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "https://pessoa.exemplo.br/pesquisa" })));
+await negado("página pessoal http", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "http://pessoa.exemplo.br" })));
+await negado("página pessoal javascript:", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "javascript:alert(1)" })));
+await negado("página pessoal longa demais", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "https://a.br/" + "x".repeat(200) })));
+await permitido("apagar a página pessoal", updateDoc(doc(ana, "perfis/ana"), at({ pagina: null })));
 await negado("ORCID que não é texto", updateDoc(doc(ana, "perfis/ana"), at({ orcid: 123 })));
 await negado("tipo fora da lista", updateDoc(doc(ana, "perfis/ana"), { tipos: ["freelance"], atualizado_em: serverTimestamp() }));
 await permitido("20 áreas de até 30 caracteres (620 no total)", updateDoc(doc(ana, "perfis/ana"),
@@ -307,6 +312,38 @@ await permitido("marcar o grupo como visto agora", updateDoc(doc(ana, `perfis/an
 await negado("visto_em com data forjada", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { visto_em: Timestamp.fromDate(new Date(2000, 0, 1)), atualizado_em: serverTimestamp() }));
 await negado("trocar a data de criação", updateDoc(doc(ana, `perfis/ana/grupos/${G}`), { criado_em: serverTimestamp(), atualizado_em: serverTimestamp() }));
 await permitido("apagar o próprio grupo", deleteDoc(doc(ana, `perfis/ana/grupos/C${G.slice(1)}`)));
+
+// ---- estudos (Meus estudos), privados
+const estudo = (extra = {}) => ({ titulo: "Pesca artesanal e renda no litoral norte", situacao: "concluido", papel: "autor",
+  tipo: "dissertacao", ano: 2024, idioma: "pt", onde: null, resumo: "Estudo sobre renda e organização da pesca artesanal.",
+  palavras: ["pesca artesanal", "renda"], areas: ["engenharia-de-pesca"], grupo: G, origem: "manual", alertas: true,
+  visto_em: serverTimestamp(), criado_em: serverTimestamp(), atualizado_em: serverTimestamp(), ...extra });
+const E = "EsTuDoAbCdEfGhIjKlMn";
+const outro = l => `perfis/ana/estudos/${l}${E.slice(1)}`;
+await permitido("criar estudo no próprio perfil", setDoc(doc(ana, `perfis/ana/estudos/${E}`), estudo()));
+await negado("criar estudo no perfil de outra pessoa", setDoc(doc(beto, outro("X")), estudo()));
+await negado("ler estudos de outra pessoa", getDocs(collection(beto, "perfis/ana/estudos")));
+await permitido("ler os próprios estudos", getDocs(collection(ana, "perfis/ana/estudos")));
+await negado("estudo com id fora do formato", setDoc(doc(ana, "perfis/ana/estudos/meu-estudo"), estudo()));
+await negado("estudo com situação inválida", setDoc(doc(ana, outro("B")), estudo({ situacao: "rascunho" })));
+await negado("estudo com papel inválido", setDoc(doc(ana, outro("B")), estudo({ papel: "dono" })));
+await negado("estudo com tipo inválido", setDoc(doc(ana, outro("B")), estudo({ tipo: "post" })));
+await negado("estudo com ano fora do intervalo", setDoc(doc(ana, outro("B")), estudo({ ano: 3000 })));
+await negado("estudo com ano em texto", setDoc(doc(ana, outro("B")), estudo({ ano: "2024" })));
+await negado("estudo com resumo grande demais", setDoc(doc(ana, outro("B")), estudo({ resumo: "x".repeat(3001) })));
+await negado("estudo com origem inválida", setDoc(doc(ana, outro("B")), estudo({ origem: "sigaa" })));
+await negado("estudo com grupo fora do formato", setDoc(doc(ana, outro("B")), estudo({ grupo: "../x" })));
+await negado("estudo com campo a mais (nome do orientando)", setDoc(doc(ana, outro("B")), estudo({ orientando: "Fulano" })));
+await negado("estudo com palavra-chave que não é texto", setDoc(doc(ana, outro("B")), estudo({ palavras: ["pesca", 7] })));
+await permitido("banca importada do Lattes, sem ano nem idioma", setDoc(doc(ana, outro("C")),
+  estudo({ papel: "banca", situacao: "concluido", tipo: "tcc", ano: null, idioma: null, resumo: null, grupo: null, origem: "lattes", alertas: false })));
+await permitido("alterar o estudo", updateDoc(doc(ana, `perfis/ana/estudos/${E}`), { situacao: "apresentado", onde: "Congresso X", atualizado_em: serverTimestamp() }));
+await permitido("marcar o estudo como visto agora", updateDoc(doc(ana, `perfis/ana/estudos/${E}`), { visto_em: serverTimestamp(), atualizado_em: serverTimestamp() }));
+await negado("estudo com visto_em forjado", updateDoc(doc(ana, `perfis/ana/estudos/${E}`), { visto_em: Timestamp.fromDate(new Date(2000, 0, 1)), atualizado_em: serverTimestamp() }));
+await permitido("apagar o próprio estudo", deleteDoc(doc(ana, outro("C"))));
+await permitido("linhas de pesquisa no perfil", updateDoc(doc(ana, "perfis/ana"), { linhas: ["pesca artesanal", "economia solidária"], atualizado_em: serverTimestamp() }));
+await negado("linhas de pesquisa com vírgula escondida", updateDoc(doc(ana, "perfis/ana"), { linhas: ["a,b"], atualizado_em: serverTimestamp() }));
+await negado("mais de 10 linhas de pesquisa", updateDoc(doc(ana, "perfis/ana"), { linhas: Array(11).fill("x"), atualizado_em: serverTimestamp() }));
 
 await negado("escrever em outra coleção", setDoc(doc(ana, "outros/x"), { a: 1 }));
 await negado("ler outra coleção", getDoc(doc(ana, "outros/x")));

@@ -11,6 +11,8 @@ rules_version = '2';
 //                                   perfis/{uid}/minhas_ideias/{id}); ideias/{id}/apoios/{uid}
 //                                   um apoio por pessoa (só ela lê o próprio), com contador "apoios"
 //   perfis/{uid}/grupos/{id}        grupos de pesquisa/extensão da pessoa (só ela lê), para alertas
+//   perfis/{uid}/estudos/{id}       trabalhos da pessoa (em andamento, concluídos, apresentados,
+//                                   orientações e bancas), só ela lê, para alertas de eventos
 //   admins/{uid}                    quem administra o mural (criado à mão no console; ninguém grava pelo site)
 //   sugestoes/{id}                  opinião ANÔNIMA da fase de testes: qualquer pessoa cria, ninguém lê
 //                                   pelo site (só pelo console), ninguém altera nem apaga
@@ -29,7 +31,7 @@ service cloud.firestore {
       return ['nome_exibicao', 'vinculo', 'curso_area', 'areas', 'tipos', 'frequencia', 'canais',
               'quer_newsletter', 'newsletter_em', 'termos_versao', 'consentimento_em', 'atualizado_em',
               'uf', 'alcances', 'idiomas', 'sugestao_aplicada',
-              'vinculos', 'titulacao', 'instituicao', 'orcid', 'lattes', 'linkedin', 'foto'];
+              'vinculos', 'titulacao', 'instituicao', 'orcid', 'lattes', 'linkedin', 'pagina', 'linhas', 'foto'];
     }
 
     function vinculosValidos() {
@@ -75,6 +77,9 @@ service cloud.firestore {
         && idOpcional(d, 'orcid', '^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$')
         && idOpcional(d, 'lattes', '^[0-9]{16}$')
         && idOpcional(d, 'linkedin', '^[A-Za-z0-9_%-]{3,100}$')
+        // Página pessoal: endereço https completo, sem espaços, até 200 caracteres.
+        && (!('pagina' in d) || d.pagina == null
+            || (d.pagina is string && d.pagina.size() <= 200 && d.pagina.matches('^https://[^ ]+$')))
         // Foto opcional: imagem pequena (o site reduz para 160x160) guardada no próprio
         // perfil, em JPEG ou WebP, como data URL; até 60 mil caracteres (uns 45 KB).
         && (!('foto' in d) || d.foto == null
@@ -85,6 +90,9 @@ service cloud.firestore {
         && listaOpcional(d, 'idiomas', 4, ['pt', 'en', 'es', 'outro'])
         && (!('sugestao_aplicada' in d) || d.sugestao_aplicada == null
             || (d.sugestao_aplicada is string && d.sugestao_aplicada.size() <= 20))
+        // Linhas de pesquisa (Meus estudos): até 10 textos curtos, sem vírgula.
+        && (!('linhas' in d) || (d.linhas is list && d.linhas.size() <= 10 && d.linhas.join(',').size() <= 600
+            && (d.linhas.size() == 0 || d.linhas.join(',').split(',') == d.linhas)))
         && d.areas is list && d.areas.size() <= 20
         // Só textos curtos. join() nega objetos e listas, mas converte números
         // e booleanos em texto; por isso a lista também precisa voltar igual
@@ -292,6 +300,39 @@ service cloud.firestore {
           && d.alertas.hasOnly(['eventos', 'submissao', 'chamada-artigos', 'fomento-evento', 'fomento'])
           && d.visto_em is timestamp && d.criado_em is timestamp
           && d.atualizado_em == request.time;
+      }
+      function estudoValido(d) {
+        return d.keys().hasOnly(['titulo', 'situacao', 'papel', 'tipo', 'ano', 'idioma', 'onde', 'resumo', 'palavras',
+                                 'areas', 'grupo', 'origem', 'alertas', 'visto_em', 'criado_em', 'atualizado_em'])
+          && d.keys().hasAll(['titulo', 'situacao', 'papel', 'tipo', 'palavras', 'areas', 'origem', 'alertas',
+                              'visto_em', 'criado_em', 'atualizado_em'])
+          && d.titulo is string && d.titulo.size() >= 3 && d.titulo.size() <= 300
+          && d.situacao in ['em-desenvolvimento', 'concluido', 'apresentado', 'publicado']
+          && d.papel in ['autor', 'coautor', 'orientador', 'coorientador', 'banca']
+          && d.tipo in ['artigo', 'resumo', 'capitulo', 'livro', 'tcc', 'dissertacao', 'tese', 'projeto',
+                        'relatorio', 'poster', 'outro']
+          && (!('ano' in d) || d.ano == null || (d.ano is int && d.ano >= 1950 && d.ano <= 2100))
+          && (!('idioma' in d) || d.idioma == null || d.idioma in ['pt', 'en', 'es', 'outro'])
+          && textoOpcional(d, 'onde', 200)
+          && textoOpcional(d, 'resumo', 3000)
+          && listaTextos(d, 'palavras', 15, 600)
+          && listaTextos(d, 'areas', 20, 800)
+          && (!('grupo' in d) || d.grupo == null || (d.grupo is string && d.grupo.matches('^[A-Za-z0-9]{20}$')))
+          && d.origem in ['manual', 'orcid', 'lattes', 'arquivo']
+          && d.alertas is bool
+          && d.visto_em is timestamp && d.criado_em is timestamp
+          && d.atualizado_em == request.time;
+      }
+      match /estudos/{estudo} {
+        allow read, delete: if dono(uid);
+        allow create: if dono(uid) && estudo.matches('^[A-Za-z0-9]{20}$')
+          && estudoValido(request.resource.data)
+          && request.resource.data.criado_em == request.time
+          && request.resource.data.visto_em == request.time;
+        allow update: if dono(uid) && estudoValido(request.resource.data)
+          && request.resource.data.criado_em == resource.data.criado_em
+          && (request.resource.data.visto_em == resource.data.visto_em
+              || request.resource.data.visto_em == request.time);
       }
       match /grupos/{grupo} {
         allow read, delete: if dono(uid);
