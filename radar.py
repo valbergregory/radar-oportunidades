@@ -151,9 +151,13 @@ def permitido(url):
 
 
 def esperar_vez(url):
-    """Intervalo mínimo entre requisições ao mesmo site."""
-    site = urlparse(url).netloc
-    falta = INTERVALO - (time.monotonic() - _ultimo_pedido.get(site, -INTERVALO))
+    """Intervalo mínimo entre requisições ao mesmo site; vale o Crawl-delay do
+    robots.txt quando o site pede mais (ex.: SBM, 10 s)."""
+    u = urlparse(url)
+    site, regras = u.netloc, _robots.get(f"{u.scheme}://{u.netloc}")
+    pedido = (regras.crawl_delay("*") if regras else None) or 0
+    intervalo = max(INTERVALO, min(float(pedido), 30.0))
+    falta = intervalo - (time.monotonic() - _ultimo_pedido.get(site, -intervalo))
     if falta > 0:
         time.sleep(falta)
     _ultimo_pedido[site] = time.monotonic()
