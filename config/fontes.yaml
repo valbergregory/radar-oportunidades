@@ -679,6 +679,151 @@ fontes:
     publico_padrao: [pos-doutorado]
     marcadores: [exterior]
 
+  # ------------------------- Bloco D2: sociedades científicas (verificadas em 13/12/2026)
+  # Uma por grande área, nas páginas e APIs oficiais. Categorias do WordPress
+  # escolhidas para trazer eventos, editais e prêmios, não notícias institucionais.
+  - nome: SBQ (oportunidades)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Química: categorias Oportunidades (27; bolsas,
+    # seleções de pós, vagas), eventos (19) e premiações (3).
+    url: https://www.sbq.org.br/wp-json/wp/v2/posts?categories=27,19,3&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://www.sbq.org.br/
+    formato: wordpress
+    ignorar: resultado|homologa|falecimento|nota de|memorias|inspiracao|nova gestao
+    dias_max: 90
+    tipo_padrao: bolsa
+    area_padrao: quimica
+
+  - nome: ABRASCO (eventos)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Saúde Coletiva: Eventos (4375) e Congressos e
+    # Eventos (1483). A categoria Oportunidades traz só resumos mensais, sem prazo
+    # único, por isso fica de fora.
+    url: https://abrasco.org.br/wp-json/wp/v2/posts?categories=4375,1483&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://abrasco.org.br/
+    formato: wordpress
+    exigir: chamada|inscric|submiss|premio|edital|selecao|aberta|abertas|prazo
+    ignorar: anais|resultado|termina|encerra|balanco|lanca|calendario
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: saude-coletiva
+
+  - nome: ANPEd
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Nacional de Pós-Graduação e Pesquisa em Educação: Editais (62;
+    # quase sempre eleições internas, filtradas), Evento (50) e Evento externo (616).
+    url: https://anped.org.br/wp-json/wp/v2/posts?categories=62,50,616&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://anped.org.br/
+    formato: wordpress
+    exigir: chamada|inscric|submiss|premio|edital|selecao|verbete|trabalhos
+    ignorar: eleic|resultado|termina|encerra|nota|chapa|coordenac
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: educacao
+
+  - nome: ABRALIN
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Linguística: Editais (124) e Eventos (61).
+    url: https://abralin.org/wp-json/wp/v2/posts?categories=124,61&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://abralin.org/
+    formato: wordpress
+    exigir: chamada|edital|auxilio|inscric|submiss|prazo|premio|selecao
+    ignorar: resultado|fotos|obitu|destaque|documento final
+    dias_max: 150
+    tipo_padrao: evento
+    area_padrao: letras-linguistica
+
+  - nome: ANPUH (eventos)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Nacional de História (Joomla): RSS da lista de eventos. A data do
+    # item é a do evento, por isso o dias_max largo.
+    url: https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/eventos?format=feed&type=rss
+    pagina: https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/eventos
+    formato: rss
+    dias_max: 400
+    tipo_padrao: evento
+    area_padrao: historia
+
+  - nome: ANPUH (chamadas de artigos)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Chamadas de artigos de revistas de História divulgadas pela ANPUH (RSS).
+    url: https://www.anpuh.org.br/index.php/chamada-artigo?format=feed&type=rss
+    pagina: https://www.anpuh.org.br/index.php/chamada-artigo
+    formato: rss
+    dias_max: 400
+    tipo_padrao: publicacao
+    area_padrao: historia
+
+  - nome: ANPUH (editais e prêmios)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/noticias-destaque?format=feed&type=rss
+    pagina: https://www.anpuh.org.br/
+    formato: rss
+    exigir: edital|premio|chamada|inscric|selecao
+    ignorar: eleic|chapa|nota|pesar
+    dias_max: 200
+    tipo_padrao: competicao
+    area_padrao: historia
+
+  - nome: CONPEDI
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Conselho Nacional de Pesquisa e Pós-Graduação em Direito: cada evento
+    # (Congresso Nacional, Encontro Virtual, Encontro Internacional) tem um hotsite.
+    url: https://conpedi.org.br/eventos/
+    formato: html
+    padrao_link: ^https://conpedi\.org\.br/hotsite/
+    tipo_padrao: evento
+    area_padrao: direito
+
+  - nome: Intercom
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.portalintercom.org.br/
+    formato: html
+    area_padrao: comunicacao-informacao
+    ativa: false
+    motivo: "HTTP 403 em 13/12/2026"
+
+  - nome: SBZ (zootecnia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.sbz.org.br/
+    formato: html
+    area_padrao: zootecnia
+    ativa: false
+    motivo: "robots.txt proíbe a coleta (Disallow: /)"
+
+  - nome: ABCM (engenharia mecânica)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.abcm.org.br/
+    formato: html
+    area_padrao: engenharia-mecanica
+    ativa: false
+    motivo: "Servidor recusa a conexão (13/12/2026)"
+
+  # Avaliada no Bloco D2 e deixada de fora: SBBq (sbbq.org.br), página inicial
+  # quase estática; a Reunião Anual fica em www2.sbbq.org.br, um site por edição.
+
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site
   # (aparecem como "em breve" enquanto não houver itens). Para cadastrar uma,

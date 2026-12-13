@@ -7,7 +7,8 @@
 Robô que visita diariamente portais públicos (CNPq, CAPES, Ipea, FAPEAL, UFAL e
 ASI/Ufal, FAPs de Sergipe, Ceará, Paraíba, Bahia, São Paulo, Rio de Janeiro e Minas
 Gerais, CONFAP, Unicamp Grant Office), associações científicas (ANPEC, SOBER, SBG,
-SBAP, ANPAD, ABEPRO, IBCCRIM, SBPC, ABEIN), revistas (RSP/Enap, Rosa dos Ventos) e
+SBAP, ANPAD, ABEPRO, IBCCRIM, SBPC, ABEIN e, de outras grandes áreas, SBQ, ABRASCO,
+ANPEd, ABRALIN, ANPUH e CONPEDI), revistas (RSP/Enap, Rosa dos Ventos) e
 programas de bolsas no exterior (GCUB, Fulbright, FCT, Campus France, MSCA),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
@@ -251,8 +252,12 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 - Prazos que ficam em sites externos (ex.: chamadas internacionais divulgadas
   pela FAPEAL) não são encontrados e aparecem como "não informado".
 - A classificação por área usa palavras-chave e erra em títulos genéricos.
+- Cada site novo precisa ser liberado na rede do ambiente em que o robô é calibrado.
+  O GitHub Actions acessa qualquer site, mas alguns (JEMS/SBC, SBPC, Maratona)
+  recusam conexões de fora do Brasil. Esses entram à mão, por `config/manuais.yaml`.
 - Desligadas, com o motivo em `docs/fontes.html`: FACEPE (erro de certificado),
-  Chevening (o site não responde) e DAAD (as páginas de bolsas só apresentam os
+  Chevening (o site não responde), Intercom (HTTP 403), SBZ (o robots.txt proíbe a
+  coleta), ABCM (o servidor recusa a conexão) e DAAD (as páginas de bolsas só apresentam os
   programas; os prazos ficam na busca do DAAD, que depende de JavaScript).
 - Páginas que dependem de JavaScript (como o SIGAA) não são lidas por este coletor.
 - O LinkedIn não é fonte do robô, pois os termos de uso proíbem coleta

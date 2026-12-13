@@ -174,7 +174,7 @@ areas:
     nome: Saúde coletiva
     grande_area: Ciências da Saúde
     capes: ["SAÚDE COLETIVA"]
-    termos: [saúde coletiva, saúde pública, epidemiologia, vigilância em saúde, SUS, atenção primária, atenção básica,
+    termos: [saúde coletiva, saúde pública, epidemiologia, vigilância em saúde, sistema único de saúde, atenção primária, atenção básica,
              saúde da família, ABRASCO, políticas de saúde, Fiocruz]
   nutricao:
     nome: Nutrição
