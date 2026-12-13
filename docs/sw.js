@@ -9,8 +9,8 @@
 //   domínios ou arquivos não interceptados, logo nunca vão para o cache.
 const VERSAO = "radar-v24";
 const APP = ["./", "./index.html", "./dados.json", "./manifest.webmanifest", "./estilo.css",
-             "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./privacidade.html", "./termos.html", "./conta-config.js",
-             "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/legal.js",
+             "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./fontes.html", "./fontes.json", "./privacidade.html", "./termos.html", "./conta-config.js",
+             "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/fontes.js", "./js/legal.js",
              "./icones/icone.svg", "./icones/icone-192.png", "./icones/icone-512.png"];
 const SO_REDE = /\/(entrar|cadastro|personalizar|conta|ideias|grupos)\.html$|\/js\/(entrar|cadastro|personalizar|conta|conta-index|acompanhar|ideias|ideias-regras|grupos|grupos-regras)\.js$|\/vendor\//;
 

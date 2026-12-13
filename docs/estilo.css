@@ -45,6 +45,7 @@ button, input, select { font:inherit; color:inherit; }
 .topo .sub { margin:4px 0 0; font-size:.95rem; color:#e3ecf8; }
 .topo .atual { margin:6px 0 0; font-size:.85rem; color:#d2e0f2; }
 .topo .atual:empty { display:none; }
+.topo .atual a { color:#fff; text-decoration:underline; }
 .botao-instalar { display:inline-flex; align-items:center; gap:8px; min-height:44px; background:#fff; color:#0b4a8b;
                   border:0; border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; }
 .topo :focus-visible { outline-color:#fdba74; }
@@ -549,3 +550,21 @@ a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 .etq-valor { background:var(--nor-fundo); color:var(--nor-texto); margin-left:4px; }
 .cartao .objeto { margin:4px 0 0; color:var(--texto); font-size:.88rem; display:-webkit-box; -webkit-line-clamp:2;
                   -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Fontes oficiais */
+.pagina-larga { max-width:1100px; margin:0 auto; }
+.rolagem-tabela { overflow-x:auto; border:1px solid var(--borda); border-radius:12px; }
+.tabela-fontes { width:100%; border-collapse:collapse; font-size:.9rem; }
+.tabela-fontes th, .tabela-fontes td { text-align:left; padding:8px 10px; border-top:1px solid var(--borda); vertical-align:top; }
+.tabela-fontes thead th { border-top:0; background:var(--realce); white-space:nowrap; }
+.tabela-fontes th[scope=row] { font-weight:600; min-width:150px; }
+.tabela-fontes th[scope=row] small { color:var(--suave); font-weight:400; }
+.tabela-fontes .num { text-align:right; }
+.situacao { display:inline-block; padding:1px 8px; border-radius:999px; font-weight:700; font-size:.8rem; white-space:nowrap;
+            background:var(--sem-fundo); color:var(--sem-texto); }
+.situacao-ok { background:var(--nor-fundo); color:var(--nor-texto); }
+.situacao-erro { background:var(--urg-fundo); color:var(--urg-texto); }
+.erro-fonte { display:block; color:var(--suave); margin-top:2px; }
+/* Compartilhar e agenda na página da oportunidade */
+.acoes-compartilhar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.acoes-compartilhar .botao { min-height:42px; }

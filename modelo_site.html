@@ -134,7 +134,7 @@
     </p>
     <p>Os prazos são estimados automaticamente a partir da página de origem.</p>
     <p class="sobre-projeto" id="sobre-projeto">Versão de testes. &ldquo;Radar de Oportunidades&rdquo; é um nome provisório. O Radar será submetido como projeto de extensão, e a base de fontes pesquisadas é ampliada semanalmente.</p>
-    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="fontes.html">Fontes oficiais</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
   </div>
 </footer>
 
@@ -251,6 +251,12 @@ function dataAtualizacao() {
   const quando = dataBr(DADOS.atualizado);
   return quando ? fmtData.format(quando) : (DADOS.atualizado || "uma visita anterior");
 }
+// Data e hora da última execução do robô (no fuso do aparelho), quando houver.
+function momentoAtualizacao() {
+  const d = DADOS.atualizado_em ? new Date(DADOS.atualizado_em) : null;
+  if (!d || isNaN(d)) return dataAtualizacao();
+  return fmtData.format(d) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
 
 function salvarEstado() {
   gravar(CHAVE, { semAreas:[...estado.semAreas], semTipos:[...estado.semTipos], semAlcances:[...estado.semAlcances],
@@ -318,7 +324,9 @@ function montarFiltros() {
   }
   sel.value = estado.uf || "";
   $("ordem").value = estado.ordem;
-  $("atualizado-topo").textContent = "Última atualização: " + dataAtualizacao();
+  const fontes = document.createElement("a");
+  fontes.href = "fontes.html"; fontes.textContent = "ver fontes oficiais";
+  $("atualizado-topo").replaceChildren("Última atualização: " + momentoAtualizacao() + " · ", fontes);
   $("atualizado-rodape").textContent = "Dados atualizados em " + dataAtualizacao() + ".";
 }
 
