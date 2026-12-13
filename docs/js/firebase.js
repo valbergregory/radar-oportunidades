@@ -248,11 +248,12 @@ export async function alterarPerfil(uid, campos, antes) {
 function limpar(c) {
   const ok = ["nome_exibicao", "vinculo", "curso_area", "areas", "tipos", "frequencia", "canais",
               "quer_newsletter", "termos_versao", "uf", "alcances", "idiomas", "sugestao_aplicada",
-              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin", "foto", "linhas"];
+              "vinculos", "titulacao", "instituicao", "orcid", "lattes", "linkedin", "pagina", "foto", "linhas"];
   const r = {};
   for (const k of ok) {
     if (!(k in c)) continue;
     if (k === "foto") { r.foto = c.foto || null; continue; }  // data URL: não corta em 120
+    if (k === "pagina") { r.pagina = (c.pagina || "").trim().slice(0, 200) || null; continue; }
     r[k] = typeof c[k] === "string" ? (c[k].trim().slice(0, 120) || null) : c[k];
   }
   return r;

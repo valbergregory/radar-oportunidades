@@ -115,6 +115,11 @@ await negado("foto grande demais", updateDoc(doc(ana, "perfis/ana"), at({ foto: 
 await negado("foto como endereço externo", updateDoc(doc(ana, "perfis/ana"), at({ foto: "https://exemplo.invalid/foto.jpg" })));
 await negado("foto em SVG (pode ter script)", updateDoc(doc(ana, "perfis/ana"), at({ foto: "data:image/svg+xml;base64,PHN2Zz4=" })));
 await negado("LinkedIn com script", updateDoc(doc(ana, "perfis/ana"), at({ linkedin: "<script>" })));
+await permitido("página pessoal https", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "https://pessoa.exemplo.br/pesquisa" })));
+await negado("página pessoal http", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "http://pessoa.exemplo.br" })));
+await negado("página pessoal javascript:", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "javascript:alert(1)" })));
+await negado("página pessoal longa demais", updateDoc(doc(ana, "perfis/ana"), at({ pagina: "https://a.br/" + "x".repeat(200) })));
+await permitido("apagar a página pessoal", updateDoc(doc(ana, "perfis/ana"), at({ pagina: null })));
 await negado("ORCID que não é texto", updateDoc(doc(ana, "perfis/ana"), at({ orcid: 123 })));
 await negado("tipo fora da lista", updateDoc(doc(ana, "perfis/ana"), { tipos: ["freelance"], atualizado_em: serverTimestamp() }));
 await permitido("20 áreas de até 30 caracteres (620 no total)", updateDoc(doc(ana, "perfis/ana"),

@@ -158,6 +158,9 @@ para 160x160 em JPEG e grava o data URL no próprio perfil (campo `foto`, até 6
 mil caracteres pelas regras), ou seja, sem Cloud Storage, que pediria o plano
 pago. Sem foto, a bolinha mostra as iniciais.
 
+O perfil aceita também a página pessoal (site, blog ou portfólio), só com
+endereço https.
+
 No mesmo formulário, "Buscar dados públicos do ORCID" lê o registro público em
 `pub.orcid.org` (API aberta, sem chave) direto do navegador. Mostra nome,
 vínculo atual, palavras-chave e número de produções, preenche nome e instituição

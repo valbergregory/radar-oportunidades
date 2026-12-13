@@ -336,6 +336,9 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.fill("#campo-orcid", "https://orcid.org/0000-0002-1825-0097");
     await p.fill("#campo-lattes", "http://lattes.cnpq.br/1234567890123456");
     await p.fill("#campo-linkedin", "https://www.linkedin.com/in/pessoa-teste/");
+    await p.fill("#campo-pagina", "http://inseguro.exemplo.br");
+    ok(await p.evaluate(() => !document.querySelector("#campo-pagina").checkValidity()), "cadastro: página pessoal recusa http://");
+    await p.fill("#campo-pagina", "pessoa.exemplo.br/pesquisa");
     await p.fill("input[name=nome_exibicao]", "Pessoa");
     await p.check("input[name=termos]");
     await p.click("#botao-criar");
@@ -346,7 +349,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     let pf = await perfil(uid);
     ok(valor(pf.vinculos).join() === "estudante-pos,docente" && valor(pf.titulacao) === "mestrado" &&
        valor(pf.instituicao) === "Universidade Federal de Alagoas" && valor(pf.orcid) === "0000-0002-1825-0097" &&
-       valor(pf.lattes) === "1234567890123456" && valor(pf.linkedin) === "pessoa-teste",
+       valor(pf.lattes) === "1234567890123456" && valor(pf.linkedin) === "pessoa-teste" &&
+       valor(pf.pagina) === "https://pessoa.exemplo.br/pesquisa",
        "cadastro: vínculos, titulação, instituição e identificadores ORCID/Lattes/LinkedIn normalizados");
     ok(pf && valor(pf.vinculo) === "estudante-pos" && valor(pf.uf) === "AL" && valor(pf.areas).join() === "economia" && valor(pf.tipos).join() === "bolsa" &&
        valor(pf.quer_newsletter) === false && valor(pf.newsletter_em) === null && valor(pf.termos_versao) === "2026-11-30" &&

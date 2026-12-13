@@ -31,7 +31,7 @@ service cloud.firestore {
       return ['nome_exibicao', 'vinculo', 'curso_area', 'areas', 'tipos', 'frequencia', 'canais',
               'quer_newsletter', 'newsletter_em', 'termos_versao', 'consentimento_em', 'atualizado_em',
               'uf', 'alcances', 'idiomas', 'sugestao_aplicada',
-              'vinculos', 'titulacao', 'instituicao', 'orcid', 'lattes', 'linkedin', 'linhas', 'foto'];
+              'vinculos', 'titulacao', 'instituicao', 'orcid', 'lattes', 'linkedin', 'pagina', 'linhas', 'foto'];
     }
 
     function vinculosValidos() {
@@ -77,6 +77,9 @@ service cloud.firestore {
         && idOpcional(d, 'orcid', '^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$')
         && idOpcional(d, 'lattes', '^[0-9]{16}$')
         && idOpcional(d, 'linkedin', '^[A-Za-z0-9_%-]{3,100}$')
+        // Página pessoal: endereço https completo, sem espaços, até 200 caracteres.
+        && (!('pagina' in d) || d.pagina == null
+            || (d.pagina is string && d.pagina.size() <= 200 && d.pagina.matches('^https://[^ ]+$')))
         // Foto opcional: imagem pequena (o site reduz para 160x160) guardada no próprio
         // perfil, em JPEG ou WebP, como data URL; até 60 mil caracteres (uns 45 KB).
         && (!('foto' in d) || d.foto == null

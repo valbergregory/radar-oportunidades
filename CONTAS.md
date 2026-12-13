@@ -32,7 +32,8 @@ coletado.
   estudante de pós e docente), `vinculo` (o primeiro da lista, para perfis
   antigos; inclui `nao-informado`), `titulacao`, `instituicao` e os
   identificadores `orcid` (0000-0000-0000-000X), `lattes` (16 dígitos) e
-  `linkedin` (o que vem depois de linkedin.com/in/), todos opcionais; `uf`
+  `linkedin` (o que vem depois de linkedin.com/in/), além de `pagina` (página
+  pessoal, endereço https completo até 200 caracteres), todos opcionais; `uf`
   (sigla, `nao-informado` ou nulo), `curso_area`, `areas`, `tipos`, `alcances`
   (estadual, regional, nacional, internacional), `idiomas` (pt, en, es, outro),
   `sugestao_aplicada` (versão de `sugestoes.js` usada, ou nula),
