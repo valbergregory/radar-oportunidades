@@ -12,10 +12,10 @@ async function principal() {
   $("lugar-academicos").replaceWith(RC.camposAcademicos());
   for (const v of RC.UFS) $("uf").append(RC.el("option", { value: v, texto: v }));
   $("uf").append(RC.el("option", { value: "nao-informado", texto: "Prefiro não informar" }));
-  let areas = {}, emBreve = new Set();
-  try { const d = await RC.dados(); areas = d.areas || {}; emBreve = RC.tiposEmBreve(d); } catch (e) { /* sem dados: só os tipos */ }
+  let dadosAreas = {}, emBreve = new Set();
+  try { const d = await RC.dados(); dadosAreas = d; emBreve = RC.tiposEmBreve(d); } catch (e) { /* sem dados: só os tipos */ }
   $("preferencias").append(
-    RC.grupoPilulas("Preferências iniciais", "area", areas, [], "checkbox", RC.I.camadas, "Áreas do seu interesse (opcional)"),
+    RC.grupoAreas("Preferências iniciais", dadosAreas, [], RC.I.camadas, "Áreas do seu interesse (opcional)."),
     RC.grupoPilulas("Tipos de oportunidades", "tipo", RC.TIPOS, [], "checkbox", RC.I.maleta, "Tipos que deseja acompanhar (opcional)", emBreve));
 
   const senha = $("senha"), confirmar = $("confirmar");

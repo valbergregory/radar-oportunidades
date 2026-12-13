@@ -112,7 +112,7 @@ async function principal() {
         el("label", { class: "campo" }, opc("Instituição"), el("input", { name: "instituicao", maxlength: "120", value: g && g.instituicao ? g.instituicao : "" })),
         el("label", { class: "campo" }, opc("Página do grupo"), link,
            el("span", { class: "areas", id: "dica-link", texto: "Ex.: espelho no Diretório de Grupos do CNPq ou site do projeto (https://)." }))),
-      RC.grupoPilulas("Áreas do grupo", "area", dados.areas, g ? g.areas : [], "checkbox", RC.I.camadas, "Oportunidades dessas áreas entram para o grupo."),
+      RC.grupoAreas("Áreas do grupo", dados, g ? g.areas : [], RC.I.camadas, "Oportunidades dessas áreas entram para o grupo."),
       el("label", { class: "campo" }, opc("Palavras-chave das linhas de pesquisa ou de extensão"), palavras,
          el("span", { class: "areas", id: "dica-palavras", texto: "Separe por vírgulas (até 15). Uma oportunidade com uma delas no título entra para o grupo, de qualquer área." })),
       alertas,

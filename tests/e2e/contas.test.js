@@ -292,7 +292,9 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
        await p.evaluate(() => document.activeElement.id) === "email", "entrar: erros fixos abaixo dos campos, com foco no primeiro");
 
     // cadastro
-    await p.goto(SITE + "cadastro.html"); await p.waitForSelector("input[name=area]");
+    await p.goto(SITE + "cadastro.html"); await p.waitForSelector("input[name=area]", { state: "attached" });
+    ok(await p.locator(".areas-agrupadas details.grupo-areas").count() === 9 && await p.locator(".areas-agrupadas input[name=area]").count() === 49,
+       "cadastro: 49 áreas em 9 grandes áreas recolhidas");
     ok(await p.locator("input[name=quer_newsletter]").count() === 0 && await p.isVisible("text=18 anos ou mais"),
        "cadastro: sem newsletter e com o aviso de 18 anos");
     ok(await p.locator("#grupo-vinculos input[value=estudante-medio-tecnico]").count() === 0,
@@ -302,7 +304,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.click("#botao-criar"); await p.waitForTimeout(500);
     ok((await usuarios()).length === 0, "cadastro: senhas diferentes e termos desmarcados não criam conta");
     await p.fill("#confirmar", "segredo123");
+    await p.click(".areas-agrupadas summary:has-text('Ciências Sociais Aplicadas')");
     await p.locator("label.chip-check", { hasText: "Economia" }).click();
+    ok((await p.textContent(".areas-agrupadas summary:has-text('Ciências Sociais Aplicadas') .conta-areas")) === "1 marcada",
+       "cadastro: o grupo mostra quantas áreas estão marcadas");
     await p.locator("label.chip-check", { hasText: "Bolsas" }).click();
     await p.check("input[name=termos]");
     await p.click("#botao-criar"); await p.waitForTimeout(400);
@@ -370,7 +375,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.click("text=Salvar preferências");
     ok(await espera(p, "Preferências salvas"), "personalizar: confirma o salvamento");
     pf = await perfil(uid);
-    ok(valor(pf.areas).join() === "economia,direito" && valor(pf.frequencia) === "semanal" && valor(pf.canais).length === 0,
+    ok(valor(pf.areas).sort().join() === "direito,economia" && valor(pf.frequencia) === "semanal" && valor(pf.canais).length === 0,
        "personalizar: preferências gravadas no Firestore");
     ok(valor(pf.tipos).join() === "fomento,bolsa,pos-graduacao,evento,competicao,publicacao" && valor(pf.alcances).length === 4 &&
        valor(pf.idiomas).join() === "pt,en" && valor(pf.sugestao_aplicada) === "3", "personalizar: alcance, idioma e versão da sugestão gravados");
@@ -384,11 +389,23 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
 
     // index: preferências e favoritos
     await p.goto(SITE); await p.waitForSelector(".estrela");
-    ok((await p.$$eval("#areas input:checked", l => l.map(c => c.value))).join() === "economia,direito", "index: preferências viram filtros");
+    ok((await p.$$eval("#areas input:checked", l => l.map(c => c.value).sort())).join() === "direito,economia", "index: preferências viram filtros");
+    ok(await p.locator("#areas details.grupo-areas").count() === 9 &&
+       (await p.textContent("#areas summary:has-text('Ciências Sociais Aplicadas') .conta-areas")) === "2 de 9" &&
+       (await p.textContent("#areas summary:has-text('Ciências da Saúde') .conta-areas")) === "nenhuma",
+       "index: áreas agrupadas pela grande área, com a contagem do que está marcado");
     ok(await p.inputValue("#meu-uf") === "AL" && (await p.$$eval("#idiomas input:checked", l => l.map(c => c.value))).join() === "pt,en,es",
        "index: estado e idiomas do perfil viram filtros");
     await p.click("#abrir-filtros");
     ok(await p.isVisible("#campo-favoritos"), "index: filtro Meus favoritos aparece logado");
+    await p.click("#areas summary:has-text('Ciências da Saúde')");
+    await p.click("#areas button[aria-label='Todas de Ciências da Saúde']");
+    ok((await p.textContent("#areas summary:has-text('Ciências da Saúde') .conta-areas")) === "todas" &&
+       await p.locator("#areas details:has(summary:has-text('Ciências da Saúde')) input:checked").count() === 7,
+       "index: \"Todas\" marca as áreas da grande área");
+    await p.screenshot({ path: "/tmp/e2e-fb-filtros-areas.png" }).catch(() => {});
+    await p.click("#areas button[aria-label='Nenhuma de Ciências da Saúde']");
+    ok((await p.textContent("#areas summary:has-text('Ciências da Saúde') .conta-areas")) === "nenhuma", "index: \"Nenhuma\" desmarca");
     await p.click("#limpar"); await p.keyboard.press("Escape");
     await p.locator(`.cartao[data-id="${umId}"] .estrela`).click(); await p.waitForTimeout(500);
     ok((await favoritos(uid)).includes(umId), "index: estrela grava favorito no Firestore");
@@ -529,6 +546,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.click("#form-grupo button[type=submit]"); await p.waitForTimeout(300);
     ok((await colecao(`perfis/${uid}/grupos`)).length === 0, "grupos: página do grupo só com https");
     await p.fill("#grupo-link", "https://dgp.cnpq.br/dgp/espelhogrupo/1");
+    await p.click("#form-grupo summary:has-text('Ciências Sociais Aplicadas')");
     await p.locator("#form-grupo label.chip-check", { hasText: "Economia" }).click();
     await p.fill("#grupo-palavras", "desenvolvimento regional, nordeste");
     ok((await p.$$eval("#form-grupo input[name=alerta]:checked", l => l.map(c => c.value))).join() === "fomento-evento,submissao,chamada-artigos,eventos",
@@ -713,6 +731,12 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.click("#acao-conta"); await p.click("#menu-conta >> text=Interesses");
     await p.waitForURL(/aba=interesses/);
     ok(true, "menu da conta: o item leva à aba da conta");
+    await p.waitForSelector(".areas-agrupadas");
+    await p.$$eval(".areas-agrupadas details", l => l.forEach(d => { d.open = true; }));
+    const livres = await p.$$eval(".areas-agrupadas input[name=area]:not(:checked)", l => l.map(c => c.value));
+    for (const v of livres) await p.click(`.areas-agrupadas input[value="${v}"]`);
+    ok(await p.locator(".areas-agrupadas input[name=area]:checked").count() === 20 &&
+       await p.isVisible("text=Escolha no máximo 20 áreas."), "conta/interesses: no máximo 20 áreas (limite das regras), com aviso");
     await p.goto(SITE + "conta.html"); await p.waitForSelector(".bloco-foto");
     await p.click("text=Remover foto"); await espera(p, "Foto removida.");
     ok(valor((await perfil(uid)).foto) === null && await p.textContent("#acao-conta .avatar") === "PT",

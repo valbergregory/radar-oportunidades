@@ -23,6 +23,9 @@ guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 - um **boletim da semana** (`docs/boletim.html`): novidades dos últimos 7 dias e prazos
   dos próximos 21, por área e público, para imprimir, salvar em PDF ou mandar no grupo
   da turma (montado no navegador a partir de `dados.json`, sem envio de e-mail)
+- a página **Onde publicar** (`docs/publicar.html`), que busca revistas no Qualis/CAPES
+  2021-2024 de qualquer área de avaliação, por título, ISSN e estrato, além do guia de
+  periódicos de Sistemas de Informação
 - a página **Fontes oficiais** (`docs/fontes.html`, lida de `docs/fontes.json`), com a
   página de editais de cada fonte, o tipo de coleta (RSS, API ou HTML), a última
   leitura, os itens analisados, os abertos e a situação (ok, erro ou desligada, com o
@@ -32,7 +35,18 @@ guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 - um **aviso no Telegram** com as novidades (opcional)
 
 Cada pessoa escolhe as próprias áreas. No site, pelos filtros, que ficam salvos no
-navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `--areas`.
+navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `--areas`
+(`--perfil todos` usa todas).
+
+São 49 áreas, que cobrem as 50 áreas de avaliação da CAPES, agrupadas nas 9 grandes
+áreas (Ciências Exatas e da Terra, Biológicas, Engenharias, Saúde, Agrárias, Sociais
+Aplicadas, Humanas, Linguística, Letras e Artes e Multidisciplinar). Nos filtros,
+no cadastro, nos interesses e nos grupos cada grande área fica recolhida e mostra
+quantas áreas estão marcadas. Perfis e grupos aceitam até 20 áreas, que é o limite
+das regras do banco. Algumas áreas do Radar são mais finas que as da CAPES
+(Sistemas de informação e Ciência da computação ficam ambas em Computação, por
+exemplo), por isso o campo `capes` de cada área diz a que área de avaliação ela
+corresponde.
 
 ## O que entra na lista
 
@@ -52,7 +66,12 @@ navegador. Na newsletter, por um perfil de `config/areas.yaml` ou pela opção `
   - `publico`, a lista de públicos,
   - `divulgado_por`, a fonte que só repassa a chamada de outro órgão (link em outro site).
 - A área vem do título, do resumo e do objeto. Se nada bater, vale a área com pelo
-  menos duas menções no texto do edital, e só então "Geral".
+  menos duas menções no texto do edital, e só então "Geral". Chamada que cita mais
+  de 6 áreas ("todas as áreas, inclusive medicina, direito…") fica "Geral", ou seja,
+  aparece para todos. Os termos evitam palavras comuns em editais (nada de "física"
+  sozinha, por causa de "pessoa física", nem "educação", "ética" ou "comunicação"
+  sozinhas). Quando `config/areas.yaml` ganha áreas, o robô soma as novas aos itens
+  já gravados, sem tirar as que vieram da fonte ou da página.
 - O mesmo edital vindo de duas fontes (ex.: chamada do CNPq repassada pela Unicamp)
   vira um item só. O robô reconhece o edital pelo link (sem http/https, www e barra
   final) ou pelo órgão e número no título ("CNPq nº 33/2026" é o mesmo que "CNPq
@@ -203,7 +222,13 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 
 ## Ajustar
 
-- **Áreas e palavras-chave** em `config/areas.yaml`
+- **Áreas e palavras-chave** em `config/areas.yaml`. Cada área tem `nome`,
+  `grande_area`, `capes` (áreas de avaliação correspondentes), `termos` e, se
+  quiser, `termos_extras`.
+- **Qualis** em `docs/qualis/`, gerado por `python ferramentas/qualis.py planilha.xlsx`
+  a partir da planilha "classificações publicadas, todas as áreas" da Plataforma
+  Sucupira. São 50 arquivos, um por área de avaliação, e o site baixa só o da
+  área escolhida.
 - **Fontes** em `config/fontes.yaml`. Para incluir uma, basta nome e endereço da
   página de listagem. Se vier lixo, restrinja com `padrao_link`.
   Cada fonte tem `uf`, `alcance` (local, estadual, nacional, internacional) e

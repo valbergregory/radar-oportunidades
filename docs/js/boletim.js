@@ -75,7 +75,7 @@ function avisar(msg) { const m = $("aviso-boletim"); m.textContent = msg; m.hidd
   try { dados = await RC.dados(); }
   catch (e) { $("boletim").replaceChildren(el("p", { class: "areas", texto: "Não foi possível carregar o boletim. Verifique a conexão." })); return; }
   const selArea = $("boletim-area"), selPublico = $("boletim-publico");
-  selArea.append(...Object.entries(dados.areas).map(([v, r]) => el("option", { value: v, texto: r })));
+  selArea.append(...RC.opcoesAreas(dados.areas, dados.grandes_areas));
   selPublico.append(...Object.entries(RC.PUBLICOS).map(([v, r]) => el("option", { value: v, texto: r })));
   const params = new URLSearchParams(location.search);
   if (dados.areas[params.get("area")]) selArea.value = params.get("area");

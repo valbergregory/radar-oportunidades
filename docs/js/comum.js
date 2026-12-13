@@ -206,6 +206,52 @@ window.RC = (() => {
         el("input", { type: tipo, name: nome, value: v, checked: marcadas.includes(v) }), r,
         emBreve.has(v) ? el("span", { class: "selo-em-breve", texto: "em breve" }) : null)));
   }
+  // Áreas em pílulas agrupadas pela grande área (dados.json › grandes_areas). Cada
+  // grupo fica recolhido, exceto os que já têm área marcada. As regras do banco
+  // aceitam até 20 áreas por perfil ou grupo; a 21ª é desmarcada com um aviso.
+  const MAX_AREAS = 20;
+  function grupoAreas(legenda, dados, marcadas = [], icone, descricao) {
+    const opcoes = (dados && dados.areas) || {}, grupos = dados && dados.grandes_areas;
+    if (!grupos) return grupoPilulas(legenda, "area", opcoes, marcadas, "checkbox", icone, descricao);
+    const aviso = el("p", { class: "erro-campo", role: "status" });
+    const pilula = v => el("label", { class: "chip-check" },
+      el("input", { type: "checkbox", name: "area", value: v, checked: marcadas.includes(v) }), opcoes[v]);
+    const blocos = Object.entries(grupos).map(([grande, slugs]) => {
+      const lista = slugs.filter(s => opcoes[s]);
+      if (!lista.length) return null;
+      const conta = el("span", { class: "conta-areas" });
+      const d = el("details", { class: "grupo-areas", open: lista.some(s => marcadas.includes(s)) },
+        el("summary", {}, el("span", { texto: grande }), conta), el("div", { class: "pilulas" }, ...lista.map(pilula)));
+      const atualizar = () => {
+        const n = lista.filter(s => d.querySelector(`input[value="${s}"]`).checked).length;
+        conta.textContent = n ? n + (n === 1 ? " marcada" : " marcadas") : "";
+      };
+      d.addEventListener("change", atualizar);
+      atualizar();
+      return d;
+    });
+    const f = el("fieldset", { class: "chips-escolha areas-agrupadas" },
+      el("legend", {}, el("span", { class: "secao-titulo" }, icone ? el("span", { class: "ico", html: icone }) : null,
+         el("span", {}, el("span", { texto: legenda, style: "display:block" }),
+            el("span", { class: "areas", style: "display:block;font-weight:400",
+                         texto: (descricao ? descricao + " " : "") + "Abra cada grande área para ver as suas. Até " + MAX_AREAS + "." })))),
+      ...blocos.filter(Boolean), aviso);
+    f.addEventListener("change", ev => {
+      const n = f.querySelectorAll("input[name=area]:checked").length;
+      if (ev.target.checked && n > MAX_AREAS) {
+        ev.target.checked = false;
+        ev.target.dispatchEvent(new Event("change", { bubbles: true }));
+        aviso.textContent = "Escolha no máximo " + MAX_AREAS + " áreas. Desmarque uma para incluir outra.";
+      } else aviso.textContent = "";
+    });
+    return f;
+  }
+  // Opções de <select> de áreas, em <optgroup> por grande área quando houver.
+  function opcoesAreas(nomes, grandes) {
+    if (!grandes) return Object.entries(nomes).map(([v, r]) => el("option", { value: v, texto: r }));
+    return Object.entries(grandes).map(([g, slugs]) => el("optgroup", { label: g },
+      ...slugs.filter(s => nomes[s]).map(s => el("option", { value: s, texto: nomes[s] }))));
+  }
   // Tipos sem nenhuma oportunidade nos dados (ex.: estágio e emprego, ainda sem fonte).
   function tiposEmBreve(dados) {
     const com = new Set(((dados && dados.itens) || []).map(i => i.tipo));
@@ -397,7 +443,7 @@ window.RC = (() => {
 
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
            lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
-           relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas,
+           relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas, grupoAreas, opcoesAreas,
            marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };
 })();
 
