@@ -336,26 +336,31 @@ class AreasCapes(unittest.TestCase):
 
     def test_termos_genericos_ficam_de_fora(self):
         # Casariam com texto comum de edital ("pessoa física", "Ministério da Educação"…).
-        proibidos = {"fisica", "educacao", "etica", "comunicacao", "saude", "politica", "tradução", "traducao", "gestao"}
+        proibidos = {"fisica", "educacao", "etica", "comunicacao", "saude", "politica", "tradução", "traducao", "gestao",
+                     "medicina", "filosofia", "letras", "literatura"}
         for slug, a in self.AREAS.items():
             self.assertFalse(proibidos & {radar.norm(t) for t in a["termos"]}, slug)
 
     def test_textos_comuns_de_edital_nao_viram_area(self):
         for t in ["Proponente pessoa física com CPF regular", "Ministério da Educação - Edital 03/2026",
                   "Aprovação no comitê de ética em pesquisa", "Assessoria de comunicação da universidade",
-                  "Apoio à publicação e tradução de artigo científico"]:
+                  "Apoio à publicação e tradução de artigo científico",
+                  "Bolsa na Faculdade de Medicina de Ribeirão Preto para técnico de laboratório",
+                  "Supervisão na Faculdade de Filosofia, Letras e Ciências Humanas da USP",
+                  "Plano de trabalho com revisão de literatura e análise de dados"]:
             self.assertEqual(radar.classificar_areas(radar.norm(t), self.AREAS), ["geral"], t)
 
     def test_areas_novas_sao_reconhecidas(self):
         c = lambda t: radar.classificar_areas(radar.norm(t), self.AREAS)
         self.assertIn("medicina", c("Residência médica em cardiologia 2027"))
+        self.assertIn("letras-linguistica", c("Seleção para o mestrado em Teoria Literária"))
         self.assertIn("historia", c("XXXIII Simpósio Nacional de História - ANPUH"))
         self.assertIn("fisica", c("Escola de verão em física teórica"))
         self.assertIn("educacao-fisica", c("Congresso de Educação Física e Fisioterapia"))
         self.assertNotIn("fisica", c("Congresso de Educação Física e Fisioterapia"))
 
     def test_chamada_que_cita_muitas_areas_e_geral(self):
-        t = radar.norm("Chamada Universal: medicina, direito, história, química, agronomia, psicologia e artes")
+        t = radar.norm("Chamada Universal: ciências médicas, direito, economia, história, química, agronomia, psicologia e artes")
         self.assertEqual(radar.classificar_areas(t, self.AREAS), ["geral"])
 
     def test_areas_somadas_em_itens_gravados(self):

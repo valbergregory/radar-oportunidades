@@ -83,7 +83,9 @@ areas:
   # ---- Áreas de avaliação da CAPES (dezembro de 2026). Termos escolhidos para
   # não casar com o texto comum de editais: nada de "física" sozinha (pessoa
   # física), "educação" sozinha (Ministério da Educação), "ética" (comitê de ética)
-  # ou "comunicação" sozinha (assessoria de comunicação).
+  # ou "comunicação" sozinha (assessoria de comunicação). Nomes de unidades também
+  # enganam: "Faculdade de Medicina", "Filosofia, Letras e Ciências Humanas" e
+  # "revisão de literatura" aparecem em bolsas de qualquer área.
   computacao:
     nome: Ciência da computação
     grande_area: Ciências Exatas e da Terra
@@ -149,7 +151,8 @@ areas:
     nome: Medicina
     grande_area: Ciências da Saúde
     capes: ["MEDICINA I", "MEDICINA II", "MEDICINA III"]
-    termos: [medicina, ciências médicas, clínica médica, cirurgia, oncologia, cardiologia, pediatria, neurologia,
+    termos: [ciências médicas, clínica médica, pesquisa médica, medicina translacional, medicina tropical,
+             medicina preventiva, medicina de família, medicina intensiva, cirurgia, oncologia, cardiologia, pediatria, neurologia,
              residência médica, doenças infecciosas, pesquisa clínica, ensaios clínicos, câncer]
   odontologia:
     nome: Odontologia
@@ -278,7 +281,9 @@ areas:
     nome: Filosofia
     grande_area: Ciências Humanas
     capes: ["FILOSOFIA"]
-    termos: [filosofia, filosófica, filosófico, ANPOF, epistemologia]
+    termos: [pós-graduação em filosofia, graduação em filosofia, filosofia política, filosofia da ciência,
+             história da filosofia, filosofia antiga, filosofia moderna, filosofia contemporânea, filosófica,
+             filosófico, ANPOF, epistemologia]
   ciencias-da-religiao:
     nome: Ciências da religião e teologia
     grande_area: Ciências Humanas
@@ -288,7 +293,8 @@ areas:
     nome: Letras e linguística
     grande_area: Linguística, Letras e Artes
     capes: ["LINGUíSTICA E LITERATURA"]
-    termos: [linguística, letras, literatura, língua portuguesa, estudos literários, estudos da tradução, ANPOLL,
+    termos: [linguística, graduação em letras, licenciatura em letras, pós-graduação em letras, literatura brasileira,
+             teoria literária, estudos literários, língua portuguesa, estudos da tradução, ANPOLL,
              estudos da linguagem, linguística aplicada]
   artes:
     nome: Artes
