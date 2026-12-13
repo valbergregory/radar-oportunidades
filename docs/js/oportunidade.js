@@ -52,6 +52,9 @@ import * as FB from "./firebase.js";
   const resumo = sanfona(RC.I.documento, "Resumo da oportunidade", true,
     el("p", { texto: `${tipo}, divulgado por ${item.fonte}. Prazo de inscrição: ${prazoTexto}.` +
                      (item.coletado_em ? ` Encontrada pelo Radar em ${RC.fmtData.format(RC.dataLocal(item.coletado_em))}.` : "") }),
+    el("p", { texto: "Para quem: " + ((item.publico || []).length
+      ? item.publico.map(p => RC.PUBLICOS[p] || p).join(", ") + " (estimado pelo Radar)"
+      : "todos ou não informado") + "." }),
     el("p", { class: "areas", texto: "Os detalhes (objetivo, valores, público e requisitos) estão no edital original." }));
   const areasSec = sanfona(RC.I.camadas, "Áreas relacionadas", false,
     el("div", { class: "chips" }, ...areas.map(a => el("span", { class: "chip", texto: a }))));

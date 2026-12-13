@@ -106,7 +106,8 @@ async function principal() {
     if ((perfil.areas.length || perfil.tipos.length || (perfil.alcances || []).length || (perfil.idiomas || []).length || temUf)
         && aplicado !== marca) {
       const uf = perfil.uf === "nao-informado" ? "" : (perfil.uf || undefined);
-      const aplicar = () => radar.aplicarInteresses(perfil.areas, perfil.tipos, perfil.alcances || [], perfil.idiomas || [], uf);
+      const aplicar = () => radar.aplicarInteresses(perfil.areas, perfil.tipos, perfil.alcances || [], perfil.idiomas || [], uf,
+                                                    publicosDoPerfil(perfil));
       if (aplicar() === false) setTimeout(aplicar, 800);  // dados ainda carregando
       try { localStorage.setItem("radar-perfil-aplicado", marca); } catch (e) { /* ok */ }
       aviso("Filtros ajustados às suas preferências.", true, RC.el("a", { href: "personalizar.html", texto: "Mudar preferências" }));
@@ -117,6 +118,17 @@ async function principal() {
   radar.redesenhar();
   desenharAcompanhando();
   desenharGrupos();
+}
+
+// "Para quem" pelo que a pessoa é (vazio = não mexe no filtro). Só estudantes
+// ganham o recorte (graduação não vê, por exemplo, bolsas de produtividade);
+// docentes e pesquisadores veem tudo, porque também divulgam para as turmas.
+const PUBLICO_DO_VINCULO = { "estudante-graduacao": ["graduacao"], "estudante-medio-tecnico": ["graduacao"],
+  "estudante-pos": ["pos-graduacao"] };
+function publicosDoPerfil(perfil) {
+  const vinculos = RC.vinculosDoPerfil(perfil);
+  if (vinculos.some(v => !PUBLICO_DO_VINCULO[v])) return [];  // "outro", "comunidade" etc.: vê tudo
+  return [...new Set(vinculos.flatMap(v => PUBLICO_DO_VINCULO[v]))];
 }
 
 function aviso(texto, ok = true, link) {

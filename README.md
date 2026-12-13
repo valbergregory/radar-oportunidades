@@ -9,12 +9,17 @@ Sergipe, Ceará e Paraíba), associações científicas (ANPEC, SOBER, SBG, SBAP
 ABEPRO, IBCCRIM, SBPC) e revistas (RSP/Enap, Rosa dos Ventos),
 guarda editais, bolsas, seleções, eventos e vagas em um banco SQLite e gera
 
-- um **site com filtros** por área, tipo, alcance (estadual, regional, nacional,
-  internacional, em relação ao estado da pessoa) e idioma (`docs/index.html`, publicado no GitHub Pages),
+- um **site com filtros** por área, tipo, para quem (graduação, mestrado e doutorado,
+  docentes e pesquisadores: termos em `publico` de `config/classificacao.yaml`), alcance
+  (estadual, regional, nacional, internacional, em relação ao estado da pessoa) e idioma
+  (`docs/index.html`, publicado no GitHub Pages),
   que também é um **aplicativo instalável no celular** (PWA) e abre sem internet
 - os **dados do site** em `docs/dados.json`
 - um **rascunho de newsletter** em Markdown (`saida/newsletter-<perfil>.md`)
 - um **calendário de prazos** assinável (`docs/prazos.ics`)
+- um **boletim da semana** (`docs/boletim.html`): novidades dos últimos 7 dias e prazos
+  dos próximos 21, por área e público, para imprimir, salvar em PDF ou mandar no grupo
+  da turma (montado no navegador a partir de `dados.json`, sem envio de e-mail)
 - um **aviso no Telegram** com as novidades (opcional)
 
 Cada pessoa escolhe as próprias áreas. No site, pelos filtros, que ficam salvos no

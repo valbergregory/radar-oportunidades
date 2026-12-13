@@ -212,3 +212,71 @@ marcadores:
     - organizacao de evento
     - auxilio a organizacao de eventos
     - apoio a organizacao de eventos
+
+# Público: para quem a oportunidade é. Vira o filtro "Para quem" do site e não
+# esconde nada que não tenha público identificado (aparece para todos).
+# "pos-doutorado" e "pos-graduacao" viram uma palavra só antes da busca, para
+# "doutorado" e "graduacao" não casarem dentro delas.
+#   graduacao      estudantes de graduação (inclui seleções de mestrado, para concluintes)
+#   pos-graduacao  mestrandos e doutorandos
+#   pesquisadores  docentes, pesquisadores e pós-doutores
+publico:
+  graduacao:
+    - graduacao
+    - graduandos
+    - graduandas
+    - estudantes de graduacao
+    - alunos de graduacao
+    - universitarios
+    - iniciacao cientifica
+    - iniciacao tecnologica
+    - iniciacao a pesquisa
+    - pibic*
+    - pibiti
+    - pibid
+    - pibex
+    - residencia pedagogica
+    - monitoria
+    - monitores
+    - estagio*
+    - estagiari*
+    - trabalho de conclusao de curso
+    - tcc
+    - calouros
+    - jovens talentos
+    - mobilidade academica
+  pos-graduacao:
+    - mestrado*
+    - doutorado*
+    - mestrand*
+    - doutorand*
+    - posgraduacao
+    - posgraduand*
+    - sanduiche
+    - pdse
+    - dissertac*
+    - tese
+    - teses
+    - aluno regular
+    - aluno especial
+  pesquisadores:
+    - posdoutorado
+    - pos-doc
+    - posdoc
+    - produtividade
+    - pesquisador*
+    - doutores
+    - recem-doutor*
+    - docentes
+    - professor*
+    - selecao de editores
+    - professor visitante
+    - jovem pesquisador
+    - chamada universal
+    - auxilio a pesquisa
+    - apoio a projetos de pesquisa
+    - grupos de pesquisa
+    - inct
+    - avaliadores
+    - programa editorial
+    - editoracao
