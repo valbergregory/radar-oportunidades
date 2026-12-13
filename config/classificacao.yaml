@@ -315,3 +315,41 @@ publico:
     - apcn
     - empresas
     - startups
+
+# Regras de submissão lidas no edital (eventos e chamadas de artigos). Servem
+# para "Meus estudos": dizer se um trabalho já apresentado pode ir de novo e
+# como adaptar. Termos sem acento; "*" no fim casa qualquer final.
+submissao:
+  inedito:
+    - inedit*
+    - nao publicad*
+    - nao tenham sido publicad*
+    - nao tenha sido publicad*
+    - nao podem ter sido publicad*
+    - trabalhos originais
+    - artigos originais
+    - unpublished
+    - not been previously published
+    - not previously published
+    - original and unpublished
+    - not under review
+  republicacao:
+    - ja publicad*
+    - ja apresentad*
+    - previamente publicad*
+    - previamente apresentad*
+    - versao estendida
+    - versao ampliada
+    - extended version
+    - previously published
+    - previously presented
+    - republicac*
+  modalidades:
+    resumo-expandido: [resumo expandido, resumos expandidos, extended abstract*]
+    resumo: [resumo simples, resumos simples, submissao de resumos, envio de resumos, abstract submission, call for abstracts]
+    artigo-completo: [artigo completo, artigos completos, trabalho completo, trabalhos completos, full paper*]
+    artigo-curto: [artigo curto, artigos curtos, short paper*]
+    poster: [poster*, banner*, painel, paineis]
+    comunicacao-oral: [comunicacao oral, comunicacoes orais, apresentacao oral, oral presentation*]
+    relato: [relato de experiencia, relatos de experiencia]
+    minicurso: [minicurso*, oficina*, workshop proposal*]
