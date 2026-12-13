@@ -30,7 +30,7 @@ import * as FB from "./firebase.js";
   const tipo = RC.TIPOS[item.tipo] || item.tipo;
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const dPrazo = RC.dataLocal(item.prazo), dias = dPrazo ? Math.round((dPrazo - hoje) / 864e5) : null;
-  const prazoTexto = dias === null ? "não informado: confira no edital"
+  const prazoTexto = dias === null ? "não informado (confira no edital)"
     : "até " + RC.fmtData.format(dPrazo) + " (" + (dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias < 0 ? "encerrado" : "em " + dias + " dias") + ")";
   const prazoClasse = dias === null ? "prazo-sem" : dias <= URGENTE_ATE ? "prazo-urgente" : "prazo-normal";
 
@@ -46,6 +46,7 @@ import * as FB from "./firebase.js";
       el("span", { class: "etq", texto: tipo }),
       ...(item.marcadores || []).filter(m => RC.MARCADORES[m]).map(m => el("span", { class: "etq etq-marcador", texto: RC.MARCADORES[m] })),
       ...(item.qualis || []).map(q => el("span", { class: "etq etq-qualis", texto: `Qualis ${q.estrato} · ${q.area}` })),
+      ...(item.valor ? [el("span", { class: "etq etq-valor", texto: item.valor })] : []),
       el("p", { class: "linha-icone", html: RC.I.calendario }, el("strong", { texto: "Prazo de inscrição:" }),
          el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto }))));
 
@@ -55,17 +56,21 @@ import * as FB from "./firebase.js";
     el("p", { texto: "Para quem: " + ((item.publico || []).length
       ? item.publico.map(p => RC.PUBLICOS[p] || p).join(", ") + " (estimado pelo Radar)"
       : "todos ou não informado") + "." }),
-    el("p", { class: "areas", texto: "Os detalhes (objetivo, valores, público e requisitos) estão no edital original." }));
+    ...(item.objeto ? [el("p", {}, el("strong", { texto: "Objeto " }), el("span", { texto: "(resumo do Radar) " + item.objeto }))] : []),
+    ...(item.valor ? [el("p", {}, el("strong", { texto: "Valor " }), el("span", { texto: item.valor + ", conforme o edital." }))] : []),
+    ...(item.elegibilidade ? [el("p", {}, el("strong", { texto: "Atenção " }), el("span", { texto: item.elegibilidade + "." }))] : []),
+    ...(item.divulgado_por ? [el("p", { texto: `${item.divulgado_por} só repassa esta chamada, isto é, valem as regras do edital publicado no site de origem.` })] : []),
+    el("p", { class: "areas", texto: "Estes dados são lidos automaticamente e podem ter erros. Os detalhes completos estão no edital original." }));
   const areasSec = sanfona(RC.I.camadas, "Áreas relacionadas", false,
     el("div", { class: "chips" }, ...areas.map(a => el("span", { class: "chip", texto: a }))));
   const ok = t => el("li", { html: RC.I.check }, el("span", { texto: t }));
   const antes = sanfona(RC.I.escudo, "Antes de continuar: o que verificar no edital", true,
     el("ul", { class: "lista-ok" }, ok("Leia o edital completo."), ok("Confira quem pode participar e os critérios de elegibilidade."),
-       ok("Verifique os documentos exigidos."), ok("Confirme o prazo final: o daqui é estimado automaticamente.")));
+       ok("Verifique os documentos exigidos."), ok("Confirme o prazo final, porque o daqui é estimado automaticamente.")));
 
   const aviso = el("p", { class: "caixa-info", html: RC.I.info },
     el("span", {}, "O Radar de Oportunidades ", el("strong", { texto: "organiza e divulga" }),
-       " oportunidades. ", el("strong", { texto: "A inscrição oficial é feita no portal original de " + item.fonte + "." }),
+       " oportunidades. ", el("strong", { texto: "A inscrição oficial é feita no portal original" + (item.divulgado_por ? "." : " de " + item.fonte + ".") }),
        " Nenhum dado seu é enviado a ele."));
   // Só http/https: um link "javascript:" vindo de uma fonte nunca vira botão.
   const linkSeguro = /^https?:\/\//i.test(item.link || "") ? item.link : "#";

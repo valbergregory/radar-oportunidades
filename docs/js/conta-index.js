@@ -123,8 +123,9 @@ async function principal() {
 // "Para quem" pelo que a pessoa é (vazio = não mexe no filtro). Só estudantes
 // ganham o recorte (graduação não vê, por exemplo, bolsas de produtividade);
 // docentes e pesquisadores veem tudo, porque também divulgam para as turmas.
-const PUBLICO_DO_VINCULO = { "estudante-graduacao": ["graduacao"], "estudante-medio-tecnico": ["graduacao"],
-  "estudante-pos": ["pos-graduacao"] };
+const PUBLICO_DO_VINCULO = { "estudante-graduacao": ["graduacao", "iniciacao-cientifica", "extensao"],
+  "estudante-medio-tecnico": ["graduacao", "iniciacao-cientifica", "extensao"],
+  "estudante-pos": ["mestrado", "doutorado"] };
 function publicosDoPerfil(perfil) {
   const vinculos = RC.vinculosDoPerfil(perfil);
   if (vinculos.some(v => !PUBLICO_DO_VINCULO[v])) return [];  // "outro", "comunidade" etc.: vê tudo

@@ -217,9 +217,14 @@ marcadores:
 # esconde nada que não tenha público identificado (aparece para todos).
 # "pos-doutorado" e "pos-graduacao" viram uma palavra só antes da busca, para
 # "doutorado" e "graduacao" não casarem dentro delas.
-#   graduacao      estudantes de graduação (inclui seleções de mestrado, para concluintes)
-#   pos-graduacao  mestrandos e doutorandos
-#   pesquisadores  docentes, pesquisadores e pós-doutores
+#   graduacao             estudantes de graduação (inclui seleções de mestrado, para concluintes)
+#   iniciacao-cientifica  IC, IT, PIBIC, PIBITI
+#   mestrado / doutorado  mestrandos e doutorandos (ou seleções para esses cursos)
+#   pos-doutorado         pós-doutorado e recém-doutores
+#   pesquisador           docentes e pesquisadores (produtividade, auxílios, Universal)
+#   tecnico               técnicos e técnico-administrativos
+#   extensao              ações, projetos e bolsas de extensão
+#   instituicao           propostas institucionais (a proponente é a instituição ou o programa)
 publico:
   graduacao:
     - graduacao
@@ -228,14 +233,6 @@ publico:
     - estudantes de graduacao
     - alunos de graduacao
     - universitarios
-    - iniciacao cientifica
-    - iniciacao tecnologica
-    - iniciacao a pesquisa
-    - pibic*
-    - pibiti
-    - pibid
-    - pibex
-    - residencia pedagogica
     - monitoria
     - monitores
     - estagio*
@@ -245,32 +242,42 @@ publico:
     - calouros
     - jovens talentos
     - mobilidade academica
-  pos-graduacao:
+    - residencia pedagogica
+    - pibid
+  iniciacao-cientifica:
+    - iniciacao cientifica
+    - iniciacao tecnologica
+    - iniciacao a pesquisa
+    - iniciacao em desenvolvimento tecnologico
+    - pibic*
+    - pibiti
+    - pibic-af
+    - bolsas ic
+    - bolsa ic
+  mestrado:
     - mestrado*
-    - doutorado*
     - mestrand*
+    - dissertac*
+  doutorado:
+    - doutorado*
     - doutorand*
-    - posgraduacao
-    - posgraduand*
     - sanduiche
     - pdse
-    - dissertac*
     - tese
     - teses
-    - aluno regular
-    - aluno especial
-  pesquisadores:
+  pos-doutorado:
     - posdoutorado
     - pos-doc
     - posdoc
+    - recem-doutor*
+    - jovem doutor*
+  pesquisador:
     - produtividade
     - pesquisador*
     - doutores
-    - recem-doutor*
     - docentes
     - professor*
     - selecao de editores
-    - professor visitante
     - jovem pesquisador
     - chamada universal
     - auxilio a pesquisa
@@ -280,3 +287,27 @@ publico:
     - avaliadores
     - programa editorial
     - editoracao
+  tecnico:
+    - tecnicos
+    - tecnico-administrativ*
+    - tecnicos administrativos
+    - servidores tecnicos
+    - taes
+  extensao:
+    - extensao
+    - extensionista*
+    - pibex
+    - probex
+    - acoes extensionistas
+  instituicao:
+    - propostas institucionais
+    - proposta institucional
+    - instituicoes de ensino superior
+    - instituicoes cientificas
+    - instituicoes de ciencia
+    - icts
+    - programas de posgraduacao
+    - curso novo
+    - apcn
+    - empresas
+    - startups

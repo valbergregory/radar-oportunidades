@@ -30,8 +30,10 @@ window.RC = (() => {
   const ALCANCES = { "estadual": "Estadual", "regional": "Regional", "nacional": "Nacional", "internacional": "Internacional" };
   const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
   const IDIOMAS = { "pt": "Português", "en": "Inglês", "es": "Espanhol", "outro": "Outros" };
-  const PUBLICOS = { "graduacao": "Estudantes de graduação", "pos-graduacao": "Mestrandos e doutorandos",
-                     "pesquisadores": "Docentes e pesquisadores" };
+  // Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
+  const PUBLICOS = { "graduacao": "Graduação", "iniciacao-cientifica": "Iniciação científica", "mestrado": "Mestrado",
+                     "doutorado": "Doutorado", "pos-doutorado": "Pós-doutorado", "pesquisador": "Docentes e pesquisadores",
+                     "tecnico": "Técnicos", "extensao": "Extensão", "instituicao": "Instituições e programas" };
 
   // Alcance do item em relação ao estado da pessoa:
   //   internacional/nacional: como o item; local ou estadual: "estadual" se for
