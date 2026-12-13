@@ -256,10 +256,12 @@ publico:
     - bolsa ic
   mestrado:
     - mestrado*
+    - bolsa de ms
     - mestrand*
     - dissertac*
   doutorado:
     - doutorado*
+    - bolsa de dr
     - doutorand*
     - sanduiche
     - pdse
@@ -267,6 +269,8 @@ publico:
     - teses
   pos-doutorado:
     - posdoutorado
+    - bolsa de pd
+    - postdoctoral
     - pos-doc
     - posdoc
     - recem-doutor*

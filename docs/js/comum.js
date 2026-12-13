@@ -28,7 +28,8 @@ window.RC = (() => {
   const UFS = Object.values(REGIOES).flat().sort();
   const regiaoDe = uf => Object.keys(REGIOES).find(r => REGIOES[r].includes(uf)) || null;
   const ALCANCES = { "estadual": "Estadual", "regional": "Regional", "nacional": "Nacional", "internacional": "Internacional" };
-  const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos" };
+  const MARCADORES = { "submissao": "Recebe trabalhos", "chamada-artigos": "Chamada de artigos", "fomento-evento": "Fomento a eventos",
+                       "exterior": "Bolsas no exterior" };
   const IDIOMAS = { "pt": "Português", "en": "Inglês", "es": "Espanhol", "outro": "Outros" };
   // Para quem (calculado pelo robô; ver "publico" em config/classificacao.yaml).
   const PUBLICOS = { "graduacao": "Graduação", "iniciacao-cientifica": "Iniciação científica", "mestrado": "Mestrado",

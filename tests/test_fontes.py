@@ -130,7 +130,7 @@ class Fontes(unittest.TestCase):
         import yaml
         fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]
         for f in fontes:
-            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress", "pagina-evento"), f["nome"])
+            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress", "pagina-evento", "blocos", "nuxt", "programa"), f["nome"])
             self.assertIn(f.get("alcance"), ("local", "estadual", "nacional", "internacional"), f["nome"])
             for chave in ("exigir", "ignorar", "padrao_link", "limpar_titulo"):
                 for cfg in (f, f.get("reserva") or {}):
@@ -258,3 +258,87 @@ class Transparencia(unittest.TestCase):
         self.assertIn("DTSTART;VALUE=DATE:20270201", texto)
         self.assertIn(r"vírgula\; e", texto.replace("\r\n ", ""))
         self.assertTrue(all(len(l.encode()) <= 75 for l in texto.split("\r\n")))
+
+
+AREAS_ECONOMIA = {"economia": {"nome": "Economia", "termos": ["economia"]}}
+
+
+class FontesNovas(unittest.TestCase):
+    """Bloco C: cartões (blocos), dados de sites Nuxt, páginas de programa,
+    datas em inglês e o mesmo edital vindo de duas fontes."""
+    setUp, tearDown, titulos = Fontes.setUp, Fontes.tearDown, Fontes.titulos
+
+    def test_blocos_pega_titulo_link_da_chamada_e_periodo(self):
+        itens = radar.coletar_blocos({"url": "file:tests/amostras/blocos-chamadas.html",
+                                      "seletor_item": "div.collapsible", "seletor_titulo": "span.edital__title",
+                                      "texto_link": "chamada|edital"})
+        self.assertEqual(len(itens), 1)  # o bloco sem link fica de fora
+        self.assertEqual(itens[0]["link"], "https://agencia.exemplo/chamada-12-2030")  # não o anexo
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2030-12-15")
+
+    def test_blocos_le_dia_desenhado_em_imagens(self):
+        itens = radar.coletar_blocos({"url": "file:tests/amostras/blocos-chamadas.html",
+                                      "seletor_item": "a:has(.calendar__title)", "seletor_titulo": ".calendar__title",
+                                      "digito_imagem": r"number-(\d)\.svg"})
+        self.assertEqual(itens[0]["titulo"], "Programa Exemplo de Doutoramento")
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2030-12-30")
+
+    def test_nuxt_so_chamadas_abertas_com_prazo_e_valor(self):
+        itens = radar.coletar_nuxt({"url": "file:tests/amostras/nuxt.html",
+                                    "link_modelo": "https://fap.exemplo/chamadas/{slug}"})
+        self.assertEqual([i["titulo"] for i in itens], ["CHAMADA EXEMPLO 07/2030 - Apoio a eventos"])
+        self.assertEqual(itens[0]["link"], "https://fap.exemplo/chamadas/chamada-exemplo-07-2030")
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2030-02-12")
+        self.assertEqual(radar.valor_do_texto(itens[0]["contexto"]), "R$ 80.000.000,00")
+        self.assertIn("organização de eventos", itens[0]["contexto"])  # sem as marcas de HTML
+
+    def test_programa_aberto_vira_item_com_prazo(self):
+        itens = radar.coletar_programa({"nome": "X", "url": "file:tests/amostras/programa-aberto.html",
+                                        "aberto": r"call for applications? \d{4} is open"})
+        self.assertEqual(itens[0]["titulo"], "Example Excellence Scholarship")
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2030-01-06")  # não os resultados de abril
+        pagina = "https://programa.exemplo/eiffel"  # a própria página do programa é o link da chamada
+        self.assertTrue(radar.link_direto(pagina, {"formato": "programa", "url": pagina}))
+
+    def test_programa_que_ainda_vai_abrir_nao_entra_e_nao_e_erro(self):
+        fonte = {"nome": "Y", "url": "file:tests/amostras/programa-em-breve.html", "formato": "programa"}
+        self.assertEqual(radar.datas_do_programa(radar.datas_por_extenso(
+            "7 april 2031: launch of the call (tbc) 8 september 2031: deadline for submitting proposals")),
+            ([radar.dt.date(2031, 9, 8)], [radar.dt.date(2031, 4, 7)]))
+        self.assertEqual(radar.ler_fonte(fonte)[0], [])
+        _, _, leitura = radar.coletar([fonte], AREAS)
+        self.assertIsNone(leitura["Y"]["erro"])
+
+    def test_datas_em_ingles_e_sem_o_de(self):
+        self.assertEqual(radar.datas_por_extenso("deadline: january 6, 2030 and 8th september 2030; 30 dez 2030"),
+                         "deadline: 06/01/2030 and 08/09/2030; 30/12/2030")
+        self.assertEqual(radar.extrair_prazo("Applications close on 15 March 2030."), "2030-03-15")
+
+    def test_so_areas_e_marcadores_da_fonte(self):
+        fonte = {"nome": "Ampla", "url": "file:tests/amostras/blocos-chamadas.html", "formato": "blocos",
+                 "seletor_item": "div.collapsible", "seletor_titulo": "span.edital__title",
+                 "so_areas": True, "marcadores": ["exterior"]}
+        radar.coletar([fonte], AREAS_ECONOMIA)
+        radar.coletar([dict(fonte, nome="Ampla 2")], {"biologia": {"nome": "Biologia", "termos": ["biologia"]}})
+        con = radar.abrir_db()
+        linhas = con.execute("SELECT fonte, marcadores FROM oportunidades").fetchall()
+        self.assertEqual([tuple(l) for l in linhas], [("Ampla", '["exterior"]')])  # sem biologia, nada da "Ampla 2"
+
+    def test_mesmo_edital_em_duas_fontes_vira_um_item(self):
+        base = {"prazo": None, "divulgado_por": None, "manual": 0}
+        itens = radar.juntar_fontes([
+            dict(base, fonte="Unicamp Grant Office", titulo="Chamada CNPq Nº 33/2026 – Produtividade",
+                 link="https://www.gov.br/cnpq/chamada-33.pdf", divulgado_por="Unicamp Grant Office"),
+            dict(base, fonte="CNPq", titulo="Chamada CNPq nº 033/2026 - Bolsas de Produtividade",
+                 link="https://www.gov.br/cnpq/chamada-33", prazo="2027-01-07"),
+            dict(base, fonte="CONFAP", titulo="Horizon Europe", link="https://ec.europa.eu/he",
+                 divulgado_por="CONFAP"),
+            dict(base, fonte="Unicamp Grant Office", titulo="Horizon Europe – Cluster 6",
+                 link="http://ec.europa.eu/he/", divulgado_por="Unicamp Grant Office"),
+            dict(base, fonte="FAPEAL", titulo="Edital FAPEAL publicado em 15/04/2026", link="https://a.invalid/1"),
+            dict(base, fonte="FAPEAL", titulo="Edital FAPEAL de 20/04/2026", link="https://a.invalid/2"),
+        ])
+        self.assertEqual([(i["fonte"], i["divulgadores"], i["prazo"]) for i in itens], [
+            ("CNPq", ["CNPq", "Unicamp Grant Office"], "2027-01-07"),  # fica o da fonte de origem
+            ("CONFAP", ["CONFAP", "Unicamp Grant Office"], None),      # mesmo link, só repasses
+            ("FAPEAL", None, None), ("FAPEAL", None, None)])           # data no título não é número de edital
