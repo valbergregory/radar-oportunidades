@@ -283,6 +283,11 @@ class FontesNovas(unittest.TestCase):
         self.assertEqual(itens[0]["titulo"], "Programa Exemplo de Doutoramento")
         self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2030-12-30")
 
+    def test_contexto_seguinte_le_o_cronograma_abaixo_do_link(self):
+        itens = radar.coletar_html({"url": "file:tests/amostras/blocos-chamadas.html", "padrao_link": "/downloads/Edital_",
+                                    "contexto_seguinte": True})
+        self.assertEqual([radar.extrair_prazo(i["contexto"]) for i in itens], ["2030-02-20", "2030-12-20"])
+
     def test_nuxt_so_chamadas_abertas_com_prazo_e_valor(self):
         itens = radar.coletar_nuxt({"url": "file:tests/amostras/nuxt.html",
                                     "link_modelo": "https://fap.exemplo/chamadas/{slug}"})

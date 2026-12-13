@@ -237,8 +237,23 @@ def coletar_html(fonte):
             if len(bloco) > 600 or outras:
                 break
             contexto, no = bloco, no.parent
+        if fonte.get("contexto_seguinte"):  # cronograma logo abaixo do link (ex.: FAPERJ)
+            contexto = limpar(contexto + ". " + texto_seguinte(a, ancoras))
         itens.append({"titulo": titulo, "link": link, "contexto": contexto})
     return itens
+
+
+def texto_seguinte(a, ancoras, limite=1500):
+    """Texto depois do link até o próximo item da lista (ou "limite" caracteres)."""
+    partes = []
+    for t in a.find_all_next(string=True):
+        if any(id(p) in ancoras for p in t.parents) and a not in t.parents:
+            break
+        if a not in t.parents and limpar(t):
+            partes.append(limpar(t))
+        if sum(len(x) for x in partes) > limite:
+            break
+    return " ".join(partes)
 
 
 def secao(sopa, titulo_rx):

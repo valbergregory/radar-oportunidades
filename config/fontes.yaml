@@ -38,6 +38,8 @@
 #   publico_padrao opcional, para quem são os editais de fomento quando o texto não
 #                diz (graduacao, pos-graduacao, pesquisadores); ver "publico" em
 #                config/classificacao.yaml
+#   contexto_seguinte opcional (html), true junta ao item o texto logo abaixo do
+#                link, até o próximo item (ex.: cronograma da FAPERJ)
 #   so_areas     true deixa só os itens com uma área de config/areas.yaml no título
 #                (fontes muito amplas, como a FAPESP)
 #   marcadores   etiquetas fixas de todos os itens da fonte (ex.: [exterior],
@@ -533,8 +535,8 @@ fontes:
     marcadores: [exterior]
 
   - nome: FAPERJ
-    # Página "Editais abertos": links diretos para os PDFs. A mesma lista tem os
-    # PDFs de resultado; ficam só os arquivos "Edital_...". O prazo sai do PDF.
+    # "Lista de editais/chamadas" do ano: links diretos para os PDFs. A mesma lista
+    # tem os PDFs de resultado; ficam só os arquivos "Edital_...". O prazo sai do PDF.
     publico_padrao: [pesquisador]
     uf: "RJ"
     alcance: estadual
@@ -542,6 +544,9 @@ fontes:
     url: https://www.faperj.br/?id=28.5.7
     padrao_link: /downloads/Edital_
     ignorar: resultado|confira a lista|veja a lista|selecionad|homologa
+    # A página lista os editais do ano, cada um seguido do cronograma (lançamento,
+    # submissão, resultados): o prazo sai dali; o que já venceu fica de fora.
+    contexto_seguinte: true
     tipo_padrao: fomento
 
   - nome: FAPEMIG
