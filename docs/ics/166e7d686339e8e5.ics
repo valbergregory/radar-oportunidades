@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:166e7d686339e8e5@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Pesquisa em Minerais Críticos no Ames National Laboratory
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais-
+ criticos-no-ames-national-laboratory/
+URL:https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais
+ -criticos-no-ames-national-laboratory/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Pesquisa em Minerais Críticos no Ames Nationa
+ l Laboratory
+END:VALARM
+END:VEVENT
+END:VCALENDAR

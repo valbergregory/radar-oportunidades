@@ -19,8 +19,6 @@
   https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
 - **Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de Pesquisa do Cone Sul** (FAPERJ, 21/12/2026)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_35_2026_–_Programa_de_Atração_de_Grupos_de_Pesquisa_do_Cone_Sul_edital_retificado_em_04_12_2026.pdf
-- **CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA** (FAPEMIG, 21/12/2026)  
-  https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
 - **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  
   https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
 - **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
@@ -42,10 +40,10 @@
 
 - **Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de Pesquisa do Cone Sul** (FAPERJ, 21/12/2026)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_35_2026_–_Programa_de_Atração_de_Grupos_de_Pesquisa_do_Cone_Sul_edital_retificado_em_04_12_2026.pdf
-- **CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA** (FAPEMIG, 21/12/2026)  
-  https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
 - **Chamada FAPEMIG 004/2026 - Participação Coletiva em Eventos Técnicos no País - 3ª Entrada** (FAPEMIG, 31/12/2026)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
+- **CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA** (FAPEMIG, 18/01/2027)  
+  https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
 - **007/2026 - Organização de Eventos de Caráter Técnico-Científico - OET 3ª Entrada** (FAPEMIG, 26/01/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/007-2026-organizacao-de-eventos-de-carater-tecnico-cientifico-oet-3a-entrada
 - **13º EPI: aberta chamada para proposta de atividades** (ABRASCO (eventos), 05/02/2027)  
@@ -70,8 +68,6 @@
   https://anpur.org.br/chamada-mobiliza-jovens-pesquisadores-para-estudos-sobre-vulnerabilidade-e-desenvolvimento-no-marajo/
 - **DIRETRIZES ESPECÍFICAS DA FAPESB – CHAMADA TRANSNACIONAL CONJUNTA WATER4ALL 2026 - 2027 “GESTÃO SUSTENTÁVEL DOS RECURSOS HÍDRICOS”** (FAPESB, prazo não identificado)  
   https://www.ba.gov.br/fapesb/diretrizes-especificas-da-fapesb-chamada-transnacional-conjunta-water4all-2026-2027-gestao-sustentavel-dos-recursos-hidricos
-- **DIRETRIZES ESPECÍFICAS DA FAPESB – 1ª CHAMADA DA PARCERIA DE MATÉRIAS- PRIMAS PARA A TRANSIÇÃO VERDE E DIGITAL (RAMP) 2026-2027** (FAPESB, prazo não identificado)  
-  https://www.ba.gov.br/fapesb/diretrizes-especificas-da-fapesb-1a-chamada-da-parceria-de-materias-primas-para-a-transicao-verde-e-digital-ramp-2026-2027
 - **Horizon Europe – Cooperação** (CONFAP, prazo não identificado)  
   https://confap.org.br/pt/editais/49/horizon-europe
 - **Petrobrás – parceria projetos – diversos temas** (Unicamp Grant Office, prazo não identificado)  
@@ -82,10 +78,6 @@
   https://fapesp.br/10624/joint-dfgfapesp-coordinated-programmes
 - **FAPESP/CONFAP/Horizon Europe – todas as áreas** (Unicamp Grant Office, prazo não identificado)  
   https://fapesp.br/16466/chamada-conjunta-de-propostas-fapespconfaphorizon-europe
-- **Wellcome – Early-Career Awards – any discipline related to human life, health and wellbeing** (Unicamp Grant Office, prazo não identificado)  
-  https://wellcome.org/research-funding/schemes/wellcome-early-career-awards
-- **Wellcome – Career Development Awards – any discipline aimed at improving human life, health, or wellbeing** (Unicamp Grant Office, prazo não identificado)  
-  https://wellcome.org/research-funding/schemes/wellcome-career-development-awards
 - **ANPAD abre chamada de trabalhos para o Brazilian Academy of Management Track na AOM 2027** (ANPAD, prazo não identificado)  
   https://anpad.org.br/anpad-abre-chamada-de-trabalhos-aom-2027/
 
@@ -123,23 +115,19 @@
   https://oportunidades.fapesp.br/terminologia-do-direito-e-da-saude-publica-termodisp-estudo-diacronico-em-prol-da-acessibilidade-terminologica/10091/
 - **Bolsa de PD em Ciência da Computação** (FAPESP (oportunidades), 31/01/2027)  
   https://oportunidades.fapesp.br/centro-internacional-de-pesquisa--cip-worlds-in-transitions-cnrs-usp/10061/
+- **Pesquisa em Minerais Críticos no Ames National Laboratory** (Fulbright Brasil, 31/01/2027)  
+  https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais-criticos-no-ames-national-laboratory/
 - **Processo Seletivo de Estudantes para atuarem como bolsistas CTEC/PAESPE-2027** (UFAL (editais), 31/12/2027)  
   https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuarem-como-bolsistas-ctec-paespe-2027
 - **Chamadas FALE ISF para instrutores de cursos de língua estrangeira - português** (ASI/Ufal (informes), prazo não identificado)  
   https://asi.ufal.br/pt-br/informes/chamadas-fale-isf-para-instrutores-de-cursos-de-lingua-estrangeira-portugues
 - **Chamadas FALE ISF para instrutores de cursos de língua estrangeira - francês** (ASI/Ufal (informes), prazo não identificado)  
   https://asi.ufal.br/pt-br/informes/chamadas-fale-isf-para-instrutores-de-cursos-de-lingua-estrangeira-frances
-- **Pesquisa em Minerais Críticos no Ames National Laboratory** (Fulbright Brasil, prazo não identificado)  
-  https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais-criticos-no-ames-national-laboratory/
-- **PDPI: aperfeiçoamento para professores de inglês** (Fulbright Brasil, prazo não identificado)  
-  https://fulbright.org.br/bolsas-para-brasileiros/pdpi-aperfeicoamento-para-professores-de-ingles-nos-eua/
 
 ## Mestrado e doutorado (novidades)
 
 - **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
   https://www.acep.work/
-- **Seleção para mestrado em Desenvolvimento Territorial e Políticas Públicas (PPGDT/UFRRJ) Turma 2027** (ANPUR, prazo não identificado)  
-  https://anpur.org.br/selecao-para-mestrado-em-desenvolvimento-territorial-e-politicas-publicas-ppgdt-ufrrj-turma-2027/
 
 ## Congressos e eventos (novidades)
 

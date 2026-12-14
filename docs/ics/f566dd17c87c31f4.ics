@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:f566dd17c87c31f4@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Prazo: PDPI: aperfeiçoamento para professores de inglês
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fulbright.org.br/bolsas-para-brasileiros/pdpi-aperfeicoamento-
+ para-professores-de-ingles-nos-eua/
+URL:https://fulbright.org.br/bolsas-para-brasileiros/pdpi-aperfeicoamento
+ -para-professores-de-ingles-nos-eua/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: PDPI: aperfeiçoamento para professores de ing
+ lês
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -116,14 +116,6 @@ SUMMARY:Prazo: Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de 
 URL:https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_35_2026_–_Programa_de_Atração_de_Grupos_de_Pesquisa_do_Cone_Sul_edital_retificado_em_04_12_2026.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:7724ad1e7eba2f40@radar-oportunidades
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
-SUMMARY:Prazo: CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA
-URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
-END:VEVENT
-BEGIN:VEVENT
 UID:07a643850d0bf220@radar-oportunidades
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -472,6 +464,14 @@ LOCATION:Curitiba (PR)
 URL:https://jems3.sbc.org.br/educomp2027
 END:VEVENT
 BEGIN:VEVENT
+UID:7724ad1e7eba2f40@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Prazo: CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
+END:VEVENT
+BEGIN:VEVENT
 UID:a4514404b8778af7@radar-oportunidades
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270119
@@ -609,6 +609,14 @@ DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Prazo: Bolsa de PD em Bioinformática
 URL:https://oportunidades.fapesp.br/papel-dos-canais-de-panx1-e-hemicanais-de-cx43-como-novos-alvos-terapeuticos-no-circuito-de-sinalizacao-paracrina-entre-as-celulas-estreladas-hepaticas-e-as-celulas-do-carcinoma-hepatocelular-na-esteatohepatite-associada-a-disfuncao-metabolica/10101/
+END:VEVENT
+BEGIN:VEVENT
+UID:166e7d686339e8e5@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Pesquisa em Minerais Críticos no Ames National Laboratory
+URL:https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais-criticos-no-ames-national-laboratory/
 END:VEVENT
 BEGIN:VEVENT
 UID:43dc530f4b88aafc@radar-oportunidades
@@ -960,6 +968,14 @@ DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:Prazo: EDITAL DE PUBLICAÇÃO DE COLETÂNEAS PELA ANPUH-BRASIL
 URL:https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/noticias-destaque/item/8395-coletaneas-anpuh
+END:VEVENT
+BEGIN:VEVENT
+UID:f566dd17c87c31f4@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Prazo: PDPI: aperfeiçoamento para professores de inglês
+URL:https://fulbright.org.br/bolsas-para-brasileiros/pdpi-aperfeicoamento-para-professores-de-ingles-nos-eua/
 END:VEVENT
 BEGIN:VEVENT
 UID:dcf42a58c2c56a30@radar-oportunidades

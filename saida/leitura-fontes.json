@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 6,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 2
  },
  "ABEIN": {
@@ -94,11 +94,6 @@
   "erro": null,
   "abertos": 0
  },
- "FAPITEC-SE": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
-  "abertos": 1
- },
  "ASI/Ufal (informes)": {
   "analisados": 30,
   "erro": null,
@@ -127,7 +122,7 @@
  "Unicamp Grant Office": {
   "analisados": 19,
   "erro": null,
-  "abertos": 14
+  "abertos": 12
  },
  "GCUB": {
   "analisados": 10,
@@ -217,6 +212,6 @@
  "ANPUR": {
   "analisados": 40,
   "erro": null,
-  "abertos": 5
+  "abertos": 3
  }
 }
