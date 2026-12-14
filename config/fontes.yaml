@@ -383,6 +383,9 @@ fontes:
     uf: "SE"
     alcance: estadual
     idioma: pt
+    # Desligada em 14/12/2026 depois de 3 coletas seguidas sem resposta (tempo
+    # esgotado no GitHub e fora do Brasil). Para voltar, teste no computador local
+    # e apague as linhas ativa/motivo.
     url: https://fapitec.se.gov.br/feed/
     formato: rss
     exigir: edital|chamada|selecao|inscric|bolsa|premio
@@ -390,6 +393,8 @@ fontes:
     ignorar: resultado|aprovad|homologa|classificad|convoca|lista d|conquista|reconhece|premiad|vencedor|homenag
     dias_max: 120
     tipo_padrao: fomento
+    ativa: false
+    motivo: "Servidor não responde (tempo esgotado em 3 coletas seguidas)"
 
   - nome: FUNCAP-CE
     # Desligada em 29/11/2026 pelo mesmo motivo da SBPC (certificado incompleto).
