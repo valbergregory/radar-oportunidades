@@ -944,6 +944,25 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await c.close();
     }
 
+    // vínculo institucional (Ascom/Ufal): linha no topo e brasão no rodapé de todas as páginas
+    {
+      const c = await contexto(navegador, { config: configJs("2026-11-30"), largura: 1280 });
+      const q = await c.newPage(); const faltam = [];
+      for (const pg of ["", "oportunidade.html", "calendario.html", "boletim.html", "publicar.html", "fontes.html", "privacidade.html",
+                        "termos.html", "entrar.html", "cadastro.html", "personalizar.html", "conta.html", "ideias.html", "grupos.html", "estudos.html"]) {
+        await q.goto(SITE + pg); await q.waitForLoadState("load");
+        const r = await q.evaluate(() => {
+          const img = document.querySelector(".rodape .assinatura-ufal img");
+          const v = document.querySelector(".topo .vinculo");
+          return { img: !!img && img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height >= 70,
+                   vinculo: !!v && /Universidade Federal de Alagoas/.test(v.textContent) };
+        });
+        if (!r.img || !r.vinculo) faltam.push(pg || "index");
+      }
+      ok(faltam.length === 0, "marca: brasão (>= 70 px) e vínculo em todas as páginas " + JSON.stringify(faltam));
+      await c.close();
+    }
+
     // excluir: login antigo exige a senha (auth/requires-recent-login)
     await p.clock.install();
     await p.goto(SITE + "conta.html?aba=privacidade"); await p.waitForSelector("text=Excluir minha conta");

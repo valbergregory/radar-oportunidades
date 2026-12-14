@@ -7,11 +7,12 @@
 //   Sem internet, essas páginas mostram um aviso.
 // - Chamadas ao Firebase (googleapis.com e afins), editais e prazos.ics: outros
 //   domínios ou arquivos não interceptados, logo nunca vão para o cache.
-const VERSAO = "radar-v34";
+const VERSAO = "radar-v35";
 const APP = ["./", "./index.html", "./dados.json", "./manifest.webmanifest", "./estilo.css",
              "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./fontes.html", "./fontes.json", "./privacidade.html", "./termos.html", "./conta-config.js",
              "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/fontes.js", "./js/legal.js",
-             "./icones/icone.svg", "./icones/icone-192.png", "./icones/icone-512.png"];
+             "./icones/icone.svg", "./icones/icone-192.png", "./icones/icone-512.png",
+             "./marca/ufal-extenso-cor.png", "./marca/ufal-extenso-branca.png"];
 const SO_REDE = /\/(entrar|cadastro|personalizar|conta|ideias|grupos|estudos)\.html$|\/js\/(entrar|cadastro|personalizar|conta|conta-index|acompanhar|ideias|ideias-regras|grupos|grupos-regras|estudos|estudos-regras|estudos-importar)\.js$|\/vendor\//;
 
 self.addEventListener("install", evento => {

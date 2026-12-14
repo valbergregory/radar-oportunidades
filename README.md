@@ -1,8 +1,9 @@
 # Radar de Oportunidades
 
-> **Versão de testes.** "Radar de Oportunidades" é um nome provisório. O projeto
-> será submetido como projeto de extensão, e a base de fontes pesquisadas é
-> ampliada semanalmente.
+> Projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional
+> Penedo), registrado no SIGAA sob o código PJ850-2026. **Versão de testes.**
+> "Radar de Oportunidades" ainda é um nome provisório. A base de fontes
+> pesquisadas é ampliada semanalmente.
 
 Robô que visita diariamente portais públicos (CNPq, CAPES, Ipea, FAPEAL, UFAL e
 ASI/Ufal, FAPs de Sergipe, Ceará, Paraíba, Bahia, São Paulo, Rio de Janeiro e Minas
@@ -316,7 +317,35 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 - O LinkedIn não é fonte do robô, pois os termos de uso proíbem coleta
   automatizada. A newsletter é colada e publicada lá manualmente.
 
+## Identidade institucional (Ufal)
+
+A Assessoria de Comunicação da Ufal (Ascom) autorizou o uso da marca no projeto
+por e-mail de 14/12/2026 e orientou como aplicá-la. O que o site faz:
+
+- **Topo de todas as páginas.** A linha "Projeto de extensão da Universidade
+  Federal de Alagoas · Unidade Educacional Penedo", na redação sugerida pela Ascom.
+- **Rodapé de todas as páginas.** O brasão na versão principal do Manual de
+  Identidade Visual (vertical, com o nome por extenso), com 96 px de altura. O
+  mínimo do Manual para tela é 70 px. No tema escuro entra a versão em negativo
+  (branca), prevista no Manual para fundos escuros.
+- **Boletim impresso e newsletter.** O brasão e a mesma linha de vínculo no fim.
+  O texto do boletim enviado pelo WhatsApp termina com o vínculo.
+- **Termos de uso.** Enquanto o site estiver fora do domínio ufal.br, ele não é
+  um site oficial da Universidade. O NTI só considera oficiais os sites no
+  domínio da Ufal. O endereço institucional foi pedido ao NTI (chamado 94907).
+- **Identidade do projeto mantida.** O nome, o ícone e as cores do Radar não
+  mudam. A Ascom orientou que o brasão não substitua a identidade do projeto e
+  considerou adequados as cores e o contraste atuais.
+
+Não use o selo comemorativo de 65 anos, que vale só em 2026, nem o brasão
+sozinho, que o Manual reserva aos documentos oficiais. Não altere cores,
+proporção ou posição do nome. A origem dos arquivos está em `docs/marca/LEIAME.md`.
+Quando sair o domínio ufal.br, troque `SITE` em `radar.py` e inclua o novo
+domínio nos domínios autorizados do Firebase (console).
+
 ## Licença
 
 O código está sob a licença MIT (`LICENSE`). Os editais, prazos e demais
 informações coletados pertencem aos portais de origem, indicados em cada item.
+A marca da Ufal (`docs/marca/`) pertence à Universidade Federal de Alagoas e não está
+sob a licença MIT. Veja `docs/marca/LEIAME.md`.

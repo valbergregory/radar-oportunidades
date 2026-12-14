@@ -41,6 +41,8 @@ RAIZ = Path(__file__).resolve().parent
 DB = RAIZ / "dados" / "radar.db"
 DOCS = RAIZ / "docs"
 SAIDA = RAIZ / "saida"
+# Endereço público do site (muda quando sair o domínio ufal.br pedido ao NTI).
+SITE = "https://valbergregory.github.io/radar-oportunidades/"
 UA = {  # alguns portais (gov.br) recusam clientes que não se parecem com navegador
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 RadarOportunidades/0.2",
@@ -1594,6 +1596,9 @@ def gerar_newsletter(itens, areas, perfil, escolhidas, dias_novo=7, dias_prazo=2
         grupo = [i for i in novos if i["tipo"] == tipo]
         if grupo:
             partes += ["", f"## {titulo} (novidades)", ""] + [linha(i) for i in grupo]
+    # Assinatura no fim, como orienta a Ascom/Ufal (brasão no rodapé da newsletter).
+    partes += ["", "---", "", "Radar de Oportunidades · projeto de extensão da Universidade Federal de Alagoas "
+               "(Unidade Educacional Penedo)", "", f"![Universidade Federal de Alagoas]({SITE}marca/ufal-extenso-cor.png)"]
     SAIDA.mkdir(exist_ok=True)
     destino = SAIDA / f"newsletter-{perfil}.md"
     destino.write_text("\n".join(partes) + "\n", encoding="utf-8")
