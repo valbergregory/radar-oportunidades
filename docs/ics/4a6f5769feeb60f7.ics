@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4a6f5769feeb60f7@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Prazo: Bolsa de Doutorado em Engenharia Mecatrônica
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/otic--centro-de-inovacao-em-tecnologia
+ -offshore/10099/
+URL:https://oportunidades.fapesp.br/otic--centro-de-inovacao-em-tecnologi
+ a-offshore/10099/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Doutorado em Engenharia Mecatrônica
+END:VALARM
+END:VEVENT
+END:VCALENDAR

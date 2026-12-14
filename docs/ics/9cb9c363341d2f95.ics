@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9cb9c363341d2f95@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsas de PD em Educação Matemática / Arquivologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/apua-itinerarios-da-historia-da-matema
+ tica-da-etnomatematica-e-da-educacao-matematica/10040/
+URL:https://oportunidades.fapesp.br/apua-itinerarios-da-historia-da-matem
+ atica-da-etnomatematica-e-da-educacao-matematica/10040/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsas de PD em Educação Matemática / Arqui
+ vologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

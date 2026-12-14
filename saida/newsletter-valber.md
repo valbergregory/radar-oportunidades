@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 13/12/2026
+# Radar de Oportunidades, edição de 14/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -23,6 +23,10 @@
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
 - **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  
   https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
+- **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
+  https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas-brasileiras/9995/
+- **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
+  https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
 - **Bolsa de PD em Inteligência Artificial** (FAPESP (oportunidades), 30/12/2026)  
   https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
 - **Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas** (FAPESP (oportunidades), 31/12/2026)  
@@ -31,6 +35,8 @@
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 - **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
+- **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
+  https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 
 ## Fomento e editais (novidades)
 
@@ -42,6 +48,8 @@
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 - **007/2026 - Organização de Eventos de Caráter Técnico-Científico - OET 3ª Entrada** (FAPEMIG, 26/01/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/007-2026-organizacao-de-eventos-de-carater-tecnico-cientifico-oet-3a-entrada
+- **13º EPI: aberta chamada para proposta de atividades** (ABRASCO (eventos), 05/02/2027)  
+  https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-atividades/
 - **CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - Chamada Institucional de Fomento à Internacionalização da CT&I Mineira (2027-2031)** (FAPEMIG, 12/02/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-19-2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internacionalizacao-da-cti-mineira-2027-2031
 - **Serrapilheira – 10ª chamada pública de apoio à ciência – algumas áreas** (Unicamp Grant Office, 15/02/2027)  
@@ -58,6 +66,8 @@
   https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-capes-augm
 - **Programa Portugal-Berkeley** (FCT (Portugal), 30/12/2027)  
   https://www.fct.pt/concursos/programa-portugal-berkeley-1
+- **Chamada mobiliza jovens pesquisadores para estudos sobre vulnerabilidade e desenvolvimento no Marajó** (ANPUR, prazo não identificado)  
+  https://anpur.org.br/chamada-mobiliza-jovens-pesquisadores-para-estudos-sobre-vulnerabilidade-e-desenvolvimento-no-marajo/
 - **DIRETRIZES ESPECÍFICAS DA FAPESB – CHAMADA TRANSNACIONAL CONJUNTA WATER4ALL 2026 - 2027 “GESTÃO SUSTENTÁVEL DOS RECURSOS HÍDRICOS”** (FAPESB, prazo não identificado)  
   https://www.ba.gov.br/fapesb/diretrizes-especificas-da-fapesb-chamada-transnacional-conjunta-water4all-2026-2027-gestao-sustentavel-dos-recursos-hidricos
 - **DIRETRIZES ESPECÍFICAS DA FAPESB – 1ª CHAMADA DA PARCERIA DE MATÉRIAS- PRIMAS PARA A TRANSIÇÃO VERDE E DIGITAL (RAMP) 2026-2027** (FAPESB, prazo não identificado)  
@@ -89,6 +99,10 @@
   https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
 - **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  
   https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
+- **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
+  https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas-brasileiras/9995/
+- **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
+  https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
 - **Bolsa de PD em Inteligência Artificial** (FAPESP (oportunidades), 30/12/2026)  
   https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
 - **Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas** (FAPESP (oportunidades), 31/12/2026)  
@@ -124,6 +138,8 @@
 
 - **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
   https://www.acep.work/
+- **Seleção para mestrado em Desenvolvimento Territorial e Políticas Públicas (PPGDT/UFRRJ) Turma 2027** (ANPUR, prazo não identificado)  
+  https://anpur.org.br/selecao-para-mestrado-em-desenvolvimento-territorial-e-politicas-publicas-ppgdt-ufrrj-turma-2027/
 
 ## Congressos e eventos (novidades)
 
@@ -153,6 +169,8 @@
   https://jems3.sbc.org.br/erbd2027
 - **SBBD 2027 – Simpósio Brasileiro de Banco de Dados** (SBC (JEMS), 19/03/2027)  
   https://jems3.sbc.org.br/sbbd2027
+- **8º Diálogos Franco-Lusófonos divulga programação e terá transmissão ao vivo pelo YouTube** (ANPUR, prazo não identificado)  
+  https://anpur.org.br/8o-dialogos-franco-lusofonos-divulga-programacao-e-tera-transmissao-ao-vivo-pelo-youtube/
 - **X ENCONTRO NACIONAL DE ECONOMIA INDUSTRIAL E INOVAÇÃO – ENEI 2026** (ABEIN, prazo não identificado)  
   http://www.abein.org/x-encontro-nacional-de-economia-industrial-e-inovacao-enei-2026
 

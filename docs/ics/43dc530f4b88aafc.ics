@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:43dc530f4b88aafc@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: Bolsa de TT-IV-A em Sensoriamento Remoto / Monitoramento C
+ limático
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/greencare4health-heat-resilient-green-
+ commons-and-communities-of-green-care-for-intergenerational-health-equit
+ y/10077/
+URL:https://oportunidades.fapesp.br/greencare4health-heat-resilient-green
+ -commons-and-communities-of-green-care-for-intergenerational-health-equi
+ ty/10077/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV-A em Sensoriamento Remoto / Mon
+ itoramento Climático
+END:VALARM
+END:VEVENT
+END:VCALENDAR

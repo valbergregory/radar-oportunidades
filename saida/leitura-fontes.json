@@ -65,8 +65,8 @@
   "abertos": 0
  },
  "Rosa dos Ventos (UCS)": {
-  "analisados": 0,
-  "erro": "bloqueado pelo robots.txt",
+  "analisados": 6,
+  "erro": null,
   "abertos": 0
  },
  "Tecnologias, Sociedade e Conhecimento": {
@@ -99,11 +99,6 @@
   "erro": "tempo esgotado",
   "abertos": 1
  },
- "FAPESQ-PB": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
-  "abertos": 2
- },
  "ASI/Ufal (informes)": {
   "analisados": 30,
   "erro": null,
@@ -122,7 +117,7 @@
  "FAPESP (oportunidades)": {
   "analisados": 71,
   "erro": null,
-  "abertos": 25
+  "abertos": 46
  },
  "CONFAP": {
   "analisados": 1,
@@ -168,5 +163,60 @@
   "analisados": 0,
   "erro": null,
   "abertos": 0
+ },
+ "SBQ (oportunidades)": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 12
+ },
+ "ABRASCO (eventos)": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 2
+ },
+ "ANPEd": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 1
+ },
+ "ABRALIN": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 0
+ },
+ "ANPUH (eventos)": {
+  "analisados": 5,
+  "erro": null,
+  "abertos": 5
+ },
+ "ANPUH (chamadas de artigos)": {
+  "analisados": 2,
+  "erro": null,
+  "abertos": 0
+ },
+ "ANPUH (editais e prêmios)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 1
+ },
+ "CONPEDI": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "SBM (eventos)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 2
+ },
+ "SBM (concursos e vagas)": {
+  "analisados": 20,
+  "erro": null,
+  "abertos": 1
+ },
+ "ANPUR": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 5
  }
 }

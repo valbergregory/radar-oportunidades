@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:28f4104ab58f32ba@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Prazo: Bolsa de Iniciação Científica em Política Externa
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas
+ -brasileiras/9995/
+URL:https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixada
+ s-brasileiras/9995/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Iniciação Científica em Política 
+ Externa
+END:VALARM
+END:VEVENT
+END:VCALENDAR

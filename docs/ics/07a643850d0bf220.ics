@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:07a643850d0bf220@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Prazo: Bolsa de PD em Política Externa
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-p
+ ublica-e-politica-externa/10064/
+URL:https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-
+ publica-e-politica-externa/10064/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Política Externa
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d666a460f43c9ad5@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Prazo: Bolsa de PD em Psicologia Social / Sociologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimen
+ to-de-tecnologias-para-captura-e-armazenamento-de-co2-da-industria-sucro
+ energetica-ccd-em-beccs/10111/
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvime
+ nto-de-tecnologias-para-captura-e-armazenamento-de-co2-da-industria-sucr
+ oenergetica-ccd-em-beccs/10111/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Psicologia Social / Sociologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

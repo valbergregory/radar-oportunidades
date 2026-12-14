@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:120191deeb26bbd7@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de PD em Ciência do Solo / Nutrição de Plantas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/relacoes-solo-paisagem-e-manejo-susten
+ tavel-dos-plintossolos-petricos/10103/
+URL:https://oportunidades.fapesp.br/relacoes-solo-paisagem-e-manejo-suste
+ ntavel-dos-plintossolos-petricos/10103/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Ciência do Solo / Nutrição d
+ e Plantas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

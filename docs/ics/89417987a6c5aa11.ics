@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:89417987a6c5aa11@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Prazo: Bolsa de PD em Engenharia Química / Petróleo
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-inovacao-em-producao-de-ener
+ gia-epic/10062/
+URL:https://oportunidades.fapesp.br/centro-de-inovacao-em-producao-de-ene
+ rgia-epic/10062/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Engenharia Química / Petróleo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

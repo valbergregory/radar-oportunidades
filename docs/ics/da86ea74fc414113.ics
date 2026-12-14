@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:da86ea74fc414113@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Prazo: 13º EPI: aberta chamada para proposta de atividades
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-ativida
+ des/
+URL:https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-ativid
+ ades/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: 13º EPI: aberta chamada para proposta de ativ
+ idades
+END:VALARM
+END:VEVENT
+END:VCALENDAR

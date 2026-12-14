@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e4575e4090a6ac1e@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Prazo: Bolsa de PD em Engenharia Mecânica / Química / de Energi
+ a / Ambiental
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimen
+ to-de-tecnologias-para-captura-e-armazenamento-de-co2-da-industria-sucro
+ energetica-ccd-em-beccs/10097/
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvime
+ nto-de-tecnologias-para-captura-e-armazenamento-de-co2-da-industria-sucr
+ oenergetica-ccd-em-beccs/10097/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Engenharia Mecânica / Química
+  / de Energia / Ambiental
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:815c4f6ffc84827b@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Prazo: Bolsa de mestrado FAPESP no Laboratório de Eletroquímica
+  e Eletroanalítica e Bioinorganica Ambiental – LABEE-BIA Unifesp-camp
+ us Diadema
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbq.org.br/blog/bolsa-de-mestrado-fapesp-no-laboratorio-de
+ -eletroquimica-e-eletroanalitica-e-bioinorganica-ambiental-labee-bia-uni
+ fesp-campus-diadema/
+URL:https://www.sbq.org.br/blog/bolsa-de-mestrado-fapesp-no-laboratorio-d
+ e-eletroquimica-e-eletroanalitica-e-bioinorganica-ambiental-labee-bia-un
+ ifesp-campus-diadema/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de mestrado FAPESP no Laboratório de El
+ etroquímica e Eletroanalítica e Bioinorganica Ambiental – LABEE-BIA 
+ Unifesp-campus Diadema
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c58e21f2aeb6b12e@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de TT-V em Engenharia Biomédica e Instrumentação 
+ em Ultrassom
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-po
+ r-ultrassom/10090/
+URL:https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-p
+ or-ultrassom/10090/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-V em Engenharia Biomédica e Instr
+ umentação em Ultrassom
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a50cbcd1f141afd2@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Prazo: Bolsa de PD em Produção Animal
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/producao-de-leite-em-cabras-saanen-rel
+ acoes-entre-estresse-expressao-de-genes-relacionados-a-sintese-de-colost
+ ro-e-leite-e-desenvolvimento-dos-cabritos/10106/
+URL:https://oportunidades.fapesp.br/producao-de-leite-em-cabras-saanen-re
+ lacoes-entre-estresse-expressao-de-genes-relacionados-a-sintese-de-colos
+ tro-e-leite-e-desenvolvimento-dos-cabritos/10106/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Produção Animal
+END:VALARM
+END:VEVENT
+END:VCALENDAR

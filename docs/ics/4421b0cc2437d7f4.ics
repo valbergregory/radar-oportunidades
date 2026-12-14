@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4421b0cc2437d7f4@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Prazo: Processo Seletivo para Mestrado e Doutorado do PPG-Q -UEPG
+  (Ponta Grossa\, Paraná)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbq.org.br/blog/processo-seletivo-para-mestrado-e-doutorad
+ o-do-ppg-q-uepg-ponta-grossa-parana-4/
+URL:https://www.sbq.org.br/blog/processo-seletivo-para-mestrado-e-doutora
+ do-do-ppg-q-uepg-ponta-grossa-parana-4/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo Seletivo para Mestrado e Doutorado do
+  PPG-Q -UEPG (Ponta Grossa\, Paraná)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

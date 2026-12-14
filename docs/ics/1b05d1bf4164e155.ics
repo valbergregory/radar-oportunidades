@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:1b05d1bf4164e155@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Prazo: Bolsa de PD em Biomateriais
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-pesquisa-em-engenharia-molec
+ ular-para-materiais-avancados-cemol/10078/
+URL:https://oportunidades.fapesp.br/centro-de-pesquisa-em-engenharia-mole
+ cular-para-materiais-avancados-cemol/10078/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biomateriais
+END:VALARM
+END:VEVENT
+END:VCALENDAR

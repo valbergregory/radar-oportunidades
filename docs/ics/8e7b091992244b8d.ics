@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:8e7b091992244b8d@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Prazo: Postdoctoral fellowship in Applied Mathematics and Statist
+ ics – 2026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sbm.org.br/concursos/postdoctoral-fellowship-in-applied-mathem
+ atics-and-statistics-2026/
+URL:https://sbm.org.br/concursos/postdoctoral-fellowship-in-applied-mathe
+ matics-and-statistics-2026/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Postdoctoral fellowship in Applied Mathematics
+  and Statistics – 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

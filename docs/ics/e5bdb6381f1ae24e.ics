@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e5bdb6381f1ae24e@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Prazo: Bolsa de TT-IV em Engenharia Química
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-de-ciencias-para-o-desenvolvime
+ nto-em-energias-renovaveis-e-combustiveis-do-futuro/9948/
+URL:https://oportunidades.fapesp.br/centro-de-ciencias-para-o-desenvolvim
+ ento-em-energias-renovaveis-e-combustiveis-do-futuro/9948/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV em Engenharia Química
+END:VALARM
+END:VEVENT
+END:VCALENDAR

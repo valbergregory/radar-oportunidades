@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:3b63a6e2e22f311e@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Prazo: Oportunidade de bolsa FAPESP (mestrado) no Laboratório de
+  Eletroquímica e Eletroanalítica e Bioinorgânica Ambiental – UNIFES
+ P-Diadema
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbq.org.br/blog/oportunidade-de-bolsa-fapesp-mestrado-no-l
+ aboratorio-de-eletroquimica-e-eletroanalitica-e-bioinorganica-ambiental-
+ unifesp-diadema/
+URL:https://www.sbq.org.br/blog/oportunidade-de-bolsa-fapesp-mestrado-no-
+ laboratorio-de-eletroquimica-e-eletroanalitica-e-bioinorganica-ambiental
+ -unifesp-diadema/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Oportunidade de bolsa FAPESP (mestrado) no Lab
+ oratório de Eletroquímica e Eletroanalítica e Bioinorgânica Ambienta
+ l – UNIFESP-Diadema
+END:VALARM
+END:VEVENT
+END:VCALENDAR

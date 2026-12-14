@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:6a5b852853a81ce6@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: Processo Seletivo PPGQ-CO 2027/1 – UEG
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbq.org.br/blog/processo-seletivo-ppgq-co-2027-1-ueg/
+URL:https://www.sbq.org.br/blog/processo-seletivo-ppgq-co-2027-1-ueg/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo Seletivo PPGQ-CO 2027/1 – UEG
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:1feb9c4000157974@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:Prazo: EDITAL DE PUBLICAÇÃO DE COLETÂNEAS PELA ANPUH-BRASIL
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/notic
+ ias-destaque/item/8395-coletaneas-anpuh
+URL:https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/noti
+ cias-destaque/item/8395-coletaneas-anpuh
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL DE PUBLICAÇÃO DE COLETÂNEAS PELA ANP
+ UH-BRASIL
+END:VALARM
+END:VEVENT
+END:VCALENDAR

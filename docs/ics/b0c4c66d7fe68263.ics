@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b0c4c66d7fe68263@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Prazo: Chamada de trabalhos para o VII Seminário Urbanistas e Ur
+ banismo no Brasil (VII SUUB)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://anpur.org.br/chamada-de-trabalhos-para-o-vii-seminario-urbanis
+ tas-e-urbanismo-no-brasil-vii-suub/
+URL:https://anpur.org.br/chamada-de-trabalhos-para-o-vii-seminario-urbani
+ stas-e-urbanismo-no-brasil-vii-suub/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada de trabalhos para o VII Seminário Urb
+ anistas e Urbanismo no Brasil (VII SUUB)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:1fa0c4a00e6eb0df@radar-oportunidades
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Prazo: Bolsa de JC-II em Engenharia Mecânica / Termodinâmica
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/analise-termo-eletroquimica-de-um-sist
+ ema-integrado-pv-pcm-eletrolise-para-producao-de-hidrogenio/10104/
+URL:https://oportunidades.fapesp.br/analise-termo-eletroquimica-de-um-sis
+ tema-integrado-pv-pcm-eletrolise-para-producao-de-hidrogenio/10104/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de JC-II em Engenharia Mecânica / Termo
+ dinâmica
+END:VALARM
+END:VEVENT
+END:VCALENDAR
