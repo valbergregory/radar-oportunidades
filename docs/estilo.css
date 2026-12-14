@@ -181,6 +181,14 @@ button, input, select { font:inherit; color:inherit; }
 .rodape .alerta { font-weight:700; color:var(--texto); display:flex; gap:8px; align-items:center; }
 .rodape .alerta svg { width:20px; height:20px; color:var(--marca); }
 .rodape a { color:var(--marca); font-weight:700; }
+/* Vínculo institucional (orientação da Ascom/Ufal, 14/12/2026): linha no topo e brasão no rodapé.
+   Manual de Identidade Visual: versão principal (brasão + nome por extenso), no mínimo 70 px de altura em tela. */
+.topo .vinculo, .marca-link .vinculo { margin:6px 0 0; font-size:.8rem; color:#d2e0f2; }
+.rodape .assinatura-ufal { display:block; flex:none; line-height:0; }
+.rodape .assinatura-ufal img { height:96px; width:auto; }
+.assinatura-impressa { align-items:center; gap:14px; margin-top:18px; padding-top:12px; border-top:1px solid #999; }
+.assinatura-impressa img { height:80px; width:auto; }
+@media print { .assinatura-impressa.so-imprimir { display:flex; } }
 /* Páginas (oportunidade, entrar, conta) */
 .vista { max-width:1280px; margin:0 auto; padding:16px 16px 32px; }
 .cabeca-pagina { display:flex; gap:14px; align-items:flex-start; margin:4px 0 18px; }

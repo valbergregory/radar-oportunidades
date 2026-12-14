@@ -65,7 +65,8 @@ function texto(dados, area, publico, { prazos, novas }) {
     ? [`*${titulo}*`, ...lista.slice(0, MAX_TEXTO).map(item), ...(lista.length > MAX_TEXTO ? [`… e mais ${lista.length - MAX_TEXTO}.`] : []), ""] : [];
   return [`*Radar de Oportunidades · boletim de ${RC.fmtData.format(new Date())}*`, descricao(dados, area, publico), "",
           ...secao(`Prazos nos próximos ${DIAS_PRAZO} dias`, prazos), ...secao("Novidades da semana", novas),
-          "Boletim completo: " + location.href, "Prazos estimados: confira sempre no edital."].join("\n");
+          "Boletim completo: " + location.href, "Prazos estimados: confira sempre no edital.", "",
+          "Radar de Oportunidades · projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo)"].join("\n");
 }
 
 function avisar(msg) { const m = $("aviso-boletim"); m.textContent = msg; m.hidden = false; }
