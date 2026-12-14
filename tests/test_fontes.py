@@ -369,3 +369,35 @@ class CrawlDelay(unittest.TestCase):
             radar.esperar_vez("https://lento.exemplo/pagina")
         dormir.assert_called_once_with(8.0)
         del radar._robots["https://lento.exemplo"], radar._ultimo_pedido["lento.exemplo"]
+
+
+class RobotsComCuringas(unittest.TestCase):
+    """robots.txt segue a RFC 9309 (curingas, regra mais longa vence)."""
+
+    def regras(self, *linhas):
+        r = radar.RegrasRobots()
+        r.parse(list(linhas))
+        return r
+
+    def test_allow_com_curinga_libera_o_caminho(self):
+        r = self.regras("User-Agent: *", "Allow: /extensao/*", "Allow: /etc/revistas/*", "Disallow: /")
+        self.assertTrue(r.can_fetch("*", "https://sou.ucs.br/etc/revistas/index.php/rosadosventos/gateway/x/atom"))
+        self.assertFalse(r.can_fetch("*", "https://sou.ucs.br/outra/pagina"))
+
+    def test_regra_mais_longa_vence_e_dolar_fecha(self):
+        r = self.regras("User-agent: *", "Disallow: /download/", "Allow: /download/edital$", "Disallow: /*.pdf$")
+        self.assertTrue(r.can_fetch("*", "https://x.br/download/edital"))
+        self.assertFalse(r.can_fetch("*", "https://x.br/download/edital2"))
+        self.assertFalse(r.can_fetch("*", "https://x.br/arquivos/a.pdf"))
+        self.assertTrue(r.can_fetch("*", "https://x.br/arquivos/a.pdf?v=1"))
+
+    def test_so_vale_o_grupo_de_todos(self):
+        r = self.regras("User-agent: GPTBot", "Disallow: /", "", "User-agent: *", "Disallow:")
+        self.assertTrue(r.can_fetch("*", "https://x.br/qualquer"))
+        r = self.regras("User-agent: *", "Disallow: /")
+        self.assertFalse(r.can_fetch("*", "https://x.br/"))
+        self.assertTrue(self.regras().can_fetch("*", "https://x.br/"))
+
+    def test_crawl_delay_continua(self):
+        r = self.regras("User-agent: *", "Crawl-delay: 10", "Allow: /a/*", "Disallow: /")
+        self.assertEqual(r.crawl_delay("*"), 10)

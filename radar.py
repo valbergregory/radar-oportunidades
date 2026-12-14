@@ -134,13 +134,48 @@ class BloqueadoPorRobots(Exception):
     pass
 
 
+def _regras_para_todos(linhas):
+    """Regras Allow/Disallow dos grupos "User-agent: *", como (permite, padrão, regex)."""
+    regras, agentes, em_regras = [], set(), False
+    for linha in linhas:
+        campo, _, valor = linha.split("#", 1)[0].partition(":")
+        campo, valor = campo.strip().lower(), valor.strip()
+        if campo == "user-agent":
+            if em_regras:
+                agentes, em_regras = set(), False
+            agentes.add(valor)
+        elif campo in ("allow", "disallow"):
+            em_regras = True
+            if "*" in agentes and valor:
+                regex = re.escape(valor).replace(r"\*", ".*")
+                regex = regex[:-2] + "$" if regex.endswith(r"\$") else regex
+                regras.append((campo == "allow", valor, re.compile(regex)))
+    return regras
+
+
+class RegrasRobots(RobotFileParser):
+    """O RobotFileParser lê o Crawl-delay mas não entende curingas. A permissão segue
+    a RFC 9309, ou seja, vale a regra mais longa que casa (Allow ganha no empate) e
+    "*" e "$" funcionam. Ex.: a UCS libera /etc/revistas/* e bloqueia o resto."""
+
+    def parse(self, linhas):
+        super().parse(linhas)
+        self.regras = _regras_para_todos(linhas)
+
+    def can_fetch(self, agente, url):
+        u = urlparse(url)
+        caminho = (u.path or "/") + (f"?{u.query}" if u.query else "")
+        casam = [(len(padrao), permite) for permite, padrao, regex in self.regras if regex.match(caminho)]
+        return max(casam)[1] if casam else True
+
+
 def permitido(url):
     """Respeita o robots.txt do site (regras para todos os robôs). Sem robots.txt
     (404) ou sem como lê-lo, a leitura é permitida."""
     u = urlparse(url)
     base = f"{u.scheme}://{u.netloc}"
     if base not in _robots:
-        regras = RobotFileParser()
+        regras = RegrasRobots()
         try:
             r = requests.get(base + "/robots.txt", headers=UA, timeout=15)
             regras.parse(r.text.splitlines() if r.status_code == 200 else [])
