@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 14/12/2026
+# Radar de Oportunidades, edição de 15/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -50,6 +50,8 @@
   https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-atividades/
 - **CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - Chamada Institucional de Fomento à Internacionalização da CT&I Mineira (2027-2031)** (FAPEMIG, 12/02/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-19-2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internacionalizacao-da-cti-mineira-2027-2031
+- **Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial** (CNPq, 15/02/2027)  
+  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026
 - **Serrapilheira – 10ª chamada pública de apoio à ciência – algumas áreas** (Unicamp Grant Office, 15/02/2027)  
   https://serrapilheira.org/ano/chamada-publica-no-10-2026-ciencia/
 - **FAPESP/MCTI/MCom/CGI.br – Plataformas Digitais Baseadas em Software Livre e Protocolos Abertos** (Unicamp Grant Office, 22/02/2027)  
@@ -60,8 +62,6 @@
   https://www.finep.gov.br/e/chamada-publica/222684/1171625
 - **FAPESP e Organização Europeia para a Pesquisa Nuclear (CERN) – Projetos colaborativos** (Unicamp Grant Office, 30/03/2027)  
   https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
-- **CAPES e AUGM – projetos conjuntos – todas as áreas** (Unicamp Grant Office, 01/07/2027)  
-  https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacional/programa-capes-augm
 - **Programa Portugal-Berkeley** (FCT (Portugal), 30/12/2027)  
   https://www.fct.pt/concursos/programa-portugal-berkeley-1
 - **Chamada mobiliza jovens pesquisadores para estudos sobre vulnerabilidade e desenvolvimento no Marajó** (ANPUR, prazo não identificado)  
@@ -103,6 +103,8 @@
   https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-computacionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-integridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
 - **Bolsas de mestrado e doutorado Eiffel (França)** (Campus France (Eiffel), 06/01/2027)  
   https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+- **Bolsa de PD em Co-Design de Hardware/Software** (FAPESP (oportunidades), 13/01/2027)  
+  https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desempenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/10118/
 - **Bolsa de TT-IV-A em Economia** (FAPESP (oportunidades), 14/01/2027)  
   https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidencias-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce/10105/
 - **Edital FAPERJ Nº 37/2026 – Programa Bolsa de Pós-Doutorado Sênior (PDS)** (FAPERJ, 14/01/2027)  
@@ -117,17 +119,10 @@
   https://oportunidades.fapesp.br/centro-internacional-de-pesquisa--cip-worlds-in-transitions-cnrs-usp/10061/
 - **Pesquisa em Minerais Críticos no Ames National Laboratory** (Fulbright Brasil, 31/01/2027)  
   https://fulbright.org.br/bolsas-para-brasileiros/pesquisa-em-minerais-criticos-no-ames-national-laboratory/
-- **Processo Seletivo de Estudantes para atuarem como bolsistas CTEC/PAESPE-2027** (UFAL (editais), 31/12/2027)  
-  https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuarem-como-bolsistas-ctec-paespe-2027
 - **Chamadas FALE ISF para instrutores de cursos de língua estrangeira - português** (ASI/Ufal (informes), prazo não identificado)  
   https://asi.ufal.br/pt-br/informes/chamadas-fale-isf-para-instrutores-de-cursos-de-lingua-estrangeira-portugues
 - **Chamadas FALE ISF para instrutores de cursos de língua estrangeira - francês** (ASI/Ufal (informes), prazo não identificado)  
   https://asi.ufal.br/pt-br/informes/chamadas-fale-isf-para-instrutores-de-cursos-de-lingua-estrangeira-frances
-
-## Mestrado e doutorado (novidades)
-
-- **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
-  https://www.acep.work/
 
 ## Congressos e eventos (novidades)
 
@@ -164,6 +159,8 @@
 
 ## Concursos (novidades)
 
+- **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
+  https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
 - **Concurso de 2027 da Parceria Europeia EP PerMed** (FCT (Portugal), 20/01/2027)  
   https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep-permed
 - **Concurso de 2027 da Parceria Europeia One Health – Antimicrobial Resistance (EUP OHAMR)** (FCT (Portugal), 01/02/2027)  
@@ -177,3 +174,9 @@
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a0-a1-lote-b-
 - **Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida** (FCT (Portugal), 19/01/2027)  
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
+
+---
+
+Radar de Oportunidades · projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo)
+
+![Universidade Federal de Alagoas](https://valbergregory.github.io/radar-oportunidades/marca/ufal-extenso-cor.png)

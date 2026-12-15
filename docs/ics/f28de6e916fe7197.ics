@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:f28de6e916fe7197@radar-oportunidades
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Prazo: Bolsa de PD em Co-Design de Hardware/Software
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desem
+ penho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/
+ 10118/
+URL:https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-dese
+ mpenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores
+ /10118/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Co-Design de Hardware/Software
+END:VALARM
+END:VEVENT
+END:VCALENDAR

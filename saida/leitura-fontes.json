@@ -2,7 +2,7 @@
  "CNPq": {
   "analisados": 11,
   "erro": null,
-  "abertos": 8
+  "abertos": 9
  },
  "CAPES": {
   "analisados": 6,
@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 6,
+  "erro": null,
   "abertos": 2
  },
  "ABEIN": {
@@ -110,9 +110,9 @@
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 71,
+  "analisados": 75,
   "erro": null,
-  "abertos": 46
+  "abertos": 47
  },
  "CONFAP": {
   "analisados": 1,
@@ -145,9 +145,9 @@
   "abertos": 2
  },
  "FCT (Portugal)": {
-  "analisados": 5,
+  "analisados": 6,
   "erro": null,
-  "abertos": 5
+  "abertos": 6
  },
  "Campus France (Eiffel)": {
   "analisados": 1,

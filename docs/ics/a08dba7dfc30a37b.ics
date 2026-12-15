@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a08dba7dfc30a37b@radar-oportunidades
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para 
+ Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026
+ /chamada-no-22-2026/chamada-publica-cnpq-N-22-2026
+URL:https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-202
+ 6/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecn
+ ologia para Fortalecimento do Sistema Nacional de Promoção da Igualdad
+ e Racial
+END:VALARM
+END:VEVENT
+END:VCALENDAR
