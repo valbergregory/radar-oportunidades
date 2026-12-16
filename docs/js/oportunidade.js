@@ -70,6 +70,7 @@ import * as FB from "./firebase.js";
     ...(item.elegibilidade ? [el("p", {}, el("strong", { texto: "Atenção " }), el("span", { texto: item.elegibilidade + "." }))] : []),
     ...(item.divulgado_por ? [el("p", { texto: `${item.divulgado_por} só repassa esta chamada, isto é, valem as regras do edital publicado no site de origem.` })] : []),
     el("p", { class: "areas", texto: "Estes dados são lidos automaticamente e podem ter erros. Os detalhes completos estão no edital original." }));
+  const verificacao = el("p", { class: "verificacao areas", id: "verificacao", hidden: true });
   const areasSec = sanfona(RC.I.camadas, "Áreas relacionadas", false,
     el("div", { class: "chips" }, ...areas.map(a => el("span", { class: "chip", texto: a }))));
   const ok = t => el("li", { html: RC.I.check }, el("span", { texto: t }));
@@ -100,9 +101,10 @@ import * as FB from "./firebase.js";
        item2(RC.I.aviao, "Inscrição", "No portal de " + item.fonte)));
 
   area.replaceChildren(el("div", { class: "detalhe-grade" },
-    el("div", {}, destaque, resumo, areasSec, antes, aviso, acoes, compartilhar, favorito,
+    el("div", {}, destaque, verificacao, resumo, areasSec, antes, aviso, acoes, compartilhar, favorito,
        el("p", {}, el("a", { href: "./", class: "link-botao", texto: "← Voltar para oportunidades" }))), lateral));
   document.getElementById("op-titulo").focus();
+  ultimaLeitura(item, verificacao);
 
   // ---- Favoritar (só com contas configuradas)
   if (!FB.configurado) return;
@@ -154,6 +156,28 @@ import * as FB from "./firebase.js";
   favorito.append(botao, linhaAcomp);
 })();
 
+// ---- Última leitura da fonte (docs/fontes.json, gerado pelo robô a cada coleta).
+// Diz quando o robô leu a lista da fonte, sem prometer que o edital não mudou depois.
+async function ultimaLeitura(item, onde) {
+  let fontes;
+  try { fontes = (await (await fetch("fontes.json")).json()).fontes; } catch (e) { return; }
+  const f = (fontes || []).find(x => x.nome === item.fonte);
+  if (!f) return;
+  const quando = f.lida_em ? new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "numeric", month: "short",
+    year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(f.lida_em)) : null;
+  const texto = f.status === "desativada"
+    ? `A fonte ${f.nome} não é mais lida automaticamente. Confira no edital se a oportunidade continua aberta.`
+    : !quando ? null
+    : f.status === "erro"
+      ? `A última leitura da fonte ${f.nome}, em ${quando}, falhou. Estes dados vêm de uma leitura anterior. Confira no edital.`
+      : `Última leitura da fonte ${f.nome} em ${quando} (horário de Brasília). Mudanças feitas depois disso ainda não aparecem aqui.`;
+  if (!texto) return;
+  const RC = window.RC;
+  onde.replaceChildren(RC.el("span", { texto: texto + " " }), RC.el("a", { href: "fontes.html", texto: "Situação das fontes" }));
+  onde.classList.toggle("verificacao-alerta", f.status !== "ok");
+  onde.hidden = false;
+}
+
 // ---- Compartilhar, agenda e aviso de erro (sem conta, sem enviar dados ao Radar)
 const REPO = "https://github.com/valbergregory/radar-oportunidades";
 function acoesCompartilhar(item, dPrazo) {
@@ -201,14 +225,24 @@ function acoesCompartilhar(item, dPrazo) {
     });
     botoes.push(externo("Google Agenda", google), ics);
   }
-  const erro = REPO + "/issues/new?title=" + encodeURIComponent("Erro na oportunidade " + item.id) +
+  // "Avisar erro": formulário anônimo do Radar (js/sugestao.js), com o id do item.
+  // Sem contas configuradas, cai no formulário do GitHub, como antes.
+  const github = REPO + "/issues/new?title=" + encodeURIComponent("Erro na oportunidade " + item.id) +
     "&body=" + encodeURIComponent(["Oportunidade " + item.id, item.titulo, "Página no Radar " + endereco, "Edital " + item.link, "",
                                    "O que está errado? (prazo, link, área, público, valor...)", ""].join("\n"));
-  botoes.push(externo("Avisar erro", erro, "botao botao-claro"));
+  const sug = window.radarSugestao;
+  const anonimo = !!(sug && sug.disponivel());
+  if (anonimo) {
+    const avisar = el("button", { type: "button", class: "botao botao-claro", id: "avisar-erro", texto: "Avisar erro" });
+    avisar.addEventListener("click", () => sug.abrir({ tipo: "problema", pagina: "oportunidade.html?id=" + item.id,
+      titulo: "Avisar erro nesta oportunidade", dica: "O que está errado? Prazo, link, área, público, valor…" }));
+    botoes.push(avisar);
+  } else botoes.push(externo("Avisar erro", github, "botao botao-claro"));
+  const sobreErro = anonimo ? "\u201cAvisar erro\u201d manda uma mensagem anônima à equipe do Radar, sem conta e sem dados seus."
+                            : "\u201cAvisar erro\u201d abre um formulário no GitHub, e para enviar é preciso ter conta lá.";
   return el("section", { class: "painel", "aria-labelledby": "titulo-compartilhar" },
     el("h2", { id: "titulo-compartilhar", texto: "Compartilhar e lembrar" }),
     el("div", { class: "acoes-compartilhar" }, ...botoes), aviso,
-    el("p", { class: "areas", texto: dPrazo
-      ? "Os botões de agenda criam um evento no dia do prazo. \u201cAvisar erro\u201d abre um formulário no GitHub, e para enviar é preciso ter conta lá."
-      : "Sem prazo identificado, não há evento para a agenda. \u201cAvisar erro\u201d abre um formulário no GitHub, e para enviar é preciso ter conta lá." }));
+    el("p", { class: "areas", texto: (dPrazo ? "Os botões de agenda criam um evento no dia do prazo. "
+                                             : "Sem prazo identificado, não há evento para a agenda. ") + sobreErro }));
 }

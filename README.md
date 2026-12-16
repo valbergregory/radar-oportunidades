@@ -135,7 +135,23 @@ orientações antes da inscrição e o link para o portal original. Na parte
 - **Copiar link**;
 - **Google Agenda**, que abre um evento já preenchido no dia do prazo;
 - **Outlook/Apple**, que baixa o `.ics` gerado pelo robô, com lembrete 3 dias antes;
-- **Avisar erro**, que abre uma issue no GitHub já preenchida com o id do item. No
+- **Avisar erro**, que abre o formulário anônimo de sugestões já marcado como
+"Problema" e grava o id do item no campo `pagina` (sem conta e sem dados de quem
+envia). Sem Firebase configurado, o botão vira um link para abrir uma issue no
+GitHub.
+
+Logo abaixo do resumo, um aviso diz quando a fonte foi lida pela última vez
+(horário de Brasília, a partir de `fontes.json`). Se a última leitura falhou ou a
+fonte foi desativada, o aviso fica em destaque e pede para conferir no edital.
+
+Na lista, dois atalhos mostram só o que **termina em até 3 dias** e o que
+**chegou nos últimos 2 dias** (estas ganham a etiqueta "Nova"). As contas de dias
+usam a data de São Paulo, ou seja, não mudam conforme o fuso do aparelho. No
+computador, a coluna de filtros fica fixa ao rolar a lista e tem rolagem própria.
+
+O formulário de sugestões tem um campo-isca invisível contra robôs e aceita no
+máximo 5 envios por sessão do navegador, para proteger a cota gratuita do
+Firebase. No
 celular, uma barra inferior leva a Início, Buscar, Calendário e, com contas
 ativas, Salvos e Perfil.
 
