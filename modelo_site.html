@@ -115,6 +115,10 @@
       <button type="button" role="tab" id="guia-prazo" aria-controls="lista" aria-selected="true">Com prazo <span class="n" id="n-prazo"></span></button>
       <button type="button" role="tab" id="guia-sem-prazo" aria-controls="lista" aria-selected="false">Fluxo contínuo e sem prazo <span class="n" id="n-sem-prazo"></span></button>
     </div>
+    <div class="atalhos" role="group" aria-label="Atalhos">
+      <button type="button" id="atalho-critico" aria-pressed="false">Terminam em até 3 dias <span class="n" id="n-critico"></span></button>
+      <button type="button" id="atalho-novas" aria-pressed="false">Chegaram nos últimos 2 dias <span class="n" id="n-novas"></span></button>
+    </div>
     <p class="aviso aviso-sem-prazo" id="aviso-sem-prazo" hidden>O Radar não achou o prazo destes itens, ou seja, eles podem ser de fluxo contínuo ou ter o prazo só no edital. Confira o prazo no edital antes de se inscrever.</p>
     <section class="acompanhando" id="acompanhando" aria-labelledby="titulo-acompanhando" hidden></section>
     <section class="acompanhando" id="para-grupos" aria-labelledby="titulo-grupos" hidden></section>
@@ -235,6 +239,7 @@ const estado = {
   // Guia da lista: "prazo" (prazo identificado) ou "sem-prazo" (fluxo contínuo e sem prazo)
   guia: salvo.guia === "sem-prazo" ? "sem-prazo" : "prazo",
   uf: regiaoDe(lerArmazenado(CHAVE_UF)) ? lerArmazenado(CHAVE_UF) : "",
+  atalho: "",  // "", "critico" ou "novas" (não fica salvo: é uma consulta rápida)
 };
 const valido = d => !!(d && typeof d === "object" && Array.isArray(d.itens) && d.areas);
 let DADOS = valido(DADOS_EMBUTIDOS) ? DADOS_EMBUTIDOS : null;
@@ -247,11 +252,22 @@ function dataBr(texto) {    // "25/11/2026" -> Date
   const [d, m, a] = (texto || "").split("/").map(Number);
   return a && m && d ? new Date(a, m - 1, d) : null;
 }
+// Datas pelo horário de Brasília (America/Sao_Paulo), como nos editais, e não pelo fuso do aparelho.
+const isoSP = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);  // "2026-12-16"
 function diasAte(iso) {
   const d = dataLocal(iso);
   if (!d) return null;
-  const h = new Date(); h.setHours(0, 0, 0, 0);
-  return Math.round((d - h) / 864e5);
+  return Math.round((d - dataLocal(isoSP(new Date()))) / 864e5);
+}
+// Atalhos da lista: prazo crítico (0 a 3 dias) e novidades (coletadas na última
+// coleta ou na anterior). A coleta é diária e guarda só a data, por isso 2 dias.
+const PRAZO_CRITICO = 3, DIAS_NOVA = 2;
+function critico(i) { const n = diasAte(i.prazo); return n !== null && n >= 0 && n <= PRAZO_CRITICO; }
+function nova(i) {
+  if (!i.coletado_em) return false;
+  const base = dataLocal(DADOS.atualizado_em ? isoSP(new Date(DADOS.atualizado_em)) : isoSP(new Date()));
+  const d = dataLocal(i.coletado_em);
+  return !!(d && base) && Math.round((base - d) / 864e5) < DIAS_NOVA;
 }
 function dataAtualizacao() {
   const quando = dataBr(DADOS.atualizado);
@@ -472,6 +488,10 @@ function cartao(i) {
   const alc = document.createElement("span"); alc.className = "etq etq-alcance";
   alc.textContent = (rel === "fora" ? "Estadual" : ALCANCES[rel]) + (i.uf && rel !== "nacional" && rel !== "internacional" ? " (" + i.uf + ")" : "");
   const extras = [alc];
+  if (nova(i)) {
+    const s = document.createElement("span"); s.className = "etq etq-nova";
+    s.textContent = "Nova"; s.title = "Chegou ao Radar nos últimos 2 dias"; extras.unshift(s);
+  }
   if (i.idioma && i.idioma !== "pt") {
     const lang = document.createElement("span"); lang.className = "etq etq-idioma";
     lang.textContent = IDIOMAS[i.idioma] || i.idioma; extras.push(lang);
@@ -512,22 +532,34 @@ function desenhar() {
   if (!DADOS) return;
   const todos = filtrar();
   const comPrazo = todos.filter(i => i.prazo), semPrazo = todos.filter(i => !i.prazo);
-  const itens = estado.guia === "sem-prazo" ? semPrazo : comPrazo;
+  const criticos = comPrazo.filter(critico), novas = todos.filter(nova);
+  const at = estado.atalho;
+  const itens = at === "critico" ? criticos : at === "novas" ? novas : estado.guia === "sem-prazo" ? semPrazo : comPrazo;
   $("n-prazo").textContent = "(" + comPrazo.length + ")";
   $("n-sem-prazo").textContent = "(" + semPrazo.length + ")";
-  $("guia-prazo").setAttribute("aria-selected", String(estado.guia === "prazo"));
-  $("guia-sem-prazo").setAttribute("aria-selected", String(estado.guia === "sem-prazo"));
-  $("aviso-sem-prazo").hidden = estado.guia !== "sem-prazo";
+  $("n-critico").textContent = "(" + criticos.length + ")";
+  $("n-novas").textContent = "(" + novas.length + ")";
+  $("guia-prazo").setAttribute("aria-selected", String(!at && estado.guia === "prazo"));
+  $("guia-sem-prazo").setAttribute("aria-selected", String(!at && estado.guia === "sem-prazo"));
+  $("atalho-critico").setAttribute("aria-pressed", String(at === "critico"));
+  $("atalho-novas").setAttribute("aria-pressed", String(at === "novas"));
+  $("aviso-sem-prazo").hidden = at !== "" || estado.guia !== "sem-prazo";
   $("lista").replaceChildren(...itens.map(cartao));
   $("vazio").hidden = itens.length > 0;
   const semSalvos = $("so-favoritos").checked && $("so-favoritos").dataset.total === "0";
   $("vazio-texto").textContent = semSalvos
     ? "Você ainda não salvou nenhuma oportunidade. Abra uma e toque em \u201cSalvar\u201d para vê-la aqui."
+    : at === "critico" ? "Nenhuma oportunidade termina nos próximos 3 dias com esses filtros."
+    : at === "novas" ? "Nenhuma oportunidade chegou nos últimos 2 dias com esses filtros."
     : estado.guia === "prazo" && semPrazo.length
       ? "Nenhuma oportunidade com prazo encontrada com esses filtros. Veja a guia \u201cFluxo contínuo e sem prazo\u201d."
       : "Nenhuma oportunidade encontrada com esses filtros.";
   const n = document.createElement("strong"); n.textContent = itens.length;
-  $("conta").replaceChildren(n, estado.guia === "sem-prazo"
+  $("conta").replaceChildren(n, at === "critico"
+    ? (itens.length === 1 ? " oportunidade termina em até 3 dias" : " oportunidades terminam em até 3 dias")
+    : at === "novas"
+    ? (itens.length === 1 ? " oportunidade chegou nos últimos 2 dias" : " oportunidades chegaram nos últimos 2 dias")
+    : estado.guia === "sem-prazo"
     ? (itens.length === 1 ? " oportunidade sem prazo identificado" : " oportunidades sem prazo identificado")
     : (itens.length === 1 ? " oportunidade aberta com prazo" : " oportunidades abertas com prazo"));
   const ativos = estado.semAreas.size + estado.semTipos.size + estado.semAlcances.size + estado.semIdiomas.size + estado.semPublicos.size > 0
@@ -608,7 +640,10 @@ if (!emApp && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
 
 // ---- Eventos
 $("busca").addEventListener("input", desenhar);
-function escolherGuia(guia) { estado.guia = guia; salvarEstado(); desenhar(); }
+function escolherGuia(guia) { estado.guia = guia; estado.atalho = ""; salvarEstado(); desenhar(); }
+function escolherAtalho(atalho) { estado.atalho = estado.atalho === atalho ? "" : atalho; desenhar(); }
+$("atalho-critico").addEventListener("click", () => escolherAtalho("critico"));
+$("atalho-novas").addEventListener("click", () => escolherAtalho("novas"));
 $("guia-prazo").addEventListener("click", () => escolherGuia("prazo"));
 $("guia-sem-prazo").addEventListener("click", () => escolherGuia("sem-prazo"));
 $("meu-uf").addEventListener("change", e => { definirUf(e.target.value); desenhar(); });

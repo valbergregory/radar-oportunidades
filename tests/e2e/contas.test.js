@@ -173,7 +173,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       const nasGuias = () => p.evaluate(() => ["n-prazo", "n-sem-prazo"]
         .reduce((s, id) => s + parseInt(document.getElementById(id).textContent.replace(/\D/g, ""), 10), 0));
       await so("SP", ["estadual", "regional", "nacional", "internacional"]);
-      ok(await nasGuias() === dados.itens.filter(i => !i.prazo || i.prazo >= new Date().toISOString().slice(0, 10)).length,
+      ok(await nasGuias() === dados.itens.filter(i => !i.prazo || i.prazo >= new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())).length,
          "alcance: com todos marcados, aparece tudo (inclusive estadual de outra região)");
       ok(await p.evaluate(() => localStorage.getItem("radar-uf")) === '"SP"', "alcance: Meu estado fica guardado no aparelho");
       await so("", ["internacional"]);
@@ -282,6 +282,22 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
        valor(sg.pagina) === "index.html" && valor(sg.dispositivo) === "computador" && !!valor(sg.criado_em) &&
        Object.keys(sg).every(k => ["tipo", "texto", "nota", "pagina", "dispositivo", "instalado", "versao", "criado_em"].includes(k)),
        "sugestão: gravada anônima (sem uid nem e-mail), com nota, página e aparelho");
+    // campo-isca: robô que preenche o campo invisível recebe "enviado" e nada é gravado
+    const antesIsca = (await sugestoes()).length;
+    await p.locator(".dialogo-sugestao label.chip-check", { hasText: "Outro" }).click();
+    await p.fill("#sugestao-texto", "Mensagem de robô.");
+    await p.evaluate(() => { document.querySelector(".dialogo-sugestao input[name=site]").value = "http://spam.invalid"; });
+    await p.click(".dialogo-sugestao button[type=submit]");
+    ok(await espera(p, "Obrigado! Sua sugestão foi enviada.") && (await sugestoes()).length === antesIsca, "sugestão: campo-isca não grava");
+    ok(await p.evaluate(() => { const r = document.querySelector(".dialogo-sugestao input[name=site]").getBoundingClientRect(); return r.right < 0; }) &&
+       await p.getAttribute(".dialogo-sugestao input[name=site]", "tabindex") === "-1", "sugestão: campo-isca fora da tela e fora do Tab");
+    // limite por sessão (protege a cota gratuita do Firebase)
+    await p.evaluate(() => sessionStorage.setItem("radar-sugestoes-enviadas", "5"));
+    await p.locator(".dialogo-sugestao label.chip-check", { hasText: "Ideia" }).click();
+    await p.fill("#sugestao-texto", "Mais uma ideia.");
+    await p.click(".dialogo-sugestao button[type=submit]");
+    ok(await espera(p, "Você já enviou várias mensagens agora") && (await sugestoes()).length === antesIsca, "sugestão: limite de 5 envios por sessão");
+    await p.evaluate(() => sessionStorage.removeItem("radar-sugestoes-enviadas"));
     await p.click(".dialogo-sugestao button:has-text('Fechar')");
 
     // entrar: asterisco na mesma linha do rótulo e validação sem balão do navegador
@@ -434,8 +450,21 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok((await hrefDe("Enviar no WhatsApp")).startsWith("https://wa.me/?text=") &&
        decodeURIComponent(await hrefDe("Enviar no WhatsApp")).includes("oportunidade.html?id=" + outroId) &&
        /action=TEMPLATE&text=.*&dates=\d{8}\/\d{8}/.test(await hrefDe("Google Agenda")) &&
-       (await hrefDe("Avisar erro")).startsWith("https://github.com/valbergregory/radar-oportunidades/issues/new?title=") &&
-       await p.isVisible("button:has-text('Copiar link')"), "oportunidade: WhatsApp, Google Agenda, copiar link e avisar erro");
+       await p.isVisible("#avisar-erro") && await p.locator("a[href*='issues/new']").count() === 0 &&
+       await p.isVisible("button:has-text('Copiar link')"), "oportunidade: WhatsApp, Google Agenda, copiar link e avisar erro (anônimo)");
+    ok(await p.isVisible("#verificacao") && /fonte .+ (em \d|não é mais lida)/.test(await p.textContent("#verificacao")) &&
+       await p.locator("#verificacao a[href='fontes.html']").count() === 1, "oportunidade: última leitura da fonte, com link para a situação das fontes");
+    await p.click("#avisar-erro");
+    ok(await p.textContent("#sugestao-titulo") === "Avisar erro nesta oportunidade" &&
+       await p.isChecked(".dialogo-sugestao input[name=tipo][value=problema]") &&
+       await p.evaluate(() => document.activeElement.id) === "sugestao-texto", "avisar erro: abre como Problema, com foco no texto");
+    await p.fill("#sugestao-texto", "O prazo mudou para outro dia.");
+    await p.click(".dialogo-sugestao button[type=submit]");
+    ok(await espera(p, "Obrigado! Sua sugestão foi enviada."), "avisar erro: confirma o envio");
+    const erroItem = (await sugestoes()).find(s => valor(s.pagina) === "oportunidade.html?id=" + outroId);
+    ok(erroItem && valor(erroItem.tipo) === "problema" && valor(erroItem.texto) === "O prazo mudou para outro dia.",
+       "avisar erro: gravado anônimo, com o id da oportunidade");
+    await p.click(".dialogo-sugestao button:has-text('Fechar')");
 
     // acompanhar: liga em uma oportunidade não salva (cria o favorito já acompanhando)
     await p.goto(SITE + "oportunidade.html?id=" + outroId); await p.waitForSelector("#acompanhar");
@@ -942,6 +971,33 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await q.click("text=Aceitar e continuar"); await q.waitForURL(u => !u.toString().includes("aceitar"));
       ok(valor((await perfil(uid)).termos_versao) === "2027-01-01", "termos: nova versão aceita e datada");
       ok(c.erros.length === 0, "termos: sem erros " + JSON.stringify(c.erros));
+      await c.close();
+    }
+
+    // atalhos da lista: prazo crítico (até 3 dias) e novidades (últimos 2 dias), com etiqueta "Nova"
+    {
+      const c = await contexto(navegador, { config: configJs("2026-11-30"), largura: 1280 });
+      const q = await c.newPage();
+      await q.goto(SITE); await q.waitForSelector(".cartao");
+      const n = async id => Number((await q.textContent(id)).replace(/\D/g, ""));
+      await q.click("#atalho-critico");
+      const crit = await q.$$eval(".cartao .selo-prazo, .cartao [class*=prazo-]", l => l.length);
+      const dias = await q.$$eval(".cartao", cs => cs.map(c => c.textContent));
+      ok(await q.getAttribute("#atalho-critico", "aria-pressed") === "true" &&
+         (await q.locator(".cartao").count()) === await n("#n-critico") &&
+         dias.every(t => /Termina hoje|Termina amanhã|Faltam [23] dias/.test(t)), "atalho: terminam em até 3 dias " + (await n("#n-critico")));
+      await q.click("#atalho-novas");
+      ok(await q.getAttribute("#atalho-critico", "aria-pressed") === "false" && await q.getAttribute("#atalho-novas", "aria-pressed") === "true" &&
+         (await q.locator(".cartao").count()) === await n("#n-novas") &&
+         (await q.locator(".cartao").count()) === (await q.locator(".cartao .etq-nova").count()), "atalho: chegaram nos últimos 2 dias, todas com \"Nova\" " + (await n("#n-novas")));
+      await q.click("#atalho-novas");
+      ok(await q.getAttribute("#atalho-novas", "aria-pressed") === "false" && (await q.locator(".cartao").count()) === await n("#n-prazo"),
+         "atalho: clicar de novo volta à lista com prazo");
+      // filtros no computador: fixos ao rolar a lista, com rolagem própria até "Limpar filtros"
+      await q.setViewportSize({ width: 1280, height: 720 });
+      await q.mouse.wheel(0, 2500); await q.mouse.move(150, 400); await q.mouse.wheel(0, 4000); await q.waitForTimeout(300);
+      ok(await q.$eval("#filtros", e => e.scrollHeight > e.clientHeight && e.scrollTop + e.clientHeight >= e.scrollHeight - 1 &&
+         e.getBoundingClientRect().bottom <= innerHeight), "filtros: rolagem própria no computador");
       await c.close();
     }
 

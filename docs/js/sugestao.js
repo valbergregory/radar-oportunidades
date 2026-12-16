@@ -40,8 +40,17 @@
   const fechar = criar("button", { type: "button", class: "botao botao-secundario", texto: "Fechar" });
   const xis = criar("button", { type: "button", class: "sugestao-fechar", "aria-label": "Fechar", texto: "\u00d7" });
   const status = criar("p", { class: "sugestao-status", role: "status", hidden: true });
+  // Campo-isca: invisível para pessoas (e fora da ordem do Tab). Robô que preenche tudo
+  // recebe "enviado" e nada é gravado. Com o limite por sessão, protege a cota gratuita do Firebase.
+  const isca = criar("input", { type: "text", name: "site", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
+  const titulo = criar("h2", { id: "sugestao-titulo", texto: "Sua opinião sobre o Radar" });
+  const PLACEHOLDER = "O que você achou? O que faltou? Encontrou algum problema?";
+  const LIMITE_SESSAO = 5, CHAVE_ENVIOS = "radar-sugestoes-enviadas";
+  const enviadas = () => { try { return Number(sessionStorage.getItem(CHAVE_ENVIOS)) || 0; } catch (e) { return 0; } };
+  const contarEnvio = () => { try { sessionStorage.setItem(CHAVE_ENVIOS, String(enviadas() + 1)); } catch (e) { /* sem armazenamento */ } };
+  let contexto = {};  // { pagina } quando aberto por "Avisar erro" numa oportunidade
   const form = criar("form", { class: "form", method: "dialog", novalidate: false },
-    criar("div", { class: "sugestao-topo" }, criar("h2", { id: "sugestao-titulo", texto: "Sua opinião sobre o Radar" }), xis),
+    criar("div", { class: "sugestao-topo" }, titulo, xis),
     criar("p", { class: "areas", texto: "É anônimo: não guardamos sua conta, e-mail nem outro dado seu. Por isso, não escreva nome, telefone ou e-mail no texto." }),
     criar("p", { class: "areas" }, "Tem conta? No ", criar("a", { href: new URL("../ideias.html", document.currentScript.src).href, texto: "Mural de ideias" }),
       " você acompanha a situação da sua ideia e apoia as dos colegas."),
@@ -49,19 +58,28 @@
     criar("fieldset", { class: "chips-escolha notas" }, criar("legend", { texto: "Que nota você dá ao Radar? (opcional)" }),
       ...opcoes("nota", { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5" }, false)),
     criar("label", { class: "campo", for: "sugestao-texto" }, "Conte para a gente", texto, contador),
+    criar("label", { class: "isca" }, "Não preencha este campo", isca),
     status,
     criar("div", { class: "acoes" }, enviar, fechar));
   const dialogo = criar("dialog", { class: "dialogo-sugestao", "aria-labelledby": "sugestao-titulo" }, form);
   document.body.append(dialogo);
 
   texto.addEventListener("input", () => { contador.textContent = texto.value.length + "/2000"; });
-  abrir.addEventListener("click", () => {
+  function abrirDialogo(opcoes = {}) {
+    contexto = { pagina: opcoes.pagina };
+    titulo.textContent = opcoes.titulo || "Sua opinião sobre o Radar";
+    texto.placeholder = opcoes.dica || PLACEHOLDER;
     const pode = podeEnviar();
     status.hidden = true; enviar.disabled = !pode;
     if (!pode) mostrar("O envio de sugestões ainda não está disponível.", false);
+    const marcado = opcoes.tipo && form.querySelector(`input[name=tipo][value="${opcoes.tipo}"]`);
+    if (marcado) marcado.checked = true;
     dialogo.showModal();
-    form.querySelector("input[name=tipo]").focus();
-  });
+    (marcado ? texto : form.querySelector("input[name=tipo]")).focus();
+  }
+  abrir.addEventListener("click", () => abrirDialogo());
+  // Usado por "Avisar erro" (js/oportunidade.js): abre já como "Problema" e guarda o id do item.
+  window.radarSugestao = { abrir: abrirDialogo, disponivel: podeEnviar };
   fechar.addEventListener("click", () => dialogo.close());
   xis.addEventListener("click", () => dialogo.close());
 
@@ -81,12 +99,16 @@
       tipo: d.get("tipo"),
       texto: texto.value.trim(),
       nota: d.get("nota") ? Number(d.get("nota")) : null,
-      pagina: location.pathname.split("/").pop() || "index.html",
+      pagina: (contexto.pagina || location.pathname.split("/").pop() || "index.html").slice(0, 100),
       // Tela de toque = celular/tablet; largura não serve (janela estreita no computador).
       dispositivo: matchMedia("(pointer: coarse)").matches ? "celular" : "computador",
       instalado,
     };
     if (campos.texto.length < 3) { texto.focus(); return; }
+    if (isca.value) { form.reset(); mostrar("Obrigado! Sua sugestão foi enviada.", true); return; }
+    if (enviadas() >= LIMITE_SESSAO) {
+      mostrar("Você já enviou várias mensagens agora. Obrigado! Para mandar mais, volte mais tarde.", false); return;
+    }
     enviar.disabled = true; enviar.textContent = "Enviando…";
     const tentar = async () => (await import(MODULO_FIREBASE)).enviarSugestao(campos);
     try {
@@ -96,6 +118,7 @@
         await new Promise(r => setTimeout(r, 1500));
         await tentar();
       }
+      contarEnvio();
       form.reset(); contador.textContent = "0/2000";
       mostrar("Obrigado! Sua sugestão foi enviada.", true);
     } catch (e) {

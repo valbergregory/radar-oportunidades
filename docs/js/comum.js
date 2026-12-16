@@ -404,11 +404,12 @@ window.RC = (() => {
     const [a, m, d] = (iso || "").split("-").map(Number);
     return a && m && d ? new Date(a, m - 1, d) : null;
   }
+  // Datas pelo horário de Brasília (America/Sao_Paulo), como nos editais, e não pelo fuso do aparelho.
+  const isoSP = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);  // "2026-12-16"
   function diasAte(iso) {
     const d = dataLocal(iso);
     if (!d) return null;
-    const h = new Date(); h.setHours(0, 0, 0, 0);
-    return Math.round((d - h) / 864e5);
+    return Math.round((d - dataLocal(isoSP(new Date()))) / 864e5);
   }
   // "Faltam 9 dias", "Termina hoje", "Encerrado", "Prazo não informado"
   function contagem(iso) {
@@ -458,7 +459,7 @@ window.RC = (() => {
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
            lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, normalizarPagina, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
            relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas, grupoAreas, opcoesAreas,
-           marcados, indisponivel, fmtData, dataLocal, diasAte, contagem, baixarIcs, mudouDesde };
+           marcados, indisponivel, fmtData, dataLocal, isoSP, diasAte, contagem, baixarIcs, mudouDesde };
 })();
 
 // Botões "mostrar senha" (olho) de qualquer página.
