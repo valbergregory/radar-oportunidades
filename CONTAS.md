@@ -49,7 +49,7 @@ coletado.
 - A sugestão de filtros só pré-marca campos que a pessoa ainda não escolheu;
   "Restaurar sugestão" é sempre manual.
 - O **e-mail não é gravado no Firestore**: ele fica só no Authentication.
-- `sugestoes/{id}`: opinião anônima da fase de testes (sem conta, uid ou e-mail).
+- `sugestoes/{id}`: opinião anônima enviada pelo botão "Dar sugestão" do rodapé (sem conta, uid ou e-mail).
   Só criação; lida pelo console.
 - `ideias/{id}`: **Mural de ideias** (página `ideias.html`). Quem tem conta lê,
   propõe e apoia. A autoria fica **privada** em `perfis/{uid}/minhas_ideias/{id}`

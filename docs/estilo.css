@@ -482,12 +482,10 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 }
 #grupo-vinculos + .erro-campo { margin-top:-4px; }
 
-/* Fase de testes: faixa no topo e formulário de sugestão */
-.faixa-testes { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; justify-content:center;
-                padding:6px 16px; background:var(--etq-fundo); color:var(--etq-texto); font-size:.88rem; text-align:center; }
-.faixa-botao { font:inherit; font-weight:700; color:var(--etq-texto); background:none; border:1px solid currentColor;
-               border-radius:999px; padding:2px 12px; min-height:32px; cursor:pointer; }
-.faixa-botao:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+/* Sugestão: botão no rodapé e formulário */
+.rodape .link-sugestao { font:inherit; font-weight:700; color:var(--marca); background:none; border:0; padding:4px 0;
+                         text-decoration:underline; cursor:pointer; }
+.rodape .link-sugestao:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
 .dialogo-sugestao { width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 32px); border:0; border-radius:16px;
                     padding:20px; background:var(--cartao); color:var(--texto); }
 .dialogo-sugestao::backdrop { background:rgb(0 0 0 / .45); }
@@ -541,7 +539,6 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
                      background:var(--cartao); color:var(--texto); }
 .dialogo-confirmar::backdrop { background:rgb(0 0 0 / .45); }
 .dialogo-confirmar p { margin:0 0 16px; font-weight:600; }
-a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 .etq-marcador { background:var(--urg-fundo); color:var(--urg-texto); margin-left:4px; }
 /* Meus grupos */
 .grupo { border:1px solid var(--borda); border-radius:14px; padding:14px; display:grid; gap:8px; }
@@ -578,7 +575,7 @@ a.faixa-botao { text-decoration:none; display:inline-flex; align-items:center; }
 .boletim h4 { margin:14px 0 8px; }
 .so-imprimir { display:none; }
 @media print {
-  .topo, .abas, .faixa-testes, .rodape, .nao-imprimir, .pular, .dialogo-sugestao, .cabeca-pagina { display:none !important; }
+  .topo, .abas, .rodape, .nao-imprimir, .pular, .dialogo-sugestao, .cabeca-pagina { display:none !important; }
   body, .painel { background:#fff !important; color:#000; }
   .painel { border:0; box-shadow:none; padding:0; }
   .boletim .lista-boletim li { break-inside:avoid; border-color:#999; }

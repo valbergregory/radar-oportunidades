@@ -1,7 +1,7 @@
 # Radar de Oportunidades
 
 > Projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional
-> Penedo), registrado no SIGAA sob o código PJ850-2026. **Versão de testes.**
+> Penedo), registrado no SIGAA sob o código PJ850-2026.
 > "Radar de Oportunidades" ainda é um nome provisório. A base de fontes
 > pesquisadas é ampliada semanalmente.
 
