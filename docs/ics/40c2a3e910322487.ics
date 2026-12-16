@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:40c2a3e910322487@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:50270115
+DTEND;VALUE=DATE:50270116
+SUMMARY:Prazo: Bolsa de TT-III em Microbiologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/caracterizacao-de-bacterias-solubiliza
+ doras-e-mineralizadoras-de-fosfato-para-a-elaboracao-de-bioinsumo-a-base
+ -de-consorcio-bacteriano-para-aumento-da-biodisponibilidade-de-p-em-solo
+ s-agricolas/10140/
+URL:https://oportunidades.fapesp.br/caracterizacao-de-bacterias-solubiliz
+ adoras-e-mineralizadoras-de-fosfato-para-a-elaboracao-de-bioinsumo-a-bas
+ e-de-consorcio-bacteriano-para-aumento-da-biodisponibilidade-de-p-em-sol
+ os-agricolas/10140/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-III em Microbiologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

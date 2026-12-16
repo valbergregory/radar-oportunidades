@@ -10,9 +10,9 @@
   "abertos": 3
  },
  "FAPEAL": {
-  "analisados": 24,
+  "analisados": 25,
   "erro": null,
-  "abertos": 3
+  "abertos": 4
  },
  "UFAL (editais)": {
   "analisados": 40,
@@ -57,7 +57,7 @@
  "ABEPRO": {
   "analisados": 10,
   "erro": null,
-  "abertos": 2
+  "abertos": 4
  },
  "IBCCRIM": {
   "analisados": 10,
@@ -82,7 +82,7 @@
  "Informática na Educação (Teoria & Prática)": {
   "analisados": 10,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "#Tear": {
   "analisados": 1,
@@ -110,17 +110,17 @@
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 75,
+  "analisados": 91,
   "erro": null,
-  "abertos": 47
+  "abertos": 57
  },
  "CONFAP": {
   "analisados": 2,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "Unicamp Grant Office": {
-  "analisados": 19,
+  "analisados": 21,
   "erro": null,
   "abertos": 12
  },
@@ -192,7 +192,7 @@
  "ANPUH (editais e prêmios)": {
   "analisados": 10,
   "erro": null,
-  "abertos": 1
+  "abertos": 2
  },
  "CONPEDI": {
   "analisados": 10,

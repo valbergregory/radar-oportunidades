@@ -50,6 +50,8 @@
   https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-atividades/
 - **CHAMADA FAPEMIG 19/2026 MINAS PARA O MUNDO - Chamada Institucional de Fomento à Internacionalização da CT&I Mineira (2027-2031)** (FAPEMIG, 12/02/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-19-2026-minas-para-o-mundo-chamada-institucional-de-fomento-a-internacionalizacao-da-cti-mineira-2027-2031
+- **DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas** (FAPEAL, 15/02/2027)  
+  https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/
 - **Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial** (CNPq, 15/02/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026
 - **Serrapilheira – 10ª chamada pública de apoio à ciência – algumas áreas** (Unicamp Grant Office, 15/02/2027)  
@@ -66,6 +68,8 @@
   https://www.fct.pt/concursos/programa-portugal-berkeley-1
 - **Chamada do CONFAP para apoio complementar a Marie Skłodowska-Curie (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
   https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-marie-sk-odowska-curie-intercambio-de-pessoal-2027
+- **Chamada do CONFAP para apoio complementar à MSCA (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
+  https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-msca-intercambio-de-pessoal-2027
 - **Chamada mobiliza jovens pesquisadores para estudos sobre vulnerabilidade e desenvolvimento no Marajó** (ANPUR, prazo não identificado)  
   https://anpur.org.br/chamada-mobiliza-jovens-pesquisadores-para-estudos-sobre-vulnerabilidade-e-desenvolvimento-no-marajo/
 - **DIRETRIZES ESPECÍFICAS DA FAPESB – CHAMADA TRANSNACIONAL CONJUNTA WATER4ALL 2026 - 2027 “GESTÃO SUSTENTÁVEL DOS RECURSOS HÍDRICOS”** (FAPESB, prazo não identificado)  
@@ -172,6 +176,11 @@
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a0-a1-lote-b-
 - **Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida** (FCT (Portugal), 19/01/2027)  
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
+
+## Chamadas para publicação (novidades)
+
+- **Edição Especial - Do Desplugado ao Plugado: desafios e perspectivas para o ensino de Computação e Cultura Digital na Educação Básica** (Informática na Educação (Teoria & Prática), 18/05/2027)  
+  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2287
 
 ---
 

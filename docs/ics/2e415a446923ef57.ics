@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:2e415a446923ef57@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Prazo: 2° PRÊMIO ANPUH ORÍ - BEATRIZ NASCIMENTO DE INTERVENÇ
+ ÃO SOCIAL E PRODUTOS TÉCNICOS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/notic
+ ias-destaque/item/8417-2-premio-ori
+URL:https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/noti
+ cias-destaque/item/8417-2-premio-ori
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: 2° PRÊMIO ANPUH ORÍ - BEATRIZ NASCIMENTO DE
+  INTERVENÇÃO SOCIAL E PRODUTOS TÉCNICOS
+END:VALARM
+END:VEVENT
+END:VCALENDAR

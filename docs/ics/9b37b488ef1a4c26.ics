@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9b37b488ef1a4c26@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Bolsas de Mestrado em Pedagogia do Paradesporto
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/centro-multiprofissional-de-estudos-pa
+ ralimpico-e-paradesportivo-cmepp-saude-formacao-alto-desempenho-e-tecnol
+ ogia/10142/
+URL:https://oportunidades.fapesp.br/centro-multiprofissional-de-estudos-p
+ aralimpico-e-paradesportivo-cmepp-saude-formacao-alto-desempenho-e-tecno
+ logia/10142/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsas de Mestrado em Pedagogia do Paradesport
+ o
+END:VALARM
+END:VEVENT
+END:VCALENDAR

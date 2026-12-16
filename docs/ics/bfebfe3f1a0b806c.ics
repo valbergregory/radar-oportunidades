@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:bfebfe3f1a0b806c@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Prazo: Edição Especial - Do Desplugado ao Plugado: desafios e p
+ erspectivas para o ensino de Computação e Cultura Digital na Educaçã
+ o Básica
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view
+ /2287
+URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/vie
+ w/2287
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edição Especial - Do Desplugado ao Plugado: 
+ desafios e perspectivas para o ensino de Computação e Cultura Digital 
+ na Educação Básica
+END:VALARM
+END:VEVENT
+END:VCALENDAR

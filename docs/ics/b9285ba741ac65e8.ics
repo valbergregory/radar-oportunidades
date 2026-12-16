@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b9285ba741ac65e8@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de TT-IV em Química de Materiais
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/nanoplataformas-multifuncionais-a-base
+ -de-materiais-2d-de-interesse-farmaceutico-e-agronomico/10144/
+URL:https://oportunidades.fapesp.br/nanoplataformas-multifuncionais-a-bas
+ e-de-materiais-2d-de-interesse-farmaceutico-e-agronomico/10144/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV em Química de Materiais
+END:VALARM
+END:VEVENT
+END:VCALENDAR

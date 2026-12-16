@@ -268,6 +268,14 @@ SUMMARY:Prazo: Bolsa de PD em Genética e Biologia Reprodutiva
 URL:https://oportunidades.fapesp.br/evolucao-de-cromossomos-sexuais-em-peixes-characoidei/10095/
 END:VEVENT
 BEGIN:VEVENT
+UID:0a5583d47cf69010@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Prazo: Bolsa de PD em Agricultura Digital
+URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/10125/
+END:VEVENT
+BEGIN:VEVENT
 UID:1fa0c4a00e6eb0df@radar-oportunidades
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -382,6 +390,30 @@ SUMMARY:Prazo: Bolsa de Mestrado em Engenharia Química
 URL:https://oportunidades.fapesp.br/filtracao-de-alta-performance-com-meios-filtrantes-contendo-nanofibras-funcionalizadas-para-mitigacao-e-deteccao-de-poluentes/10128/
 END:VEVENT
 BEGIN:VEVENT
+UID:8ff569d58f2cc565@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de Mestrado em Engenharia Qúimica / de Alimentos
+URL:https://oportunidades.fapesp.br/luz-pulsada-de-alta-intensidade-foto-reticulacao-de-biopolimeros-embalagem-e-estabilidade-de-alimentos/10136/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0d654a6c848c4d9@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de TT-II em Microbiologia
+URL:https://oportunidades.fapesp.br/caracterizacao-de-bacterias-solubilizadoras-e-mineralizadoras-de-fosfato-para-a-elaboracao-de-bioinsumo-a-base-de-consorcio-bacteriano-para-aumento-da-biodisponibilidade-de-p-em-solos-agricolas/10138/
+END:VEVENT
+BEGIN:VEVENT
+UID:b9285ba741ac65e8@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de TT-IV em Química de Materiais
+URL:https://oportunidades.fapesp.br/nanoplataformas-multifuncionais-a-base-de-materiais-2d-de-interesse-farmaceutico-e-agronomico/10144/
+END:VEVENT
+BEGIN:VEVENT
 UID:9cb9c363341d2f95@radar-oportunidades
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -469,6 +501,30 @@ DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Prazo: Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida
 URL:https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
+END:VEVENT
+BEGIN:VEVENT
+UID:78c812493c7b1f7f@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Bolsa de TT-IV em Reabilitação Robótica / Ensaios Clínicos
+URL:https://oportunidades.fapesp.br/abordagens-roboticas-hibridas-e-inteligentes-para-reabilitacao-da-marcha-high-walk/10134/
+END:VEVENT
+BEGIN:VEVENT
+UID:d364063bd13ea9e8@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Bolsas de Iniciação Científica em Pedagogia do Paradesporto
+URL:https://oportunidades.fapesp.br/centro-multiprofissional-de-estudos-paralimpico-e-paradesportivo-cmepp-saude-formacao-alto-desempenho-e-tecnologia/10141/
+END:VEVENT
+BEGIN:VEVENT
+UID:9b37b488ef1a4c26@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: Bolsas de Mestrado em Pedagogia do Paradesporto
+URL:https://oportunidades.fapesp.br/centro-multiprofissional-de-estudos-paralimpico-e-paradesportivo-cmepp-saude-formacao-alto-desempenho-e-tecnologia/10142/
 END:VEVENT
 BEGIN:VEVENT
 UID:7b6914c16ffd0ec8@radar-oportunidades
@@ -700,6 +756,14 @@ SUMMARY:Prazo: Oportunidade de bolsa FAPESP (mestrado) no Laboratório de Eletro
 URL:https://www.sbq.org.br/blog/oportunidade-de-bolsa-fapesp-mestrado-no-laboratorio-de-eletroquimica-e-eletroanalitica-e-bioinorganica-ambiental-unifesp-diadema/
 END:VEVENT
 BEGIN:VEVENT
+UID:5379c04e9cbaa09e@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: Bolsa de Doutorado em Pedagogia do Paradesporto
+URL:https://oportunidades.fapesp.br/centro-multiprofissional-de-estudos-paralimpico-e-paradesportivo-cmepp-saude-formacao-alto-desempenho-e-tecnologia/10143/
+END:VEVENT
+BEGIN:VEVENT
 UID:163323816794726e@radar-oportunidades
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270212
@@ -730,6 +794,22 @@ DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Prazo: Bolsa de PD em Descoberta de Fármacos / Parasitologia
 URL:https://oportunidades.fapesp.br/explorando-a-bioquimiodiversidade-de-microrganismos-do-atlantico-sul-e-da-antartica-descoberta-de-farmacos-de-ultima-geracao-para-infeccoes-parasitarias-e-microbianas/10124/
+END:VEVENT
+BEGIN:VEVENT
+UID:bfb0063be6160ebb@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas
+URL:https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/
+END:VEVENT
+BEGIN:VEVENT
+UID:34f0cf1bdd650fe4@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: Bolsas de Doutorado Neuroimunologia / Bioinformática
+URL:https://oportunidades.fapesp.br/analise-integrativa-da-desregulacao-neuroimune-na-caquexia-associada-ao-cancer/10133/
 END:VEVENT
 BEGIN:VEVENT
 UID:a08dba7dfc30a37b@radar-oportunidades
@@ -929,6 +1009,14 @@ SUMMARY:Prazo: FAPESP e Organização Europeia para a Pesquisa Nuclear (CERN) �
 URL:https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
 END:VEVENT
 BEGIN:VEVENT
+UID:2e415a446923ef57@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Prazo: 2° PRÊMIO ANPUH ORÍ - BEATRIZ NASCIMENTO DE INTERVENÇÃO SOCIAL E PRODUTOS TÉCNICOS
+URL:https://www.anpuh.org.br/index.php/2015-01-20-00-01-55/noticias2/noticias-destaque/item/8417-2-premio-ori
+END:VEVENT
+BEGIN:VEVENT
 UID:7a65d39c6ed34aff@radar-oportunidades
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20270331
@@ -951,6 +1039,14 @@ DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Prazo: Bolsa de Doutorado em Engenharia Mecatrônica
 URL:https://oportunidades.fapesp.br/otic--centro-de-inovacao-em-tecnologia-offshore/10099/
+END:VEVENT
+BEGIN:VEVENT
+UID:bfebfe3f1a0b806c@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Prazo: Edição Especial - Do Desplugado ao Plugado: desafios e perspectivas para o ensino de Computação e Cultura Digital na Educação Básica
+URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2287
 END:VEVENT
 BEGIN:VEVENT
 UID:60bd1130a106ceda@radar-oportunidades
@@ -999,5 +1095,13 @@ DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Prazo: Processo Seletivo de Estudantes para atuarem como bolsistas CTEC/PAESPE-2027
 URL:https://editais.ufal.br/extensao/processo-seletivo-de-estudantes-para-atuarem-como-bolsistas-ctec-paespe-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:40c2a3e910322487@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:50270115
+DTEND;VALUE=DATE:50270116
+SUMMARY:Prazo: Bolsa de TT-III em Microbiologia
+URL:https://oportunidades.fapesp.br/caracterizacao-de-bacterias-solubilizadoras-e-mineralizadoras-de-fosfato-para-a-elaboracao-de-bioinsumo-a-base-de-consorcio-bacteriano-para-aumento-da-biodisponibilidade-de-p-em-solos-agricolas/10140/
 END:VEVENT
 END:VCALENDAR

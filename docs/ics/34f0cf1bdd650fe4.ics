@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:34f0cf1bdd650fe4@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: Bolsas de Doutorado Neuroimunologia / Bioinformática
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/analise-integrativa-da-desregulacao-ne
+ uroimune-na-caquexia-associada-ao-cancer/10133/
+URL:https://oportunidades.fapesp.br/analise-integrativa-da-desregulacao-n
+ euroimune-na-caquexia-associada-ao-cancer/10133/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsas de Doutorado Neuroimunologia / Bioinfor
+ mática
+END:VALARM
+END:VEVENT
+END:VCALENDAR
