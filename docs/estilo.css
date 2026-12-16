@@ -5,7 +5,7 @@
   --marca:#0b4a8b; --realce:#e8f0fb; --foco:#c2410c; --campo:#7b8799;
   --etq-fundo:#dbe8f8; --etq-texto:#0b4a8b;
   --urg-fundo:#ffedd5; --urg-texto:#9a3412;
-  --nor-fundo:#dbe8f8; --nor-texto:#0b4a8b;
+  --nor-fundo:#dbe8f8; --nor-texto:#0b4a8b; --sobre-marca:#fff;
   --sem-fundo:#e9ecf1; --sem-texto:#3f4754;
   --sombra:0 1px 2px rgba(20,33,61,.06), 0 2px 8px rgba(20,33,61,.06);
 }
@@ -13,7 +13,7 @@
   :root {
     color-scheme: dark;
     --fundo:#0f1620; --cartao:#18212d; --texto:#e7edf5; --suave:#a9b4c2; --borda:#2c3746;
-    --marca:#8cc4ff; --realce:#1c2a3b; --foco:#fdba74; --campo:#6b7789;
+    --marca:#8cc4ff; --sobre-marca:#0f1620; --realce:#1c2a3b; --foco:#fdba74; --campo:#6b7789;
     --etq-fundo:#16324f; --etq-texto:#b9d9ff;
     --urg-fundo:#4a2410; --urg-texto:#fdba74;
     --nor-fundo:#16324f; --nor-texto:#b9d9ff;
@@ -23,16 +23,16 @@
 }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
-body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+body { margin:0; font:100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
        background:var(--fundo); color:var(--texto); }
 svg { flex:none; }
 button, input, select { font:inherit; color:inherit; }
 :focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
            white-space:nowrap; margin:-1px; padding:0; border:0; }
-.pular { position:absolute; left:8px; top:-60px; z-index:50; background:#fff; color:#0b4a8b;
+.pular { position:absolute; left:8px; top:0; transform:translateY(-150%); z-index:50; background:#fff; color:#0b4a8b;
          padding:8px 12px; border-radius:8px; font-weight:600; }
-.pular:focus { top:8px; }
+.pular:focus { transform:translateY(8px); }
 
 /* Cabeçalho */
 .topo { background:linear-gradient(135deg, #0b4a8b 0%, #083a6e 100%); color:#fff;
@@ -229,7 +229,8 @@ button, input, select { font:inherit; color:inherit; }
 .acoes { display:flex; gap:12px; flex-wrap:wrap; }
 .acoes .botao { flex:1 1 220px; }
 .resumo-rapido dl { margin:0; display:grid; gap:0; }
-.resumo-rapido .item { display:grid; grid-template-columns:28px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--borda); }
+.resumo-rapido .item { position:relative; padding:10px 0 10px 38px; border-top:1px solid var(--borda); }
+.resumo-rapido .rr-ico { position:absolute; left:0; top:10px; }
 .resumo-rapido .item:first-child { border-top:0; }
 .resumo-rapido svg { width:24px; height:24px; color:var(--marca); }
 .resumo-rapido dt { font-weight:700; color:var(--texto); }
@@ -513,7 +514,7 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .ideias-abas { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
 .ideias-abas button { font:inherit; font-weight:600; min-height:42px; padding:6px 14px; border-radius:999px; cursor:pointer;
                       border:1px solid var(--borda); background:var(--cartao); color:var(--texto); }
-.ideias-abas button[aria-selected="true"] { background:var(--marca); border-color:var(--marca); color:#fff; }
+.ideias-abas button[aria-selected="true"] { background:var(--marca); border-color:var(--marca); color:var(--sobre-marca); }
 .ideias-abas button:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
 .lista-ideias { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
 .ideia { border:1px solid var(--borda); border-radius:14px; padding:14px; background:var(--cartao); display:grid; gap:8px; }
@@ -594,7 +595,7 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .guias-lista { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
 .guias-lista button { font:inherit; font-weight:600; min-height:42px; padding:6px 14px; border-radius:999px; cursor:pointer;
                       border:1px solid var(--borda); background:var(--cartao); color:var(--texto); }
-.guias-lista button[aria-selected="true"] { background:var(--marca); border-color:var(--marca); color:#fff; }
+.guias-lista button[aria-selected="true"] { background:var(--marca); border-color:var(--marca); color:var(--sobre-marca); }
 .guias-lista button:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
 .guias-lista .n { font-weight:400; }
 /* Atalhos: prazo crítico e novidades (botões que ligam e desligam) */
@@ -636,7 +637,7 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .grupo-areas > summary::after { content:"▸"; font-size:.85rem; }
 .grupo-areas[open] > summary::after { content:"▾"; }
 .grupo-areas > summary span:first-child { flex:1; }
-.conta-areas { font-size:.85rem; font-weight:400; color:#4b5563; }
+.conta-areas { font-size:.85rem; font-weight:400; color:var(--suave); }
 .grupo-areas .acoes-grupo { display:flex; gap:16px; margin:0 0 4px; }
 .grupo-areas .acoes-grupo .link-botao { min-height:32px; }
 .areas-agrupadas .pilulas { display:flex; flex-wrap:wrap; gap:8px; padding:4px 0 10px; }
@@ -658,3 +659,39 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .item-importar { display:flex; gap:8px; align-items:flex-start; }
 .item-importar input { margin-top:4px; flex:none; }
 .etq-ok { border-color:#2e7d32; }
+
+/* ---------- Acessibilidade */
+/* Estado não só pela cor: guias, abas e atalhos ligados ganham um sinal de marcado. */
+.guias-lista button[aria-selected="true"]::before, .ideias-abas button[aria-selected="true"]::before,
+.atalhos button[aria-pressed="true"]::before { content:"✓ "; font-weight:700; }
+.atalhos button[aria-pressed="true"] { border-width:2px; }
+/* Letra ampliada (até 200%) em telas estreitas: nada passa da borda. */
+.marca > *, .marca-link > *, .lista-ok li > span, .lista-revistas > li > *, .form .grade-campos > * { min-width:0; }
+.topo h1, .marca-link strong, .cabeca-pagina h1 { overflow-wrap:break-word; hyphens:auto; }
+main a, .rodape a, .lista-ok li > span { overflow-wrap:anywhere; }
+.campo select, .form select { width:100%; }
+.lista-revistas > li { flex-wrap:wrap; }
+@media (max-width:899px) {
+  /* Rótulos da barra: no tamanho normal nada muda; com letra ampliada em tela estreita, limita à largura da tela para não quebrar palavras. */
+  .abas a { min-width:0; text-align:center; line-height:1.1; padding:0 2px; font-size:min(.78rem, 3.9vw); white-space:nowrap; }
+}
+/* Contraste reforçado, para quem pede no sistema. */
+@media (prefers-contrast: more) {
+  :root { --suave:var(--texto); --borda:#5b6b80; --campo:#3f4b5b; }
+  .cartao, .painel, .filtros fieldset { border:1px solid var(--texto); }
+  a { text-decoration-thickness:2px; }
+}
+/* Modo de alto contraste do Windows: bordas e foco com as cores do sistema. */
+@media (forced-colors: active) {
+  .guias-lista button, .ideias-abas button, .atalhos button, .botao, .cartao, .etq { border:1px solid ButtonText; }
+  .guias-lista button[aria-selected="true"], .ideias-abas button[aria-selected="true"], .atalhos button[aria-pressed="true"] {
+    forced-color-adjust:none; background:Highlight; color:HighlightText; border-color:Highlight; }
+  :focus-visible { outline:3px solid Highlight; }
+}
+.ordem { flex-wrap:wrap; } .ordem select { min-width:0; max-width:100%; }
+.destaque > * { min-width:0; } .destaque h1 { overflow-wrap:break-word; hyphens:auto; }
+.campo { grid-template-columns:minmax(0, 1fr); } .campo input, .campo select, .campo textarea { min-width:0; max-width:100%; }
+.campo .areas, #endereco, .areas { overflow-wrap:anywhere; }
+/* Palavra longa que não cabe na linha quebra (com hífen onde o navegador souber). Tabelas ficam de fora: lá a rolagem é horizontal. */
+main :is(h1, h2, h3, p, li, dt, dd, label, legend, summary) { overflow-wrap:anywhere; }
+main :is(h1, h2, h3) { hyphens:auto; }

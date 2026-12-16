@@ -1,0 +1,32 @@
+name: Acessibilidade
+
+# Auditoria automática (axe-core, letra ampliada, teclado) a cada PR que mexe no site.
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "modelo_site.html"
+      - "tests/a11y/**"
+      - ".github/workflows/acessibilidade.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditoria:
+    # 24.04 fixo: o Playwright 1.56 ainda não roda no ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # O Node já vem no ubuntu-latest; só as duas ferramentas de teste são instaladas.
+      # Fora de tests/, para não baixar os emuladores do Firebase (que este teste não usa).
+      - name: Instalar Playwright e axe-core
+        run: |
+          mkdir -p "$RUNNER_TEMP/ferramentas" && cd "$RUNNER_TEMP/ferramentas"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Auditar o site
+        run: NODE_PATH="$RUNNER_TEMP/ferramentas/node_modules" node tests/a11y/acessibilidade.test.js
