@@ -98,9 +98,12 @@ async function axe(p) {
     {
       const ctx = await navegador.newContext({ viewport: { width: 320, height: 640 }, serviceWorkers: "block" });
       await bloquearRede(ctx, base);
+      // Duas passadas: a fonte do sistema e uma fonte larga (DejaVu Sans, comum no Linux),
+      // para o resultado não depender da fonte instalada na máquina que roda o teste.
+      for (const [fonte, css] of [["fonte do sistema", ""], ["fonte larga", "body, body * { font-family:'DejaVu Sans', Verdana, sans-serif !important; }"]])
       for (const pg of PAGINAS) {
         const p = await abrir(ctx, base, pg);
-        await p.addStyleTag({ content: "html { font-size:150% !important; }" });
+        await p.addStyleTag({ content: "html { font-size:150% !important; } " + css });
         await p.waitForTimeout(150);
         const r = await p.evaluate(() => {
           const largura = document.documentElement.clientWidth;
@@ -118,7 +121,7 @@ async function axe(p) {
           return { sobra, fora, letra };
         });
         ok(r.sobra <= 0 && r.fora.length === 0 && r.letra >= 23.9,
-           `letra 150% em 320 px: ${pg}` + (r.sobra > 0 || r.fora.length ? ` (sobra ${r.sobra}px: ${r.fora.join(", ")})` : "") + (r.letra < 23.9 ? ` (letra ${r.letra}px)` : ""));
+           `letra 150% em 320 px (${fonte}): ${pg}` + (r.sobra > 0 || r.fora.length ? ` (sobra ${r.sobra}px: ${r.fora.join(", ")})` : "") + (r.letra < 23.9 ? ` (letra ${r.letra}px)` : ""));
         await p.close();
       }
       await ctx.close();

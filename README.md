@@ -255,7 +255,8 @@ O teste `tests/a11y/acessibilidade.test.js` roda no GitHub Actions (fluxo
 - o axe-core nas 15 páginas, no computador e no celular, nos temas claro e escuro;
 - os estados abertos, isto é, filtros no celular, atalhos ligados, guia "sem prazo"
   e o diálogo de sugestão;
-- letra a 150% numa tela de 320 px, sem nada passar da borda;
+- letra a 150% numa tela de 320 px, sem nada passar da borda, com a fonte do
+  sistema e com uma fonte mais larga (DejaVu Sans), comum no Linux;
 - o teclado, ou seja, "Ir para a lista" no primeiro Tab, foco visível em todas as
   paradas e Esc fechando o diálogo com o foco de volta ao botão.
 

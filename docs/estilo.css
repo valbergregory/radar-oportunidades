@@ -692,3 +692,6 @@ main a, .rodape a, .lista-ok li > span { overflow-wrap:anywhere; }
 .destaque > * { min-width:0; } .destaque h1 { overflow-wrap:break-word; hyphens:auto; }
 .campo { grid-template-columns:minmax(0, 1fr); } .campo input, .campo select, .campo textarea { min-width:0; max-width:100%; }
 .campo .areas, #endereco, .areas { overflow-wrap:anywhere; }
+/* Palavra longa que não cabe na linha quebra (com hífen onde o navegador souber). Tabelas ficam de fora: lá a rolagem é horizontal. */
+main :is(h1, h2, h3, p, li, dt, dd, label, legend, summary) { overflow-wrap:anywhere; }
+main :is(h1, h2, h3) { hyphens:auto; }
