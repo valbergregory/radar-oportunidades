@@ -91,7 +91,7 @@ import * as FB from "./firebase.js";
   const acoes = el("div", { class: "acoes" }, portal);
   const compartilhar = acoesCompartilhar(item, dPrazo && dias >= 0 ? dPrazo : null);
 
-  const item2 = (icone, t, v) => el("div", { class: "item" }, el("span", { html: icone }), el("div", {}, el("dt", { texto: t }), el("dd", { texto: v })));
+  const item2 = (icone, t, v) => el("div", { class: "item" }, el("dt", {}, el("span", { class: "rr-ico", html: icone, "aria-hidden": "true" }), t), el("dd", { texto: v }));
   const lateral = el("aside", { class: "painel resumo-rapido", "aria-labelledby": "rr" }, el("h2", { id: "rr", texto: "Resumo rápido" }),
     el("dl", {}, item2(RC.I.documento, "Organização responsável", item.fonte), item2(RC.I.maleta, "Tipo", tipo),
        item2(RC.I.camadas, "Áreas", areas.join(", ")), item2(RC.I.calendario, "Prazo de inscrição", prazoTexto),

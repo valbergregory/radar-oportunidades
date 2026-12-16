@@ -246,6 +246,29 @@ conta, `docs/privacidade.html` e `docs/termos.html` são estáticas; só
 Quando uma fonte falha, o fluxo termina com erro e o GitHub avisa por e-mail.
 O que foi coletado das outras fontes é salvo normalmente.
 
+## Acessibilidade
+
+O site segue a WCAG 2.2 nível AA no que dá para conferir de forma automática.
+O teste `tests/a11y/acessibilidade.test.js` roda no GitHub Actions (fluxo
+"Acessibilidade") em todo PR que mexe no site e confere
+
+- o axe-core nas 15 páginas, no computador e no celular, nos temas claro e escuro;
+- os estados abertos, isto é, filtros no celular, atalhos ligados, guia "sem prazo"
+  e o diálogo de sugestão;
+- letra a 150% numa tela de 320 px, sem nada passar da borda;
+- o teclado, ou seja, "Ir para a lista" no primeiro Tab, foco visível em todas as
+  paradas e Esc fechando o diálogo com o foco de volta ao botão.
+
+O site também respeita o tamanho de letra escolhido no navegador, marca guias e
+atalhos ligados com "✓" (não só pela cor) e se ajusta a quem pede mais contraste
+no sistema e ao modo de alto contraste do Windows. Os formulários mostram o erro
+fixo abaixo do campo, ligado a ele e anunciado pelo leitor de tela.
+
+Para rodar no computador, de dentro de `tests/`, use `npm install` e depois
+`npm run a11y`. As páginas de conta são vistas como quem não entrou. Com a conta
+aberta, quem cobre é o teste e2e. A revisão com leitor de tela de verdade (NVDA,
+TalkBack, VoiceOver) continua manual.
+
 ## Aplicativo (PWA)
 
 O site é gerado a partir de `modelo_site.html` (HTML, CSS e JavaScript puros, sem
