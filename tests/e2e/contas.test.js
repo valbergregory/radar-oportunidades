@@ -130,7 +130,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(await espera(p, "Contas ainda não disponíveis"), "sem configuração: cadastro.html também");
       await p.goto(SITE + "oportunidade.html?id=" + umId); await p.waitForSelector("#op-titulo"); await p.waitForTimeout(300);
       ok(await p.locator("#lugar-favorito *").count() === 0, "sem configuração: oportunidade sem favoritar");
-      await p.goto(SITE); await p.click(".faixa-botao");
+      await p.goto(SITE); await p.click("#dar-sugestao");
       ok(await p.isVisible(".dialogo-sugestao") && await p.isDisabled(".dialogo-sugestao button[type=submit]") &&
          await p.isVisible("text=O envio de sugestões ainda não está disponível."), "sem configuração: sugestão avisa que o envio não está disponível");
       await p.click(".dialogo-sugestao button:has-text('Fechar')");
@@ -257,9 +257,11 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.goto(SITE); await p.waitForSelector("#acao-conta:not([hidden])");
     ok(await p.textContent("#acao-conta-rotulo") === "Entrar", "com configuração: index mostra Entrar");
 
-    // sugestão anônima (fase de testes), sem conta
-    ok(await p.isVisible(".faixa-testes:has-text('Versão de testes')"), "faixa: \"Versão de testes\" no topo");
-    await p.click(".faixa-botao");
+    // sugestão anônima, sem conta (botão no rodapé; a faixa "Versão de testes" saiu)
+    ok(await p.locator(".faixa-testes").count() === 0 && !(await p.textContent("body")).includes("Versão de testes"), "sem faixa \"Versão de testes\"");
+    ok(await p.locator(".rodape #dar-sugestao").count() === 1 && await p.locator(".rodape a[href$='ideias.html']").count() >= 1,
+       "rodapé: Dar sugestão e Mural de ideias");
+    await p.click("#dar-sugestao");
     await p.click(".dialogo-sugestao button[type=submit]");
     ok((await sugestoes()).length === 0 && await p.locator(".dialogo-sugestao .erro-campo, .dialogo-sugestao :invalid").count() > 0,
        "sugestão: sem assunto e texto não envia");
@@ -497,7 +499,6 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       const c2 = await contexto(navegador, { config: configJs(), largura: 1280 });
       const q = await c2.newPage(); q.on("dialog", d => d.accept());
       await q.goto(SITE + "entrar.html?voltar=" + encodeURIComponent("ideias.html?aba=nova"));
-      ok(Math.round((await q.locator(".faixa-testes").boundingBox()).height) < 50, "faixa: uma linha só no computador");
       await q.fill("#email", "colega@exemplo.invalid"); await q.fill("#senha", "colega1234"); await q.click("#botao-entrar");
       await q.waitForSelector("#ideia-titulo");
       await q.fill("#ideia-titulo", "Filtrar pelo meu curso");

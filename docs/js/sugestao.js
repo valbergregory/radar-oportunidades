@@ -1,15 +1,11 @@
-// Radar de Oportunidades: faixa "Versão de testes" e formulário "Dar sugestão",
-// em todas as páginas. A sugestão é ANÔNIMA: vai para a coleção "sugestoes" do
+// Radar de Oportunidades: botão "Dar sugestão" no rodapé de todas as páginas e o
+// formulário. A sugestão é ANÔNIMA: vai para a coleção "sugestoes" do
 // Firestore (só escrita; ninguém lê pelo site, só pelo console do Firebase),
 // sem conta, e-mail ou identificador da pessoa. Ver firestore.rules.
-//
-// Para tirar a faixa quando a fase de testes acabar: FAIXA_TESTES = false.
 "use strict";
 (() => {
-  const FAIXA_TESTES = true;
   const MODULO_FIREBASE = new URL("firebase.js", document.currentScript.src).href;
   const TIPOS = { ideia: "Ideia", problema: "Problema", elogio: "Elogio", outro: "Outro" };
-  if (!FAIXA_TESTES) return;
 
   // Lido na hora do clique: no index, conta-config.js é carregado depois deste arquivo.
   function podeEnviar() {
@@ -27,12 +23,12 @@
     return e;
   }
 
-  // ---- faixa no topo
-  const abrir = criar("button", { type: "button", class: "faixa-botao", "aria-haspopup": "dialog", texto: "Dar sugestão" });
-  const faixa = criar("div", { class: "faixa-testes", role: "region", "aria-label": "Versão de testes" },
-    criar("span", { texto: "Versão de testes · nome provisório · novas fontes toda semana" }), abrir,
-    criar("a", { class: "faixa-botao", href: new URL("../ideias.html", document.currentScript.src).href, texto: "Mural de ideias" }));
-  document.body.prepend(faixa);
+  // ---- convite no rodapé (a faixa "Versão de testes" do topo saiu em 16/12/2026)
+  const abrir = criar("button", { type: "button", class: "link-sugestao", id: "dar-sugestao", "aria-haspopup": "dialog", texto: "Dar sugestão" });
+  const convite = criar("p", { class: "rodape-sugestao" }, "Encontrou um problema ou tem uma ideia? ", abrir, " · ",
+    criar("a", { href: new URL("../ideias.html", document.currentScript.src).href, texto: "Mural de ideias" }));
+  const rodape = document.querySelector(".rodape-dentro");
+  if (rodape) rodape.append(convite); else document.body.append(criar("footer", { class: "rodape" }, criar("div", { class: "rodape-dentro" }, convite)));
 
   // ---- formulário (diálogo)
   const opcoes = (nome, valores, obrigatorio) => Object.entries(valores).map(([v, r], n) =>
