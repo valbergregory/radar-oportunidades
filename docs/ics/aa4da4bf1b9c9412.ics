@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:aa4da4bf1b9c9412@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de Mestrado em Engenharia Química
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/filtracao-de-alta-performance-com-meio
+ s-filtrantes-contendo-nanofibras-funcionalizadas-para-mitigacao-e-detecc
+ ao-de-poluentes/10128/
+URL:https://oportunidades.fapesp.br/filtracao-de-alta-performance-com-mei
+ os-filtrantes-contendo-nanofibras-funcionalizadas-para-mitigacao-e-detec
+ cao-de-poluentes/10128/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Mestrado em Engenharia Química
+END:VALARM
+END:VEVENT
+END:VCALENDAR

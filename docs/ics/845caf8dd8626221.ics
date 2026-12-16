@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:845caf8dd8626221@radar-oportunidades
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Prazo: Bolsa de PD em Descoberta de Fármacos / Parasitologia
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/explorando-a-bioquimiodiversidade-de-m
+ icrorganismos-do-atlantico-sul-e-da-antartica-descoberta-de-farmacos-de-
+ ultima-geracao-para-infeccoes-parasitarias-e-microbianas/10124/
+URL:https://oportunidades.fapesp.br/explorando-a-bioquimiodiversidade-de-
+ microrganismos-do-atlantico-sul-e-da-antartica-descoberta-de-farmacos-de
+ -ultima-geracao-para-infeccoes-parasitarias-e-microbianas/10124/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Descoberta de Fármacos / Paras
+ itologia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

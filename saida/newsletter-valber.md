@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 15/12/2026
+# Radar de Oportunidades, edição de 16/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **SBSC 2027 – Artigos de Pesquisa, Desenho de Pesquisa e Ideias Inovadoras** (SBC (JEMS), 15/12/2026)  
-  https://sbsc.sbc.org.br/2027/?trilha=artigos
-- **Bolsa de PD em Direito** (FAPESP (oportunidades), 15/12/2026)  
-  https://oportunidades.fapesp.br/centro-multidisciplinar-de-estrategia-pesquisa-e-inovacao-da-procuradoria-geral-do-estado-de-sao-paulo-cemepi-pge/10058/
 - **Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)** (FAPERJ, 18/12/2026)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf
 - **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
@@ -35,6 +31,10 @@
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+- **Bolsa de TT-IV-A em Desenvolvimento de Software** (FAPESP (oportunidades), 06/01/2027)  
+  https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-computacionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-integridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
+- **Bolsas de mestrado e doutorado Eiffel (França)** (Campus France (Eiffel), 06/01/2027)  
+  https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
 
 ## Fomento e editais (novidades)
 
@@ -64,6 +64,8 @@
   https://fapesp.br/18531/chamada-de-propostas-fapesp-cern-2026
 - **Programa Portugal-Berkeley** (FCT (Portugal), 30/12/2027)  
   https://www.fct.pt/concursos/programa-portugal-berkeley-1
+- **Chamada do CONFAP para apoio complementar a Marie Skłodowska-Curie (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
+  https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-marie-sk-odowska-curie-intercambio-de-pessoal-2027
 - **Chamada mobiliza jovens pesquisadores para estudos sobre vulnerabilidade e desenvolvimento no Marajó** (ANPUR, prazo não identificado)  
   https://anpur.org.br/chamada-mobiliza-jovens-pesquisadores-para-estudos-sobre-vulnerabilidade-e-desenvolvimento-no-marajo/
 - **DIRETRIZES ESPECÍFICAS DA FAPESB – CHAMADA TRANSNACIONAL CONJUNTA WATER4ALL 2026 - 2027 “GESTÃO SUSTENTÁVEL DOS RECURSOS HÍDRICOS”** (FAPESB, prazo não identificado)  
@@ -83,8 +85,6 @@
 
 ## Bolsas (novidades)
 
-- **Bolsa de PD em Direito** (FAPESP (oportunidades), 15/12/2026)  
-  https://oportunidades.fapesp.br/centro-multidisciplinar-de-estrategia-pesquisa-e-inovacao-da-procuradoria-geral-do-estado-de-sao-paulo-cemepi-pge/10058/
 - **Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)** (FAPERJ, 18/12/2026)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf
 - **Bolsa de PD em Administração Pública / Ciências Sociais Aplicadas / Engenharias** (FAPESP (oportunidades), 21/12/2026)  
@@ -126,8 +126,6 @@
 
 ## Congressos e eventos (novidades)
 
-- **SBSC 2027 – Artigos de Pesquisa, Desenho de Pesquisa e Ideias Inovadoras** (SBC (JEMS), 15/12/2026)  
-  https://sbsc.sbc.org.br/2027/?trilha=artigos
 - **XIX Escola Supercomputador Santos Dumont (ESDumont 2027)** (LNCC, 08/01/2027)  
   https://www.verao.lncc.br/esdumont/
 - **SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos** (SBC (JEMS), 11/01/2027)  
