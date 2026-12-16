@@ -74,6 +74,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         Limpar filtros
       </button>
+      <button type="button" class="botao botao-claro" id="copiar-selecao">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        Copiar link destes filtros
+      </button>
+      <p class="msg ok" id="link-copiado" role="status" hidden></p>
+      <p class="dica-filtro"><a href="divulgar.html">Divulgar uma área com cartaz e QR</a></p>
     </div>
   </aside>
 
@@ -111,6 +117,10 @@
     </div>
 
     <p class="aviso" id="aviso" role="status" hidden></p>
+    <div class="selecao" id="selecao" role="status" hidden>
+      <p>Você abriu um link com uma seleção pronta, isto é, <strong id="selecao-texto"></strong>. Seus filtros guardados não mudaram.</p>
+      <a class="botao botao-claro" href="./" id="sair-selecao">Ver com os meus filtros</a>
+    </div>
     <div class="guias-lista" role="tablist" aria-label="Prazo">
       <button type="button" role="tab" id="guia-prazo" aria-controls="lista" aria-selected="true">Com prazo <span class="n" id="n-prazo"></span></button>
       <button type="button" role="tab" id="guia-sem-prazo" aria-controls="lista" aria-selected="false">Fluxo contínuo e sem prazo <span class="n" id="n-sem-prazo"></span></button>
@@ -141,7 +151,7 @@
     </p>
     <p>Os prazos são estimados automaticamente a partir da página de origem.</p>
     <p class="sobre-projeto" id="sobre-projeto">Projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo), registrado no SIGAA sob o código PJ850-2026. &ldquo;Radar de Oportunidades&rdquo; ainda é um nome provisório. A base de fontes pesquisadas é ampliada semanalmente.</p>
-    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="fontes.html">Fontes oficiais</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+    <p><a href="boletim.html">Boletim da semana</a> · <a href="publicar.html">Onde publicar</a> · <a href="fontes.html">Fontes oficiais</a> · <a href="numeros.html">Números</a> · <a href="divulgar.html">Divulgar</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></p>
   </div>
 </footer>
 
@@ -240,6 +250,7 @@ const estado = {
   guia: salvo.guia === "sem-prazo" ? "sem-prazo" : "prazo",
   uf: regiaoDe(lerArmazenado(CHAVE_UF)) ? lerArmazenado(CHAVE_UF) : "",
   atalho: "",  // "", "critico" ou "novas" (não fica salvo: é uma consulta rápida)
+  selecao: null,  // filtros vindos do endereço (link compartilhado); enquanto valer, nada é salvo
 };
 const valido = d => !!(d && typeof d === "object" && Array.isArray(d.itens) && d.areas);
 let DADOS = valido(DADOS_EMBUTIDOS) ? DADOS_EMBUTIDOS : null;
@@ -281,6 +292,7 @@ function momentoAtualizacao() {
 }
 
 function salvarEstado() {
+  if (estado.selecao) return;  // link compartilhado: não mexe nos filtros guardados da pessoa
   gravar(CHAVE, { semAreas:[...estado.semAreas], semTipos:[...estado.semTipos], semAlcances:[...estado.semAlcances],
                   semIdiomas:[...estado.semIdiomas], semPublicos:[...estado.semPublicos], ordem:estado.ordem, guia:estado.guia });
 }
@@ -293,6 +305,7 @@ window.radar = {
   // Preferências da conta viram filtros (listas vazias = não mexe naquele filtro).
   aplicarInteresses(areas, tipos, alcances = [], idiomas = [], uf, publicos = []) {
     if (!DADOS) return false;
+    if (estado.selecao) return true;  // o link aberto vale nesta visita
     if (areas.length) estado.semAreas = new Set(Object.keys(DADOS.areas).filter(a => !areas.includes(a)));
     if (tipos.length) estado.semTipos = new Set(Object.keys(TIPOS).filter(t => !tipos.includes(t)));
     if (alcances.length) estado.semAlcances = new Set(Object.keys(ALCANCES).filter(a => !alcances.includes(a)));
@@ -304,7 +317,79 @@ window.radar = {
   },
   uf: () => estado.uf,
   dados: () => DADOS,
+  emSelecao: () => !!estado.selecao,
 };
+
+// ---- Links com filtros prontos (para divulgar uma área, um público etc.)
+// ?grande=ciencias-exatas-e-da-terra&area=computacao,matematica&publico=graduacao
+// &tipo=bolsa&alcance=nacional&idioma=pt&uf=AL&q=texto&guia=sem-prazo
+const PARAMS_SELECAO = ["grande", "area", "publico", "tipo", "alcance", "idioma", "uf", "q", "guia"];
+const slug = s => semAcento(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function lerSelecao() {
+  const u = new URLSearchParams(location.search);
+  if (!PARAMS_SELECAO.some(k => u.get(k))) return null;
+  const lista = k => (u.get(k) || "").split(",").map(s => s.trim()).filter(Boolean);
+  return { grande: lista("grande"), area: lista("area"), publico: lista("publico"), tipo: lista("tipo"),
+           alcance: lista("alcance"), idioma: lista("idioma"), uf: (u.get("uf") || "").toUpperCase(),
+           q: (u.get("q") || "").slice(0, 80), guia: u.get("guia") === "sem-prazo" ? "sem-prazo" : "" };
+}
+// Só marca o que veio no link; o que não veio fica todo marcado.
+function aplicarSelecao(s) {
+  const grandes = DADOS.grandes_areas || {};
+  const areas = new Set(s.area.filter(a => DADOS.areas[a]));
+  for (const [nome, lista] of Object.entries(grandes)) if (s.grande.includes(slug(nome))) lista.forEach(a => DADOS.areas[a] && areas.add(a));
+  const desmarcar = (opcoes, escolhidas) => {
+    const validas = escolhidas.filter(v => v in opcoes);
+    return new Set(validas.length ? Object.keys(opcoes).filter(v => !validas.includes(v)) : []);
+  };
+  estado.semAreas = areas.size ? new Set(Object.keys(DADOS.areas).filter(a => !areas.has(a))) : new Set();
+  estado.semPublicos = desmarcar(PUBLICOS, s.publico);
+  estado.semTipos = desmarcar(TIPOS, s.tipo);
+  estado.semAlcances = desmarcar(ALCANCES, s.alcance);
+  estado.semIdiomas = desmarcar(IDIOMAS, s.idioma);
+  if (regiaoDe(s.uf)) estado.uf = s.uf;  // só nesta visita (definirUf guardaria)
+  if (s.guia) estado.guia = s.guia;
+  $("busca").value = s.q;
+  // Resumo legível do que o link mostra
+  const nomes = [];
+  for (const [nome, lista] of Object.entries(grandes)) {
+    const dentro = lista.filter(a => DADOS.areas[a]);
+    if (dentro.length && dentro.every(a => areas.has(a))) { nomes.push(nome); dentro.forEach(a => areas.delete(a)); }
+  }
+  nomes.push(...[...areas].map(a => DADOS.areas[a]));
+  const rotulos = (opcoes, v) => v.filter(x => x in opcoes).map(x => opcoes[x]);
+  nomes.push(...rotulos(PUBLICOS, s.publico), ...rotulos(TIPOS, s.tipo), ...rotulos(ALCANCES, s.alcance), ...rotulos(IDIOMAS, s.idioma));
+  if (regiaoDe(s.uf)) nomes.push(s.uf);
+  if (s.q) nomes.push("“" + s.q + "”");
+  $("selecao-texto").textContent = nomes.length ? nomes.join(" · ") : "seleção do link";
+  $("selecao").hidden = false;
+}
+// Monta o link dos filtros marcados agora (o contrário de aplicarSelecao).
+function linkDaSelecao() {
+  const u = new URL(location.href.split("?")[0].split("#")[0]);
+  const marcadas = (opcoes, sem) => sem.size ? Object.keys(opcoes).filter(v => !sem.has(v)) : [];
+  const areas = marcadas(DADOS.areas, estado.semAreas);
+  const grandes = [], soltas = new Set(areas);
+  for (const [nome, lista] of Object.entries(DADOS.grandes_areas || {})) {
+    const dentro = lista.filter(a => DADOS.areas[a]);
+    if (dentro.length && dentro.every(a => soltas.has(a))) { grandes.push(slug(nome)); dentro.forEach(a => soltas.delete(a)); }
+  }
+  const pares = [["grande", grandes], ["area", [...soltas]], ["publico", marcadas(PUBLICOS, estado.semPublicos)],
+                 ["tipo", marcadas(TIPOS, estado.semTipos)], ["alcance", marcadas(ALCANCES, estado.semAlcances)],
+                 ["idioma", marcadas(IDIOMAS, estado.semIdiomas)]];
+  for (const [k, v] of pares) if (v.length) u.searchParams.set(k, v.join(","));
+  if (estado.semAlcances.size && estado.uf) u.searchParams.set("uf", estado.uf);
+  const q = $("busca").value.trim();
+  if (q) u.searchParams.set("q", q);
+  if (estado.guia === "sem-prazo") u.searchParams.set("guia", "sem-prazo");
+  return u.href;
+}
+async function copiarLinkSelecao() {
+  const link = linkDaSelecao(), msg = $("link-copiado");
+  try { await navigator.clipboard.writeText(link); msg.textContent = "Link copiado. Quem abrir verá esta mesma seleção."; }
+  catch (e) { msg.textContent = link; }
+  msg.hidden = false;
+}
 
 function definirUf(uf) {
   estado.uf = uf;
@@ -603,7 +688,7 @@ function carregar() {
     .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
     .then(d => {
       if (!valido(d)) throw new Error("formato inesperado");
-      DADOS = d; montarFiltros(); desenhar();
+      DADOS = d; iniciarSelecao(); montarFiltros(); desenhar();
       avisoRede(navigator.onLine ? "" : SEM_REDE + dataAtualizacao() + ".");
     })
     .catch(() => {
@@ -649,6 +734,7 @@ $("guia-sem-prazo").addEventListener("click", () => escolherGuia("sem-prazo"));
 $("meu-uf").addEventListener("change", e => { definirUf(e.target.value); desenhar(); });
 $("ordem").addEventListener("change", e => { estado.ordem = e.target.value; salvarEstado(); desenhar(); });
 $("limpar").addEventListener("click", limparFiltros);
+$("copiar-selecao").addEventListener("click", copiarLinkSelecao);
 $("limpar-vazio").addEventListener("click", limparFiltros);
 $("abrir-filtros").addEventListener("click", abrirFiltros);
 $("fechar-filtros").addEventListener("click", () => fecharFiltros(true));
@@ -665,7 +751,13 @@ window.addEventListener("offline", () => { if (DADOS) avisoRede(SEM_REDE + dataA
 function focarBusca() { if (location.hash === "#busca") $("busca").focus(); }
 window.addEventListener("hashchange", focarBusca);
 
-if (DADOS) { montarFiltros(); desenhar(); }
+estado.selecao = lerSelecao();
+let selecaoAplicada = false;
+function iniciarSelecao() {
+  if (!estado.selecao || selecaoAplicada || !DADOS) return;
+  selecaoAplicada = true; aplicarSelecao(estado.selecao);
+}
+if (DADOS) { iniciarSelecao(); montarFiltros(); desenhar(); }
 focarBusca();
 if (location.protocol !== "file:") carregar();
 else if (!DADOS) avisoRede("Não foi possível carregar as oportunidades.");

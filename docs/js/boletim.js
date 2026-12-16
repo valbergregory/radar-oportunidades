@@ -12,7 +12,7 @@ const curta = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit
 const urlDe = i => new URL("oportunidade.html?id=" + encodeURIComponent(i.id), location.href).href;
 
 function recorte(dados, area, publico) {
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = RC.dataLocal(RC.isoSP(new Date()));  // dia de hoje em Brasília, como os prazos
   const desde = new Date(hoje); desde.setDate(desde.getDate() - DIAS_NOVO);
   const ate = new Date(hoje); ate.setDate(ate.getDate() + DIAS_PRAZO);
   const serve = i => (!i.prazo || i.prazo >= iso(hoje))

@@ -155,6 +155,33 @@ Firebase. No
 celular, uma barra inferior leva a Início, Buscar, Calendário e, com contas
 ativas, Salvos e Perfil.
 
+## Divulgar e números
+
+**Links com filtros prontos.** A página inicial lê filtros do endereço, por
+exemplo `?grande=ciencias-humanas&publico=graduacao`. Os parâmetros são `grande`
+(grande área, sem acento e com hífen), `area`, `publico`, `tipo`, `alcance`,
+`idioma` (listas separadas por vírgula), `uf`, `q` (busca) e `guia=sem-prazo`. A
+seleção do link vale só naquela visita, ou seja, não apaga os filtros guardados
+da pessoa nem é trocada pelo perfil da conta. O botão "Copiar link destes
+filtros", no painel de filtros, faz o caminho inverso.
+
+**Divulgar (`divulgar.html`).** A pessoa escolhe a área e o público e recebe o
+link, a contagem do dia, um cartaz A4 para imprimir (com QR code e o brasão da
+Ufal) e dois textos curtos, um para grupos de estudantes e outro para
+coordenações. O QR é gerado no próprio navegador pela biblioteca
+`qrcode-generator` (MIT, ver `docs/vendor/LEIAME.md`), sem serviço externo.
+
+**Cartão do edital.** Na página de cada oportunidade, "Cartão para divulgar"
+monta um PNG 1080x1350 com título, fonte, prazo, data da atualização, QR code da
+página no Radar e o vínculo institucional. No celular abre o compartilhamento do
+sistema; no computador, baixa a imagem.
+
+**Números (`numeros.html`).** O robô grava `docs/numeros.json` a cada coleta,
+com as abertas por grande área, tipo, público, alcance e estado, as fontes
+ativas e quantas oportunidades foram registradas por mês. Só conta
+oportunidades e fontes, isto é, nenhum dado de quem usa o site. Cada número leva
+à lista já filtrada.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

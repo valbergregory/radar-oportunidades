@@ -133,7 +133,8 @@ async function principal() {
     let aplicado = null;
     try { aplicado = localStorage.getItem("radar-perfil-aplicado"); } catch (e) { /* ok */ }
     const temUf = typeof perfil.uf === "string";
-    if ((perfil.areas.length || perfil.tipos.length || (perfil.alcances || []).length || (perfil.idiomas || []).length || temUf)
+    // Link com seleção pronta: vale nesta visita; o perfil é aplicado numa próxima.
+    if (!(radar.emSelecao && radar.emSelecao()) && (perfil.areas.length || perfil.tipos.length || (perfil.alcances || []).length || (perfil.idiomas || []).length || temUf)
         && aplicado !== marca) {
       const uf = perfil.uf === "nao-informado" ? "" : (perfil.uf || undefined);
       const aplicar = () => radar.aplicarInteresses(perfil.areas, perfil.tipos, perfil.alcances || [], perfil.idiomas || [], uf,

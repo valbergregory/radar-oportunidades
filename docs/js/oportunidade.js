@@ -28,7 +28,7 @@ import * as FB from "./firebase.js";
   const nomeArea = a => dados.areas[a] || (a === "geral" ? "Geral (todas as áreas)" : a);
   const areas = (item.areas || []).map(nomeArea);
   const tipo = RC.TIPOS[item.tipo] || item.tipo;
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = RC.dataLocal(RC.isoSP(new Date()));  // dia de hoje em Brasília, como os prazos
   const dPrazo = RC.dataLocal(item.prazo), dias = dPrazo ? Math.round((dPrazo - hoje) / 864e5) : null;
   const prazoTexto = dias === null ? "não informado (confira no edital)"
     : "até " + RC.fmtData.format(dPrazo) + " (" + (dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias < 0 ? "encerrado" : "em " + dias + " dias") + ")";
@@ -89,7 +89,7 @@ import * as FB from "./firebase.js";
                    el("span", { class: "sr-only", texto: " (abre em nova aba)" }));
   const favorito = el("div", { id: "lugar-favorito", class: "acoes" });
   const acoes = el("div", { class: "acoes" }, portal);
-  const compartilhar = acoesCompartilhar(item, dPrazo && dias >= 0 ? dPrazo : null);
+  const compartilhar = acoesCompartilhar(item, dPrazo && dias >= 0 ? dPrazo : null, { tipo, atualizadoEm: dados.atualizado_em });
 
   const item2 = (icone, t, v) => el("div", { class: "item" }, el("dt", {}, el("span", { class: "rr-ico", html: icone, "aria-hidden": "true" }), t), el("dd", { texto: v }));
   const lateral = el("aside", { class: "painel resumo-rapido", "aria-labelledby": "rr" }, el("h2", { id: "rr", texto: "Resumo rápido" }),
@@ -180,7 +180,7 @@ async function ultimaLeitura(item, onde) {
 
 // ---- Compartilhar, agenda e aviso de erro (sem conta, sem enviar dados ao Radar)
 const REPO = "https://github.com/valbergregory/radar-oportunidades";
-function acoesCompartilhar(item, dPrazo) {
+function acoesCompartilhar(item, dPrazo, extra = {}) {
   const RC = window.RC, el = RC.el;
   const endereco = new URL("oportunidade.html?id=" + encodeURIComponent(item.id), location.href).href;
   const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
@@ -200,7 +200,41 @@ function acoesCompartilhar(item, dPrazo) {
     aviso.hidden = false;
   });
 
-  const botoes = [whatsapp, copiar];
+  // Cartão para divulgar (PNG com QR), gerado no aparelho por js/cartao.js.
+  const cartao = el("button", { type: "button", class: "botao botao-secundario", id: "baixar-cartao", texto: "Cartão para divulgar" });
+  cartao.addEventListener("click", async () => {
+    cartao.disabled = true;
+    try {
+      const { gerarCartao } = await import("./cartao.js");
+      const quando = extra.atualizadoEm ? new Date(extra.atualizadoEm) : null;
+      const blob = await gerarCartao({
+        titulo: item.titulo, tipo: extra.tipo, fonte: item.fonte, endereco,
+        prazoRotulo: dPrazo ? "Inscrições até" : "Prazo",
+        prazo: dPrazo ? RC.fmtData.format(dPrazo) : "veja no edital",
+        atualizado: quando && !isNaN(quando)
+          ? quando.toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Sao_Paulo" })
+          : RC.fmtData.format(new Date()),
+      });
+      const nome = "radar-" + item.id + ".png";
+      const arquivo = new File([blob], nome, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        await navigator.share({ files: [arquivo], text: msg }).catch(() => {});
+        aviso.textContent = "Cartão pronto.";
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: nome });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        aviso.textContent = "Cartão baixado (" + nome + "). Envie a imagem junto com o link.";
+      }
+    } catch (e) {
+      aviso.textContent = "Não foi possível montar o cartão agora (sem internet?). O link continua valendo.";
+    }
+    aviso.hidden = false;
+    cartao.disabled = false;
+  });
+
+  const botoes = [whatsapp, copiar, cartao];
   if (dPrazo) {
     const fim = new Date(dPrazo); fim.setDate(fim.getDate() + 1);
     const google = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
