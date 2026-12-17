@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ed8be98a5e26d916@radar-oportunidades
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Prazo: Bolsa de Mestrado em Nanomateriais / Sensores
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/filtracao-de-alta-performance-com-meio
+ s-filtrantes-contendo-nanofibras-funcionalizadas-para-mitigacao-e-detecc
+ ao-de-poluentes/10150/
+URL:https://oportunidades.fapesp.br/filtracao-de-alta-performance-com-mei
+ os-filtrantes-contendo-nanofibras-funcionalizadas-para-mitigacao-e-detec
+ cao-de-poluentes/10150/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Mestrado em Nanomateriais / Sensores
+END:VALARM
+END:VEVENT
+END:VCALENDAR

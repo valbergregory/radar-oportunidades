@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 16/12/2026
+# Radar de Oportunidades, edição de 17/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -31,10 +31,14 @@
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+- **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
+  https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
 - **Bolsa de TT-IV-A em Desenvolvimento de Software** (FAPESP (oportunidades), 06/01/2027)  
   https://oportunidades.fapesp.br/desenvolvimento-de-ferramentas-computacionais-avancadas-para-analise-iin-vivo-i-de-ganglios-da-raiz-dorsal-e-integridade-da-medula-espinhal-em-neuronopatias-sensitivas/10060/
 - **Bolsas de mestrado e doutorado Eiffel (França)** (Campus France (Eiffel), 06/01/2027)  
   https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+- **Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq** (CNPq, 07/01/2027)  
+  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
 
 ## Fomento e editais (novidades)
 
@@ -161,6 +165,8 @@
 
 ## Concursos (novidades)
 
+- **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
+  https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
 - **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
   https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
 - **Concurso de 2027 da Parceria Europeia EP PerMed** (FCT (Portugal), 20/01/2027)  

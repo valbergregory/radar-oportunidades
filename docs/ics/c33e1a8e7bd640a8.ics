@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c33e1a8e7bd640a8@radar-oportunidades
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Oportunidade de bolsa de pós-doutorado – IQSC-USP
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbq.org.br/blog/oportunidade-de-bolsa-de-pos-doutorado-iqs
+ c-usp/
+URL:https://www.sbq.org.br/blog/oportunidade-de-bolsa-de-pos-doutorado-iq
+ sc-usp/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Oportunidade de bolsa de pós-doutorado – IQ
+ SC-USP
+END:VALARM
+END:VEVENT
+END:VCALENDAR

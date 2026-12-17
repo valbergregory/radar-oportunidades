@@ -110,9 +110,9 @@
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 91,
+  "analisados": 95,
   "erro": null,
-  "abertos": 57
+  "abertos": 59
  },
  "CONFAP": {
   "analisados": 2,
@@ -162,7 +162,7 @@
  "SBQ (oportunidades)": {
   "analisados": 40,
   "erro": null,
-  "abertos": 12
+  "abertos": 14
  },
  "ABRASCO (eventos)": {
   "analisados": 40,
@@ -180,7 +180,7 @@
   "abertos": 0
  },
  "ANPUH (eventos)": {
-  "analisados": 5,
+  "analisados": 4,
   "erro": null,
   "abertos": 5
  },
