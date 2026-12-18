@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a80eb331911c69c8@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: IASS 2027 – Annual Conference of the International Adam 
+ Smith Society
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sites.google.com/view/iass-conferenceba
+URL:https://sites.google.com/view/iass-conferenceba
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: IASS 2027 – Annual Conference of the Interna
+ tional Adam Smith Society
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a80eb331911c69c8-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270704
+SUMMARY:IASS 2027 – Annual Conference of the International Adam Smith S
+ ociety
+LOCATION:Buenos Aires\, Argentina
+URL:https://sites.google.com/view/iass-conferenceba
+END:VEVENT
+END:VCALENDAR

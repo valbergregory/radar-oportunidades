@@ -163,6 +163,23 @@ SUMMARY:Prazo: Bolsa de PD em Inteligência Artificial
 URL:https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
 END:VEVENT
 BEGIN:VEVENT
+UID:5900ba785d1a43ce@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: IYFS 2027 – 8th International Young Finance Scholars Conference
+URL:https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
+END:VEVENT
+BEGIN:VEVENT
+UID:5900ba785d1a43ce-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270410
+SUMMARY:IYFS 2027 – 8th International Young Finance Scholars Conference
+LOCATION:Online
+URL:https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
+END:VEVENT
+BEGIN:VEVENT
 UID:ef2935a5b7cf2766@radar-oportunidades
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -201,6 +218,23 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Prazo: FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas
 URL:https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
+END:VEVENT
+BEGIN:VEVENT
+UID:477dea2cfe477d83@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Prazo: AFSS 2027 – Africa Summer School in Economics
+URL:https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:477dea2cfe477d83-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270602
+SUMMARY:AFSS 2027 – Africa Summer School in Economics
+LOCATION:Kampala\, Uganda (híbrido)
+URL:https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:8e7b091992244b8d@radar-oportunidades
@@ -868,6 +902,23 @@ SUMMARY:Prazo: Bolsa de PD em Descoberta de Fármacos / Parasitologia
 URL:https://oportunidades.fapesp.br/explorando-a-bioquimiodiversidade-de-microrganismos-do-atlantico-sul-e-da-antartica-descoberta-de-farmacos-de-ultima-geracao-para-infeccoes-parasitarias-e-microbianas/10124/
 END:VEVENT
 BEGIN:VEVENT
+UID:a80eb331911c69c8@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Prazo: IASS 2027 – Annual Conference of the International Adam Smith Society
+URL:https://sites.google.com/view/iass-conferenceba
+END:VEVENT
+BEGIN:VEVENT
+UID:a80eb331911c69c8-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270704
+SUMMARY:IASS 2027 – Annual Conference of the International Adam Smith Society
+LOCATION:Buenos Aires\, Argentina
+URL:https://sites.google.com/view/iass-conferenceba
+END:VEVENT
+BEGIN:VEVENT
 UID:bfb0063be6160ebb@radar-oportunidades
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20270215
@@ -957,6 +1008,23 @@ SUMMARY:Prazo: Prorrogado o prazo de submissão da Edição Especial: Trabalhos 
 URL:https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2274
 END:VEVENT
 BEGIN:VEVENT
+UID:547f8ae434c8966c@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics
+URL:https://www.fmnd.fr/Home/Welcome
+END:VEVENT
+BEGIN:VEVENT
+UID:547f8ae434c8966c-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270529
+SUMMARY:FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics
+LOCATION:Paris\, França
+URL:https://www.fmnd.fr/Home/Welcome
+END:VEVENT
+BEGIN:VEVENT
 UID:c3a1797b550a0006@radar-oportunidades
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20270228
@@ -1023,6 +1091,23 @@ SUMMARY:Prazo: FINEP – Pesquisa Não Clínica e Clínica Estratégica para o S
 URL:https://www.finep.gov.br/e/chamada-publica/222684/1171625
 END:VEVENT
 BEGIN:VEVENT
+UID:99698e3c34042092@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Prazo: QFFE 2027 – Quantitative Finance and Financial Econometrics (escola de primavera e congresso)
+URL:https://qffe2027.sciencesconf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:99698e3c34042092-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270605
+SUMMARY:QFFE 2027 – Quantitative Finance and Financial Econometrics (escola de primavera e congresso)
+LOCATION:Marseille\, França
+URL:https://qffe2027.sciencesconf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:253762c2ebb3f22b@radar-oportunidades
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20270312
@@ -1071,6 +1156,23 @@ DTEND;VALUE=DATE:20271024
 SUMMARY:SBBD 2027 – Simpósio Brasileiro de Banco de Dados
 LOCATION:Porto Alegre (RS)
 URL:https://jems3.sbc.org.br/sbbd2027
+END:VEVENT
+BEGIN:VEVENT
+UID:ad8f382c23f7c49e@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Prazo: Red Rock Finance Conference 2027 (16ª edição)
+URL:https://marriott.byu.edu/event/redrock2027
+END:VEVENT
+BEGIN:VEVENT
+UID:ad8f382c23f7c49e-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270912
+SUMMARY:Red Rock Finance Conference 2027 (16ª edição)
+LOCATION:Springdale (Utah)\, Estados Unidos
+URL:https://marriott.byu.edu/event/redrock2027
 END:VEVENT
 BEGIN:VEVENT
 UID:68bf41e5604b9be4@radar-oportunidades
@@ -1135,6 +1237,23 @@ DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:Prazo: Estudo de Ingressantes das Licenciaturas - Edital CAPES/INEP nº 26/2026
 URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2904194_sei_2903303_edital_conjunto_26_2026.pdf/@@display-file/file
+END:VEVENT
+BEGIN:VEVENT
+UID:ad7c5e853eb76bc4@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Prazo: FBA 2027 – 5th Finance and Business Analytics Conference
+URL:https://fba-conference.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ad7c5e853eb76bc4-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270831
+SUMMARY:FBA 2027 – 5th Finance and Business Analytics Conference
+LOCATION:Rodes\, Grécia
+URL:https://fba-conference.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1feb9c4000157974@radar-oportunidades

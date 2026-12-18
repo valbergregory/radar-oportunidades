@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:477dea2cfe477d83@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Prazo: AFSS 2027 – Africa Summer School in Economics
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.econometricsociety.org/regional-activities/schedule/2027/0
+ 5/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+URL:https://www.econometricsociety.org/regional-activities/schedule/2027/
+ 05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: AFSS 2027 – Africa Summer School in Economic
+ s
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:477dea2cfe477d83-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270602
+SUMMARY:AFSS 2027 – Africa Summer School in Economics
+LOCATION:Kampala\, Uganda (híbrido)
+URL:https://www.econometricsociety.org/regional-activities/schedule/2027/
+ 05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+END:VEVENT
+END:VCALENDAR

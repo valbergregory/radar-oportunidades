@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:5900ba785d1a43ce@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: IYFS 2027 – 8th International Young Finance Scholars Con
+ ference
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-pap
+ er
+URL:https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-pa
+ per
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: IYFS 2027 – 8th International Young Finance 
+ Scholars Conference
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5900ba785d1a43ce-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270410
+SUMMARY:IYFS 2027 – 8th International Young Finance Scholars Conference
+LOCATION:Online
+URL:https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-pa
+ per
+END:VEVENT
+END:VCALENDAR

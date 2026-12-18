@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:99698e3c34042092@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Prazo: QFFE 2027 – Quantitative Finance and Financial Econometr
+ ics (escola de primavera e congresso)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://qffe2027.sciencesconf.org/
+URL:https://qffe2027.sciencesconf.org/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: QFFE 2027 – Quantitative Finance and Financi
+ al Econometrics (escola de primavera e congresso)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:99698e3c34042092-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270605
+SUMMARY:QFFE 2027 – Quantitative Finance and Financial Econometrics (es
+ cola de primavera e congresso)
+LOCATION:Marseille\, França
+URL:https://qffe2027.sciencesconf.org/
+END:VEVENT
+END:VCALENDAR

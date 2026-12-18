@@ -23,12 +23,16 @@
   https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
 - **Bolsa de PD em Inteligência Artificial** (FAPESP (oportunidades), 30/12/2026)  
   https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
+- **IYFS 2027 – 8th International Young Finance Scholars Conference** (University of Sussex Business School, 31/12/2026)  
+  https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
 - **Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas** (FAPESP (oportunidades), 31/12/2026)  
   https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-globais-fgvearth/9991/
 - **Chamada FAPEMIG 004/2026 - Participação Coletiva em Eventos Técnicos no País - 3ª Entrada** (FAPEMIG, 31/12/2026)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 - **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
   https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
+- **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
+  https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 - **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
@@ -136,6 +140,10 @@
 
 ## Congressos e eventos (novidades)
 
+- **IYFS 2027 – 8th International Young Finance Scholars Conference** (University of Sussex Business School, 31/12/2026)  
+  https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
+- **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
+  https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **XIX Escola Supercomputador Santos Dumont (ESDumont 2027)** (LNCC, 08/01/2027)  
   https://www.verao.lncc.br/esdumont/
 - **SBRC 2027 – 45º Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos** (SBC (JEMS), 11/01/2027)  
@@ -150,16 +158,26 @@
   https://www.abed.org.br/hotsite/32-ciaed/atividades/
 - **SBSC 2027 – Colaboração na Extensão, Colaboração na Prática, Concurso de Teses, Dissertações e TCCs e Minicursos** (SBC (JEMS), 01/02/2027)  
   https://sbsc.sbc.org.br/2027/
+- **IASS 2027 – Annual Conference of the International Adam Smith Society** (International Adam Smith Society, 15/02/2027)  
+  https://sites.google.com/view/iass-conferenceba
 - **SBC-EB 2027 – IV Simpósio Brasileiro de Computação na Educação Básica** (SBC (JEMS), 15/02/2027)  
   https://jems3.sbc.org.br/sbc-eb2027
+- **FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics** (IAE Lille (Université de Lille), 28/02/2027)  
+  https://www.fmnd.fr/Home/Welcome
 - **ERAD/RS 2027 – Fórum de Pós-Graduação da Escola Regional de Alto Desempenho** (SBC (JEMS), 28/02/2027)  
   https://jems3.sbc.org.br/eradrs2027
 - **SBCAS 2027 – Trilha de Ferramentas e Aplicações** (SBC (JEMS), 01/03/2027)  
   https://jems3.sbc.org.br/sbcas_fa2027
+- **QFFE 2027 – Quantitative Finance and Financial Econometrics (escola de primavera e congresso)** (AMSE (Aix-Marseille School of Economics), 05/03/2027)  
+  https://qffe2027.sciencesconf.org/
 - **ERBD 2027 – XXII Escola Regional de Banco de Dados** (SBC (JEMS), 12/03/2027)  
   https://jems3.sbc.org.br/erbd2027
 - **SBBD 2027 – Simpósio Brasileiro de Banco de Dados** (SBC (JEMS), 19/03/2027)  
   https://jems3.sbc.org.br/sbbd2027
+- **Red Rock Finance Conference 2027 (16ª edição)** (BYU Marriott School of Business, 21/03/2027)  
+  https://marriott.byu.edu/event/redrock2027
+- **FBA 2027 – 5th Finance and Business Analytics Conference** (University of Glasgow e Bayes Business School, 25/07/2027)  
+  https://fba-conference.com/
 - **8º Diálogos Franco-Lusófonos divulga programação e terá transmissão ao vivo pelo YouTube** (ANPUR, prazo não identificado)  
   https://anpur.org.br/8o-dialogos-franco-lusofonos-divulga-programacao-e-tera-transmissao-ao-vivo-pelo-youtube/
 - **X ENCONTRO NACIONAL DE ECONOMIA INDUSTRIAL E INOVAÇÃO – ENEI 2026** (ABEIN, prazo não identificado)  

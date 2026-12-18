@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:547f8ae434c8966c@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Prazo: FMND 2027 – 11th International Workshop on Financial Mar
+ kets and Nonlinear Dynamics
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fmnd.fr/Home/Welcome
+URL:https://www.fmnd.fr/Home/Welcome
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FMND 2027 – 11th International Workshop on F
+ inancial Markets and Nonlinear Dynamics
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:547f8ae434c8966c-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270529
+SUMMARY:FMND 2027 – 11th International Workshop on Financial Markets an
+ d Nonlinear Dynamics
+LOCATION:Paris\, França
+URL:https://www.fmnd.fr/Home/Welcome
+END:VEVENT
+END:VCALENDAR

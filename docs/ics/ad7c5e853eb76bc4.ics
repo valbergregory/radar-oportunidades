@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ad7c5e853eb76bc4@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Prazo: FBA 2027 – 5th Finance and Business Analytics Conference
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fba-conference.com/
+URL:https://fba-conference.com/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FBA 2027 – 5th Finance and Business Analytic
+ s Conference
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ad7c5e853eb76bc4-evento@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270831
+SUMMARY:FBA 2027 – 5th Finance and Business Analytics Conference
+LOCATION:Rodes\, Grécia
+URL:https://fba-conference.com/
+END:VEVENT
+END:VCALENDAR
