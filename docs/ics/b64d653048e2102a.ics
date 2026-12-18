@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b64d653048e2102a@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Prazo: Bolsa de PD em Engenharia de Bioprocessos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/bioprocessos-valorizando-a-cadeia-do-c
+ acau-novo-conceito-para-a-biorrefinaria-da-casca-do-fruto-e-obtencao-de-
+ novos-bioprodutos-por-fermentacao-de-seus-hidrolisados/10154/
+URL:https://oportunidades.fapesp.br/bioprocessos-valorizando-a-cadeia-do-
+ cacau-novo-conceito-para-a-biorrefinaria-da-casca-do-fruto-e-obtencao-de
+ -novos-bioprodutos-por-fermentacao-de-seus-hidrolisados/10154/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Engenharia de Bioprocessos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

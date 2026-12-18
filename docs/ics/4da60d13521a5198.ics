@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4da60d13521a5198@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Prazo: Bolsa de PD em Biologia Estrutural
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/caracterizacao-estrutural-e-funcional-
+ de-transportadores-abc-de-microorganismos-eskape-combate-a-resistencia-a
+ ntimicrobiana/10156/
+URL:https://oportunidades.fapesp.br/caracterizacao-estrutural-e-funcional
+ -de-transportadores-abc-de-microorganismos-eskape-combate-a-resistencia-
+ antimicrobiana/10156/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biologia Estrutural
+END:VALARM
+END:VEVENT
+END:VCALENDAR

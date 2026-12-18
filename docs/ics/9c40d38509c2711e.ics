@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9c40d38509c2711e@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Prazo: Bolsa de PD em Neurociência e Música
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/modulacoes-neurofuncionais-do-processa
+ mento-auditivo-e-percepcao-de-fala-no-ruido-em-criancas-e-adolescentes-u
+ suarios-de-implante-coclear-submetidos-ao-treinamento-musical-estudo-cli
+ nico-randomizado-e-cego/10126/
+URL:https://oportunidades.fapesp.br/modulacoes-neurofuncionais-do-process
+ amento-auditivo-e-percepcao-de-fala-no-ruido-em-criancas-e-adolescentes-
+ usuarios-de-implante-coclear-submetidos-ao-treinamento-musical-estudo-cl
+ inico-randomizado-e-cego/10126/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Neurociência e Música
+END:VALARM
+END:VEVENT
+END:VCALENDAR

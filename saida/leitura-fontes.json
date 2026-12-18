@@ -52,7 +52,7 @@
  "ANPAD": {
   "analisados": 10,
   "erro": null,
-  "abertos": 4
+  "abertos": 5
  },
  "ABEPRO": {
   "analisados": 10,
@@ -100,7 +100,7 @@
   "abertos": 2
  },
  "FAPESB": {
-  "analisados": 53,
+  "analisados": 54,
   "erro": null,
   "abertos": 3
  },
@@ -110,9 +110,9 @@
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 95,
+  "analisados": 102,
   "erro": null,
-  "abertos": 59
+  "abertos": 63
  },
  "CONFAP": {
   "analisados": 2,

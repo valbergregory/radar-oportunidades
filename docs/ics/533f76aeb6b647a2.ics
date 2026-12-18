@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:533f76aeb6b647a2@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Prazo: IST 2027 abre chamada para submissão de resumos sobre tra
+ nsições para a sustentabilidade
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://anpad.org.br/ist-2027-abre-chamada-para-submissao-de-resumos-s
+ obre-transicoes-para-a-sustentabilidade/
+URL:https://anpad.org.br/ist-2027-abre-chamada-para-submissao-de-resumos-
+ sobre-transicoes-para-a-sustentabilidade/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: IST 2027 abre chamada para submissão de resum
+ os sobre transições para a sustentabilidade
+END:VALARM
+END:VEVENT
+END:VCALENDAR

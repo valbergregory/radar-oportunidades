@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 17/12/2026
+# Radar de Oportunidades, edição de 18/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -39,6 +39,8 @@
   https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
 - **Chamada CNPq nº 33/2026 - Bolsas de Produtividade do CNPq** (CNPq, 07/01/2027)  
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
+- **XIX Escola Supercomputador Santos Dumont (ESDumont 2027)** (LNCC, 08/01/2027)  
+  https://www.verao.lncc.br/esdumont/
 
 ## Fomento e editais (novidades)
 

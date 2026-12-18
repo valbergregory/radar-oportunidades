@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:460e727fe4f3f1c7@radar-oportunidades
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de Mestrado em Química de Materiais – Sistemas de
+  Carreamento
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/nanoplataformas-multifuncionais-a-base
+ -de-materiais-2d-de-interesse-farmaceutico-e-agronomico/10158/
+URL:https://oportunidades.fapesp.br/nanoplataformas-multifuncionais-a-bas
+ e-de-materiais-2d-de-interesse-farmaceutico-e-agronomico/10158/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de Mestrado em Química de Materiais –
+  Sistemas de Carreamento
+END:VALARM
+END:VEVENT
+END:VCALENDAR
