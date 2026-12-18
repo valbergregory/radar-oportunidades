@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 7,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 3
  },
  "ABEIN": {
@@ -45,8 +45,8 @@
   "abertos": 2
  },
  "SBAP": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 1
  },
  "ANPAD": {
@@ -105,8 +105,8 @@
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
@@ -115,8 +115,8 @@
   "abertos": 63
  },
  "CONFAP": {
-  "analisados": 2,
-  "erro": null,
+  "analisados": 0,
+  "erro": "nenhum item encontrado (o layout pode ter mudado)",
   "abertos": 3
  },
  "Unicamp Grant Office": {
@@ -165,13 +165,13 @@
   "abertos": 14
  },
  "ABRASCO (eventos)": {
-  "analisados": 40,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 2
  },
  "ANPEd": {
-  "analisados": 40,
-  "erro": null,
+  "analisados": 0,
+  "erro": "Expecting value: line 1 column 1 (char 0)",
   "abertos": 1
  },
  "ABRALIN": {
@@ -180,18 +180,18 @@
   "abertos": 0
  },
  "ANPUH (eventos)": {
-  "analisados": 4,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 5
  },
  "ANPUH (chamadas de artigos)": {
-  "analisados": 2,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 0
  },
  "ANPUH (editais e prêmios)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 2
  },
  "CONPEDI": {
