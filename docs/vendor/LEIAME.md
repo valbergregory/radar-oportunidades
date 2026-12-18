@@ -50,3 +50,15 @@ cp package/build/pdf.min.mjs package/build/pdf.worker.min.mjs package/LICENSE do
 ```
 
 Depois troque a versão em `docs/js/estudos-importar.js` e atualize esta tabela.
+
+## qrcode-generator 1.4.4 (Kazuhiko Arase), QR code do cartaz e do cartão
+
+| Arquivo | Origem no pacote npm `qrcode-generator@1.4.4` | SHA-256 |
+|---|---|---|
+| `qrcode-generator-1.4.4/qrcode.js` | `qrcode.js` | `18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780` |
+
+- Publicado em 18/09/2019. Licença **MIT** (aviso no cabeçalho do arquivo).
+  Repositório: https://github.com/kazuhikoarase/qrcode-generator
+- Sem ajustes. Gera o QR code no próprio navegador, sem chamar serviço externo.
+  Usado em "Divulgar" (cartaz A4) e no cartão de cada oportunidade.
+- "QR Code" é marca registrada da DENSO WAVE INCORPORATED.

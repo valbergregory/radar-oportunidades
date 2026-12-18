@@ -123,7 +123,7 @@ window.RADAR_ESTUDOS = (() => {
   // Oportunidades abertas para o estudo, as mais relevantes primeiro.
   function combinar(itens, estudo, linhas = [], nomesAreas = {}) {
     if (estudo.papel === "banca" || estudo.alertas === false) return [];
-    const hoje = new Date().toISOString().slice(0, 10);
+    const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());  // dia em Brasília
     return itens.filter(i => serveParaEstudo(i) && (!i.prazo || i.prazo >= hoje)).map(item => {
       const rel = relevancia(item, estudo, linhas, nomesAreas);
       if (!rel) return null;

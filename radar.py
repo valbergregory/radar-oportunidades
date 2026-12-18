@@ -1764,6 +1764,42 @@ GRANDES_AREAS = ["Ciências Exatas e da Terra", "Ciências Biológicas", "Engenh
                  "Linguística, Letras e Artes", "Multidisciplinar"]
 
 
+def gerar_numeros(con, cfg_fontes, areas):
+    """docs/numeros.json: números do catálogo para a página "Números do Radar".
+    Só conta oportunidades e fontes, sem nenhum dado de quem usa o site. Lê o
+    dados.json recém-gerado, para os números baterem com o que o site mostra."""
+    publicados = json.loads((DOCS / "dados.json").read_text(encoding="utf-8"))["itens"]
+    def contar(chaves):
+        n = {}
+        for c in chaves:
+            if c:
+                n[c] = n.get(c, 0) + 1
+        return dict(sorted(n.items(), key=lambda x: (-x[1], x[0])))
+    grupos = grandes_areas(areas)
+    por_grande = {g: sum(1 for i in publicados if set(i.get("areas") or []) & set(slugs)) for g, slugs in grupos.items()}
+    por_mes = contar((l["coletado_em"] or "")[:7] for l in con.execute("SELECT coletado_em FROM oportunidades"))
+    ativas = [f for f in cfg_fontes if f.get("ativa", True)]
+    lidas = {l["nome"] for l in con.execute("SELECT nome FROM fontes WHERE lida_em IS NOT NULL AND (erro IS NULL OR erro = '')")}
+    numeros = {
+        "gerado_em": agora_utc(),
+        "abertas": len(publicados),
+        "com_prazo": sum(1 for i in publicados if i.get("prazo")),
+        "todas_as_areas": sum(1 for i in publicados if "geral" in (i.get("areas") or [])),
+        "por_grande_area": por_grande,
+        "por_tipo": contar(i.get("tipo") for i in publicados),
+        "por_alcance": contar(i.get("alcance") or "nacional" for i in publicados),
+        "por_uf": contar(i.get("uf") for i in publicados if (i.get("alcance") or "") in ("estadual", "regional")),
+        "por_publico": contar(p for i in publicados for p in (i.get("publico") or [])),
+        "fontes": {"cadastradas": len(cfg_fontes), "ativas": len(ativas),
+                   "lidas_na_ultima_coleta": sum(1 for f in ativas if f["nome"] in lidas)},
+        # Desde o início do registro (nov/2026), quantas oportunidades o robô registrou por mês.
+        "registradas": sum(por_mes.values()),
+        "registradas_por_mes": dict(sorted(por_mes.items())),
+    }
+    (DOCS / "numeros.json").write_text(json.dumps(numeros, ensure_ascii=False, indent=1), encoding="utf-8")
+    return numeros
+
+
 def grandes_areas(areas):
     """Grande área (config/areas.yaml) -> áreas em ordem alfabética do nome."""
     grupos = {}
@@ -1912,6 +1948,7 @@ def main():
         itens = abertas(con)
         publicados = gerar_site(itens, areas, cfg_fontes)
         gerar_fontes(con, cfg_fontes, publicados)
+        gerar_numeros(con, cfg_fontes, areas)
         gerar_newsletter(itens, areas, args.perfil, escolhidas)
         if leitura:
             relatorio_fontes(leitura, publicados)

@@ -1001,12 +1001,56 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await c.close();
     }
 
+    // divulgação: link com seleção pronta, página "Divulgar" (cartaz com QR), "Números" e cartão do edital
+    {
+      const c = await contexto(navegador, { config: configJs("2026-11-30"), largura: 1280 });
+      const q = await c.newPage();
+      await q.goto(SITE + "?grande=ciencias-humanas&publico=graduacao");
+      await q.waitForSelector(".cartao");
+      const n = async id => Number((await q.textContent(id)).replace(/\D/g, ""));
+      const noLink = await n("#n-prazo") + await n("#n-sem-prazo");
+      ok(await q.isVisible("#selecao") && (await q.textContent("#selecao-texto")) === "Ciências Humanas · Graduação" &&
+         await q.evaluate(() => localStorage.getItem("radar-filtros")) === null, "link: aplica a seleção sem gravar os filtros da pessoa");
+      await q.evaluate(() => { window.__copiado = ""; navigator.clipboard.writeText = async t => { window.__copiado = t; }; });
+      await q.click("#copiar-selecao");
+      const copiado = await q.evaluate(() => window.__copiado);
+      ok(/\?grande=ciencias-humanas&publico=graduacao$/.test(copiado), "link: \"Copiar link destes filtros\" refaz o mesmo endereço " + copiado);
+      await q.click("#sair-selecao"); await q.waitForSelector(".cartao");
+      ok(!(await q.isVisible("#selecao")) && await n("#n-prazo") + await n("#n-sem-prazo") > noLink, "link: \"Ver com os meus filtros\" volta à lista completa");
+
+      await q.goto(SITE + "divulgar.html?grande=ciencias-humanas&publico=graduacao");
+      await q.waitForSelector("#cartaz-qr svg");
+      const conta = Number((await q.textContent("#div-conta")).replace(/\D/g, ""));
+      ok(conta === noLink && (await q.inputValue("#div-link")).endsWith("?grande=ciencias-humanas&publico=graduacao") &&
+         (await q.textContent("#cartaz-titulo")) === "em Ciências Humanas · Graduação",
+         `divulgar: mesma contagem da lista (${conta}), link e título do cartaz`);
+      ok((await q.inputValue("#txt-estudantes")).includes(await q.inputValue("#div-link")) &&
+         (await q.inputValue("#txt-coordenacao")).includes("Unidade Educacional Penedo"), "divulgar: textos prontos com o link e o vínculo");
+      await q.click("#div-mostrar-numero");
+      ok((await q.textContent("#cartaz-numero")) === "", "divulgar: cartaz sem o número do dia, se pedido");
+
+      await q.goto(SITE + "numeros.html");
+      await q.waitForSelector("#por-grande li");
+      const abertas = Number((await q.textContent("#destaques li strong")).replace(/\D/g, ""));
+      ok(abertas > 0 && await q.locator("#por-grande a[href*='grande=']").count() > 0 && await q.locator("#por-mes li").count() > 0,
+         "números: destaques, barras com link para a lista filtrada e registro por mês");
+
+      await q.goto(SITE + "oportunidade.html?id=" + encodeURIComponent(dados.itens[0].id));
+      await q.waitForSelector("#baixar-cartao");
+      const [baixado] = await Promise.all([q.waitForEvent("download"), q.click("#baixar-cartao")]);
+      const arq = await baixado.path(), png = fs.readFileSync(arq);
+      ok(baixado.suggestedFilename() === "radar-" + dados.itens[0].id + ".png" && png.slice(1, 4).toString() === "PNG" && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1350,
+         "cartão: PNG 1080x1350 baixado no aparelho");
+      ok(c.erros.length === 0, "divulgação: sem erros no console " + c.erros.join(" | "));
+      await c.close();
+    }
+
     // vínculo institucional (Ascom/Ufal): linha no topo e brasão no rodapé de todas as páginas
     {
       const c = await contexto(navegador, { config: configJs("2026-11-30"), largura: 1280 });
       const q = await c.newPage(); const faltam = [];
       for (const pg of ["", "oportunidade.html", "calendario.html", "boletim.html", "publicar.html", "fontes.html", "privacidade.html",
-                        "termos.html", "entrar.html", "cadastro.html", "personalizar.html", "conta.html", "ideias.html", "grupos.html", "estudos.html"]) {
+                        "termos.html", "numeros.html", "divulgar.html", "entrar.html", "cadastro.html", "personalizar.html", "conta.html", "ideias.html", "grupos.html", "estudos.html"]) {
         await q.goto(SITE + pg); await q.waitForLoadState("load");
         const r = await q.evaluate(() => {
           const img = document.querySelector(".rodape .assinatura-ufal img");

@@ -36,6 +36,21 @@ window.RC = (() => {
                      "doutorado": "Doutorado", "pos-doutorado": "Pós-doutorado", "pesquisador": "Docentes e pesquisadores",
                      "tecnico": "Técnicos", "extensao": "Extensão", "instituicao": "Instituições e programas" };
 
+  // Links com filtros prontos para a página inicial (o mesmo formato que modelo_site.html lê).
+  // Ex.: linkFiltros({ grande: ["Ciências Humanas"], publico: ["graduacao"] }) -> "./?grande=ciencias-humanas&publico=graduacao"
+  const slugGrande = nome => (nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function linkFiltros(f = {}, base = "./") {
+    const u = new URLSearchParams();
+    const lista = v => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
+    if (lista(f.grande).length) u.set("grande", lista(f.grande).map(slugGrande).join(","));
+    for (const k of ["area", "publico", "tipo", "alcance", "idioma"]) if (lista(f[k]).length) u.set(k, lista(f[k]).join(","));
+    if (f.uf) u.set("uf", f.uf);
+    if (f.q) u.set("q", f.q);
+    const s = u.toString();
+    return base + (s ? "?" + s : "");
+  }
+
   // Alcance do item em relação ao estado da pessoa:
   //   internacional/nacional: como o item; local ou estadual: "estadual" se for
   //   o estado da pessoa, "regional" se for da mesma região, "fora" se não.
@@ -457,7 +472,7 @@ window.RC = (() => {
   }
 
   return { config: cfg, controlador, TIPOS, VINCULOS, tiposEmBreve, confirmar, MARCADORES, TITULACOES, PERFIS_EXTERNOS, grupoVinculos, camposAcademicos,
-           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, normalizarPagina, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS,
+           lerAcademicos, lerVinculos, vinculosDoPerfil, normalizarOrcid, normalizarLattes, normalizarLinkedin, normalizarPagina, FREQUENCIAS, CANAIS, REGIOES, UFS, regiaoDe, ALCANCES, IDIOMAS, PUBLICOS, slugGrande, linkFiltros,
            relacaoAlcance, I, el, listaE, areasDoTexto, reduzirFoto, lerOrcid, voltarPara, destinoSeguro, mensagem, ocupado, dados, preferenciasMudaram, grupoPilulas, grupoAreas, opcoesAreas,
            marcados, indisponivel, fmtData, dataLocal, isoSP, diasAte, contagem, baixarIcs, mudouDesde };
 })();

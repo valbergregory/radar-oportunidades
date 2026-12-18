@@ -23,7 +23,7 @@ $("copiar").addEventListener("click", async () => {
     destino.replaceChildren(el("p", { class: "areas", texto: "Não foi possível carregar os prazos. Verifique a conexão." }));
     return;
   }
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const hoje = RC.dataLocal(RC.isoSP(new Date()));  // dia de hoje em Brasília, como os prazos
   const itens = dados.itens.filter(i => i.prazo && RC.dataLocal(i.prazo) >= hoje)
     .sort((a, b) => a.prazo.localeCompare(b.prazo));
   if (!itens.length) {
