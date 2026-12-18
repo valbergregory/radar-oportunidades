@@ -353,3 +353,165 @@ itens:
       local: "Híbrido, LNCC em Petrópolis (RJ) e Zoom"
     casar: esdumont|santos dumont
     desde: 2026-12-13
+
+  # ------------------------------- Eventos internacionais de economia e finanças (conferidos em 18/12/2026)
+  - titulo: "QFFE 2027 – Quantitative Finance and Financial Econometrics (escola de primavera e congresso)"
+    fonte: AMSE (Aix-Marseille School of Economics)
+    link: https://qffe2027.sciencesconf.org/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, administracao-e-contabilidade]
+    publico: [doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-03-05
+    objeto: >-
+      9ª edição do encontro de finanças quantitativas e econometria financeira. Dois dias de cursos de
+      doutorado seguidos de congresso com artigos sobre big data, alta frequência, previsão e risco.
+    elegibilidade: >-
+      Artigos para o congresso vão pela página do evento. Para a escola de primavera envia-se o currículo
+      por e-mail. Artigos selecionados podem ir para avaliação rápida no Journal of Financial Econometrics
+    evento:
+      inicio: 2027-06-01
+      fim: 2027-06-04
+      local: "Marseille, França"
+    casar: \bqffe\b.*2027
+    desde: 2026-12-18
+
+  - titulo: "FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics"
+    fonte: IAE Lille (Université de Lille)
+    link: https://www.fmnd.fr/Home/Welcome
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, administracao-e-contabilidade]
+    publico: [doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-02-28
+    objeto: >-
+      Workshop anual em Paris sobre dinâmica dos mercados financeiros e econometria não linear. Aceita
+      trabalhos sobre alta frequência, machine learning em finanças, risco sistêmico e crises.
+    elegibilidade: Inscrição paga. Resultado da avaliação em 15/03/2027
+    evento:
+      inicio: 2027-05-27
+      fim: 2027-05-28
+      local: "Paris, França"
+    casar: \bfmnd\b.*2027
+    desde: 2026-12-18
+
+  - titulo: "FBA 2027 – 5th Finance and Business Analytics Conference"
+    fonte: University of Glasgow e Bayes Business School
+    link: https://fba-conference.com/
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, administracao-e-contabilidade]
+    publico: [doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-07-25
+    objeto: >-
+      Congresso conjunto de duas escolas de negócios britânicas sobre finanças quantitativas e business
+      analytics. Recebe resumo expandido (mínimo de 6 páginas) ou artigo completo.
+    elegibilidade: Inscrição paga, com desconto até 31/05/2027. Há prêmio de melhor artigo
+    evento:
+      inicio: 2027-08-28
+      fim: 2027-08-30
+      local: "Rodes, Grécia"
+    casar: \bfba\b.*2027|finance and business analytics.*2027
+    desde: 2026-12-18
+
+  - titulo: "Red Rock Finance Conference 2027 (16ª edição)"
+    fonte: BYU Marriott School of Business
+    link: https://marriott.byu.edu/event/redrock2027
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, administracao-e-contabilidade]
+    publico: [doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-03-21
+    objeto: >-
+      Conferência anual de finanças do Departamento de Finanças da Brigham Young University, realizada
+      perto do Parque Nacional de Zion. Aceita artigos de todas as subáreas de finanças.
+    valor: "Taxa de submissão de US$ 100 por artigo"
+    evento:
+      inicio: 2027-09-09
+      fim: 2027-09-11
+      local: "Springdale (Utah), Estados Unidos"
+    casar: red rock.*2027
+    desde: 2026-12-18
+
+  - titulo: "IYFS 2027 – 8th International Young Finance Scholars Conference"
+    fonte: University of Sussex Business School
+    link: https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, administracao-e-contabilidade]
+    publico: [mestrado, doutorado, pos-doutorado, pesquisador]
+    prazo: 2026-12-31
+    objeto: >-
+      Congresso online para pesquisadores de finanças em início de carreira. Cada trabalho apresentado
+      recebe comentários de um pesquisador experiente da área.
+    valor: "Submissão gratuita. Inscrição de £ 80"
+    elegibilidade: >-
+      Doutorandos e quem concluiu o doutorado há até cinco anos. Mestrandos só em programas com
+      pesquisa substancial
+    evento:
+      inicio: 2027-04-08
+      fim: 2027-04-09
+      local: "Online"
+    casar: \biyfs\b.*2027|young finance scholars.*2027
+    desde: 2026-12-18
+
+  - titulo: "IASS 2027 – Annual Conference of the International Adam Smith Society"
+    fonte: International Adam Smith Society
+    link: https://sites.google.com/view/iass-conferenceba
+    tipo: evento
+    marcadores: [submissao]
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia, filosofia, ciencia-politica]
+    publico: [doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-02-15
+    objeto: >-
+      Encontro anual da sociedade dedicada ao estudo de Adam Smith, desta vez na Universidad del CEMA.
+      Recebe título e resumo de 150 palavras sobre o pensamento de Smith e seus temas.
+    elegibilidade: Há apoio financeiro limitado para pesquisadores em início de carreira
+    evento:
+      inicio: 2027-06-30
+      fim: 2027-07-03
+      local: "Buenos Aires, Argentina"
+    casar: \biass\b.*2027|adam smith society.*2027
+    desde: 2026-12-18
+
+  - titulo: "AFSS 2027 – Africa Summer School in Economics"
+    fonte: Econometric Society
+    link: https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+    tipo: evento
+    alcance: internacional
+    uf: ""
+    idioma: en
+    areas: [economia]
+    publico: [mestrado, doutorado, pos-doutorado, pesquisador]
+    prazo: 2027-01-01
+    objeto: >-
+      Escola de verão em economia e econometria com 12 aulas na Makerere University, em formato híbrido.
+      Termina na véspera do encontro africano da Econometric Society.
+    valor: "US$ 500 presencial ou US$ 150 online, com desconto para estudantes"
+    elegibilidade: >-
+      É preciso ser membro da Econometric Society. Prioridade para quem está na África, que pode ter
+      apoio parcial de viagem ou inscrição
+    evento:
+      inicio: 2027-05-30
+      fim: 2027-06-01
+      local: "Kampala, Uganda (híbrido)"
+    casar: \bafss\b.*2027|africa summer school.*2027
+    desde: 2026-12-18
