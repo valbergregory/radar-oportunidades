@@ -98,6 +98,12 @@ prazo, público, marcadores, alcance, objeto, valor, elegibilidade). Há também
 `evento` (início, fim e local), que põe os dias do evento no calendário
 `prazos.ics` além do prazo.
 
+Eventos internacionais avulsos (congressos, workshops e escolas de verão de
+economia e finanças, como QFFE, FMND, FBA, Red Rock, IYFS, IASS e AFSS) também
+entram por aqui. A dica pode vir de redes sociais, mas os dados saem sempre da
+página oficial do evento. Evento sem página oficial ou com site que bloqueia
+robôs (ex.: AMSE e CEPR, que respondem com desafio anti-bot) não entra.
+
 - O robô lê o arquivo a cada `coletar`, `gerar` e `tudo`, e o item aparece como
   "Divulgado por: <fonte>", igual aos outros.
 - Ele sai da lista sozinho quando o prazo passa.
