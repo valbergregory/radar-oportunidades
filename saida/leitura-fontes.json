@@ -1,12 +1,12 @@
 {
  "CNPq": {
-  "analisados": 12,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 9
  },
  "CAPES": {
-  "analisados": 6,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 3
  },
  "FAPEAL": {
@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 7,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 3
  },
  "ABEIN": {
@@ -75,13 +75,13 @@
   "abertos": 0
  },
  "Texto Livre": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 0
  },
  "Informática na Educação (Teoria & Prática)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 3
  },
  "#Tear": {
@@ -90,8 +90,8 @@
   "abertos": 1
  },
  "RBIE (SBC)": {
-  "analisados": 6,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 0
  },
  "ASI/Ufal (informes)": {
@@ -100,13 +100,13 @@
   "abertos": 2
  },
  "FAPESB": {
-  "analisados": 54,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
