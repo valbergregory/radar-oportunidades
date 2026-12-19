@@ -15,8 +15,8 @@
   "abertos": 4
  },
  "UFAL (editais)": {
-  "analisados": 40,
-  "erro": null,
+  "analisados": 0,
+  "erro": "HTTP 503",
   "abertos": 2
  },
  "ANPEC": {
@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 7,
+  "erro": null,
   "abertos": 3
  },
  "ABEIN": {
@@ -45,14 +45,14 @@
   "abertos": 2
  },
  "SBAP": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 10,
+  "erro": null,
   "abertos": 1
  },
  "ANPAD": {
   "analisados": 10,
   "erro": null,
-  "abertos": 5
+  "abertos": 4
  },
  "ABEPRO": {
   "analisados": 10,
@@ -85,8 +85,8 @@
   "abertos": 3
  },
  "#Tear": {
-  "analisados": 1,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 1
  },
  "RBIE (SBC)": {
@@ -105,18 +105,18 @@
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 10,
+  "erro": null,
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 105,
+  "analisados": 103,
   "erro": null,
-  "abertos": 63
+  "abertos": 62
  },
  "CONFAP": {
-  "analisados": 0,
-  "erro": "nenhum item encontrado (o layout pode ter mudado)",
+  "analisados": 2,
+  "erro": null,
   "abertos": 3
  },
  "Unicamp Grant Office": {
@@ -132,7 +132,7 @@
  "FAPERJ": {
   "analisados": 56,
   "erro": null,
-  "abertos": 3
+  "abertos": 2
  },
  "FAPEMIG": {
   "analisados": 4,
@@ -165,13 +165,13 @@
   "abertos": 14
  },
  "ABRASCO (eventos)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 40,
+  "erro": null,
   "abertos": 2
  },
  "ANPEd": {
-  "analisados": 0,
-  "erro": "Expecting value: line 1 column 1 (char 0)",
+  "analisados": 40,
+  "erro": null,
   "abertos": 1
  },
  "ABRALIN": {
@@ -180,18 +180,18 @@
   "abertos": 0
  },
  "ANPUH (eventos)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 4,
+  "erro": null,
   "abertos": 5
  },
  "ANPUH (chamadas de artigos)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 2,
+  "erro": null,
   "abertos": 0
  },
  "ANPUH (editais e prêmios)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 10,
+  "erro": null,
   "abertos": 2
  },
  "CONPEDI": {

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:1f1e346f1261d7fc@radar-oportunidades
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de PD em Biologia Molecular
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/plataforma-biotecnologica-de-obtencao-
+ sustentavel-e-integrada-de--biomoleculas-a-partir-da-biomassa-de-cana-de
+ -acucar-explorando--leveduras-da-antartica/10102/
+URL:https://oportunidades.fapesp.br/plataforma-biotecnologica-de-obtencao
+ -sustentavel-e-integrada-de--biomoleculas-a-partir-da-biomassa-de-cana-d
+ e-acucar-explorando--leveduras-da-antartica/10102/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biologia Molecular
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 18/12/2026
+# Radar de Oportunidades, edição de 19/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)** (FAPERJ, 18/12/2026)  
-  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf
-- **Chamada Pública para Envio de Proposta de Curso Novo - Edital nº 20/2026** (CAPES, 18/12/2026)  
-  https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_2844920.pdf/@@display-file/file
 - **Bolsa de PD em Administração Pública / Ciências Sociais Aplicadas / Engenharias** (FAPESP (oportunidades), 21/12/2026)  
   https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
 - **Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de Pesquisa do Cone Sul** (FAPERJ, 21/12/2026)  
@@ -29,8 +25,6 @@
   https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-globais-fgvearth/9991/
 - **Chamada FAPEMIG 004/2026 - Participação Coletiva em Eventos Técnicos no País - 3ª Entrada** (FAPEMIG, 31/12/2026)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
-- **FGV EAESP abre seleção para bolsa de pós-doutorado em Liderança Empresarial e Governança das Mudanças Climáticas** (ANPAD, 31/12/2026)  
-  https://anpad.org.br/fgv-eaesp-abre-selecao-para-bolsa-de-pos-doutorado/
 - **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
   https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
@@ -94,13 +88,9 @@
   https://fapesp.br/10624/joint-dfgfapesp-coordinated-programmes
 - **FAPESP/CONFAP/Horizon Europe – todas as áreas** (Unicamp Grant Office, prazo não identificado)  
   https://fapesp.br/16466/chamada-conjunta-de-propostas-fapespconfaphorizon-europe
-- **ANPAD abre chamada de trabalhos para o Brazilian Academy of Management Track na AOM 2027** (ANPAD, prazo não identificado)  
-  https://anpad.org.br/anpad-abre-chamada-de-trabalhos-aom-2027/
 
 ## Bolsas (novidades)
 
-- **Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)** (FAPERJ, 18/12/2026)  
-  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf
 - **Bolsa de PD em Administração Pública / Ciências Sociais Aplicadas / Engenharias** (FAPESP (oportunidades), 21/12/2026)  
   https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
 - **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  

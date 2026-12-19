@@ -1,21 +1,21 @@
 {
- "gerado_em": "2026-12-18T21:01:09+00:00",
- "abertas": 194,
- "com_prazo": 138,
- "todas_as_areas": 21,
+ "gerado_em": "2026-12-19T14:42:25+00:00",
+ "abertas": 191,
+ "com_prazo": 135,
+ "todas_as_areas": 22,
  "por_grande_area": {
-  "Ciências Exatas e da Terra": 75,
-  "Ciências Biológicas": 31,
-  "Engenharias": 20,
+  "Ciências Exatas e da Terra": 74,
+  "Ciências Biológicas": 32,
+  "Engenharias": 19,
   "Ciências da Saúde": 12,
   "Ciências Agrárias": 11,
-  "Ciências Sociais Aplicadas": 48,
-  "Ciências Humanas": 24,
-  "Linguística, Letras e Artes": 5,
-  "Multidisciplinar": 21
+  "Ciências Sociais Aplicadas": 45,
+  "Ciências Humanas": 23,
+  "Linguística, Letras e Artes": 4,
+  "Multidisciplinar": 20
  },
  "por_tipo": {
-  "bolsa": 80,
+  "bolsa": 77,
   "fomento": 47,
   "evento": 40,
   "pos-graduacao": 9,
@@ -26,17 +26,17 @@
  },
  "por_alcance": {
   "nacional": 71,
-  "estadual": 66,
-  "internacional": 55,
+  "estadual": 64,
+  "internacional": 54,
   "local": 2
  },
  "por_uf": {
-  "SP": 57,
+  "SP": 56,
   "MG": 3,
-  "RJ": 2,
   "AL": 1,
   "BA": 1,
   "PB": 1,
+  "RJ": 1,
   "SE": 1
  },
  "por_publico": {
@@ -45,15 +45,15 @@
   "doutorado": 34,
   "mestrado": 34,
   "graduacao": 24,
-  "instituicao": 10,
+  "instituicao": 9,
   "extensao": 5,
-  "iniciacao-cientifica": 5,
+  "iniciacao-cientifica": 4,
   "tecnico": 2
  },
  "fontes": {
   "cadastradas": 60,
   "ativas": 43,
-  "lidas_na_ultima_coleta": 34
+  "lidas_na_ultima_coleta": 41
  },
  "registradas": 367,
  "registradas_por_mes": {
