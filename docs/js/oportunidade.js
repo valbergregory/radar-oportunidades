@@ -73,10 +73,7 @@ import * as FB from "./firebase.js";
   const verificacao = el("p", { class: "verificacao areas", id: "verificacao", hidden: true });
   const areasSec = sanfona(RC.I.camadas, "Áreas relacionadas", false,
     el("div", { class: "chips" }, ...areas.map(a => el("span", { class: "chip", texto: a }))));
-  const ok = t => el("li", { html: RC.I.check }, el("span", { texto: t }));
-  const antes = sanfona(RC.I.escudo, "Antes de continuar: o que verificar no edital", true,
-    el("ul", { class: "lista-ok" }, ok("Leia o edital completo."), ok("Confira quem pode participar e os critérios de elegibilidade."),
-       ok("Verifique os documentos exigidos."), ok("Confirme o prazo final, porque o daqui é estimado automaticamente.")));
+  const antes = sanfona(RC.I.escudo, "Antes de continuar: sua lista para a inscrição", true, ...checklist(item));
 
   const aviso = el("p", { class: "caixa-info", html: RC.I.info },
     el("span", {}, "O Radar de Oportunidades ", el("strong", { texto: "organiza e divulga" }),
@@ -155,6 +152,98 @@ import * as FB from "./firebase.js";
   });
   favorito.append(botao, linhaAcomp);
 })();
+
+// ---- Lista para a inscrição: passos marcáveis, conforme o tipo, mais os da pessoa.
+// Fica só neste navegador (localStorage), sem conta e sem enviar nada ao Radar.
+const CHAVE_LISTA = id => "radar-lista:" + id;
+const MAX_PROPRIOS = 10;
+function passosDoItem(item) {
+  const m = new Set(item.marcadores || []), t = item.tipo;
+  return [
+    ["edital", "Ler o edital completo"],
+    ["quem", "Conferir quem pode participar e os critérios de elegibilidade"],
+    ["documentos", "Separar os documentos exigidos"],
+    ...(["bolsa", "pos-graduacao", "fomento", "estagio", "emprego", "concurso-vaga"].includes(t)
+      ? [["curriculo", "Atualizar o currículo (Lattes ou outro pedido no edital)"]] : []),
+    ...(m.has("submissao") || m.has("chamada-artigos") || t === "publicacao"
+      ? [["normas", "Conferir as normas e o modelo do trabalho"]] : []),
+    ...(t === "evento" ? [["taxa", "Ver a taxa de inscrição e se há isenção ou auxílio"]] : []),
+    ["prazo", "Confirmar o prazo final no edital, porque o daqui é estimado"],
+    ["enviar", "Fazer a inscrição no portal original"],
+    ["comprovante", "Guardar o comprovante de envio"],
+  ];
+}
+function lerLista(id) {
+  try {
+    const d = JSON.parse(localStorage.getItem(CHAVE_LISTA(id)) || "{}");
+    return { feitos: Array.isArray(d.feitos) ? d.feitos : [], proprios: Array.isArray(d.proprios) ? d.proprios : [] };
+  } catch (e) { return { feitos: [], proprios: [] }; }
+}
+function gravarLista(id, d) {
+  try {
+    if (!d.feitos.length && !d.proprios.length) localStorage.removeItem(CHAVE_LISTA(id));
+    else localStorage.setItem(CHAVE_LISTA(id), JSON.stringify(d));
+    return true;
+  } catch (e) { return false; }
+}
+function checklist(item) {
+  const RC = window.RC, el = RC.el;
+  const estado = lerLista(item.id);
+  const lista = el("ul", { class: "checklist-inscricao", id: "checklist" });
+  const progresso = el("p", { class: "areas", id: "checklist-progresso", "aria-live": "polite" });
+  const aviso = el("p", { class: "msg", role: "status", hidden: true });
+  const salvar = () => {
+    if (!gravarLista(item.id, estado)) { aviso.textContent = "Este navegador não deixa guardar a lista. As marcas somem ao sair da página."; aviso.hidden = false; }
+  };
+  const linha = (chave, texto, proprio) => {
+    const caixa = el("input", { type: "checkbox", id: "passo-" + chave });
+    caixa.checked = estado.feitos.includes(chave);
+    caixa.addEventListener("change", () => {
+      estado.feitos = estado.feitos.filter(k => k !== chave);
+      if (caixa.checked) estado.feitos.push(chave);
+      salvar(); contar();
+    });
+    const li = el("li", {}, caixa, el("label", { for: "passo-" + chave, texto }));
+    if (proprio) {
+      const tirar = el("button", { type: "button", class: "link-botao", texto: "Remover", "aria-label": "Remover o passo: " + texto });
+      tirar.addEventListener("click", () => {
+        estado.proprios = estado.proprios.filter(p => p.k !== chave);
+        estado.feitos = estado.feitos.filter(k => k !== chave);
+        salvar(); desenhar();
+      });
+      li.append(tirar);
+    }
+    return li;
+  };
+  const contar = () => {
+    const total = lista.querySelectorAll("input").length, feitos = lista.querySelectorAll("input:checked").length;
+    progresso.textContent = feitos === total ? "Tudo pronto. Boa sorte!" : feitos + " de " + total + " passos feitos.";
+  };
+  const desenhar = () => {
+    lista.replaceChildren(...passosDoItem(item).map(([k, t]) => linha(k, t, false)),
+                          ...estado.proprios.map(p => linha(p.k, p.t, true)));
+    novo.disabled = adicionar.disabled = estado.proprios.length >= MAX_PROPRIOS;
+    contar();
+  };
+  const novo = el("input", { type: "text", id: "passo-novo", maxlength: "120", autocomplete: "off",
+                             placeholder: "Ex.: pedir carta de recomendação" });
+  const adicionar = el("button", { type: "submit", class: "botao botao-secundario", texto: "Incluir passo" });
+  const form = el("form", { class: "checklist-novo" },
+    el("label", { for: "passo-novo", class: "campo" }, "Seu próprio passo", novo), adicionar);
+  form.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const t = novo.value.trim();
+    if (!t || estado.proprios.length >= MAX_PROPRIOS) return;
+    estado.proprios.push({ k: "p" + Date.now().toString(36), t: t.slice(0, 120) });
+    novo.value = "";
+    salvar(); desenhar(); novo.focus();
+  });
+  const limpar = el("button", { type: "button", class: "link-botao", id: "checklist-limpar", texto: "Desmarcar tudo" });
+  limpar.addEventListener("click", () => { estado.feitos = []; salvar(); desenhar(); });
+  desenhar();
+  return [lista, progresso, form, aviso,
+    el("p", { class: "areas" }, "A lista fica guardada só neste aparelho e não vai para o Radar. ", limpar)];
+}
 
 // ---- Última leitura da fonte (docs/fontes.json, gerado pelo robô a cada coleta).
 // Diz quando o robô leu a lista da fonte, sem prometer que o edital não mudou depois.

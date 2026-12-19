@@ -247,6 +247,18 @@ async function principal() {
       const { ul, total } = listaAcompanhando(u.uid, itens, favs, desenharAba, t => RC.mensagem(painel, t));
       const porId = new Map(itens.map(i => [i.id, i]));
       const outros = favs.filter(f => !f.acompanhar && porId.has(f.item_id));
+      // Agenda só dos favoritos (.ics), montada no aparelho, com os prazos que ainda não passaram.
+      const hoje = RC.dataLocal(RC.isoSP(new Date()));
+      const comPrazo = favs.map(f => porId.get(f.item_id)).filter(i => i && RC.dataLocal(i.prazo) && RC.dataLocal(i.prazo) >= hoje);
+      const agenda = el("button", { type: "button", class: "botao botao-secundario", id: "agenda-favoritos",
+                                    html: RC.I.calendario + "Prazos dos favoritos na agenda (.ics)" });
+      agenda.addEventListener("click", () => {
+        if (RC.baixarIcs(comPrazo, "prazos-favoritos.ics")) {
+          RC.mensagem(painel, "Arquivo baixado com " + comPrazo.length + (comPrazo.length === 1 ? " prazo" : " prazos")
+            + ". Abra-o na sua agenda. Cada prazo traz lembrete 3 dias antes.", true);
+        } else RC.mensagem(painel, "Nenhum dos seus favoritos tem prazo em aberto.");
+      });
+      const blocoAgenda = favs.length ? el("div", { class: "acoes" }, agenda) : null;
       const lista = el("ul", { class: "lista-acompanhando" }, ...outros.map(f => {
         const i = porId.get(f.item_id);
         const b = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.olhoAberto + "Acompanhar" });
@@ -263,6 +275,7 @@ async function principal() {
       caixa.removeAttribute("aria-busy");
       caixa.replaceChildren(...[
         cabecalho(),
+        blocoAgenda,
         total ? ul : el("p", { class: "areas", texto: "Você ainda não acompanha nenhuma oportunidade. Abra uma oportunidade salva e ligue \u201cAcompanhar\u201d." }),
         el("p", { class: "caixa-info", html: RC.I.info }, el("span", { texto:
           "O selo \u201cMudou desde a sua última visita\u201d aparece quando o prazo mudou ou saiu retificação depois da última vez que você abriu a oportunidade." })),
@@ -282,7 +295,7 @@ async function principal() {
         ok("Na página inicial: oportunidades das suas áreas e dos seus grupos, com o selo do que é novo."),
         ok("Em Acompanhando: o selo “Mudou” quando o prazo de um salvo muda ou sai retificação."),
         ok("Em Meus grupos: as oportunidades de cada grupo de pesquisa ou de extensão."),
-        ok("Na sua agenda: assine o calendário de prazos ou baixe o arquivo de uma oportunidade, que traz lembrete 3 dias antes.")),
+        ok("Na sua agenda, com o calendário de todos os prazos, o arquivo só dos favoritos (em Acompanhando) ou o de uma oportunidade. Todos trazem lembrete 3 dias antes.")),
       el("div", { class: "acoes" },
         el("a", { class: "botao botao-secundario", href: "calendario.html", html: RC.I.calendario + "Assinar o calendário" }),
         el("a", { class: "botao botao-secundario", href: "grupos.html", texto: "Meus grupos" }))];

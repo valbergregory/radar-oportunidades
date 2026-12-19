@@ -32,6 +32,8 @@ async function principal() {
   let aba = ["mural", "nova", "minhas"].includes(params.get("aba")) ? params.get("aba") : "mural";
   let filtro = { categoria: "", status: "abertas", ordem: "apoios" };
   let editando = null;  // ideia em edição no formulário
+  // ideias.html?aba=nova&categoria=fonte (link "Indicar uma fonte" de fontes.html): já abre na categoria.
+  let categoriaInicial = R.CATEGORIAS[params.get("categoria")] ? params.get("categoria") : "";
 
   // ---------------------------------------------------------------- abas
   function desenharAbas() {
@@ -178,11 +180,14 @@ async function principal() {
 
   // ------------------------------------------------------- formulário guiado
   function formulario() {
-    const e = editando || {};
+    const e = editando || (categoriaInicial ? { categoria: categoriaInicial } : {});
+    const fonte = !editando && categoriaInicial === "fonte";
+    categoriaInicial = "";  // vale só na primeira vez
     const titulo = el("input", { name: "titulo", id: "ideia-titulo", required: true, minlength: "5", maxlength: "100", value: e.titulo || "",
-                                  placeholder: "Ex.: Filtro por curso" });
+                                  placeholder: fonte ? "Ex.: Incluir a Fundação de Amparo à Pesquisa de Sergipe" : "Ex.: Filtro por curso" });
     const problema = el("textarea", { name: "problema", id: "ideia-problema", required: true, minlength: "10", maxlength: "1000", rows: "4",
-                                      placeholder: "O que falta ou o que atrapalha hoje? Ex.: vejo editais de todos os cursos e perco os do meu." });
+                                      placeholder: fonte ? "Qual é o endereço oficial da página e o que ela publica? Ex.: editais de bolsas e de eventos, em https://..."
+                                             : "O que falta ou o que atrapalha hoje? Ex.: vejo editais de todos os cursos e perco os do meu." });
     problema.value = e.problema || "";
     const como = el("textarea", { name: "como_deveria", id: "ideia-como", maxlength: "1000", rows: "3",
                                   placeholder: "Ex.: poder escolher meu curso e ver só os editais dele." });
@@ -191,7 +196,7 @@ async function principal() {
       ...Object.entries(QUEM).map(([v, r]) => el("option", { value: v, texto: r, selected: v === (e.para_quem || "todos") })));
     const cat = el("select", { name: "categoria", id: "ideia-categoria" },
       ...Object.entries(R.CATEGORIAS).map(([v, c]) => el("option", { value: v, texto: c.rotulo, title: c.dica, selected: v === (e.categoria || "outro") })));
-    let categoriaManual = !!editando;
+    let categoriaManual = !!e.categoria;
     cat.addEventListener("change", () => { categoriaManual = true; previa(); });
     const dicaCat = el("span", { class: "areas", id: "dica-categoria" });
     const explicar = () => { dicaCat.textContent = (R.CATEGORIAS[cat.value] || R.CATEGORIAS.outro).dica + ". Sugerida pelo texto; troque se não combinar."; };
@@ -236,6 +241,8 @@ async function principal() {
     const form = el("form", { class: "form", id: "form-ideia" },
       el("p", { class: "caixa-info", html: RC.I.info }, el("span", { texto:
         "Sua ideia aparece no mural sem o seu nome. O site sugere a categoria, mostra ideias parecidas e escreve um resumo padronizado, para a equipe transformar a ideia em melhoria." })),
+      fonte ? el("p", { class: "caixa-info", html: RC.I.info }, el("span", { texto:
+        "Indique só páginas oficiais, isto é, de órgãos, universidades, fundações ou sociedades científicas. A equipe confere se a página permite a leitura automática antes de incluir." })) : null,
       el("label", { class: "campo" }, el("span", {}, "Título ", el("span", { class: "obrigatorio", "aria-hidden": "true", texto: "*" })), titulo),
       el("label", { class: "campo" }, el("span", {}, "Qual é o problema ou a necessidade? ", el("span", { class: "obrigatorio", "aria-hidden": "true", texto: "*" })), problema),
       el("label", { class: "campo" }, el("span", {}, "Como deveria funcionar? ", el("span", { class: "opcional", texto: "Opcional" })), como),
@@ -293,9 +300,9 @@ function semConta(painel) {
   painel.replaceChildren(el("div", { class: "form" },
     el("p", { texto: "O mural de ideias é para quem tem conta: assim você acompanha a situação das suas ideias e apoia as dos colegas (sem que ninguém veja quem escreveu ou apoiou)." }),
     el("div", { class: "acoes" },
-      el("a", { class: "botao botao-primario", href: "entrar.html?voltar=" + encodeURIComponent("ideias.html"), texto: "Entrar" }),
+      el("a", { class: "botao botao-primario", href: "entrar.html?voltar=" + encodeURIComponent("ideias.html" + location.search), texto: "Entrar" }),
       el("a", { class: "botao botao-secundario", href: "cadastro.html", texto: "Criar conta" })),
-    el("p", { class: "areas", texto: "Prefere não criar conta? Use “Dar sugestão” no topo da página: é anônimo." })));
+    el("p", { class: "areas", texto: "Prefere não criar conta? Use “Dar sugestão” no rodapé da página, que é anônimo." })));
 }
 
 if (!FB.configurado) RC.indisponivel($("conteudo"));
