@@ -75,8 +75,10 @@ ANO = re.compile(r"\b(20\d{2})\b")
 DOC_EDITAL = re.compile(r"edital|chamada|retifica|prorroga|errata|cronograma|alterac")
 DOC_ENCERRADO = re.compile(r"resultado|homologac|encerrament|classificac|convocac|"
                            r"recursos esgotados")
-VERSAO_LEITURA = 8  # suba quando a leitura ou a classificação melhorar: tudo é relido
+VERSAO_LEITURA = 9  # suba quando a leitura ou a classificação melhorar: tudo é relido
 RELER_APOS_DIAS = 7  # itens sem prazo são relidos (pode surgir prorrogação ou resultado)
+PERTO_DO_PRAZO = 5   # itens com prazo nos próximos dias são relidos (prorrogação costuma sair aí)
+RELER_PERTO_APOS = 3  # ... no máximo uma vez a cada tantos dias
 
 # Usado quando a fonte não define "padrao_link": o texto do link precisa
 # parecer uma oportunidade.
@@ -865,6 +867,41 @@ def elegibilidade_do_texto(texto):
     return " · ".join(notas[:2]) or None
 
 
+# Ficha do edital: taxa de inscrição, isenção e duração (texto já normalizado).
+_DINHEIRO = r"(r\$|us\$|usd|eur)\s*(\d{1,3}(?:[.\s]\d{3})*(?:,\d{2})?|\d+(?:,\d+)?)"
+TAXA = re.compile(r"\btaxas? (?:de )?(?:inscricao|participacao|submissao)\b[^.;]{0,40}?" + _DINHEIRO)
+GRATUITA = re.compile(r"\binscric\w* (?:e |sao |sera |serao |totalmente )?(?:gratuitas?|sem custo)|"
+                      r"\bnao (?:ha|havera|sera cobrada) (?:cobranca de )?taxa de inscricao|"
+                      r"\bsem (?:cobranca de )?taxa de inscricao|\bno (?:registration|submission) fee|free of charge")
+ISENCAO = re.compile(r"\bisencao (?:da |de |do pagamento da )?taxa|\bpedido de isencao|\bfee waiver")
+DURACAO = re.compile(r"\b(?:vigencia|duracao|prazo de execucao|periodo de execucao)(?! (?:deste|desta|do|da) "
+                     r"(?:edital|chamada|concurso|selecao))[^.;]{0,40}?\b(ate |no maximo |maximo de |de )?"
+                     r"(\d{1,2})\s*(?:\([^)]{0,30}\)\s*)?(meses|mes|anos?)\b")
+TIPOS_COM_DURACAO = {"bolsa", "fomento", "pos-graduacao", "estagio"}
+
+
+def ficha_do_texto(texto, tipo=None):
+    """{"taxa", "isencao", "duracao"} achados no texto do edital (normalizado),
+    só com o que foi encontrado. None se nada. A taxa é "gratuita" ou o valor."""
+    ficha = {}
+    m = TAXA.search(texto)
+    if m:
+        ficha["taxa"] = MOEDA.get(m.group(1), m.group(1).upper()) + " " + m.group(2).replace(" ", ".")
+    elif GRATUITA.search(texto):
+        ficha["taxa"] = "gratuita"
+    if ISENCAO.search(texto) and ficha.get("taxa") != "gratuita":
+        ficha["isencao"] = True
+    if tipo in TIPOS_COM_DURACAO:
+        d = DURACAO.search(texto)
+        if d and 0 < int(d.group(2)) <= (10 if d.group(3).startswith("ano") else 72):
+            unidade = {"mes": "mês", "meses": "meses", "ano": "ano", "anos": "anos"}[d.group(3)]
+            if d.group(2) == "1":
+                unidade = "mês" if unidade == "meses" else "ano" if unidade == "anos" else unidade
+            ficha["duracao"] = ("até " if (d.group(1) or "").strip() in ("ate", "no maximo", "maximo de") else "") \
+                + d.group(2) + " " + unidade
+    return ficha or None
+
+
 IDIOMAS_TRABALHO = {"pt": r"portugues|portuguese", "en": r"ingles|english", "es": r"espanhol|spanish|espanol"}
 CABECA_TEMAS = re.compile(
     r"(eixos?\s+tematicos?|grupos?\s+de\s+trabalho|\bgts\b|trilhas?\s+tematicas?|areas?\s+tematicas?|"
@@ -1098,11 +1135,15 @@ def abrir_db():
     # evento: JSON {"inicio", "fim", "local"} com a data do evento, quando houver;
     # tambem_em: JSON com as outras fontes que publicaram o mesmo link;
     # leitura: JSON com as regras de submissão e os temas do edital (leitura_do_edital).
+    # ficha: JSON {"taxa", "isencao", "duracao"} lido no edital (ficha_do_texto);
+    # prazos_anteriores: JSON [{"prazo", "ate"}], os prazos que o edital já teve
+    # ("ate" é o dia em que o Radar viu a mudança).
     for nome, tipo in [("detalhe", "INTEGER"), ("encerrado", "INTEGER"), ("lido_em", "TEXT"),
                        ("uf", "TEXT"), ("alcance", "TEXT"), ("idioma", "TEXT"), ("alterado_em", "TEXT"),
                        ("marcadores", "TEXT"), ("valor", "TEXT"), ("publico", "TEXT"), ("objeto", "TEXT"),
                        ("elegibilidade", "TEXT"), ("divulgado_por", "TEXT"), ("manual", "INTEGER"),
-                       ("evento", "TEXT"), ("tambem_em", "TEXT"), ("leitura", "TEXT")]:
+                       ("evento", "TEXT"), ("tambem_em", "TEXT"), ("leitura", "TEXT"), ("ficha", "TEXT"),
+                       ("prazos_anteriores", "TEXT")]:
         if nome not in colunas:
             con.execute(f"ALTER TABLE oportunidades ADD COLUMN {nome} {tipo}")
     con.execute("CREATE TABLE IF NOT EXISTS fontes (nome TEXT PRIMARY KEY, falhas INTEGER)")
@@ -1124,6 +1165,26 @@ def registrar(con, nome, deu_certo, analisados=0, erro=None):
     return falhas
 
 
+def com_prazo_anterior(anteriores, prazo, ate=None):
+    """Acrescenta um prazo ao histórico ([{"prazo", "ate"}], os 5 últimos)."""
+    if any(a["prazo"] == prazo for a in anteriores):
+        return anteriores
+    return (anteriores + [{"prazo": prazo, "ate": ate or HOJE.isoformat()}])[-5:]
+
+
+def prorrogar(con, id_, novo, fonte):
+    """A listagem da PRÓPRIA fonte do item mostra um prazo mais tarde que o gravado
+    (quem só repassa pode trazer outra data, como um prazo interno): troca o prazo,
+    guarda o anterior no histórico e marca como alterado. Devolve True se mudou."""
+    l = con.execute("SELECT fonte, prazo, prazos_anteriores, manual FROM oportunidades WHERE id=?", (id_,)).fetchone()
+    if not l or l["manual"] or l["fonte"] != fonte or not novo or not l["prazo"] or novo <= l["prazo"]:
+        return False
+    anteriores = com_prazo_anterior(json.loads(l["prazos_anteriores"] or "[]"), l["prazo"])
+    con.execute("UPDATE oportunidades SET prazo=?, prazos_anteriores=?, alterado_em=? WHERE id=?",
+                (novo, json.dumps(anteriores), agora_utc(), id_))
+    return True
+
+
 def enriquecer(con, areas, cfg_fontes=(), limite=60):
     """Abre a página de cada edital para achar prazo, área e se já encerrou. Se a
     página não traz o prazo, lê os PDFs de edital e retificação anexos.
@@ -1131,15 +1192,18 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
     (inclusive 0 a -4, falhas) são lidos de novo. Itens abertos sem prazo são
     relidos a cada RELER_APOS_DIAS dias."""
     reler = (HOJE - dt.timedelta(days=RELER_APOS_DIAS)).isoformat()
+    perto = (HOJE + dt.timedelta(days=PERTO_DO_PRAZO)).isoformat()
+    reler_perto = (HOJE - dt.timedelta(days=RELER_PERTO_APOS)).isoformat()
     plone, fontes = hosts_plone(cfg_fontes), {f["nome"]: f for f in cfg_fontes}
     classif = carregar_classificacao()
     linhas = con.execute(
         "SELECT * FROM oportunidades WHERE (encerrado IS NULL OR encerrado = 0) "
         "AND (manual IS NULL OR manual = 0) AND (prazo IS NULL OR prazo >= ?) "
         "AND (detalhe IS NULL OR detalhe BETWEEN -4 AND ? "
-        "     OR (prazo IS NULL AND (lido_em IS NULL OR lido_em <= ?))) "
+        "     OR (prazo IS NULL AND (lido_em IS NULL OR lido_em <= ?)) "
+        "     OR (prazo <= ? AND (lido_em IS NULL OR lido_em <= ?))) "
         "ORDER BY detalhe IS NOT NULL, coletado_em DESC LIMIT ?",
-        (HOJE.isoformat(), VERSAO_LEITURA - 1, reler, limite)).fetchall()
+        (HOJE.isoformat(), VERSAO_LEITURA - 1, reler, perto, reler_perto, limite)).fetchall()
     lidas, com_prazo, encerradas, fora = 0, 0, 0, {}  # fora: falhas seguidas por site
     for l in linhas:
         site = urlparse(l["link"]).netloc
@@ -1163,6 +1227,11 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
         if anexos:
             valor, objeto = valor or valor_do_texto(anexos), objeto or objeto_do_texto(anexos)
         completo = norm(texto + ". " + (anexos or ""))
+        releitura = l["detalhe"] == VERSAO_LEITURA and l["lido_em"]
+        # Prazo já conhecido: a releitura só o troca por um prazo MAIS TARDE
+        # (prorrogação). Sem prazo na página ou com data anterior, vale o que estava.
+        if releitura and l["prazo"] and (not prazo or prazo < l["prazo"]):
+            prazo = l["prazo"]
         encerrado = int(not prazo and any(DOC_ENCERRADO.search(norm(t))
                                           for t, _ in pagina["documentos"]))
         com_prazo, encerradas = com_prazo + bool(prazo), encerradas + encerrado
@@ -1187,15 +1256,22 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
             if tipo in ("evento", "publicacao", "competicao") or set(marcas) & {"submissao", "chamada-artigos"} else None
         # "Mudou": o prazo mudou numa releitura da MESMA versão do leitor (uma
         # versão nova do leitor relê tudo e não deve marcar mudança para todos).
-        mudou = (l["detalhe"] == VERSAO_LEITURA and l["lido_em"] and prazo and prazo != l["prazo"])
+        mudou = releitura and prazo and prazo != l["prazo"]
+        ficha = ficha_do_texto(completo[:60000], tipo)
+        anteriores = json.loads(l["prazos_anteriores"] or "[]")
+        if mudou and l["prazo"]:
+            anteriores = com_prazo_anterior(anteriores, l["prazo"])
+        anteriores = [a for a in anteriores if prazo and a["prazo"] < prazo]  # só datas antes do prazo atual
         con.execute(
             "UPDATE oportunidades SET prazo=?, areas=?, tipo=?, detalhe=?, encerrado=?, "
             "lido_em=?, alcance=?, idioma=?, alterado_em=?, marcadores=?, valor=?, objeto=?, "
-            "elegibilidade=?, publico=?, leitura=? WHERE id=?",
+            "elegibilidade=?, publico=?, leitura=?, ficha=?, prazos_anteriores=? WHERE id=?",
             (prazo, json.dumps(novas), tipo, VERSAO_LEITURA, encerrado,
              HOJE.isoformat(), alcance, idioma, agora_utc() if mudou else l["alterado_em"],
              json.dumps(marcas), valor, objeto, elegivel, json.dumps(publico),
-             json.dumps(leitura, ensure_ascii=False) if leitura else None, l["id"]))
+             json.dumps(leitura, ensure_ascii=False) if leitura else None,
+             json.dumps(ficha, ensure_ascii=False) if ficha else None,
+             json.dumps(anteriores) if anteriores else None, l["id"]))
         con.commit()  # uma página por vez: uma interrupção não perde o que já foi lido
         time.sleep(0.5)
     con.commit()  # as marcas de falha (detalhe negativo) também
@@ -1206,6 +1282,8 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
 def marcar_retificacao(con, novo):
     """Um item novo com o mesmo título de outro da mesma fonte (ex.: "Edital X -
     Retificação") marca todo o grupo como alterado agora."""
+    if not SUFIXO.search(norm(novo["titulo"])):
+        return  # título igual sem "- Retificação" é outro edital, não mudança
     chave = chave_edital(novo["fonte"], novo["titulo"])
     irmaos = [l["id"] for l in con.execute("SELECT id, titulo FROM oportunidades WHERE fonte=?", (novo["fonte"],))
               if chave_edital(novo["fonte"], l["titulo"]) == chave]
@@ -1461,6 +1539,8 @@ def coletar(cfg_fontes, areas):
                 marcar_retificacao(con, reg)
             else:
                 anotar_outra_fonte(con, reg["id"], fonte["nome"])
+                if prorrogar(con, reg["id"], reg["prazo"], fonte["nome"]):
+                    print(f"     {fonte['nome']}: prazo de \"{reg['titulo'][:60]}\" passou para {reg['prazo']}")
         print(f"ok   {fonte['nome']}: {len(itens)} itens")
     con.commit()
     enriquecer(con, areas, cfg_fontes)
@@ -1484,6 +1564,21 @@ def anotar_outra_fonte(con, id_, nome):
         con.execute("UPDATE oportunidades SET tambem_em=? WHERE id=?", (json.dumps(outras + [nome]), id_))
 
 
+def chave_do_grupo(grupos, l):
+    """Grupo do edital em abertas(): a retificação ("... - Alteração") entra no grupo
+    do edital de mesmo título; um título igual SEM sufixo e com outro link é outro
+    edital (ex.: duas "Bolsa de PD em Biologia Molecular" da FAPESP)."""
+    base = chave_edital(l["fonte"], l["titulo"])
+    irmaos = [k for k in grupos if k[:2] == base]
+    if SUFIXO.search(norm(l["titulo"])):
+        return irmaos[0] if irmaos else base
+    link = link_normalizado(l["link"])
+    for k in irmaos:
+        if all(SUFIXO.search(norm(x["titulo"])) or link_normalizado(x["link"]) == link for x in grupos[k]):
+            return k
+    return base + (len(irmaos),) if irmaos else base
+
+
 def abertas(con):
     """Tudo que não tem prazo conhecido ou cujo prazo ainda não venceu, menos o
     que a página do edital já mostra como encerrado."""
@@ -1491,20 +1586,34 @@ def abertas(con):
         "SELECT * FROM oportunidades WHERE (prazo IS NULL OR prazo >= ?) "
         "AND (encerrado IS NULL OR encerrado = 0) "
         "ORDER BY prazo IS NULL, prazo, coletado_em DESC", (HOJE.isoformat(),))
-    unicos, alterado = {}, {}  # retificações ("... - Alteração") contam como o mesmo edital
+    unicos, alterado, grupo = {}, {}, {}  # retificações ("... - Alteração") contam como o mesmo edital
     for l in linhas:
         if antigo(l["titulo"], l["prazo"], l["link"]):
             continue
-        chave = chave_edital(l["fonte"], l["titulo"])
+        chave = chave_do_grupo(grupo, l)
+        grupo.setdefault(chave, []).append(l)
         if chave not in unicos or len(l["titulo"]) < len(unicos[chave]["titulo"]):
             unicos[chave] = l
         if l["alterado_em"] and l["alterado_em"] > (alterado.get(chave) or ""):
             alterado[chave] = l["alterado_em"]
+
+    def prazos(k, l):
+        """Prazo do grupo: o mais tarde (a retificação prorroga); os outros vão ao histórico."""
+        anteriores = json.loads(l["prazos_anteriores"]) if l["prazos_anteriores"] else []
+        datas = sorted({g["prazo"] for g in grupo[k] if g["prazo"]})
+        if len(datas) < 2:
+            return l["prazo"], anteriores or None
+        quando = (alterado.get(k) or HOJE.isoformat())[:10]
+        for d in datas[:-1]:
+            anteriores = com_prazo_anterior(anteriores, d, quando)
+        return datas[-1], sorted(anteriores, key=lambda a: a["prazo"])
     return juntar_fontes([dict(l, areas=json.loads(l["areas"]), alterado_em=alterado.get(k),
+                               prazo=prazos(k, l)[0], prazos_anteriores=prazos(k, l)[1],
                                marcadores=json.loads(l["marcadores"] or "[]"),
                                publico=json.loads(l["publico"]) if l["publico"] else None,
                                evento=json.loads(l["evento"]) if l["evento"] else None, divulgadores=None,
                                leitura=json.loads(l["leitura"]) if l["leitura"] else None,
+                               ficha=json.loads(l["ficha"]) if l["ficha"] else None,
                                tambem_em=json.loads(l["tambem_em"] or "[]"))
                           for k, l in unicos.items()])
 
@@ -1528,6 +1637,28 @@ def chaves_do_edital(item):
     return chaves
 
 
+# Mesmo edital com títulos diferentes em duas fontes (ex.: a FAPESP e a ANPAD
+# divulgando a mesma bolsa de pós-doutorado da FGV): regra conservadora, ou seja,
+# fontes diferentes, o mesmo prazo e títulos com muitas palavras em comum.
+VAZIAS_TITULO = set("""a o as os um uma de da do das dos e em no na nos nas para por com sem sobre ao aos
+    edital editais chamada chamadas publica publico n no nº selecao processo seletivo abre abertas abertura
+    inscricoes inscricao programa 2025 2026 2027 2028""".split())
+MIN_PALAVRAS_COMUNS, MIN_SEMELHANCA = 4, 0.45
+
+
+def palavras_do_titulo(titulo):
+    return {p for p in re.findall(r"[a-z0-9]{3,}", norm(titulo)) if p not in VAZIAS_TITULO}
+
+
+def titulos_parecidos(a, b):
+    """True para o mesmo edital em fontes diferentes, pelo título e pelo prazo."""
+    if a["fonte"] == b["fonte"] or not a["prazo"] or a["prazo"] != b["prazo"]:
+        return False
+    pa, pb = palavras_do_titulo(a["titulo"]), palavras_do_titulo(b["titulo"])
+    comuns = len(pa & pb)
+    return comuns >= MIN_PALAVRAS_COMUNS and comuns / len(pa | pb) >= MIN_SEMELHANCA
+
+
 def juntar_fontes(itens):
     """O mesmo edital publicado por duas fontes (ex.: chamada do CNPq repassada
     pela Unicamp) vira um item só. Fica o da fonte de origem (sem
@@ -1549,6 +1680,15 @@ def juntar_fontes(itens):
                 dono.update({c: n for c, g in dono.items() if g == outro})
         for c in chaves:
             dono[c] = n
+    # Segunda passada: grupos com títulos parecidos e o mesmo prazo viram um só.
+    grupos = [g for g in grupos if g]
+    for i in range(len(grupos)):
+        for j in range(i + 1, len(grupos)):
+            if grupos[i] and grupos[j] and any(titulos_parecidos(a, b) for a in grupos[i] for b in grupos[j]):
+                print(f"     mesmo edital, títulos parecidos: \"{grupos[i][0]['titulo'][:60]}\" ({grupos[i][0]['fonte']}) "
+                      f"= \"{grupos[j][0]['titulo'][:60]}\" ({grupos[j][0]['fonte']})")
+                grupos[i] += grupos[j]
+                grupos[j] = []
     saida = []
     for grupo in (g for g in grupos if g):
         fica = min(grupo, key=lambda i: (bool(i["divulgado_por"]), i.get("manual") != 1, not i["prazo"]))
@@ -1818,7 +1958,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
     # por oportunidade.html?id=...
     campos = ("id", "titulo", "link", "fonte", "tipo", "areas", "prazo", "coletado_em",
               "uf", "alcance", "idioma", "alterado_em", "marcadores", "valor", "objeto",
-              "elegibilidade", "divulgado_por", "evento", "divulgadores", "leitura")
+              "elegibilidade", "divulgado_por", "evento", "divulgadores", "leitura", "ficha", "prazos_anteriores")
     # Qualis/CAPES das chamadas de revistas (fontes com "issn" em fontes.yaml)
     fontes, qualis = {f["nome"]: f for f in cfg_fontes}, carregar_qualis()
     classif = carregar_classificacao()

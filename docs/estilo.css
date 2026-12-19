@@ -614,6 +614,8 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .atalhos .n { font-weight:400; }
 .etq-nova { background:var(--nor-fundo); color:var(--nor-texto); margin-right:4px; }
 .etq-valor { background:var(--nor-fundo); color:var(--nor-texto); margin-left:4px; }
+.etq-prorrogado { background:var(--urg-fundo); color:var(--urg-texto); margin-left:4px; }
+.historico-prazo { margin:6px 0 0; }
 .cartao .objeto { margin:4px 0 0; color:var(--texto); font-size:.88rem; display:-webkit-box; -webkit-line-clamp:2;
                   -webkit-box-orient:vertical; overflow:hidden; }
 

@@ -274,6 +274,11 @@ function diasAte(iso) {
 // coleta ou na anterior). A coleta é diária e guarda só a data, por isso 2 dias.
 const PRAZO_CRITICO = 3, DIAS_NOVA = 2;
 function critico(i) { const n = diasAte(i.prazo); return n !== null && n >= 0 && n <= PRAZO_CRITICO; }
+// Prazo prorrogado: o robô guardou um prazo anterior mais cedo que o atual.
+function prazoAnterior(i) {
+  const a = (i.prazos_anteriores || []).filter(x => x.prazo && i.prazo && x.prazo < i.prazo);
+  return a.length ? a[a.length - 1].prazo : null;
+}
 function nova(i) {
   if (!i.coletado_em) return false;
   const base = dataLocal(DADOS.atualizado_em ? isoSP(new Date(DADOS.atualizado_em)) : isoSP(new Date()));
@@ -576,6 +581,11 @@ function cartao(i) {
   if (nova(i)) {
     const s = document.createElement("span"); s.className = "etq etq-nova";
     s.textContent = "Nova"; s.title = "Chegou ao Radar nos últimos 2 dias"; extras.unshift(s);
+  }
+  const era = prazoAnterior(i);
+  if (era) {
+    const s = document.createElement("span"); s.className = "etq etq-prorrogado";
+    s.textContent = "Prazo prorrogado"; s.title = "Antes era " + fmtData.format(dataLocal(era)); extras.push(s);
   }
   if (i.idioma && i.idioma !== "pt") {
     const lang = document.createElement("span"); lang.className = "etq etq-idioma";
