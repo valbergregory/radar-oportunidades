@@ -79,6 +79,25 @@ corresponde.
   final) ou pelo órgão e número no título ("CNPq nº 33/2026" é o mesmo que "CNPq
   033/2026"). Fica o item da fonte de origem, e o cartão mostra "Divulgado por: CNPq
   e Unicamp Grant Office".
+  Títulos diferentes também se juntam quando as fontes são outras, o prazo é o mesmo
+  e os títulos têm ao menos 4 palavras em comum e semelhança de 45% (ex.: a mesma
+  bolsa de pós-doutorado da FGV divulgada pela FAPESP e pela ANPAD). O log da coleta
+  lista cada junção ("mesmo edital, títulos parecidos"), para conferir.
+- **Ficha do edital.** Ao ler a página ou o PDF, o robô procura a taxa de inscrição
+  (valor ou "gratuita"), a previsão de isenção e, em bolsas, fomento, pós e estágio,
+  a duração ("vigência de até 24 meses"). Vai para `ficha` em `dados.json` e aparece
+  na página da oportunidade.
+- **Histórico do prazo.** Quando o prazo passa para uma data mais tarde, o anterior
+  fica em `prazos_anteriores` e o cartão ganha a etiqueta "Prazo prorrogado". A
+  mudança é vista de três formas, isto é, pela listagem da própria fonte do item
+  (sem requisição a mais; quem só repassa não muda o prazo), pela retificação
+  publicada como item novo e pela releitura da página dos itens com prazo nos
+  próximos 5 dias (no máximo a cada 3 dias). A releitura nunca troca um prazo
+  conhecido por uma data anterior nem o apaga.
+- Títulos iguais na mesma fonte só viram um item quando um deles é retificação,
+  alteração ou prorrogação. Com links diferentes e sem esse sufixo, são editais
+  diferentes (ex.: duas "Bolsa de PD em Biologia Molecular" da FAPESP) e os dois
+  aparecem.
 - Bolsas e programas fora do Brasil (GCUB, Fulbright, FCT, Campus France, MSCA) levam
   a etiqueta **Bolsas no exterior** e o alcance internacional. Não é um tipo novo
   porque a lista de tipos do perfil está nas regras do Firestore, que ficam como estão.

@@ -212,6 +212,23 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(await p.locator('.tabela-fontes a[href^="javascript"]').count() === 0 &&
          await p.getAttribute('a:has-text("Fonte OK")', "href") === "https://ok.invalid/editais", "fontes: link oficial só http/https");
       await p.unroute("**/fontes.json");
+      // Ficha do edital e prazo prorrogado (dados.json interceptado com os campos que o robô grava)
+      {
+        const alvo = abertos.find(i => i.prazo && i.prazo > hojeIso);
+        const era = "2026-01-05";
+        await p.route("**/dados.json", r => r.fulfill({ contentType: "application/json", body: JSON.stringify({
+          ...dados, itens: dados.itens.map(i => i.id !== alvo.id ? i : { ...i, tipo: "bolsa",
+            ficha: { taxa: "R$ 80,00", isencao: true, duracao: "até 24 meses" }, prazos_anteriores: [{ prazo: era, ate: "2026-01-04" }] }) }) }));
+        await p.goto(SITE + "oportunidade.html?id=" + encodeURIComponent(alvo.id)); await p.waitForSelector("#historico-prazo");
+        const hist = await p.textContent("#historico-prazo");
+        ok(hist.startsWith("Prazo prorrogado. Antes era 5 de jan. de 2026, e passou para") && hist.includes("vista pelo Radar em 4 de jan. de 2026"),
+           "oportunidade: histórico do prazo prorrogado");
+        ok((await p.textContent("#ficha-edital")).includes("Taxa de R$ 80,00, com previsão de isenção. Duração de até 24 meses.") &&
+           (await p.textContent(".resumo-rapido")).includes("Taxa"), "oportunidade: ficha do edital (taxa, isenção e duração)");
+        await p.goto(SITE + "?q=" + encodeURIComponent(alvo.titulo.slice(0, 30))); await p.waitForTimeout(1200);
+        ok(await p.locator(`.cartao[data-id="${alvo.id}"] .etq-prorrogado`).count() === 1, "index: etiqueta \"Prazo prorrogado\" no cartão");
+        await p.unroute("**/dados.json");
+      }
       await p.goto(SITE); await p.waitForSelector(".cartao");
       ok((await p.textContent("#atualizado-topo")).startsWith("Última atualização") && await p.isVisible('#atualizado-topo a[href="fontes.html"]')
          && await p.isVisible('.rodape a[href="fontes.html"]'), "fontes: link no topo e no rodapé");

@@ -33,6 +33,15 @@ import * as FB from "./firebase.js";
   const prazoTexto = dias === null ? "não informado (confira no edital)"
     : "até " + RC.fmtData.format(dPrazo) + " (" + (dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias < 0 ? "encerrado" : "em " + dias + " dias") + ")";
   const prazoClasse = dias === null ? "prazo-sem" : dias <= URGENTE_ATE ? "prazo-urgente" : "prazo-normal";
+  // Histórico do prazo (prorrogações vistas pelo robô) e ficha do edital (taxa, isenção, duração).
+  const anteriores = (item.prazos_anteriores || []).filter(x => x.prazo && item.prazo && x.prazo < item.prazo);
+  const fmt = iso => RC.fmtData.format(RC.dataLocal(iso));
+  const historico = anteriores.length ? "Prazo prorrogado. Antes era " + anteriores.map(x => fmt(x.prazo)).join(", depois ")
+    + ", e passou para " + fmt(item.prazo) + " (mudança vista pelo Radar em " + fmt(anteriores[anteriores.length - 1].ate) + ")." : null;
+  const ficha = item.ficha || {};
+  const taxa = ficha.taxa === "gratuita" ? "Inscrição gratuita" : ficha.taxa ? "Taxa de " + ficha.taxa : null;
+  const taxaTexto = taxa ? taxa + (ficha.isencao ? ", com previsão de isenção" : "") : ficha.isencao ? "Prevê isenção da taxa" : null;
+  const duracao = ficha.duracao ? "Duração de " + ficha.duracao : null;
 
   // Data do evento (itens com "evento"), ex.: "18 a 21 de mai. de 2027, Presencial na UFES..."
   const ev = item.evento || {}, evIni = RC.dataLocal(ev.inicio), evFim = RC.dataLocal(ev.fim || ev.inicio);
@@ -53,7 +62,8 @@ import * as FB from "./firebase.js";
       ...(item.qualis || []).map(q => el("span", { class: "etq etq-qualis", texto: `Qualis ${q.estrato} · ${q.area}` })),
       ...(item.valor ? [el("span", { class: "etq etq-valor", texto: item.valor })] : []),
       el("p", { class: "linha-icone", html: RC.I.calendario }, el("strong", { texto: "Prazo de inscrição:" }),
-         el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto }))));
+         el("span", { class: "selo-texto " + prazoClasse, texto: prazoTexto })),
+      historico ? el("p", { class: "historico-prazo areas", id: "historico-prazo", texto: historico }) : null));
 
   // Mesmo edital em mais de uma fonte: "CNPq e Unicamp Grant Office".
   const nomes = item.divulgadores || [item.fonte];
@@ -68,6 +78,8 @@ import * as FB from "./firebase.js";
     ...(item.objeto ? [el("p", {}, el("strong", { texto: "Objeto " }), el("span", { texto: "(resumo do Radar) " + item.objeto }))] : []),
     ...(item.valor ? [el("p", {}, el("strong", { texto: "Valor " }), el("span", { texto: item.valor + ", conforme o edital." }))] : []),
     ...(item.elegibilidade ? [el("p", {}, el("strong", { texto: "Atenção " }), el("span", { texto: item.elegibilidade + "." }))] : []),
+    ...(taxaTexto || duracao ? [el("p", { id: "ficha-edital" }, el("strong", { texto: "Ficha " }),
+      el("span", { texto: [taxaTexto, duracao].filter(Boolean).join(". ") + ". Lido no edital pelo Radar, confira as condições." }))] : []),
     ...(item.divulgado_por ? [el("p", { texto: `${item.divulgado_por} só repassa esta chamada, isto é, valem as regras do edital publicado no site de origem.` })] : []),
     el("p", { class: "areas", texto: "Estes dados são lidos automaticamente e podem ter erros. Os detalhes completos estão no edital original." }));
   const verificacao = el("p", { class: "verificacao areas", id: "verificacao", hidden: true });
@@ -93,6 +105,8 @@ import * as FB from "./firebase.js";
     el("dl", {}, item2(RC.I.documento, "Organização responsável", item.fonte), item2(RC.I.maleta, "Tipo", tipo),
        item2(RC.I.camadas, "Áreas", areas.join(", ")), item2(RC.I.calendario, "Prazo de inscrição", prazoTexto),
        evento ? item2(RC.I.calendario, "Data do evento", evento) : null,
+       taxaTexto ? item2(RC.I.documento, "Taxa", taxaTexto) : null,
+       duracao ? item2(RC.I.calendario, "Duração", ficha.duracao) : null,
        item.alcance ? item2(RC.I.aviao, "Alcance", (RC.ALCANCES[item.alcance] || "Local") + (item.uf ? " (" + item.uf + ")" : "")) : null,
        item.idioma ? item2(RC.I.documento, "Idioma", RC.IDIOMAS[item.idioma] || item.idioma) : null,
        item2(RC.I.aviao, "Inscrição", "No portal de " + item.fonte)));
