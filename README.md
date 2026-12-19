@@ -161,6 +161,24 @@ Firebase. No
 celular, uma barra inferior leva a Início, Buscar, Calendário e, com contas
 ativas, Salvos e Perfil.
 
+## Para o estudante
+
+**Lista para a inscrição.** Na página de cada oportunidade, a seção "Antes de
+continuar" é uma lista de passos para marcar. Os passos mudam conforme o tipo
+(currículo para bolsas e seleções, normas do trabalho para submissões, taxa para
+eventos), e a pessoa pode incluir até 10 passos seus. Tudo fica no `localStorage`
+do navegador (chave `radar-lista:<id>`), sem conta e sem enviar nada ao Radar.
+
+**Agenda dos favoritos.** Em Minha conta, na aba Acompanhando, "Prazos dos
+favoritos na agenda (.ics)" baixa um arquivo só com os prazos ainda abertos das
+oportunidades salvas, com lembrete 3 dias antes. O arquivo é montado no
+navegador por `RC.baixarIcs`.
+
+**Indicar uma fonte.** A página de fontes leva a
+`ideias.html?aba=nova&categoria=fonte`, que abre o formulário do mural já na
+categoria "Nova fonte", com exemplos próprios e o aviso de que só entram páginas
+oficiais. As regras do Firestore não mudaram, porque a categoria já existia.
+
 ## Divulgar e números
 
 **Links com filtros prontos.** A página inicial lê filtros do endereço, por

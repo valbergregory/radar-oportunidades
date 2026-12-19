@@ -370,6 +370,13 @@ input.interruptor:checked::after { transform:translateX(22px); }
 .lista-ok { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:8px; }
 .lista-ok li { display:flex; gap:8px; align-items:flex-start; }
 .lista-ok svg { width:20px; height:20px; color:var(--marca); flex:none; }
+.checklist-inscricao { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:4px; }
+.checklist-inscricao li { display:flex; gap:10px; align-items:flex-start; min-height:32px; }
+.checklist-inscricao input { width:22px; height:22px; margin:2px 0 0; accent-color:#0b4a8b; flex:none; }
+.checklist-inscricao label { flex:1; min-width:0; cursor:pointer; }
+.checklist-inscricao input:checked + label { text-decoration:line-through; color:var(--suave); }
+.checklist-novo { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin:8px 0; }
+.checklist-novo .campo { flex:1 1 220px; min-width:0; margin:0; }
 
 /* Seções recolhíveis (página da oportunidade) */
 .sanfona { background:var(--cartao); border:1px solid var(--borda); border-radius:16px; margin-bottom:12px; box-shadow:var(--sombra); }

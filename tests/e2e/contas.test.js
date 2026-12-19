@@ -444,6 +444,20 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok((await favoritos(uid)).length === 1, "oportunidade: clicar de novo remove");
     ok(await p.isVisible("text=Antes de continuar") && await p.getAttribute("a:has-text('Acessar portal original')", "target") === "_blank",
        "oportunidade: Antes de continuar e portal original em nova aba");
+    {
+      const total = await p.locator("#checklist input[type=checkbox]").count();
+      await p.check("#passo-edital");
+      await p.fill("#passo-novo", "Pedir carta de recomendação"); await p.click("button:has-text('Incluir passo')");
+      ok(await p.locator("#checklist li").count() === total + 1 &&
+         (await p.textContent("#checklist-progresso")) === `1 de ${total + 1} passos feitos.`, "checklist: marca passo e inclui passo próprio");
+      await p.reload(); await p.waitForSelector("#checklist li");
+      const guardada = await p.evaluate(id => JSON.parse(localStorage.getItem("radar-lista:" + id)), outroId);
+      ok(await p.isChecked("#passo-edital") && await p.isVisible("text=Pedir carta de recomendação") &&
+         guardada.feitos.includes("edital") && guardada.proprios.length === 1, "checklist: guardada no aparelho e mantida ao recarregar");
+      await p.click("#checklist button:has-text('Remover')"); await p.click("#checklist-limpar");
+      ok(await p.locator("#checklist input:checked").count() === 0 && await p.locator("#checklist li").count() === total &&
+         await p.evaluate(id => localStorage.getItem("radar-lista:" + id), outroId) === null, "checklist: remover e desmarcar limpam o aparelho");
+    }
     const [ics] = await Promise.all([p.waitForEvent("download"), p.click("text=Outlook/Apple")]).catch(() => [null]);
     ok(ics && fs.readFileSync(await ics.path(), "utf8").includes("BEGIN:VEVENT"), "oportunidade: Outlook/Apple baixa o .ics do prazo");
     const hrefDe = t => p.getAttribute(`a:has-text("${t}")`, "href");
@@ -493,6 +507,13 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(!/\bnull\b/.test(await p.textContent("#painel")), "conta/acompanhando: nenhum texto \"null\" solto");
     ok(await p.isVisible("text=Outros favoritos") && await p.locator("button:has-text('Adicionar à agenda')").count() === 1,
        "conta/acompanhando: lista com agenda e outros favoritos");
+    {
+      const [arq] = await Promise.all([p.waitForEvent("download"), p.click("#agenda-favoritos")]).catch(() => [null]);
+      const txt = arq ? fs.readFileSync(await arq.path(), "utf8") : "";
+      const nPrazos = (txt.match(/BEGIN:VEVENT/g) || []).length;
+      ok(arq && arq.suggestedFilename() === "prazos-favoritos.ics" && nPrazos >= 1 && nPrazos <= 2 && txt.includes("TRIGGER:-P3D") &&
+         await espera(p, "Arquivo baixado com " + nPrazos), "conta/acompanhando: .ics só com os prazos dos favoritos");
+    }
     await p.click("button:has-text('Parar de acompanhar')"); await p.waitForTimeout(600);
     fv = await favorito(uid, outroId);
     ok(valor(fv.acompanhar) === false && (await favoritos(uid)).length === 2, "conta/acompanhando: parar de acompanhar mantém o favorito");
@@ -501,6 +522,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok((await favoritos(uid)).length === 2 && await p.locator("button:has-text('Parar de acompanhar')").count() === 1,
        "conta/acompanhando: Acompanhar a partir de outros favoritos");
 
+    // indicar uma fonte: fontes.html leva ao formulário já na categoria "Nova fonte"
+    await p.goto(SITE + "fontes.html");
+    ok(await p.getAttribute("#indicar-fonte a", "href") === "ideias.html?aba=nova&categoria=fonte", "fontes: link para indicar uma fonte");
+    await p.click("#indicar-fonte a"); await p.waitForSelector("#ideia-titulo");
+    await p.fill("#ideia-titulo", "Filtro por curso"); await p.waitForTimeout(100);
+    ok(await p.inputValue("#ideia-categoria") === "fonte" && await p.isVisible("text=Indique só páginas oficiais") &&
+       (await p.getAttribute("#ideia-titulo", "placeholder")).startsWith("Ex.: Incluir"), "ideias: indicar fonte abre em \"Nova fonte\", sem trocar pelo texto");
+    await p.click("button:has-text('Cancelar')");
     // mural de ideias
     await p.goto(SITE + "ideias.html"); await p.waitForSelector("#aba-mural");
     ok(await espera(p, "Ainda não há ideias"), "ideias: mural vazio convida a propor");
