@@ -198,6 +198,31 @@ navegador por `RC.baixarIcs`.
 categoria "Nova fonte", com exemplos próprios e o aviso de que só entram páginas
 oficiais. As regras do Firestore não mudaram, porque a categoria já existia.
 
+## Guia, aviso e primeiros passos
+
+**Guia do Radar (`guia.html`).** Página estática com "Como funciona" (fontes,
+frequência e critérios de entrada e saída), trilhas acadêmicas (iniciação
+científica, primeiro artigo, mestrado, doutorado e internacionalização), guias
+curtos de Lattes, ORCID e submissão, perguntas frequentes e "Possibilidades de
+melhoria" (`#melhorias`). As trilhas levam à lista já filtrada, por exemplo
+`./?publico=iniciacao-cientifica`. Fica no rodapé de todas as páginas e no botão
+"Guia e trilhas" da página inicial.
+
+**Aviso de boas-vindas.** Na primeira visita, `js/sugestao.js` abre um diálogo
+que explica que o Radar é um projeto de extensão da Ufal em desenvolvimento. Só
+fecha pelo botão "Entendi" (Esc não fecha), que grava `radar-aviso-extensao` no
+`localStorage`. Não abre em `privacidade.html` e `termos.html`. Os testes e2e e
+de acessibilidade já criam o navegador com o aviso aceito, salvo quando o
+contexto pede `comAviso: true`.
+
+**Primeiros passos.** Na aba Perfil de Minha conta, um roteiro curto sugere
+escolher interesses, salvar uma oportunidade, assinar o calendário e cadastrar
+grupos ou estudos. "Ocultar roteiro" grava `radar-primeiros-passos` no aparelho.
+
+**Empregos em breve.** `TIPOS_EM_BREVE` em `radar.py` faz os itens de emprego
+saírem no site como "Concursos e seleções" até a seção abrir. O banco guarda o
+tipo lido, então basta tirar a entrada do dicionário para a seção voltar.
+
 ## Divulgar e números
 
 **Links com filtros prontos.** A página inicial lê filtros do endereço, por

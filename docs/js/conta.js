@@ -455,10 +455,37 @@ async function principal() {
     return el("div", { class: "form" }, form, lugar, el("h3", { texto: "Acesso" }), el("div", { class: "acoes" }, sair));
   }
 
+  // Roteiro de primeiros passos: aparece na aba Perfil até a pessoa ocultar.
+  // A escolha fica só neste aparelho (localStorage).
+  const CHAVE_PASSOS = "radar-primeiros-passos";
+  function primeirosPassos() {
+    try { if (localStorage.getItem(CHAVE_PASSOS) === "oculto") return null; } catch (e) { /* segue mostrando */ }
+    const passo = (href, t, d) => el("li", {}, el("a", { href, texto: t }), " " + d);
+    const ocultar = el("button", { type: "button", class: "botao botao-secundario", texto: "Ocultar roteiro" });
+    const caixa = el("section", { class: "caixa-info passos-conta", id: "primeiros-passos", "aria-labelledby": "passos-titulo", html: RC.I.info },
+      el("div", {},
+        el("h2", { id: "passos-titulo", texto: "Primeiros passos" }),
+        el("ol", {},
+          passo("conta.html?aba=interesses", "Escolha seus interesses.", "A página inicial passa a sugerir filtros para você."),
+          passo("./", "Salve uma oportunidade.", "Use a estrela de qualquer item da lista."),
+          passo("conta.html?aba=acompanhando", "Acompanhe os salvos.", "Prazos e mudanças aparecem na aba Acompanhando."),
+          passo("calendario.html", "Assine o calendário de prazos.", "Os prazos entram na sua agenda."),
+          passo("grupos.html", "Cadastre grupos ou estudos.", "Assim o Radar avisa sobre chamadas ligadas a eles."),
+          passo("guia.html", "Conheça o Guia do Radar.", "Tem trilhas acadêmicas e perguntas frequentes.")),
+        el("div", { class: "acoes" }, ocultar)));
+    ocultar.addEventListener("click", () => {
+      try { localStorage.setItem(CHAVE_PASSOS, "oculto"); } catch (e) { /* só some nesta visita */ }
+      caixa.remove();
+      $("titulo").focus();
+    });
+    return caixa;
+  }
+
   async function desenhar() {
     const f = semPerfil ? abaPrivacidade
       : { perfil: abaPerfil, interesses: abaInteresses, acompanhando: abaAcompanhando, notificacoes: abaNotificacoes, privacidade: abaPrivacidade, seguranca: abaSeguranca }[aba];
-    painel.replaceChildren(await f());
+    const passos = !precisaAceitar && aba === "perfil" ? primeirosPassos() : null;
+    painel.replaceChildren(...[passos, await f()].filter(Boolean));
   }
   await desenhar();
   if (precisaAceitar) RC.mensagem(painel, semPerfil ? "Falta só aceitar os termos para começar a usar sua conta."
