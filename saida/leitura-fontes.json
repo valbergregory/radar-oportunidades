@@ -1,12 +1,12 @@
 {
  "CNPq": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 12,
+  "erro": null,
   "abertos": 9
  },
  "CAPES": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 6,
+  "erro": null,
   "abertos": 3
  },
  "FAPEAL": {
@@ -15,8 +15,8 @@
   "abertos": 4
  },
  "UFAL (editais)": {
-  "analisados": 0,
-  "erro": "HTTP 503",
+  "analisados": 40,
+  "erro": null,
   "abertos": 2
  },
  "ANPEC": {
@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 7,
+  "erro": null,
   "abertos": 3
  },
  "ABEIN": {
@@ -70,28 +70,28 @@
   "abertos": 0
  },
  "Tecnologias, Sociedade e Conhecimento": {
-  "analisados": 9,
-  "erro": null,
+  "analisados": 0,
+  "erro": "HTTP 503",
   "abertos": 0
  },
  "Texto Livre": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 10,
+  "erro": null,
   "abertos": 0
  },
  "Informática na Educação (Teoria & Prática)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 10,
+  "erro": null,
   "abertos": 3
  },
  "#Tear": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 1,
+  "erro": null,
   "abertos": 1
  },
  "RBIE (SBC)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 6,
+  "erro": null,
   "abertos": 0
  },
  "ASI/Ufal (informes)": {
@@ -100,13 +100,13 @@
   "abertos": 2
  },
  "FAPESB": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 54,
+  "erro": null,
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 10,
+  "erro": null,
   "abertos": 0
  },
  "FAPESP (oportunidades)": {

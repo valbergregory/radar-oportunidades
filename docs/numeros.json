@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-19T15:12:35+00:00",
+ "gerado_em": "2026-12-20T02:38:44+00:00",
  "abertas": 191,
  "com_prazo": 135,
  "todas_as_areas": 22,
@@ -19,10 +19,9 @@
   "fomento": 47,
   "evento": 40,
   "pos-graduacao": 9,
-  "concurso-vaga": 7,
+  "concurso-vaga": 8,
   "competicao": 5,
-  "publicacao": 5,
-  "emprego": 1
+  "publicacao": 5
  },
  "por_alcance": {
   "nacional": 71,
@@ -53,7 +52,7 @@
  "fontes": {
   "cadastradas": 60,
   "ativas": 43,
-  "lidas_na_ultima_coleta": 33
+  "lidas_na_ultima_coleta": 42
  },
  "registradas": 367,
  "registradas_por_mes": {

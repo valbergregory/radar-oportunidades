@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 19/12/2026
+# Radar de Oportunidades, edição de 20/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -39,6 +39,8 @@
   https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026
 - **XIX Escola Supercomputador Santos Dumont (ESDumont 2027)** (LNCC, 08/01/2027)  
   https://www.verao.lncc.br/esdumont/
+- **Escritório de Avaliação de Políticas Públicas para a Inclusão da Prefeitura de Fortaleza/ACEP - Duas vagas de pós-doutorado em Fortaleza Confira o edital** (ANPEC, 10/01/2027)  
+  https://www.acep.work/
 
 ## Fomento e editais (novidades)
 
@@ -173,7 +175,7 @@
 - **X ENCONTRO NACIONAL DE ECONOMIA INDUSTRIAL E INOVAÇÃO – ENEI 2026** (ABEIN, prazo não identificado)  
   http://www.abein.org/x-encontro-nacional-de-economia-industrial-e-inovacao-enei-2026
 
-## Concursos (novidades)
+## Concursos e seleções (novidades)
 
 - **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
   https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
