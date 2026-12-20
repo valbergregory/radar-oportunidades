@@ -7,7 +7,7 @@ window.RC = (() => {
   const controlador = cfg.controlador || {};
   // Os mesmos rótulos estão no modelo do index (modelo_site.html) e em radar.py.
   const TIPOS = { "fomento": "Fomento e editais", "bolsa": "Bolsas", "pos-graduacao": "Mestrado e doutorado",
-                  "evento": "Congressos e eventos", "concurso-vaga": "Concursos", "estagio": "Estágios",
+                  "evento": "Congressos e eventos", "concurso-vaga": "Concursos e seleções", "estagio": "Estágios",
                   "emprego": "Empregos", "competicao": "Competições e prêmios",
                   "publicacao": "Chamadas para publicação" };
   const VINCULOS = {

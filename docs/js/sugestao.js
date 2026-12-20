@@ -90,6 +90,37 @@
     status.scrollIntoView({ block: "nearest" });
   }
 
+  // ---- Aviso de entrada: projeto de extensão em desenvolvimento. Aparece na primeira
+  // visita (em qualquer página, menos Privacidade e Termos, que ele mesmo indica) e
+  // só fecha com "Entendi". A resposta fica neste aparelho (localStorage).
+  const CHAVE_AVISO = "radar-aviso-extensao";
+  const paginaAtual = location.pathname.split("/").pop();
+  let avisoVisto = true;
+  try { avisoVisto = localStorage.getItem(CHAVE_AVISO) === "1"; } catch (e) { /* sem armazenamento: não insiste */ }
+  if (!avisoVisto && !["privacidade.html", "termos.html"].includes(paginaAtual)) {
+    const base = new URL("../", document.currentScript.src).href;
+    const ok = criar("button", { type: "button", class: "botao botao-primario", id: "aviso-entendi", texto: "Entendi" });
+    const aviso = criar("dialog", { class: "dialogo-aviso", id: "aviso-extensao", "aria-labelledby": "aviso-titulo",
+                                     "aria-describedby": "aviso-texto" },
+      criar("h2", { id: "aviso-titulo", texto: "Boas-vindas ao Radar de Oportunidades" }),
+      criar("div", { id: "aviso-texto" },
+        criar("p", { texto: "O Radar é um projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo) e ainda está em desenvolvimento." }),
+        criar("p", { texto: "A base de dados está em expansão com novas fontes oficiais e o site recebe melhorias com frequência. Por isso alguma oportunidade pode faltar ou vir com dados incompletos." }),
+        criar("p", { texto: "Confira sempre o prazo e as regras no edital oficial antes de se inscrever." }),
+        criar("p", {}, "Ainda há muito a melhorar, como as seções de empregos e estágios, que vêm em breve. Sua ideia ajuda. Use \u201cDar sugestão\u201d no rodapé ou o ",
+          criar("a", { href: base + "ideias.html", texto: "Mural de ideias" }), ". Veja também as ",
+          criar("a", { href: base + "guia.html#melhorias", texto: "possibilidades de melhoria" }), ".")),
+      criar("div", { class: "acoes" }, ok));
+    aviso.addEventListener("cancel", ev => ev.preventDefault());  // Esc não fecha: é preciso dar o ok
+    ok.addEventListener("click", () => {
+      try { localStorage.setItem(CHAVE_AVISO, "1"); } catch (e) { /* vale só nesta visita */ }
+      aviso.close(); aviso.remove();
+    });
+    document.body.append(aviso);
+    aviso.showModal();
+    ok.focus();
+  }
+
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
     if (!form.reportValidity()) return;

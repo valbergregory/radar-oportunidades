@@ -106,6 +106,15 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   const servidor = spawn("python3", ["-m", "http.server", String(PORTA), "--bind", "127.0.0.1"], { cwd: docs, stdio: "ignore" });
   await new Promise(r => setTimeout(r, 800));
   const navegador = await chromium.launch();
+  // O aviso de boas-vindas (js/sugestao.js) abre por cima de tudo na primeira
+  // visita. Nos testes ele já vem aceito, salvo em contextos com { comAviso: true }.
+  const novoContexto = navegador.newContext.bind(navegador);
+  navegador.newContext = async (opcoes = {}) => {
+    const { comAviso, ...resto } = opcoes;
+    const c = await novoContexto(resto);
+    if (!comAviso) await c.addInitScript(() => { try { localStorage.setItem("radar-aviso-extensao", "1"); } catch (e) { /* ok */ } });
+    return c;
+  };
   const dados = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
   // Só itens ainda abertos hoje: o site esconde os de prazo vencido (dados.json é de ontem até o robô rodar).
   const hojeIso = new Date().toLocaleDateString("sv-SE");
@@ -147,10 +156,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "calendário: a aba abre a página, com assinatura webcal e lista de prazos");
       // filtros novos: tipos sem itens "em breve", alcance relativo ao estado, idioma
       await p.goto(SITE); await p.waitForSelector(".cartao");
-      ok(await p.evaluate(() => ["estagio"].every(t => {
+      ok(await p.evaluate(() => ["estagio", "emprego"].every(t => {
            const c = document.querySelector(`#tipos input[value="${t}"]`);
            return c && c.disabled && c.closest("label").textContent.includes("em breve"); })),
-         "filtros: Estágios sem itens aparecem desabilitados com \"em breve\"");
+         "filtros: Estágios e Empregos sem itens aparecem desabilitados com \"em breve\"");
       ok((await p.$$eval("#idiomas input", l => l.map(c => c.value))).join() === "pt,en,es,outro", "filtros: Idioma com 4 opções");
       const so = async (uf, alcances) => {
         await p.selectOption("#meu-uf", uf);
@@ -816,6 +825,13 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
 
     // conta
     await p.goto(SITE + "conta.html"); await p.waitForSelector("input[name=nome_exibicao]");
+    ok(await p.isVisible("#primeiros-passos") && await p.locator("#primeiros-passos li").count() === 6,
+       "conta: roteiro de primeiros passos na aba Perfil");
+    await p.click("#primeiros-passos button:has-text('Ocultar roteiro')");
+    ok(await p.locator("#primeiros-passos").count() === 0 && await p.evaluate(() => document.activeElement.id === "titulo"),
+       "conta: ocultar o roteiro tira a caixa e devolve o foco ao título");
+    await p.reload(); await p.waitForSelector("input[name=nome_exibicao]");
+    ok(await p.locator("#primeiros-passos").count() === 0, "conta: roteiro oculto não volta");
     ok(await p.inputValue("select[name=uf]") === "AL" && await p.inputValue("#campo-lattes") === "http://lattes.cnpq.br/1234567890123456" &&
        await p.getAttribute("#dica-orcid a", "href") === "https://orcid.org/0000-0002-1825-0097",
        "conta/perfil: mostra estado e perfis acadêmicos, com link para abrir");
@@ -1096,7 +1112,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       const c = await contexto(navegador, { config: configJs("2026-11-30"), largura: 1280 });
       const q = await c.newPage(); const faltam = [];
       for (const pg of ["", "oportunidade.html", "calendario.html", "boletim.html", "publicar.html", "fontes.html", "privacidade.html",
-                        "termos.html", "numeros.html", "divulgar.html", "entrar.html", "cadastro.html", "personalizar.html", "conta.html", "ideias.html", "grupos.html", "estudos.html"]) {
+                        "termos.html", "numeros.html", "divulgar.html", "guia.html", "entrar.html", "cadastro.html", "personalizar.html", "conta.html", "ideias.html", "grupos.html", "estudos.html"]) {
         await q.goto(SITE + pg); await q.waitForLoadState("load");
         const r = await q.evaluate(() => {
           const img = document.querySelector(".rodape .assinatura-ufal img");
@@ -1107,6 +1123,37 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         if (!r.img || !r.vinculo) faltam.push(pg || "index");
       }
       ok(faltam.length === 0, "marca: brasão (>= 70 px) e vínculo em todas as páginas " + JSON.stringify(faltam));
+      await c.close();
+    }
+
+    // aviso de boas-vindas (projeto de extensão em desenvolvimento) e Guia do Radar
+    {
+      const c = await navegador.newContext({ viewport: { width: 380, height: 860 }, serviceWorkers: "block", comAviso: true });
+      await c.route("**/conta-config.js", r => r.fulfill({ contentType: "text/javascript", body: configJs("2026-11-30") }));
+      const q = await c.newPage();
+      await q.goto(SITE + "privacidade.html"); await q.waitForTimeout(400);
+      ok(await q.locator("#aviso-extensao").count() === 0, "aviso: não abre por cima da política de privacidade");
+      await q.goto(SITE); await q.waitForSelector("#aviso-extensao[open]");
+      ok(await q.evaluate(() => document.activeElement.id === "aviso-entendi") &&
+         /projeto de extensão da Universidade Federal de Alagoas/.test(await q.textContent("#aviso-extensao")),
+         "aviso: abre na primeira visita, com foco no botão Entendi");
+      await q.keyboard.press("Escape"); await q.waitForTimeout(200);
+      ok(await q.evaluate(() => document.getElementById("aviso-extensao")?.open === true), "aviso: Esc não fecha, é preciso dar o ok");
+      await q.click("#aviso-entendi");
+      ok(await q.locator("#aviso-extensao").count() === 0 &&
+         await q.evaluate(() => localStorage.getItem("radar-aviso-extensao")) === "1", "aviso: Entendi fecha e guarda no aparelho");
+      await q.reload(); await q.waitForSelector(".cartao"); await q.waitForTimeout(300);
+      ok(await q.locator("#aviso-extensao").count() === 0, "aviso: não volta depois de aceito");
+      await q.click('a:has-text("Guia e trilhas")'); await q.waitForSelector("#trilhas");
+      ok(q.url().endsWith("guia.html") && await q.locator(".trilha").count() >= 8 && await q.locator("#perguntas details").count() >= 5,
+         "guia: abre pela página inicial, com trilhas, guias curtos e perguntas");
+      ok(await q.getAttribute('#trilhas a:has-text("iniciação científica")', "href") === "./?publico=iniciacao-cientifica",
+         "guia: trilha leva à lista já filtrada");
+      await q.click('#trilhas a:has-text("iniciação científica")'); await q.waitForSelector(".cartao");
+      ok(await q.isChecked('#publicos input[value="iniciacao-cientifica"]') && !(await q.isChecked('#publicos input[value="doutorado"]')),
+         "guia: o link da trilha marca só o público escolhido");
+      await q.goto(SITE + "guia.html#melhorias"); await q.click("#perguntas summary >> nth=0");
+      ok(await q.isVisible("#perguntas details[open] p"), "guia: pergunta abre ao clicar");
       await c.close();
     }
 

@@ -503,6 +503,12 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .dialogo-sugestao { width:min(560px, calc(100vw - 32px)); max-height:calc(100vh - 32px); border:0; border-radius:16px;
                     padding:20px; background:var(--cartao); color:var(--texto); }
 .dialogo-sugestao::backdrop { background:rgb(0 0 0 / .45); }
+.dialogo-aviso { width:min(520px, calc(100vw - 32px)); max-height:calc(100vh - 32px); border:0; border-radius:16px;
+                 padding:20px 22px; background:var(--cartao); color:var(--texto); overflow-y:auto; }
+.dialogo-aviso::backdrop { background:rgb(0 0 0 / .55); }
+.dialogo-aviso h2 { margin:0 0 8px; font-size:1.2rem; color:var(--marca); }
+.dialogo-aviso p { margin:0 0 10px; line-height:1.5; }
+.dialogo-aviso .acoes { margin-top:12px; }
 .dialogo-sugestao h2 { margin:0; font-size:1.2rem; color:var(--marca); }
 .dialogo-sugestao textarea { width:100%; padding:8px 12px; border:1px solid var(--campo); border-radius:12px;
                              background:var(--cartao); color:var(--texto); font:inherit; font-weight:400; resize:vertical; }
@@ -771,3 +777,19 @@ main :is(h1, h2, h3) { hyphens:auto; }
   .cartaz-rodape img { width:26mm; }
   .cartaz, .cartaz * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
+
+/* Guia do Radar */
+.sumario-guia ul { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0; padding:0; list-style:none; }
+.sumario-guia a { display:inline-block; padding:8px 0; font-weight:600; }
+.lista-guia { margin:0 0 10px; padding-left:20px; line-height:1.55; }
+.lista-guia li { margin-bottom:6px; }
+.trilhas { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+.trilha { border:1px solid var(--borda); border-radius:14px; padding:14px; }
+.trilha ol { margin:0 0 10px; padding-left:20px; line-height:1.5; }
+.trilha p { margin:0 0 8px; }
+.trilha p:last-child { margin-bottom:0; }
+.perguntas details { border-bottom:1px solid var(--borda); }
+.perguntas summary { cursor:pointer; padding:12px 0; min-height:44px; box-sizing:border-box; font-weight:600; }
+.perguntas details p { margin:0 0 12px; line-height:1.5; }
+.guia section[id], .guia nav { scroll-margin-top:16px; }
+.passos-conta ol { margin:0 0 10px; padding-left:20px; line-height:1.6; }

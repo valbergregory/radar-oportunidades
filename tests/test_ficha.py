@@ -146,6 +146,22 @@ class Banco(unittest.TestCase):
         self.assertEqual(item["ficha"], {"taxa": "gratuita"})
         self.assertEqual(item["prazos_anteriores"][0]["prazo"], self.dia(1))
 
+    def test_emprego_aparece_como_selecao_enquanto_a_secao_esta_em_breve(self):
+        con = radar.abrir_db()
+        self.inserir(con, "eeeeeeeeeeeeeeee", "Seleção de pesquisador extensionista", self.dia(10), radar.VERSAO_LEITURA,
+                     radar.HOJE.isoformat())
+        con.execute("UPDATE oportunidades SET tipo='emprego'")
+        con.commit()
+        docs, original = Path(self.pasta.name) / "docs", radar.DOCS
+        radar.DOCS = docs
+        try:
+            radar.gerar_site(radar.abertas(con), {})
+        finally:
+            radar.DOCS = original
+        item = json.loads((docs / "dados.json").read_text(encoding="utf-8"))["itens"][0]
+        self.assertEqual(item["tipo"], "concurso-vaga")
+        self.assertEqual(con.execute("SELECT tipo FROM oportunidades").fetchone()["tipo"], "emprego", "o banco guarda o tipo lido")
+
 
 class TitulosParecidos(unittest.TestCase):
     base = {"divulgado_por": None, "manual": 0, "prazo": "2026-12-31"}

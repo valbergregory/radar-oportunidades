@@ -114,6 +114,10 @@ TIPOS = [  # a ordem importa, vale o primeiro que casar
 ]
 ALCANCES = ("local", "estadual", "nacional", "internacional")
 IDIOMAS = ("pt", "en", "es", "outro")
+# Tipos que o site mostra como "em breve": os itens vão para o tipo indicado até a
+# seção abrir (ex.: uma seleção de pesquisador classificada como emprego aparece em
+# "Concursos e seleções"). O banco guarda o tipo original.
+TIPOS_EM_BREVE = {"emprego": "concurso-vaga"}
 
 
 def norm(texto):
@@ -1728,12 +1732,12 @@ def gerar_newsletter(itens, areas, perfil, escolhidas, dias_novo=7, dias_prazo=2
     for tipo, titulo in [("fomento", "Fomento e editais"), ("bolsa", "Bolsas"),
                          ("pos-graduacao", "Mestrado e doutorado"),
                          ("evento", "Congressos e eventos"),
-                         ("concurso-vaga", "Concursos"),
+                         ("concurso-vaga", "Concursos e seleções"),
                          ("estagio", "Estágios"),
                          ("emprego", "Empregos"),
                          ("competicao", "Competições e prêmios"),
                          ("publicacao", "Chamadas para publicação")]:
-        grupo = [i for i in novos if i["tipo"] == tipo]
+        grupo = [i for i in novos if TIPOS_EM_BREVE.get(i["tipo"], i["tipo"]) == tipo]
         if grupo:
             partes += ["", f"## {titulo} (novidades)", ""] + [linha(i) for i in grupo]
     # Assinatura no fim, como orienta a Ascom/Ufal (brasão no rodapé da newsletter).
@@ -1926,7 +1930,7 @@ def gerar_numeros(con, cfg_fontes, areas):
         "com_prazo": sum(1 for i in publicados if i.get("prazo")),
         "todas_as_areas": sum(1 for i in publicados if "geral" in (i.get("areas") or [])),
         "por_grande_area": por_grande,
-        "por_tipo": contar(i.get("tipo") for i in publicados),
+        "por_tipo": contar(TIPOS_EM_BREVE.get(i.get("tipo"), i.get("tipo")) for i in publicados),
         "por_alcance": contar(i.get("alcance") or "nacional" for i in publicados),
         "por_uf": contar(i.get("uf") for i in publicados if (i.get("alcance") or "") in ("estadual", "regional")),
         "por_publico": contar(p for i in publicados for p in (i.get("publico") or [])),
@@ -1971,7 +1975,7 @@ def gerar_site(itens, areas, cfg_fontes=()):
         "grandes_areas": grandes_areas(areas),
         # Termos de cada área (sem acento): o site sugere áreas a partir do ORCID.
         "areas_termos": {s: sorted({norm(t) for t in a["termos"]}) for s, a in areas.items()},
-        "itens": [dict({k: i.get(k) for k in campos},
+        "itens": [dict({k: i.get(k) for k in campos}, tipo=TIPOS_EM_BREVE.get(i["tipo"], i["tipo"]),
                        qualis=qualis_do_item(i, fontes.get(i["fonte"], {}), areas, qualis),
                        publico=i.get("publico") if i.get("publico") is not None else
                        publico_do_item(norm(i["titulo"] + " " + (i.get("contexto") or "")), i["tipo"], classif,

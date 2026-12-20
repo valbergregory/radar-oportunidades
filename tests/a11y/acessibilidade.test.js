@@ -57,6 +57,15 @@ async function axe(p) {
   const servidor = await servir();
   const base = `http://127.0.0.1:${servidor.address().port}/`;
   const navegador = await chromium.launch();
+  // O aviso de boas-vindas (js/sugestao.js) abre por cima de tudo na primeira
+  // visita. Nos testes ele já vem aceito, salvo em contextos com { comAviso: true }.
+  const novoContexto = navegador.newContext.bind(navegador);
+  navegador.newContext = async (opcoes = {}) => {
+    const { comAviso, ...resto } = opcoes;
+    const c = await novoContexto(resto);
+    if (!comAviso) await c.addInitScript(() => { try { localStorage.setItem("radar-aviso-extensao", "1"); } catch (e) { /* ok */ } });
+    return c;
+  };
   try {
     // 1) axe em todas as páginas
     const perfis = [["computador, claro", { width: 1280, height: 800 }, "light"], ["computador, escuro", { width: 1280, height: 800 }, "dark"],
@@ -90,6 +99,19 @@ async function axe(p) {
       await p.click("#guia-sem-prazo").catch(() => {});
       v = await axe(p);
       ok(v.length === 0, `axe guia "sem prazo" selecionada (${colorScheme})` + (v.length ? "\n        " + v.join("\n        ") : ""));
+      await p.close();
+      await ctx.close();
+    }
+
+    // 2b) aviso de boas-vindas aberto (primeira visita), claro e escuro, celular e computador
+    for (const [colorScheme, viewport] of [["light", { width: 360, height: 740 }], ["dark", { width: 1280, height: 800 }]]) {
+      const ctx = await navegador.newContext({ viewport, colorScheme, serviceWorkers: "block", comAviso: true });
+      await bloquearRede(ctx, base);
+      const p = await abrir(ctx, base, "index.html");
+      ok(await p.evaluate(() => document.getElementById("aviso-extensao")?.open === true), `aviso de boas-vindas aberto (${colorScheme})`);
+      ok(await p.evaluate(() => document.activeElement && document.activeElement.id === "aviso-entendi"), `foco no botão Entendi (${colorScheme})`);
+      const v = await axe(p);
+      ok(v.length === 0, `axe aviso de boas-vindas (${colorScheme})` + (v.length ? "\n        " + v.join("\n        ") : ""));
       await p.close();
       await ctx.close();
     }
