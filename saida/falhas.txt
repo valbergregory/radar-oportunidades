@@ -1,1 +1,0 @@
-Tecnologias, Sociedade e Conhecimento (1ª falha seguida): 503 Server Error: Service Unavailable for url: https://econtents.sbu.unicamp.br/inpec/index.php/tsc/gateway/plugin/AnnouncementFeedGatewayPlugin/atom
