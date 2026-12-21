@@ -1,8 +1,8 @@
 {
  "CNPq": {
-  "analisados": 12,
+  "analisados": 13,
   "erro": null,
-  "abertos": 9
+  "abertos": 10
  },
  "CAPES": {
   "analisados": 6,
@@ -100,7 +100,7 @@
   "abertos": 2
  },
  "FAPESB": {
-  "analisados": 54,
+  "analisados": 53,
   "erro": null,
   "abertos": 3
  },
@@ -110,9 +110,9 @@
   "abertos": 0
  },
  "FAPESP (oportunidades)": {
-  "analisados": 103,
+  "analisados": 104,
   "erro": null,
-  "abertos": 62
+  "abertos": 60
  },
  "CONFAP": {
   "analisados": 2,
@@ -120,9 +120,9 @@
   "abertos": 3
  },
  "Unicamp Grant Office": {
-  "analisados": 21,
+  "analisados": 22,
   "erro": null,
-  "abertos": 12
+  "abertos": 13
  },
  "GCUB": {
   "analisados": 10,
@@ -130,9 +130,9 @@
   "abertos": 0
  },
  "FAPERJ": {
-  "analisados": 56,
+  "analisados": 57,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "FAPEMIG": {
   "analisados": 4,
@@ -167,7 +167,7 @@
  "ABRASCO (eventos)": {
   "analisados": 40,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "ANPEd": {
   "analisados": 40,

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c45736b398ebf4b4@radar-oportunidades
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Prazo: FAPESP – CEPID 2026 – Ciências da Saúde\, Biológica
+ s\, Agronomia e Veterinária
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapesp.br/18565/chamada-de-propostas-de-pesquisa-2026-grande-a
+ rea-de-ciencias-da-saude-biologicas-agronomia-e-veterinaria
+URL:https://fapesp.br/18565/chamada-de-propostas-de-pesquisa-2026-grande-
+ area-de-ciencias-da-saude-biologicas-agronomia-e-veterinaria
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: FAPESP – CEPID 2026 – Ciências da Saúde\
+ , Biológicas\, Agronomia e Veterinária
+END:VALARM
+END:VEVENT
+END:VCALENDAR
