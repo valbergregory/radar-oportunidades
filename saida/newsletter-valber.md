@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 21/12/2026
+# Radar de Oportunidades, edição de 22/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Bolsa de PD em Administração Pública / Ciências Sociais Aplicadas / Engenharias** (FAPESP (oportunidades), 21/12/2026)  
-  https://oportunidades.fapesp.br/co-planejamento-para-justica-climatica-no-municipio-de-sao-vicente-desenvolvimento-de-ferramentas-para-tomada-de-decisao-baseada-no-territorio-com-evidencias-cientificas-e-comunitarias-/10088/
-- **Edital FAPERJ Nº 35/2026 – Programa de Atração de Grupos de Pesquisa do Cone Sul** (FAPERJ, 21/12/2026)  
-  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_35_2026_–_Programa_de_Atração_de_Grupos_de_Pesquisa_do_Cone_Sul_edital_retificado_em_04_12_2026.pdf
 - **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  
   https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
 - **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
@@ -48,8 +44,8 @@
 
 ## Fomento e editais (novidades)
 
-- **13º EPI: aberta chamada para proposta de atividades** (ABRASCO (eventos), 05/02/2027)  
-  https://abrasco.org.br/13o-epi-aberta-chamada-para-proposta-de-atividades/
+- **Ciência Pioneira – Sementes Pioneiras 2 – ciências da saúde e biomédicas** (Unicamp Grant Office, 31/01/2027)  
+  https://cienciapioneira.org/chamada-publica/sementes-pioneiras-2/
 - **DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas** (FAPEAL, 15/02/2027)  
   https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/
 - **Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial** (CNPq, 15/02/2027)  
@@ -60,15 +56,9 @@
   https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-marie-sk-odowska-curie-intercambio-de-pessoal-2027
 - **Chamada do CONFAP para apoio complementar à MSCA (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
   https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-msca-intercambio-de-pessoal-2027
-- **Chamada mobiliza jovens pesquisadores para estudos sobre vulnerabilidade e desenvolvimento no Marajó** (ANPUR, prazo não identificado)  
-  https://anpur.org.br/chamada-mobiliza-jovens-pesquisadores-para-estudos-sobre-vulnerabilidade-e-desenvolvimento-no-marajo/
 
 ## Bolsas (novidades)
 
-- **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
-  https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas-brasileiras/9995/
-- **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
-  https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
 - **Bolsa de PD em Co-Design de Hardware/Software** (FAPESP (oportunidades), 13/01/2027)  
   https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desempenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/10118/
 
@@ -88,8 +78,6 @@
   https://marriott.byu.edu/event/redrock2027
 - **FBA 2027 – 5th Finance and Business Analytics Conference** (University of Glasgow e Bayes Business School, 25/07/2027)  
   https://fba-conference.com/
-- **8º Diálogos Franco-Lusófonos divulga programação e terá transmissão ao vivo pelo YouTube** (ANPUR, prazo não identificado)  
-  https://anpur.org.br/8o-dialogos-franco-lusofonos-divulga-programacao-e-tera-transmissao-ao-vivo-pelo-youtube/
 
 ## Concursos e seleções (novidades)
 
@@ -97,6 +85,11 @@
   https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
 - **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
   https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
+
+## Competições e prêmios (novidades)
+
+- **XXX Prêmio Banco do Nordeste de Economia Regional Confira os ganhadores** (ANPEC, prazo não identificado)  
+  https://www.anpec.org.br/novosite/uploads/XXX_premio_anpec_banco_do_nordeste_de_economia_regional-resultado_2026.pdf
 
 ## Chamadas para publicação (novidades)
 

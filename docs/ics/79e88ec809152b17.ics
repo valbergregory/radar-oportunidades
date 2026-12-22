@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:79e88ec809152b17@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Ciência Pioneira – Sementes Pioneiras 2 – ciências d
+ a saúde e biomédicas
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://cienciapioneira.org/chamada-publica/sementes-pioneiras-2/
+URL:https://cienciapioneira.org/chamada-publica/sementes-pioneiras-2/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Ciência Pioneira – Sementes Pioneiras 2 –
+  ciências da saúde e biomédicas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

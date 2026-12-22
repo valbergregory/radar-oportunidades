@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:7c2c284a84380ae2@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20280330
+DTEND;VALUE=DATE:20280331
+SUMMARY:Prazo: CAPES – Programa Move Africa Projetos – todas as área
+ s
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/b
+ olsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinaciona
+ l/programa-move-africa-projetos
+URL:https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/
+ bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/multinacion
+ al/programa-move-africa-projetos
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CAPES – Programa Move Africa Projetos – to
+ das as áreas
+END:VALARM
+END:VEVENT
+END:VCALENDAR

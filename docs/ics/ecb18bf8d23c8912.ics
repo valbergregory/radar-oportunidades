@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ecb18bf8d23c8912@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Prazo: Edital 32/2026 - Seleção de Propostas de Novação no Â
+ mbito da Política de Novação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_295
+ 0948_sei___edital_32_23038-008761_2026_25.pdf/@@display-file/file
+URL:https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais/edital_29
+ 50948_sei___edital_32_23038-008761_2026_25.pdf/@@display-file/file
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital 32/2026 - Seleção de Propostas de Nov
+ ação no Âmbito da Política de Novação
+END:VALARM
+END:VEVENT
+END:VCALENDAR

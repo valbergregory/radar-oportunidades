@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:011193d346a820bd@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: Concurso de 2027 da Parceria Europeia ERA4Health
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-era
+ 4health
+URL:https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-er
+ a4health
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Concurso de 2027 da Parceria Europeia ERA4Heal
+ th
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:891c783a590f4290@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Prazo: Bolsa de PD em Astrofísica Extragalática
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/ciencia-com-o-telescopio-robotico-bras
+ ileiro/10163/
+URL:https://oportunidades.fapesp.br/ciencia-com-o-telescopio-robotico-bra
+ sileiro/10163/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Astrofísica Extragalática
+END:VALARM
+END:VEVENT
+END:VCALENDAR

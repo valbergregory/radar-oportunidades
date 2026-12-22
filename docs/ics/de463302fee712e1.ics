@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:de463302fee712e1@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Prazo: Bolsa de JC-II em Fisiologia Animal
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/impacto-das-mudancas-antropogenicas-na
+ -fauna-contribuicoes-da-fisiologia-da-conservacao/10162/
+URL:https://oportunidades.fapesp.br/impacto-das-mudancas-antropogenicas-n
+ a-fauna-contribuicoes-da-fisiologia-da-conservacao/10162/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de JC-II em Fisiologia Animal
+END:VALARM
+END:VEVENT
+END:VCALENDAR

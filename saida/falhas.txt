@@ -1,0 +1,1 @@
+SBG (Genética) (1ª falha seguida): HTTPSConnectionPool(host='www.sbg.org.br', port=443): Max retries exceeded with url: /eventos_novos (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sbg.org.br', port=443) at 0x7f7e0eb049e0>, 'Connection to www.sbg.org.br timed out. (connect timeout=25)'))

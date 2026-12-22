@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Radar de Oportunidades//PT-BR
 BEGIN:VEVENT
 UID:afef2c00111373b0@radar-oportunidades
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Prazo: Processo Seletivo de Estudantes para atuarem como bolsista

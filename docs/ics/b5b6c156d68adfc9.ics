@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b5b6c156d68adfc9@radar-oportunidades
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: Bolsa de PD em Biologia Molecular de Fungos Filamentosos
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/mushvax-plataforma-de-producao-de-vaci
+ nas-baseadas-em-fungos-filamentosos/10169/
+URL:https://oportunidades.fapesp.br/mushvax-plataforma-de-producao-de-vac
+ inas-baseadas-em-fungos-filamentosos/10169/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Biologia Molecular de Fungos Fi
+ lamentosos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

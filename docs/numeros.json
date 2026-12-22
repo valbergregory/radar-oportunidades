@@ -1,36 +1,36 @@
 {
- "gerado_em": "2026-12-21T18:28:13+00:00",
- "abertas": 193,
- "com_prazo": 136,
- "todas_as_areas": 23,
+ "gerado_em": "2026-12-22T16:25:31+00:00",
+ "abertas": 200,
+ "com_prazo": 142,
+ "todas_as_areas": 24,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 74,
-  "Ciências Biológicas": 33,
-  "Engenharias": 18,
-  "Ciências da Saúde": 13,
+  "Ciências Biológicas": 35,
+  "Engenharias": 20,
+  "Ciências da Saúde": 14,
   "Ciências Agrárias": 12,
-  "Ciências Sociais Aplicadas": 45,
-  "Ciências Humanas": 23,
+  "Ciências Sociais Aplicadas": 46,
+  "Ciências Humanas": 24,
   "Linguística, Letras e Artes": 4,
-  "Multidisciplinar": 20
+  "Multidisciplinar": 21
  },
  "por_tipo": {
-  "bolsa": 75,
-  "fomento": 50,
+  "bolsa": 78,
+  "fomento": 52,
   "evento": 41,
+  "concurso-vaga": 9,
   "pos-graduacao": 9,
-  "concurso-vaga": 8,
-  "competicao": 5,
+  "competicao": 6,
   "publicacao": 5
  },
  "por_alcance": {
-  "nacional": 74,
-  "estadual": 62,
-  "internacional": 55,
+  "nacional": 77,
+  "estadual": 65,
+  "internacional": 56,
   "local": 2
  },
  "por_uf": {
-  "SP": 54,
+  "SP": 57,
   "MG": 3,
   "AL": 1,
   "BA": 1,
@@ -39,12 +39,12 @@
   "SE": 1
  },
  "por_publico": {
-  "pesquisador": 71,
-  "pos-doutorado": 43,
+  "pesquisador": 72,
+  "pos-doutorado": 45,
   "doutorado": 34,
   "mestrado": 34,
-  "graduacao": 24,
-  "instituicao": 9,
+  "graduacao": 25,
+  "instituicao": 11,
   "extensao": 5,
   "iniciacao-cientifica": 4,
   "tecnico": 2
@@ -52,11 +52,11 @@
  "fontes": {
   "cadastradas": 60,
   "ativas": 43,
-  "lidas_na_ultima_coleta": 43
+  "lidas_na_ultima_coleta": 42
  },
- "registradas": 371,
+ "registradas": 381,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 289
+  "2026-12": 299
  }
 }
