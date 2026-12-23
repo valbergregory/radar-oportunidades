@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:0291303dbe7efdb3@radar-oportunidades
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Prazo: Chamada Pública 039/2026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-
+ publica-039-2026
+URL:https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada
+ -publica-039-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada Pública 039/2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

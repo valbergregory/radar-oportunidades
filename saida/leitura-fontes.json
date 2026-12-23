@@ -35,8 +35,8 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 7,
+  "erro": null,
   "abertos": 3
  },
  "ABEIN": {
@@ -107,12 +107,12 @@
  "Ipea (bolsas de pesquisa)": {
   "analisados": 10,
   "erro": null,
-  "abertos": 0
+  "abertos": 1
  },
  "FAPESP (oportunidades)": {
-  "analisados": 107,
+  "analisados": 105,
   "erro": null,
-  "abertos": 63
+  "abertos": 61
  },
  "CONFAP": {
   "analisados": 2,
@@ -160,8 +160,8 @@
   "abertos": 0
  },
  "SBQ (oportunidades)": {
-  "analisados": 40,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 14
  },
  "ABRASCO (eventos)": {
@@ -180,18 +180,18 @@
   "abertos": 0
  },
  "ANPUH (eventos)": {
-  "analisados": 4,
-  "erro": null,
+  "analisados": 0,
+  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
   "abertos": 5
  },
  "ANPUH (chamadas de artigos)": {
-  "analisados": 2,
-  "erro": null,
+  "analisados": 0,
+  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
   "abertos": 0
  },
  "ANPUH (editais e prêmios)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
   "abertos": 2
  },
  "CONPEDI": {

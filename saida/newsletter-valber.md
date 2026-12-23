@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 22/12/2026
+# Radar de Oportunidades, edição de 23/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Bolsa de PD em Ciência de Dados** (FAPESP (oportunidades), 22/12/2026)  
-  https://oportunidades.fapesp.br/brasil-as-americas-e-o-mundo-opiniao-publica-e-politica-externa/10057/
 - **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
   https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas-brasileiras/9995/
 - **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
@@ -25,6 +23,8 @@
   https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
+- **Chamada Pública 039/2026** (Ipea (bolsas de pesquisa), 05/01/2027)  
+  https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-publica-039-2026
 - **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
   https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
 - **Bolsa de TT-IV-A em Desenvolvimento de Software** (FAPESP (oportunidades), 06/01/2027)  
@@ -41,15 +41,19 @@
   https://sbrc.sbc.org.br/2027/index.php/trilha-principal/
 - **EduComp 2027 – Concurso de Teses, Dissertações e TCCs em Educação em Computação** (SBC (JEMS), 11/01/2027)  
   https://jems3.sbc.org.br/ctdtcc2027
+- **Bolsa de PD em Co-Design de Hardware/Software** (FAPESP (oportunidades), 13/01/2027)  
+  https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desempenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/10118/
+- **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
+  https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
 
 ## Fomento e editais (novidades)
 
+- **Chamada Pública 039/2026** (Ipea (bolsas de pesquisa), 05/01/2027)  
+  https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-publica-039-2026
 - **Ciência Pioneira – Sementes Pioneiras 2 – ciências da saúde e biomédicas** (Unicamp Grant Office, 31/01/2027)  
   https://cienciapioneira.org/chamada-publica/sementes-pioneiras-2/
 - **DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas** (FAPEAL, 15/02/2027)  
   https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/
-- **Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial** (CNPq, 15/02/2027)  
-  https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026
 - **Edital FAPERJ Nº 42/2026 – Programa de Mobilidade Internacional FAPERJ-FRANÇA (6ª edição)** (FAPERJ, 17/02/2027)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_42_2026_–_Programa_de_Mobilidade_Internacional_FAPERJ-FRANÇA_(6ª_edição).pdf
 - **Chamada do CONFAP para apoio complementar a Marie Skłodowska-Curie (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
@@ -59,8 +63,8 @@
 
 ## Bolsas (novidades)
 
-- **Bolsa de PD em Co-Design de Hardware/Software** (FAPESP (oportunidades), 13/01/2027)  
-  https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desempenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/10118/
+- **Bolsa de PD em Drug Delivery / Inteligência Artificial** (FAPESP (oportunidades), 22/01/2027)  
+  https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligencia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeuticas/10171/
 
 ## Congressos e eventos (novidades)
 
@@ -83,8 +87,6 @@
 
 - **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
   https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
-- **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
-  https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
 
 ## Competições e prêmios (novidades)
 

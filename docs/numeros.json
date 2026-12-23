@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-22T16:25:31+00:00",
- "abertas": 200,
- "com_prazo": 142,
- "todas_as_areas": 24,
+ "gerado_em": "2026-12-23T16:12:50+00:00",
+ "abertas": 199,
+ "com_prazo": 141,
+ "todas_as_areas": 25,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 74,
   "Ciências Biológicas": 35,
@@ -10,13 +10,13 @@
   "Ciências da Saúde": 14,
   "Ciências Agrárias": 12,
   "Ciências Sociais Aplicadas": 46,
-  "Ciências Humanas": 24,
+  "Ciências Humanas": 22,
   "Linguística, Letras e Artes": 4,
   "Multidisciplinar": 21
  },
  "por_tipo": {
-  "bolsa": 78,
-  "fomento": 52,
+  "bolsa": 76,
+  "fomento": 53,
   "evento": 41,
   "concurso-vaga": 9,
   "pos-graduacao": 9,
@@ -24,9 +24,9 @@
   "publicacao": 5
  },
  "por_alcance": {
-  "nacional": 77,
+  "nacional": 78,
   "estadual": 65,
-  "internacional": 56,
+  "internacional": 54,
   "local": 2
  },
  "por_uf": {
@@ -40,10 +40,10 @@
  },
  "por_publico": {
   "pesquisador": 72,
-  "pos-doutorado": 45,
+  "pos-doutorado": 43,
   "doutorado": 34,
   "mestrado": 34,
-  "graduacao": 25,
+  "graduacao": 24,
   "instituicao": 11,
   "extensao": 5,
   "iniciacao-cientifica": 4,
@@ -52,11 +52,11 @@
  "fontes": {
   "cadastradas": 60,
   "ativas": 43,
-  "lidas_na_ultima_coleta": 42
+  "lidas_na_ultima_coleta": 39
  },
- "registradas": 381,
+ "registradas": 383,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 299
+  "2026-12": 301
  }
 }

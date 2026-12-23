@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:24bd8ca5ee6cc40e@radar-oportunidades
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Bolsa de PD em Drug Delivery / Inteligência Artificial
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligen
+ cia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeutica
+ s/10171/
+URL:https://oportunidades.fapesp.br/biointerfaces-orientadas-por-intelige
+ ncia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeutic
+ as/10171/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de PD em Drug Delivery / Inteligência A
+ rtificial
+END:VALARM
+END:VEVENT
+END:VCALENDAR
