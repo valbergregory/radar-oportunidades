@@ -13,14 +13,6 @@ site, então nada foi aberto) ou **inviável** (o próprio site impede: robots.t
 
 | Área | Fonte | Listagem | Formato | Observação |
 |---|---|---|---|---|
-| Física e astronomia | SBF (religar) | www.sbfisica.org.br/v1/sbf/wp-json/wp/v2/posts, categorias Bolsas, Editais, Eventos e Processos Seletivos | wordpress | Voltou a responder. O site mudou para /v1/sbf/ |
-| Física e astronomia | LNA (MCTI) | www.gov.br/lna/pt-br/assuntos/oportunidades/oportunidades | html | Bolsas PCI, IC e pós-doc. Pouco volume |
-| Eng. mecânica, naval e aeroespacial | ABCM (religar) | abcm.org.br/news | html | Voltou a responder. Inclui seleções de pós |
-| Artes | Funarte | www.gov.br/funarte/pt-br/fomento/chamadas-2026 | html | O endereço muda a cada ano |
-| Artes | Per Musi (UFMG) | periodicos.ufmg.br/index.php/permusi/announcement | html | O feed Atom da UFMG vem com data malformada, por isso ler o HTML |
-| Artes | PÓS (EBA/UFMG) | periodicos.ufmg.br/index.php/revistapos/announcement | html | Idem |
-| Letras e linguística | RELIN, Aletria e Caligrama (UFMG) | periodicos.ufmg.br/index.php/{relin,aletria,caligrama}/announcement | html | Chamadas de dossiê de 2026 |
-| Ensino de ciências e matemática | RBPEC (UFMG) | periodicos.ufmg.br/index.php/rbpec/announcement | html | Chamada de dossiê de 2026 |
 
 ## Já cadastradas
 
@@ -48,19 +40,27 @@ Semana 3 (G3, Humanas e Sociais Aplicadas), conferidas em 24/12/2026:
 | Sociologia | SBS | sbsociologia.org.br (API do WordPress) | wordpress | www.sbsociologia.com.br saiu do ar. Congresso e chamadas de dossiê |
 | Psicologia | ABRAPSO | site.abrapso.org.br (API do WordPress) | wordpress | Convocatórias da editora. Assembleias ficam de fora |
 
+Semana 4 (G4, Engenharias, Letras e Artes), conferidas em 24/12/2026:
+
+| Área | Fonte | Listagem | Formato | Observação |
+|---|---|---|---|---|
+| Eng. civil, sanitária e de transportes | ABES | abes-dn.org.br (API do WordPress) | wordpress | Chamada de trabalhos do CBESA. Notícias institucionais ficam de fora |
+| Eng. mecânica | ABCM (religada) | abcm.org.br/news | html | Informativos semanais ficam de fora |
+| Eng. elétrica e biomédica | SBEB | sbeb.org.br (API do WordPress) | wordpress | Pouco volume |
+| Materiais | SBPMat | www.sbpmat.org.br/pt (API do WordPress) | wordpress | Bolsas de pós-doutorado e chamadas do B-MRS |
+| Física e astronomia | SBF (religada) | www.sbfisica.org.br/v1/sbf (API do WordPress, categorias de bolsas, editais, eventos e seleções) | wordpress | Divulgação científica fica de fora |
+| Física e astronomia | LNA | www.gov.br/lna (oportunidades) | html | Bolsas PCI |
+| Geociências | SBGeo | sbgeo.org.br/home/news | html | Moções e cartas ficam de fora |
+| Artes | Funarte | www.gov.br/funarte/pt-br/fomento/chamadas-2026 | html | Endereço muda todo ano. Conferir em janeiro |
+| Artes | ANPPOM, SOCINE | anppom.org.br e socine.org (API do WordPress) | wordpress | Música e cinema |
+| Artes | Per Musi e PÓS (UFMG) | periodicos.ufmg.br/…/announcement | html | Na PÓS só os 3 avisos mais recentes, porque a página traz dossiês antigos |
+| Letras e linguística | RELIN, Aletria e Caligrama (UFMG) | periodicos.ufmg.br/…/announcement | html | Chamadas de dossiê |
+| Ensino | RBPEC (UFMG), ABRAPEC, SBEnBio e SBEM | periodicos.ufmg.br, abrapec.net, sbenbio.org.br e sbembrasil.org.br | html, wordpress e rss | A SBEM tem RSS do Joomla |
+
 ## Bloqueadas (depende de liberar o site na rede)
 
 | Área | Candidatas |
 |---|---|
-| Eng. civil, sanitária e de transportes | ABES, ANPET, ANTAC, ABENGE |
-| Eng. elétrica e biomédica | SBA, SBEB |
-| Materiais | ABM, SBPMat |
-| Letras e linguística | ANPOLL, ABRALIC, GEL |
-| Artes | ANPAP, ANPPOM, ABRACE, SOCINE |
-| Geociências | SBGf, SBGeo |
-| Ciência da computação | SBC (portal e revistas) |
-| Ensino de ciências e matemática | SBEnBio, ABRAPEC, SBEM |
-| Ciências ambientais | ANPPAS |
 
 ## Inviáveis por enquanto
 
@@ -92,5 +92,15 @@ Semana 3 (G3, Humanas e Sociais Aplicadas), conferidas em 24/12/2026:
   próprio.
 - ANPARQ (Arquitetura): o site novo (anparq.org.br) não tem feed nem API.
 - ANCIB (Ciência da informação): o site é montado só por JavaScript.
+- ANPET (Transportes): HTTP 403 na página de notícias.
+- ANTAC (Ambiente construído) e SBA (Automática): sem feed nem lista de notícias
+  que o robô consiga ler (a SBA repete o mesmo título em todos os links).
+- ABENGE: o site novo (admin.abenge.org.br) não abriu na conferência.
+- ABM (Materiais): a lista de notícias tem link próprio (/noticia/...), mas ainda
+  falta calibrar o filtro. Fica para a semana 6.
+- ANPOLL, ABRALIC e GEL (Letras), ANPAP e ABRACE (Artes) e SBGf (Geofísica):
+  sites montados por JavaScript ou sem notícias datadas.
+- SBC (Computação): o portal não respondeu no tempo da coleta.
+- ANPPAS (Ambiente e sociedade): o último post é de 2022.
 - Embrapa: a página "Estágios e concursos" só traz vagas, que ficam para quando
   a seção de empregos sair do "em breve".

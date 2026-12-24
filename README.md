@@ -286,6 +286,13 @@ eventos de Filosofia), ABA (Antropologia), ABEPSS (Serviço Social), AGB
 (Sociologia) e ABRAPSO (Psicologia Social). As sete últimas são lidas pela API
 aberta do WordPress, com "exigir" para deixar só chamadas, prêmios e eventos.
 
+**Fontes de Engenharias, Letras e Artes (G4).** Entraram ABES (Engenharia
+sanitária, a primeira fonte de Engenharia civil), SBEB, SBPMat, SBGeo, LNA,
+Funarte, ANPPOM, SOCINE, ABRAPEC, SBEnBio e SBEM, além das revistas Per Musi,
+PÓS, RELIN, Aletria, Caligrama e RBPEC (UFMG). SBF e ABCM foram religadas, porque
+os sites voltaram. ANPUH e SBQ ficaram desligadas (`ativa: false`) até os sites
+voltarem.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

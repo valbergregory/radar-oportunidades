@@ -835,11 +835,15 @@ fontes:
     uf: ""
     alcance: nacional
     idioma: pt
-    url: https://www.abcm.org.br/
-    formato: html
+    # Religada em 24/12/2026: o servidor voltou. Notícias com link próprio; os
+    # informativos semanais ficam de fora.
+    url: https://abcm.org.br/news
+    padrao_link: /news/view/\d+
+    exigir: edital|chamada|submiss|inscri|premio|bolsa|selecao|congresso|cobem|encit|simposio|prorrog
+    ignorar: informativo|recesso|boas festas|resultado|assembleia
+    max_itens: 20
+    tipo_padrao: evento
     area_padrao: engenharia-mecanica
-    ativa: false
-    motivo: "Servidor recusa a conexão (13/12/2026)"
 
   - nome: SBM (eventos)
     uf: ""
@@ -896,11 +900,15 @@ fontes:
     uf: ""
     alcance: nacional
     idioma: pt
-    url: https://www.sbfisica.org.br/
-    formato: html
+    # Religada em 24/12/2026: o site voltou em /v1/sbf/. Categorias Bolsas, Editais,
+    # Eventos e Processos Seletivos (API aberta do WordPress).
+    url: https://www.sbfisica.org.br/v1/sbf/wp-json/wp/v2/posts?categories=458,459,461,456&per_page=40&_fields=date,title,link,excerpt
+    pagina: https://www.sbfisica.org.br/v1/sbf/
+    formato: wordpress
+    ignorar: resultado|homologa|falecimento|nota de|principia|clube sci|ciencia no cinema|coloquio|duna|horizontes quanticos|forum aberto|curso sobre
+    dias_max: 120
+    tipo_padrao: bolsa
     area_padrao: fisica
-    ativa: false
-    motivo: "Servidor não responde (13/12/2026)"
 
   # Avaliadas em 13/12/2026 e ainda sem fonte: ANPOF, ANPEGE, ABEn e SBCS (sites
   # sem feed nem API aberta, falta achar uma página de lista estável), ABEQ (sem
@@ -1116,6 +1124,233 @@ fontes:
     dias_max: 120
     tipo_padrao: evento
     area_padrao: psicologia
+
+  # ----------------- G4: Engenharias, Letras e Artes (verificadas em 24/12/2026)
+  # Candidatas descartadas e motivos: ferramentas/fontes-candidatas.md.
+  - nome: ABES (Engenharia Sanitária)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Engenharia Sanitária e Ambiental. WordPress, robots.txt permite.
+    url: https://abes-dn.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://abes-dn.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|perguntas|dialogo|participa|destaca|anuncia organizacoes
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: engenharia-civil
+
+  - nome: SBEB (Engenharia Biomédica)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Engenharia Biomédica.
+    url: https://sbeb.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://sbeb.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: engenharia-eletrica
+
+  - nome: SBPMat (Materiais)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Pesquisa em Materiais (o WordPress fica em /pt). Bolsas de pós-doutorado e eventos.
+    url: https://www.sbpmat.org.br/pt/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://www.sbpmat.org.br/pt/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|cientista em destaque|mensagem|entrevista
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: materiais
+
+  - nome: ANPPOM (Música)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Nacional de Pesquisa e Pós-Graduação em Música.
+    url: https://anppom.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://anppom.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|programacao|sessao de lancamentos
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: artes
+
+  - nome: SOCINE (Cinema)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Estudos de Cinema e Audiovisual.
+    url: https://socine.org/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://socine.org/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog|proposicao
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|informacoes importantes|programacao|site do|pre-socine|ouvintes
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: artes
+
+  - nome: SBEnBio (Ensino de Biologia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Ensino de Biologia.
+    url: https://sbenbio.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://sbenbio.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog|enebio|erebio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|informacoes importantes|recordes
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: ensino
+
+  - nome: ABRAPEC (Ensino de Ciências)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Pesquisa em Educação em Ciências (abrapec.com redireciona para abrapec.net).
+    url: https://abrapec.net/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://abrapec.net/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog|dossie|enpec
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|duvidas
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: ensino
+
+  - nome: SBEM (Educação Matemática)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Educação Matemática. RSS da lista de notícias (Joomla).
+    url: https://www.sbembrasil.org.br/sbembrasil/index.php/noticias?format=feed&type=rss
+    pagina: https://www.sbembrasil.org.br/sbembrasil/index.php/noticias
+    formato: rss
+    exigir: edital|chamada|inscri|submiss|premio|selecao|encontro|enem|sipem|seminario|congresso|prorrog
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse
+    tipo_padrao: evento
+    area_padrao: ensino
+
+  - nome: SBGeo (Geologia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Geologia. Notícias com link próprio; moções e cartas ficam de fora.
+    url: https://sbgeo.org.br/home/news
+    padrao_link: /home/news/\d+
+    exigir: edital|chamada|inscri|submiss|premio|bolsa|selecao|congresso|simposio|prorrog
+    ignorar: mocao|carta|recesso|blog
+    max_itens: 20
+    tipo_padrao: evento
+    area_padrao: geociencias
+
+  - nome: LNA (Astrofísica)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Laboratório Nacional de Astrofísica (MCTI): bolsas PCI, IC e pós-doc.
+    url: https://www.gov.br/lna/pt-br/assuntos/oportunidades/oportunidades
+    padrao_link: ^https://www\.gov\.br/lna/pt-br/assuntos/oportunidades/.+
+    ignorar: resultado|homologa|retifica|ir para|concurso publico|diretor|prorrogacao do prazo para encaminhamento
+    tipo_padrao: bolsa
+    area_padrao: fisica
+
+  - nome: Funarte
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Chamadas de fomento da Funarte. O endereço muda a cada ano (chamadas-2026,
+    # chamadas-2027...): conferir em janeiro.
+    url: https://www.gov.br/funarte/pt-br/fomento/chamadas-2026
+    padrao_link: ^https://www\.gov\.br/funarte/pt-br/fomento/chamadas-2026/.+
+    ignorar: resultado|homologa|retifica|errata|habilitad
+    tipo_padrao: fomento
+    area_padrao: artes
+
+  - nome: Per Musi (UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista de música. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/permusi/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: artes
+
+  - nome: PÓS (EBA/UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista do PPG em Artes da Escola de Belas Artes. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/revistapos/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament
+    max_itens: 3
+    tipo_padrao: publicacao
+    area_padrao: artes
+
+  - nome: RELIN (UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista de Estudos da Linguagem. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/relin/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament|suspens|esclarecimento
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: letras-linguistica
+
+  - nome: Aletria (UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista de Estudos de Literatura. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/aletria/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: letras-linguistica
+
+  - nome: Caligrama (UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista de Estudos Românicos. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/caligrama/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: letras-linguistica
+
+  - nome: RBPEC (UFMG)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista Brasileira de Pesquisa em Educação em Ciências. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
+    url: https://periodicos.ufmg.br/index.php/rbpec/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: ensino
 
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site
