@@ -692,6 +692,8 @@ fontes:
   # Uma por grande área, nas páginas e APIs oficiais. Categorias do WordPress
   # escolhidas para trazer eventos, editais e prêmios, não notícias institucionais.
   - nome: SBQ (oportunidades)
+    ativa: false
+    motivo: "site sem resposta (conexão recusada) em todas as coletas desde 22/12/2026. Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -751,6 +753,8 @@ fontes:
     area_padrao: letras-linguistica
 
   - nome: ANPUH (eventos)
+    ativa: false
+    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -764,6 +768,8 @@ fontes:
     area_padrao: historia
 
   - nome: ANPUH (chamadas de artigos)
+    ativa: false
+    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -776,6 +782,8 @@ fontes:
     area_padrao: historia
 
   - nome: ANPUH (editais e prêmios)
+    ativa: false
+    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
