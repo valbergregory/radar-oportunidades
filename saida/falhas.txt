@@ -1,4 +1,4 @@
-SBQ (oportunidades) (2ª falha seguida): HTTPSConnectionPool(host='www.sbq.org.br', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=27,19,3&per_page=40&_fields=date,title,link,excerpt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sbq.org.br', port=443) at 0x7efd5404a330>, 'Connection to www.sbq.org.br timed out. (connect timeout=25)'))
-ANPUH (eventos) (2ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
-ANPUH (chamadas de artigos) (2ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
-ANPUH (editais e prêmios) (2ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
+SBQ (oportunidades) (3ª falha seguida): HTTPSConnectionPool(host='www.sbq.org.br', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?categories=27,19,3&per_page=40&_fields=date,title,link,excerpt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sbq.org.br', port=443) at 0x7f9bce032240>, 'Connection to www.sbq.org.br timed out. (connect timeout=25)'))
+ANPUH (eventos) (3ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
+ANPUH (chamadas de artigos) (3ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
+ANPUH (editais e prêmios) (3ª falha seguida): feed ilegível: <unknown>:6:2: mismatched tag
