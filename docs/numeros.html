@@ -55,6 +55,19 @@
   <section class="painel" aria-labelledby="t-mes"><h2 id="t-mes">Registradas por mês</h2><ul class="barras" id="por-mes"></ul>
     <p class="areas">Oportunidades novas que o robô registrou em cada mês, abertas ou não, desde o início do registro.</p></section>
 </div>
+<section class="painel" id="cobertura" aria-labelledby="t-cobertura" hidden>
+  <h2 id="t-cobertura">Cobertura por área</h2>
+  <p>Mostra onde a base do Radar ainda é pequena. A meta é ter fontes oficiais em todas as áreas.</p>
+  <p class="areas" id="resumo-cobertura" role="status"></p>
+  <div class="rolagem-tabela" tabindex="0" role="region" aria-labelledby="t-cobertura">
+    <table class="tabela-fontes tabela-cobertura">
+      <thead><tr><th scope="col">Área</th><th scope="col" class="num">Abertas</th>
+        <th scope="col" class="num" id="col-registradas">Registradas</th><th scope="col" class="num">Fontes</th></tr></thead>
+      <tbody id="linhas-cobertura"></tbody>
+    </table>
+  </div>
+  <p class="areas">"Registradas" conta as oportunidades que o robô encontrou no período, abertas ou não. "Fontes" é quantas fontes trouxeram essas oportunidades. Sabe de uma fonte oficial para uma área fraca? <a href="ideias.html?aba=nova&amp;categoria=fonte">Indique no Mural de ideias</a>.</p>
+</section>
 <p class="areas">Os números são gerados pelo robô a cada coleta, só com as oportunidades e as fontes. Nenhum dado de quem usa o site entra aqui.</p>
 </div>
 </main>

@@ -793,3 +793,7 @@ main :is(h1, h2, h3) { hyphens:auto; }
 .perguntas details p { margin:0 0 12px; line-height:1.5; }
 .guia section[id], .guia nav { scroll-margin-top:16px; }
 .passos-conta ol { margin:0 0 10px; padding-left:20px; line-height:1.6; }
+
+/* Números: cobertura por área */
+.tabela-cobertura .grupo-cobertura th { background:var(--realce); color:var(--marca); font-weight:700; }
+.tabela-cobertura .sem-fonte td:last-child { font-weight:700; color:var(--texto); }

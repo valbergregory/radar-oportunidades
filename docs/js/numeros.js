@@ -24,6 +24,36 @@ const pares = (obj, rotulos, link) => Object.entries(obj || {})
   .map(([k, n]) => ({ rotulo: (rotulos && rotulos[k]) || k, n, link: link ? link(k) : null }))
   .sort((a, b) => b.n - a.n || a.rotulo.localeCompare(b.rotulo, "pt-BR"));
 
+// Tabela de cobertura: uma linha por área, agrupada por grande área.
+function cobertura(d) {
+  const linhas = d.cobertura || [];
+  if (!linhas.length) return;
+  const dias = d.cobertura_dias || 90;
+  $("col-registradas").textContent = `Registradas em ${dias} dias`;
+  const grupos = new Map();
+  for (const c of linhas) {
+    if (!grupos.has(c.grande_area)) grupos.set(c.grande_area, []);
+    grupos.get(c.grande_area).push(c);
+  }
+  const corpo = [];
+  for (const [grande, lista] of grupos) {
+    corpo.push(el("tr", { class: "grupo-cobertura" }, el("th", { scope: "colgroup", colspan: "4", texto: grande })));
+    for (const c of lista) {
+      const nome = c.abertas ? el("a", { href: RC.linkFiltros({ area: [c.area] }), texto: c.nome }) : el("span", { texto: c.nome });
+      corpo.push(el("tr", { class: c.fontes ? null : "sem-fonte" },
+        el("th", { scope: "row" }, nome),
+        el("td", { class: "num", texto: fmt(c.abertas) }),
+        el("td", { class: "num", texto: fmt(c.registradas) }),
+        el("td", { class: "num", texto: c.fontes ? fmt(c.fontes) : "nenhuma" })));
+    }
+  }
+  $("linhas-cobertura").replaceChildren(...corpo);
+  const sem = linhas.filter(c => !c.fontes).length, uma = linhas.filter(c => c.fontes === 1).length;
+  $("resumo-cobertura").textContent = `${linhas.length} áreas. ${sem ? sem + " ainda sem fonte" : "Todas com pelo menos uma fonte"}` +
+    (uma ? ` e ${uma} com uma fonte só` : "") + ` nos últimos ${dias} dias.`;
+  $("cobertura").hidden = false;
+}
+
 (async () => {
   try {
     const r = await fetch("numeros.json", { cache: "no-cache" });
@@ -52,6 +82,7 @@ const pares = (obj, rotulos, link) => Object.entries(obj || {})
       const nome = a && mes ? MESES.format(new Date(Date.UTC(a, mes - 1, 15))) : m;
       return { rotulo: nome.charAt(0).toUpperCase() + nome.slice(1), n };
     }));
+    cobertura(d);
   } catch (e) {
     $("aviso-numeros").textContent = "Não foi possível carregar os números agora. Tente de novo mais tarde.";
     $("aviso-numeros").hidden = false;

@@ -250,6 +250,15 @@ ativas e quantas oportunidades foram registradas por mês. Só conta
 oportunidades e fontes, isto é, nenhum dado de quem usa o site. Cada número leva
 à lista já filtrada.
 
+**Cobertura por área.** O `numeros.json` traz também, para cada uma das 49
+áreas, quantas oportunidades estão abertas, quantas o robô registrou nos últimos
+90 dias (`COBERTURA_DIAS`) e quantas fontes as trouxeram. A página Números mostra
+essa tabela agrupada por grande área, para saber onde faltam fontes. No terminal,
+`python radar.py cobertura` lista as áreas da mais fraca para a mais forte, a
+partir do banco e do `docs/dados.json`.
+O levantamento de fontes candidatas para as áreas fracas fica em
+`ferramentas/fontes-candidatas.md`.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

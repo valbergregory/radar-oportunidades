@@ -77,7 +77,7 @@ areas:
     termos: [biologia, biológicas, ciências biológicas, biodiversidade, ecologia, zoologia,
              botânica, genética, microbiologia, biotecnologia, bioinformática, evolução,
              conservação da natureza, ecossistemas, fauna, flora]
-    termos_extras: [genomica, micologia, parasitologia, imunologia, fisiologia, bioquimica,
+    termos_extras: [biodiversa, genomica, micologia, parasitologia, imunologia, fisiologia, bioquimica,
                     taxonomia, sistematica biologica, limnologia, ecotoxicologia, conservacao ambiental, icmbio]
 
   # ---- Áreas de avaliação da CAPES (dezembro de 2026). Termos escolhidos para
@@ -117,6 +117,7 @@ areas:
     capes: ["GEOCIÊNCIAS"]
     termos: [geociências, geologia, geofísica, oceanografia, meteorologia, climatologia, sensoriamento remoto,
              geoquímica, hidrogeologia, paleontologia, ciências atmosféricas]
+    termos_extras: [minerais criticos, recursos minerais, mineracao]
   engenharia-civil:
     nome: Engenharia civil, sanitária e de transportes
     grande_area: Engenharias
@@ -154,6 +155,7 @@ areas:
     termos: [ciências médicas, clínica médica, pesquisa médica, medicina translacional, medicina tropical,
              medicina preventiva, medicina de família, medicina intensiva, cirurgia, oncologia, cardiologia, pediatria, neurologia,
              residência médica, doenças infecciosas, pesquisa clínica, ensaios clínicos, câncer]
+    termos_extras: [ciencias biomedicas, biomedicina]
   odontologia:
     nome: Odontologia
     grande_area: Ciências da Saúde
@@ -176,6 +178,7 @@ areas:
     capes: ["SAÚDE COLETIVA"]
     termos: [saúde coletiva, saúde pública, epidemiologia, vigilância em saúde, sistema único de saúde, atenção primária, atenção básica,
              saúde da família, ABRASCO, políticas de saúde, Fiocruz]
+    termos_extras: [ciencias da saude]
   nutricao:
     nome: Nutrição
     grande_area: Ciências da Saúde
@@ -296,6 +299,7 @@ areas:
     termos: [linguística, graduação em letras, licenciatura em letras, pós-graduação em letras, literatura brasileira,
              teoria literária, estudos literários, língua portuguesa, estudos da tradução, ANPOLL,
              estudos da linguagem, linguística aplicada]
+    termos_extras: [lingua estrangeira, linguas estrangeiras, ensino de idiomas, lingua inglesa, lingua francesa, lingua espanhola, portugues como lingua adicional]
   artes:
     nome: Artes
     grande_area: Linguística, Letras e Artes

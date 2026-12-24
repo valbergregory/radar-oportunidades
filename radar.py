@@ -1939,9 +1939,43 @@ def gerar_numeros(con, cfg_fontes, areas):
         # Desde o início do registro (nov/2026), quantas oportunidades o robô registrou por mês.
         "registradas": sum(por_mes.values()),
         "registradas_por_mes": dict(sorted(por_mes.items())),
+        # Cobertura de cada área: abertas, registradas nos últimos COBERTURA_DIAS dias e fontes.
+        "cobertura_dias": COBERTURA_DIAS,
+        "cobertura": cobertura(con, areas, publicados),
     }
     (DOCS / "numeros.json").write_text(json.dumps(numeros, ensure_ascii=False, indent=1), encoding="utf-8")
     return numeros
+
+
+COBERTURA_DIAS = 90
+
+
+def cobertura(con, areas, publicados, dias=COBERTURA_DIAS):
+    """Para cada área: abertas hoje no site, registradas nos últimos "dias" dias e
+    quantas fontes trouxeram essas registradas. Mede onde a base ainda é fraca."""
+    corte = (HOJE - dt.timedelta(days=dias)).isoformat()
+    registradas, fontes = {}, {}
+    for l in con.execute("SELECT areas, fonte FROM oportunidades WHERE coletado_em >= ?", (corte,)):
+        for a in json.loads(l["areas"] or "[]"):
+            registradas[a] = registradas.get(a, 0) + 1
+            fontes.setdefault(a, set()).add(l["fonte"])
+    linhas = []
+    for grande, slugs in grandes_areas(areas).items():
+        for a in slugs:
+            linhas.append({"area": a, "nome": areas[a]["nome"], "grande_area": grande,
+                           "abertas": sum(1 for i in publicados if a in (i.get("areas") or [])),
+                           "registradas": registradas.get(a, 0), "fontes": len(fontes.get(a, ()))})
+    return linhas
+
+
+def mostrar_cobertura(linhas):
+    """Tabela no terminal (comando "cobertura"), das áreas mais fracas para as mais fortes."""
+    print(f"{'área':45} abertas  {COBERTURA_DIAS}d  fontes")
+    for c in sorted(linhas, key=lambda c: (c["fontes"], c["registradas"], c["abertas"], c["nome"])):
+        print(f"{c['nome'][:45]:45} {c['abertas']:7} {c['registradas']:4} {c['fontes']:7}")
+    sem = [c["nome"] for c in linhas if not c["fontes"]]
+    print(f"\n{len(linhas)} áreas; {len(sem)} sem nenhuma fonte nos últimos {COBERTURA_DIAS} dias"
+          + (": " + ", ".join(sem) if sem else ""))
 
 
 def grandes_areas(areas):
@@ -2053,8 +2087,9 @@ def relatorio_fontes(leitura, publicados):
 
 def main():
     ap = argparse.ArgumentParser(description="Radar de Oportunidades")
-    ap.add_argument("comando", choices=["coletar", "detalhar", "gerar", "tudo", "sondar"],
+    ap.add_argument("comando", choices=["coletar", "detalhar", "gerar", "tudo", "sondar", "cobertura"],
                     help="detalhar: só relê as páginas dos editais pendentes; "
+                         "cobertura: abertas, registradas e fontes de cada área; "
                          "sondar URL: mostra os links de uma página para calibrar uma fonte")
     ap.add_argument("url", nargs="?", help="endereço para o comando sondar")
     ap.add_argument("--limite", type=int, default=60,
@@ -2075,6 +2110,10 @@ def main():
     desconhecidas = [a for a in escolhidas if a not in areas]
     if desconhecidas:
         sys.exit(f"Áreas não cadastradas em config/areas.yaml: {desconhecidas}")
+
+    if args.comando == "cobertura":
+        publicados = json.loads((DOCS / "dados.json").read_text(encoding="utf-8"))["itens"]
+        return mostrar_cobertura(cobertura(abrir_db(), areas, publicados))
 
     falhas, leitura = [], {}
     if args.comando == "detalhar":
