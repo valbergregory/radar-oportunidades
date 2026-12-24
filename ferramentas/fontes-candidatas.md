@@ -13,8 +13,6 @@ site, então nada foi aberto) ou **inviável** (o próprio site impede: robots.t
 
 | Área | Fonte | Listagem | Formato | Observação |
 |---|---|---|---|---|
-| Filosofia | ANPOF | www.anpof.org/agenda/concursos-e-selecoes, /agenda/eventos e /agenda/lancamentos-e-chamadas-de-revistas | html | Muitos itens de 2026. Páginas grandes, ler só os primeiros. Mistura concursos de professor, que vão para "Concursos e seleções" |
-| Antropologia | ABA | portal.abant.org.br/feed/ | rss | Poucas oportunidades (prêmios). Filtrar por palavra-chave no título |
 | Física e astronomia | SBF (religar) | www.sbfisica.org.br/v1/sbf/wp-json/wp/v2/posts, categorias Bolsas, Editais, Eventos e Processos Seletivos | wordpress | Voltou a responder. O site mudou para /v1/sbf/ |
 | Física e astronomia | LNA (MCTI) | www.gov.br/lna/pt-br/assuntos/oportunidades/oportunidades | html | Bolsas PCI, IC e pós-doc. Pouco volume |
 | Eng. mecânica, naval e aeroespacial | ABCM (religar) | abcm.org.br/news | html | Voltou a responder. Inclui seleções de pós |
@@ -36,21 +34,24 @@ Semana 2 (G2, Saúde e Agrárias), conferidas em 24/12/2026:
 | Agronomia | SBCS (Ciência do Solo) | www.sbcs.org.br/noticias | html | Só inscrições, chamadas e prêmios no meio das notícias |
 | Odontologia | ABENO | abeno.org.br/feed/ | rss | Pouco volume. Só inscrições, submissões, prêmios e chamadas |
 
+Semana 3 (G3, Humanas e Sociais Aplicadas), conferidas em 24/12/2026:
+
+| Área | Fonte | Listagem | Formato | Observação |
+|---|---|---|---|---|
+| Filosofia | ANPOF (chamadas de revistas e eventos) | www.anpof.org/agenda/lancamentos-e-chamadas-de-revistas e /agenda/eventos | html | Páginas enormes. Só os 20 primeiros itens. Nos eventos ficam congressos, colóquios e chamadas, sem cursos e palestras |
+| Antropologia | ABA | portal.abant.org.br/feed/ | rss | Quase tudo são notas. Ficam prêmios, editais e chamadas |
+| Serviço social | ABEPSS | www.abepss.org.br (API do WordPress) | wordpress | Pouco volume |
+| Geografia | AGB | www.agb.org.br (API do WordPress) | wordpress | Pouco volume |
+| Comunicação | Compós | www.compos.org.br (API do WordPress) | wordpress | Chamada do Encontro anual |
+| Ciência política | ABCP | cienciapolitica.org.br/web (API do WordPress) | wordpress | Prêmios, Fórum e encontros |
+| Sociologia | ANPOCS | anpocs.org.br (API do WordPress) | wordpress | www.anpocs.org redireciona para cá. Posts de opinião ficam de fora |
+| Sociologia | SBS | sbsociologia.org.br (API do WordPress) | wordpress | www.sbsociologia.com.br saiu do ar. Congresso e chamadas de dossiê |
+| Psicologia | ABRAPSO | site.abrapso.org.br (API do WordPress) | wordpress | Convocatórias da editora. Assembleias ficam de fora |
+
 ## Bloqueadas (depende de liberar o site na rede)
 
 | Área | Candidatas |
 |---|---|
-| Serviço social | ABEPSS |
-| Turismo | ANPTUR |
-| Ciências da religião | ANPTECRE, SOTER |
-| Geografia | AGB, ANPEGE (www.anpege.ggf.br) |
-| Antropologia e arqueologia | SAB |
-| Psicologia | ABRAPSO |
-| Sociologia | SBS, ANPOCS |
-| Ciência política e RI | ABCP, ABRI |
-| Planejamento urbano e demografia | ABEP |
-| Arquitetura e urbanismo | ANPARQ |
-| Comunicação e ciência da informação | Compós, ANCIB |
 | Eng. civil, sanitária e de transportes | ABES, ANPET, ANTAC, ABENGE |
 | Eng. elétrica e biomédica | SBA, SBEB |
 | Materiais | ABM, SBPMat |
@@ -81,5 +82,15 @@ Semana 2 (G2, Saúde e Agrárias), conferidas em 24/12/2026:
 - SBPqO (Odontologia): as notícias são só convocações de assembleia.
 - Revistas da UFMG em Saúde e Agrárias (REME, Arquivos em Odontologia, Caderno de
   Ciências Agrárias): sem avisos ou avisos parados em 2023.
+- ANPTUR (Turismo): só a página de cada seminário anual, sem lista de chamadas.
+- ANPTECRE e SOTER (Ciências da religião): só páginas de congressos, sem feed nem
+  lista datada. Ficam como itens manuais quando o edital do congresso sair.
+- ANPEGE (www.anpege.ggf.br) e SAB (Arqueologia): sites estáticos, sem notícias.
+- ABRI (Relações internacionais): a página inicial só traz vídeos; a API do
+  WordPress redireciona.
+- ABEP (Demografia): página única muito grande, sem lista de chamadas com link
+  próprio.
+- ANPARQ (Arquitetura): o site novo (anparq.org.br) não tem feed nem API.
+- ANCIB (Ciência da informação): o site é montado só por JavaScript.
 - Embrapa: a página "Estágios e concursos" só traz vagas, que ficam para quando
   a seção de empregos sair do "em breve".

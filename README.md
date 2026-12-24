@@ -280,6 +280,12 @@ projetos de pesquisa), Ministério da Pesca e Aquicultura, SBCS (Ciência do Sol
 e ABENO (ensino de Odontologia). As candidatas descartadas e o motivo de cada uma
 estão no mesmo levantamento.
 
+**Fontes de Humanas e Sociais (G3).** Entraram ANPOF (chamadas de revistas e
+eventos de Filosofia), ABA (Antropologia), ABEPSS (Serviço Social), AGB
+(Geografia), Compós (Comunicação), ABCP (Ciência Política), ANPOCS e SBS
+(Sociologia) e ABRAPSO (Psicologia Social). As sete últimas são lidas pela API
+aberta do WordPress, com "exigir" para deixar só chamadas, prêmios e eventos.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

@@ -970,6 +970,145 @@ fontes:
     tipo_padrao: evento
     area_padrao: odontologia
 
+  # --------------------- G3: Humanas e Sociais Aplicadas (verificadas em 24/12/2026)
+  # Candidatas descartadas e motivos: ferramentas/fontes-candidatas.md.
+  - nome: ANPOF (Filosofia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Agenda da ANPOF: chamadas de revistas, eventos e seleções. As páginas são muito
+    # grandes (todas as entradas desde o início); só os primeiros itens interessam.
+    url: https://www.anpof.org/agenda/lancamentos-e-chamadas-de-revistas
+    padrao_link: /agenda/lancamentos-e-chamadas-de-revistas/.+
+    exigir: chamada|dossie|submiss|call for
+    ignorar: ^\d\d/\d\d/\d{4}
+    max_itens: 20
+    tipo_padrao: publicacao
+    area_padrao: filosofia
+
+  - nome: ANPOF (eventos)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://www.anpof.org/agenda/eventos
+    padrao_link: /agenda/eventos/.+
+    # A agenda mistura cursos e palestras; ficam congressos, colóquios e chamadas.
+    exigir: congresso|coloquio|simposio|encontro|seminario|jornada|workshop|semana|chamada|call for|conference|summer school|escola de
+    max_itens: 20
+    tipo_padrao: evento
+    area_padrao: filosofia
+
+  - nome: ABA (Antropologia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Feed do portal. Quase tudo são notas; ficam prêmios, editais e chamadas.
+    url: https://portal.abant.org.br/feed/
+    pagina: https://portal.abant.org.br/
+    formato: rss
+    exigir: premio|edital|chamada|inscri|submiss|selecao|bolsa|reuniao brasileira
+    ignorar: resultado|nota |posse
+    tipo_padrao: evento
+    area_padrao: antropologia-arqueologia
+
+  - nome: ABEPSS (Serviço Social)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Ensino e Pesquisa em Serviço Social. WordPress, robots.txt permite.
+    url: https://www.abepss.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://www.abepss.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta 
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: servico-social
+
+  - nome: AGB (Geografia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação dos Geógrafos Brasileiros. WordPress, robots.txt permite.
+    url: https://www.agb.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://www.agb.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |identidade visual
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: geografia
+
+  - nome: Compós (Comunicação)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Nacional dos Programas de Pós-Graduação em Comunicação.
+    url: https://www.compos.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://www.compos.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |newsletter
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: comunicacao-informacao
+
+  - nome: ABCP (Ciência Política)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Ciência Política (o WordPress fica em /web).
+    url: https://cienciapolitica.org.br/web/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://cienciapolitica.org.br/web/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio|coordenacao discente
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |memorando
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: ciencia-politica
+
+  - nome: ANPOCS (Ciências Sociais)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # O endereço antigo www.anpocs.org redireciona para anpocs.org.br. Os posts misturam artigos de opinião; "exigir" deixa só chamadas e eventos.
+    url: https://anpocs.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://anpocs.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |^vol|bolsa familia|chapa|eleic
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: sociologia
+
+  - nome: SBS (Sociologia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Sociedade Brasileira de Sociologia (www.sbsociologia.com.br saiu do ar; o site é sbsociologia.org.br). Muitos posts são artigos; "exigir" filtra.
+    url: https://sbsociologia.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://sbsociologia.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio|site oficial
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta 
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: sociologia
+
+  - nome: ABRAPSO (Psicologia Social)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Psicologia Social. As convocatórias de assembleia ficam de fora.
+    url: https://site.abrapso.org.br/wp-json/wp/v2/posts?per_page=30&_fields=date,title,link,excerpt
+    pagina: https://site.abrapso.org.br/
+    formato: wordpress
+    exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |estatuto
+    dias_max: 120
+    tipo_padrao: evento
+    area_padrao: psicologia
+
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site
   # (aparecem como "em breve" enquanto não houver itens). Para cadastrar uma,
