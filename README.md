@@ -256,6 +256,8 @@ oportunidades e fontes, isto é, nenhum dado de quem usa o site. Cada número le
 essa tabela agrupada por grande área, para saber onde faltam fontes. No terminal,
 `python radar.py cobertura` lista as áreas da mais fraca para a mais forte, a
 partir do banco e do `docs/dados.json`.
+O levantamento de fontes candidatas para as áreas fracas fica em
+`ferramentas/fontes-candidatas.md`.
 
 ## Contas (opcional)
 
