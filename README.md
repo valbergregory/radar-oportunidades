@@ -208,12 +208,27 @@ melhoria" (`#melhorias`). As trilhas levam à lista já filtrada, por exemplo
 `./?publico=iniciacao-cientifica`. Fica no rodapé de todas as páginas e no botão
 "Guia e trilhas" da página inicial.
 
-**Aviso de boas-vindas.** Na primeira visita, `js/sugestao.js` abre um diálogo
-que explica que o Radar é um projeto de extensão da Ufal em desenvolvimento. Só
-fecha pelo botão "Entendi" (Esc não fecha), que grava `radar-aviso-extensao` no
-`localStorage`. Não abre em `privacidade.html` e `termos.html`. Os testes e2e e
-de acessibilidade já criam o navegador com o aviso aceito, salvo quando o
-contexto pede `comAviso: true`.
+**Aviso de entrada e OK de privacidade.** `js/sugestao.js` decide o que abrir.
+Quem entra sem conta vê, a cada visita (uma vez por aba, em `sessionStorage`), o
+aviso de que o Radar é um projeto de extensão da Ufal em atualização constante,
+junto com o OK sobre cookies e armazenamento no aparelho. Quem tem conta não vê
+o aviso do projeto, só as novidades da semana, e dá o OK de privacidade uma vez
+por versão do texto (`VERSAO_OK`, gravado em `radar-ok-privacidade`). Saber se há
+conta não espera o Firebase. `js/firebase.js` grava a marca `radar-com-conta`
+quando a sessão abre e a apaga quando fecha. O diálogo só fecha pelo botão (Esc
+não fecha) e não abre em `privacidade.html` e `termos.html`. A seção "Cookies e
+armazenamento no aparelho" da Política de Privacidade explica o mesmo. Ao mudar
+esse texto, mude também `VERSAO_OK`. Os testes e2e e de acessibilidade já criam
+o navegador com o aviso visto e o OK dado, salvo quando o contexto pede
+`comAviso: true`. O rodapé de todas as páginas lembra que o Radar é um projeto de
+extensão em atualização constante.
+
+**Novidades da semana.** `docs/novidades.json` é escrito à mão uma vez por
+semana (na segunda-feira), com as principais mudanças. O robô diário não mexe
+nele. `js/novidades.js` mostra a semana mais recente na página inicial, aberta
+até a pessoa fechar (`radar-novidades-vista`, por semana), e todas as semanas no
+Guia (`guia.html#novidades`). Para publicar uma semana nova, ponha um bloco
+`{"inicio", "fim", "itens"}` no topo de `semanas`.
 
 **Primeiros passos.** Na aba Perfil de Minha conta, um roteiro curto sugere
 escolher interesses, salvar uma oportunidade, assinar o calendário e cadastrar

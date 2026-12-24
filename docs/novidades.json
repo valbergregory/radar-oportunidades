@@ -1,0 +1,27 @@
+{
+  "nota": "Escrito à mão pela equipe uma vez por semana (segunda-feira). O robô não mexe neste arquivo. A semana mais recente fica em primeiro lugar.",
+  "semanas": [
+    {
+      "inicio": "2026-12-21",
+      "fim": "2026-12-27",
+      "itens": [
+        "A página Números ganhou a tabela de cobertura por área. Ela mostra onde já há fontes e onde ainda faltam.",
+        "Palavras-chave novas tiraram oportunidades de “todas as áreas” e as levaram para Medicina, Geociências, Biologia e Letras.",
+        "Começou a expansão das fontes para as 49 áreas, com um levantamento de sociedades científicas e órgãos públicos."
+      ]
+    },
+    {
+      "inicio": "2026-12-14",
+      "fim": "2026-12-20",
+      "itens": [
+        "Guia do Radar com trilhas acadêmicas, guias curtos e perguntas frequentes.",
+        "Cada edital tem agora uma ficha com o resumo e o histórico de prazos.",
+        "Lista para a inscrição e agenda dos favoritos para o celular.",
+        "Atalhos para prazos que terminam em até 3 dias e para o que chegou nos últimos 2 dias.",
+        "Página Divulgar com cartaz A4 e QR code.",
+        "Eventos internacionais de economia e finanças.",
+        "Ajustes de acessibilidade para leitores de tela e navegação pelo teclado."
+      ]
+    }
+  ]
+}
