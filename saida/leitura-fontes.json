@@ -35,9 +35,9 @@
   "abertos": 1
  },
  "SBG (Genética)": {
-  "analisados": 7,
+  "analisados": 8,
   "erro": null,
-  "abertos": 3
+  "abertos": 4
  },
  "ABEIN": {
   "analisados": 2,
@@ -110,7 +110,7 @@
   "abertos": 1
  },
  "FAPESP (oportunidades)": {
-  "analisados": 105,
+  "analisados": 104,
   "erro": null,
   "abertos": 61
  },
@@ -213,5 +213,30 @@
   "analisados": 40,
   "erro": null,
   "abertos": 3
+ },
+ "Ministério da Saúde (formação em saúde)": {
+  "analisados": 15,
+  "erro": null,
+  "abertos": 4
+ },
+ "Fiocruz": {
+  "analisados": 6,
+  "erro": null,
+  "abertos": 3
+ },
+ "Ministério da Pesca e Aquicultura": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 2
+ },
+ "SBCS (Ciência do Solo)": {
+  "analisados": 20,
+  "erro": null,
+  "abertos": 0
+ },
+ "ABENO (Odontologia)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
  }
 }

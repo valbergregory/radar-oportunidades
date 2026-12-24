@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 23/12/2026
+# Radar de Oportunidades, edição de 24/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -21,6 +21,8 @@
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 - **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
   https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+- **Prêmio Mulheres das Águas: prazo de inscrição é prorrogado até 04/01/2027** (Ministério da Pesca e Aquicultura, 04/01/2027)  
+  https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-aguas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
   https://editais.ufal.br/graduacao/selecao-bolsa-promisaes-10
 - **Chamada Pública 039/2026** (Ipea (bolsas de pesquisa), 05/01/2027)  
@@ -45,26 +47,26 @@
   https://oportunidades.fapesp.br/tendencias-em-computacao-de-alto-desempenho-do-gerenciamento-de-recursos-a-novas-arquiteturas-de-computadores/10118/
 - **Concurso 2026 da Parceria Europeia FutureFoodS** (FCT (Portugal), 13/01/2027)  
   https://www.fct.pt/concursos/concurso-2026-da-parceria-europeia-futurefoods
+- **Bolsa de TT-IV-A em Economia** (FAPESP (oportunidades), 14/01/2027)  
+  https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidencias-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce/10105/
+- **Edital FAPERJ Nº 37/2026 – Programa Bolsa de Pós-Doutorado Sênior (PDS)** (FAPERJ, 14/01/2027)  
+  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_37_2026_–_Bolsa_de_Pós-Doutorado_Sênior_(PDS).pdf
 
 ## Fomento e editais (novidades)
 
 - **Chamada Pública 039/2026** (Ipea (bolsas de pesquisa), 05/01/2027)  
   https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-publica-039-2026
-- **Ciência Pioneira – Sementes Pioneiras 2 – ciências da saúde e biomédicas** (Unicamp Grant Office, 31/01/2027)  
-  https://cienciapioneira.org/chamada-publica/sementes-pioneiras-2/
-- **DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas** (FAPEAL, 15/02/2027)  
-  https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/
 - **Edital FAPERJ Nº 42/2026 – Programa de Mobilidade Internacional FAPERJ-FRANÇA (6ª edição)** (FAPERJ, 17/02/2027)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_42_2026_–_Programa_de_Mobilidade_Internacional_FAPERJ-FRANÇA_(6ª_edição).pdf
-- **Chamada do CONFAP para apoio complementar a Marie Skłodowska-Curie (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
-  https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-marie-sk-odowska-curie-intercambio-de-pessoal-2027
-- **Chamada do CONFAP para apoio complementar à MSCA (Intercâmbio de Pessoal) 2027** (CONFAP, prazo não identificado)  
-  https://confap.org.br/pt/editais/121/chamada-do-confap-para-apoio-complementar-a-msca-intercambio-de-pessoal-2027
+- **Pesca Artesanal: seleção pública vai destinar 120 milhões para projetos de inovação** (Ministério da Pesca e Aquicultura, 30/04/2027)  
+  https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-selecao-publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
 
 ## Bolsas (novidades)
 
 - **Bolsa de PD em Drug Delivery / Inteligência Artificial** (FAPESP (oportunidades), 22/01/2027)  
   https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligencia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeuticas/10171/
+- **Jovens Investigadores: um olhar geracional sobre a saúde** (Fiocruz, prazo não identificado)  
+  https://fiocruz.br/documento/jovens-investigadores-um-olhar-geracional-sobre-saude
 
 ## Congressos e eventos (novidades)
 
@@ -90,13 +92,10 @@
 
 ## Competições e prêmios (novidades)
 
+- **Prêmio Mulheres das Águas: prazo de inscrição é prorrogado até 04/01/2027** (Ministério da Pesca e Aquicultura, 04/01/2027)  
+  https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-aguas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
 - **XXX Prêmio Banco do Nordeste de Economia Regional Confira os ganhadores** (ANPEC, prazo não identificado)  
   https://www.anpec.org.br/novosite/uploads/XXX_premio_anpec_banco_do_nordeste_de_economia_regional-resultado_2026.pdf
-
-## Chamadas para publicação (novidades)
-
-- **Edição Especial - Do Desplugado ao Plugado: desafios e perspectivas para o ensino de Computação e Cultura Digital na Educação Básica** (Informática na Educação (Teoria & Prática), 18/05/2027)  
-  https://seer.ufrgs.br/index.php/InfEducTeoriaPratica/announcement/view/2287
 
 ---
 

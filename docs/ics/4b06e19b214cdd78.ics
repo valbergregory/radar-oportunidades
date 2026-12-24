@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4b06e19b214cdd78@radar-oportunidades
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Prazo: Prêmio Mulheres das Águas: prazo de inscrição é prorr
+ ogado até 04/01/2027
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-agu
+ as-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
+URL:https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-ag
+ uas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Prêmio Mulheres das Águas: prazo de inscriç
+ ão é prorrogado até 04/01/2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

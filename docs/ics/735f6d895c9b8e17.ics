@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:735f6d895c9b8e17@radar-oportunidades
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Bolsa de TT-IV em Biomedicina
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://oportunidades.fapesp.br/interacao-genetico-ambiental-na-doenca
+ -de-parkinson--estabelecimento-de-uma-coorte-brasileira-de-individuos-na
+ -fase-prodromica-br-prodpd/10120/
+URL:https://oportunidades.fapesp.br/interacao-genetico-ambiental-na-doenc
+ a-de-parkinson--estabelecimento-de-uma-coorte-brasileira-de-individuos-n
+ a-fase-prodromica-br-prodpd/10120/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Bolsa de TT-IV em Biomedicina
+END:VALARM
+END:VEVENT
+END:VCALENDAR

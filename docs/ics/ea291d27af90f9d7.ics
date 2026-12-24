@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ea291d27af90f9d7@radar-oportunidades
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Prazo: Pesca Artesanal: seleção pública vai destinar 120 milh
+ ões para projetos de inovação
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-selecao
+ -publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
+URL:https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-seleca
+ o-publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Pesca Artesanal: seleção pública vai destin
+ ar 120 milhões para projetos de inovação
+END:VALARM
+END:VEVENT
+END:VCALENDAR
