@@ -74,6 +74,8 @@
   https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
 - **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
   https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
+- **X FBCP – Inscrições para a Coordenação Discente dos GTs** (ABCP (Ciência Política), 20/01/2027)  
+  https://cienciapolitica.org.br/web/x-fbcp-inscricoes-para-a-coordenacao-discente-dos-gts/
 - **IASS 2027 – Annual Conference of the International Adam Smith Society** (International Adam Smith Society, 15/02/2027)  
   https://sites.google.com/view/iass-conferenceba
 - **FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics** (IAE Lille (Université de Lille), 28/02/2027)  
@@ -84,6 +86,12 @@
   https://marriott.byu.edu/event/redrock2027
 - **FBA 2027 – 5th Finance and Business Analytics Conference** (University of Glasgow e Bayes Business School, 25/07/2027)  
   https://fba-conference.com/
+- **VII CONGRESSO IBERO-AMERICANO DE FILOSOFIA - Filosofia, democracia e direitos humanos** (ANPOF (eventos), prazo não identificado)  
+  https://www.anpof.org/agenda/agenda/eventos/vii-congresso-ibero-americano-de-filosofia--filosofia-democracia-e-direitos-humanos
+- **III Simpósio Discente do Campo de Públicas debate democracia, instituições e políticas públicas** (ABCP (Ciência Política), prazo não identificado)  
+  https://cienciapolitica.org.br/web/iii-simposio-discente-do-campo-de-publicas-debate-democracia-instituicoes-e-politicas-publicas/
+- **O site oficial do 10º ENESEB está no ar** (SBS (Sociologia), prazo não identificado)  
+  https://sbsociologia.org.br/o-site-oficial-do-10o-eneseb-esta-no-ar/
 
 ## Concursos e seleções (novidades)
 
@@ -96,6 +104,11 @@
   https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-aguas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
 - **XXX Prêmio Banco do Nordeste de Economia Regional Confira os ganhadores** (ANPEC, prazo não identificado)  
   https://www.anpec.org.br/novosite/uploads/XXX_premio_anpec_banco_do_nordeste_de_economia_regional-resultado_2026.pdf
+
+## Chamadas para publicação (novidades)
+
+- **Chamada para o dossiê “Gênero e política nas Amazônias”** (SBS (Sociologia), prazo não identificado)  
+  https://sbsociologia.org.br/chamada-para-o-dossie-genero-e-politica-nas-amazonias/
 
 ---
 

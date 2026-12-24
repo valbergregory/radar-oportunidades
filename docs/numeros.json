@@ -1,32 +1,32 @@
 {
- "gerado_em": "2026-12-24T16:04:57+00:00",
- "abertas": 209,
- "com_prazo": 143,
+ "gerado_em": "2026-12-24T19:44:39+00:00",
+ "abertas": 243,
+ "com_prazo": 144,
  "todas_as_areas": 20,
  "por_grande_area": {
-  "Ciências Exatas e da Terra": 75,
+  "Ciências Exatas e da Terra": 76,
   "Ciências Biológicas": 37,
   "Engenharias": 20,
   "Ciências da Saúde": 27,
   "Ciências Agrárias": 14,
-  "Ciências Sociais Aplicadas": 50,
-  "Ciências Humanas": 22,
+  "Ciências Sociais Aplicadas": 56,
+  "Ciências Humanas": 54,
   "Linguística, Letras e Artes": 6,
-  "Multidisciplinar": 21
+  "Multidisciplinar": 22
  },
  "por_tipo": {
   "bolsa": 79,
-  "fomento": 58,
-  "evento": 42,
+  "fomento": 61,
+  "evento": 60,
+  "publicacao": 17,
   "concurso-vaga": 9,
   "pos-graduacao": 9,
-  "competicao": 7,
-  "publicacao": 5
+  "competicao": 8
  },
  "por_alcance": {
-  "nacional": 87,
+  "nacional": 116,
   "estadual": 65,
-  "internacional": 55,
+  "internacional": 60,
   "local": 2
  },
  "por_uf": {
@@ -50,14 +50,14 @@
   "tecnico": 2
  },
  "fontes": {
-  "cadastradas": 65,
-  "ativas": 48,
-  "lidas_na_ultima_coleta": 44
+  "cadastradas": 75,
+  "ativas": 54,
+  "lidas_na_ultima_coleta": 54
  },
- "registradas": 397,
+ "registradas": 433,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 315
+  "2026-12": 351
  },
  "cobertura_dias": 90,
  "cobertura": [
@@ -105,9 +105,9 @@
    "area": "sistemas-de-informacao",
    "nome": "Sistemas de informação",
    "grande_area": "Ciências Exatas e da Terra",
-   "abertas": 43,
-   "registradas": 54,
-   "fontes": 25
+   "abertas": 44,
+   "registradas": 55,
+   "fontes": 26
   },
   {
    "area": "biologia",
@@ -273,9 +273,9 @@
    "area": "administracao-publica",
    "nome": "Administração pública",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 20,
-   "registradas": 32,
-   "fontes": 15
+   "abertas": 23,
+   "registradas": 35,
+   "fontes": 17
   },
   {
    "area": "arquitetura-urbanismo-design",
@@ -289,17 +289,17 @@
    "area": "comunicacao-informacao",
    "nome": "Comunicação, ciência da informação e museologia",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 6,
-   "registradas": 10,
-   "fontes": 4
+   "abertas": 7,
+   "registradas": 11,
+   "fontes": 5
   },
   {
    "area": "direito",
    "nome": "Direito",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 11,
-   "registradas": 28,
-   "fontes": 9
+   "abertas": 12,
+   "registradas": 29,
+   "fontes": 10
   },
   {
    "area": "economia",
@@ -329,9 +329,9 @@
    "area": "turismo",
    "nome": "Turismo",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 0,
-   "registradas": 1,
-   "fontes": 1
+   "abertas": 1,
+   "registradas": 2,
+   "fontes": 2
   },
   {
    "area": "antropologia-arqueologia",
@@ -345,9 +345,9 @@
    "area": "ciencia-politica",
    "nome": "Ciência política e relações internacionais",
    "grande_area": "Ciências Humanas",
-   "abertas": 3,
-   "registradas": 6,
-   "fontes": 4
+   "abertas": 11,
+   "registradas": 14,
+   "fontes": 8
   },
   {
    "area": "ciencias-da-religiao",
@@ -369,9 +369,9 @@
    "area": "filosofia",
    "nome": "Filosofia",
    "grande_area": "Ciências Humanas",
-   "abertas": 1,
-   "registradas": 1,
-   "fontes": 1
+   "abertas": 18,
+   "registradas": 18,
+   "fontes": 3
   },
   {
    "area": "geografia",
@@ -385,25 +385,25 @@
    "area": "historia",
    "nome": "História",
    "grande_area": "Ciências Humanas",
-   "abertas": 10,
-   "registradas": 13,
-   "fontes": 6
+   "abertas": 12,
+   "registradas": 15,
+   "fontes": 7
   },
   {
    "area": "psicologia",
    "nome": "Psicologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 1,
-   "registradas": 2,
-   "fontes": 2
+   "abertas": 2,
+   "registradas": 3,
+   "fontes": 3
   },
   {
    "area": "sociologia",
    "nome": "Sociologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 3,
-   "registradas": 4,
-   "fontes": 2
+   "abertas": 10,
+   "registradas": 13,
+   "fontes": 6
   },
   {
    "area": "artes",
@@ -441,9 +441,9 @@
    "area": "ensino",
    "nome": "Ensino de ciências e matemática",
    "grande_area": "Multidisciplinar",
-   "abertas": 4,
-   "registradas": 8,
-   "fontes": 6
+   "abertas": 5,
+   "registradas": 9,
+   "fontes": 7
   },
   {
    "area": "interdisciplinar",

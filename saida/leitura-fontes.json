@@ -159,11 +159,6 @@
   "erro": null,
   "abertos": 0
  },
- "SBQ (oportunidades)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
-  "abertos": 14
- },
  "ABRASCO (eventos)": {
   "analisados": 40,
   "erro": null,
@@ -178,21 +173,6 @@
   "analisados": 40,
   "erro": null,
   "abertos": 0
- },
- "ANPUH (eventos)": {
-  "analisados": 0,
-  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
-  "abertos": 5
- },
- "ANPUH (chamadas de artigos)": {
-  "analisados": 0,
-  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
-  "abertos": 0
- },
- "ANPUH (editais e prêmios)": {
-  "analisados": 0,
-  "erro": "feed ilegível: <unknown>:6:2: mismatched tag",
-  "abertos": 2
  },
  "CONPEDI": {
   "analisados": 10,
@@ -238,5 +218,55 @@
   "analisados": 10,
   "erro": null,
   "abertos": 0
+ },
+ "ANPOF (Filosofia)": {
+  "analisados": 20,
+  "erro": null,
+  "abertos": 11
+ },
+ "ANPOF (eventos)": {
+  "analisados": 20,
+  "erro": null,
+  "abertos": 11
+ },
+ "ABA (Antropologia)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
+ },
+ "ABEPSS (Serviço Social)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 0
+ },
+ "AGB (Geografia)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 0
+ },
+ "Compós (Comunicação)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "ABCP (Ciência Política)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 4
+ },
+ "ANPOCS (Ciências Sociais)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "SBS (Sociologia)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 5
+ },
+ "ABRAPSO (Psicologia Social)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
  }
 }

@@ -497,6 +497,14 @@ SUMMARY:Prazo: Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3
 URL:https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
 END:VEVENT
 BEGIN:VEVENT
+UID:81768175af28d548@radar-oportunidades
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: X FBCP – Inscrições para a Coordenação Discente dos GTs
+URL:https://cienciapolitica.org.br/web/x-fbcp-inscricoes-para-a-coordenacao-discente-dos-gts/
+END:VEVENT
+BEGIN:VEVENT
 UID:78c812493c7b1f7f@radar-oportunidades
 DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20270120
