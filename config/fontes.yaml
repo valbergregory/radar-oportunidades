@@ -901,6 +901,75 @@ fontes:
   # Avaliada no Bloco D2 e deixada de fora: SBBq (sbbq.org.br), página inicial
   # quase estática; a Reunião Anual fica em www2.sbbq.org.br, um site por edição.
 
+  # ----------------------- G2: Saúde e Agrárias (verificadas em 24/12/2026)
+  # Candidatas descartadas e motivos: ferramentas/fontes-candidatas.md.
+  - nome: Ministério da Saúde (formação em saúde)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Busca em RSS do portal (pastas de chamamento). Fica só o que é da área de
+    # formação (SGTES: residências, PET-Saúde, VER-SUS); os chamamentos para
+    # entidades, empresas e provimento de médicos ficam de fora.
+    url: https://www.gov.br/saude/pt-br/search_rss?SearchableText=chamamento&portal_type=Folder&sort_on=effective&sort_order=reverse
+    formato: rss
+    pagina: https://www.gov.br/saude/pt-br/acesso-a-informacao/participacao-social/chamamentos-publicos
+    exigir: sgtes|residencia|pet-saude|ver-sus|bolsa|pesquisa
+    ignorar: dsei|sesai|resultado|homologa|alterac|retifica|errata|pronas|mais medicos
+    tipo_padrao: fomento
+    area_padrao: saude-coletiva
+
+  - nome: Fiocruz
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Página "Oportunidades" do portal (bolsas em projetos de pesquisa e
+    # convocatórias). O endereço portal.fiocruz.br redireciona para fiocruz.br.
+    url: https://fiocruz.br/oportunidades
+    padrao_link: ^https://fiocruz\.br/documento/.+
+    ignorar: retifica|resultado|homologa|errata|termo de referencia|catalogo
+    tipo_padrao: bolsa
+    area_padrao: saude-coletiva
+
+  - nome: Ministério da Pesca e Aquicultura
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # API aberta (Plone) das notícias; a pasta "Editais de chamamento" parou em 2023.
+    url: https://www.gov.br/mpa/++api++/pt-br/@search?SearchableText=edital%20OR%20chamada%20OR%20bolsa%20OR%20premio&portal_type=News%20Item&sort_on=effective&sort_order=descending&b_size=30&metadata_fields=effective
+    formato: plone
+    pagina: https://www.gov.br/mpa/pt-br/assuntos/noticias
+    exigir: edital|chamada|bolsa|premio|selecao
+    ignorar: embarca|defeso|reap|vistoria|resultado|licita|pregao|fotografia
+    dias_max: 120
+    tipo_padrao: fomento
+    area_padrao: engenharia-de-pesca
+
+  - nome: SBCS (Ciência do Solo)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Notícias (site sem feed). Quase tudo é institucional; ficam chamadas de
+    # artigos da RBCS, prêmios e inscrições. robots.txt permite.
+    url: https://www.sbcs.org.br/noticias
+    padrao_link: ^https://www\.sbcs\.org\.br/noticias/.+
+    exigir: chamada|submiss|premio|edital|inscricoes|bolsa|prorrog
+    max_itens: 20
+    tipo_padrao: evento
+    area_padrao: agronomia
+
+  - nome: ABENO (Odontologia)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Associação Brasileira de Ensino Odontológico. Feed do WordPress, com pouca
+    # oportunidade: ficam inscrições, submissões, prêmios e chamadas.
+    url: https://abeno.org.br/feed/
+    pagina: https://abeno.org.br/
+    formato: rss
+    exigir: inscri|submiss|premio|edital|chamada
+    tipo_padrao: evento
+    area_padrao: odontologia
+
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site
   # (aparecem como "em breve" enquanto não houver itens). Para cadastrar uma,

@@ -259,6 +259,12 @@ partir do banco e do `docs/dados.json`.
 O levantamento de fontes candidatas para as áreas fracas fica em
 `ferramentas/fontes-candidatas.md`.
 
+**Fontes de Saúde e Agrárias (G2).** Entraram Ministério da Saúde (chamamentos
+da área de formação, como residências, PET-Saúde e VER-SUS), Fiocruz (bolsas em
+projetos de pesquisa), Ministério da Pesca e Aquicultura, SBCS (Ciência do Solo)
+e ABENO (ensino de Odontologia). As candidatas descartadas e o motivo de cada uma
+estão no mesmo levantamento.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

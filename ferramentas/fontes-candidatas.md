@@ -23,17 +23,23 @@ site, então nada foi aberto) ou **inviável** (o próprio site impede: robots.t
 | Artes | PÓS (EBA/UFMG) | periodicos.ufmg.br/index.php/revistapos/announcement | html | Idem |
 | Letras e linguística | RELIN, Aletria e Caligrama (UFMG) | periodicos.ufmg.br/index.php/{relin,aletria,caligrama}/announcement | html | Chamadas de dossiê de 2026 |
 | Ensino de ciências e matemática | RBPEC (UFMG) | periodicos.ufmg.br/index.php/rbpec/announcement | html | Chamada de dossiê de 2026 |
-| Saúde (várias áreas) | Ministério da Saúde, chamamentos | www.gov.br/saude/pt-br/search_rss (pastas de chamamento) | rss | Ignorar chamamentos de DSEI/SESAI, resultados e homologações |
-| Engenharia de pesca | Ministério da Pesca e Aquicultura | www.gov.br/mpa (busca Plone de notícias com "edital", "chamada" ou "bolsa") | plone | Ignorar defeso, embarcações e vistorias |
-| Agronomia | SBCS (Ciência do Solo) | www.sbcs.org.br/noticias | html | Chamadas da RBCS e prêmios no meio de notícias |
+
+## Já cadastradas
+
+Semana 2 (G2, Saúde e Agrárias), conferidas em 24/12/2026:
+
+| Área | Fonte | Listagem | Formato | Observação |
+|---|---|---|---|---|
+| Saúde coletiva e áreas da saúde | Ministério da Saúde (formação em saúde) | www.gov.br/saude/pt-br/search_rss (pastas de chamamento) | rss | Fica só o que é da SGTES (residências, PET-Saúde, VER-SUS). Chamamentos para entidades, empresas e provimento de médicos ficam de fora |
+| Saúde coletiva e áreas da saúde | Fiocruz | fiocruz.br/oportunidades | html | Bolsas em projetos de pesquisa e convocatórias. portal.fiocruz.br redireciona para fiocruz.br |
+| Engenharia de pesca | Ministério da Pesca e Aquicultura | www.gov.br/mpa (busca Plone de notícias) | plone | Prêmios e seleções. Ignora defeso, embarcações e vistorias |
+| Agronomia | SBCS (Ciência do Solo) | www.sbcs.org.br/noticias | html | Só inscrições, chamadas e prêmios no meio das notícias |
+| Odontologia | ABENO | abeno.org.br/feed/ | rss | Pouco volume. Só inscrições, submissões, prêmios e chamadas |
 
 ## Bloqueadas (depende de liberar o site na rede)
 
 | Área | Candidatas |
 |---|---|
-| Enfermagem | ABEn (eventos em eventosaben.org.br) |
-| Nutrição | ASBRAN, SBAN |
-| Odontologia | SBPqO, ABENO |
 | Serviço social | ABEPSS |
 | Turismo | ANPTUR |
 | Ciências da religião | ANPTECRE, SOTER |
@@ -65,3 +71,15 @@ site, então nada foi aberto) ou **inviável** (o próprio site impede: robots.t
 - SGB (Geociências): HTTP 403.
 - Revista Ensaio (UFMG): HTTP 500.
 - MAPA (Agricultura): só licitações, nada acadêmico.
+- Eventos da ABEn (Enfermagem): eventosaben.org.br abre, mas cada evento é uma
+  página própria sem lista de chamadas. O feed parou em 2023. O 76º CBEn (Recife,
+  agosto de 2027) e o 20º SENADEn podem entrar como itens manuais quando o edital
+  de trabalhos sair.
+- ASBRAN (Nutrição): o site redireciona feed e API para uma página de erro e a
+  home não tem lista de notícias com link próprio.
+- SBAN (Nutrição): a página de eventos parou em 2024.
+- SBPqO (Odontologia): as notícias são só convocações de assembleia.
+- Revistas da UFMG em Saúde e Agrárias (REME, Arquivos em Odontologia, Caderno de
+  Ciências Agrárias): sem avisos ou avisos parados em 2023.
+- Embrapa: a página "Estágios e concursos" só traz vagas, que ficam para quando
+  a seção de empregos sair do "em breve".
