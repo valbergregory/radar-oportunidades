@@ -182,12 +182,15 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       const nasGuias = () => p.evaluate(() => ["n-prazo", "n-sem-prazo"]
         .reduce((s, id) => s + parseInt(document.getElementById(id).textContent.replace(/\D/g, ""), 10), 0));
       await so("SP", ["estadual", "regional", "nacional", "internacional"]);
-      ok(await nasGuias() === dados.itens.filter(i => !i.prazo || i.prazo >= new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())).length,
+      // Itens com prazo vencido não aparecem (o arquivo de teste envelhece com os dias).
+      const hojeSP = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+      const vigentes = dados.itens.filter(i => !i.prazo || i.prazo >= hojeSP);
+      ok(await nasGuias() === vigentes.length,
          "alcance: com todos marcados, aparece tudo (inclusive estadual de outra região)");
       ok(await p.evaluate(() => localStorage.getItem("radar-uf")) === '"SP"', "alcance: Meu estado fica guardado no aparelho");
       await so("", ["internacional"]);
       const inter = await nasGuias();
-      ok(inter === dados.itens.filter(i => i.alcance === "internacional").length && inter > 0,
+      ok(inter === vigentes.filter(i => i.alcance === "internacional").length && inter > 0,
          "alcance: só Internacional mostra os itens internacionais");
       await p.click("#limpar"); await p.keyboard.press("Escape");
       // Filtro "Para quem" e boletim da semana (páginas abertas, sem conta)
@@ -1096,6 +1099,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       const abertas = Number((await q.textContent("#destaques li strong")).replace(/\D/g, ""));
       ok(abertas > 0 && await q.locator("#por-grande a[href*='grande=']").count() > 0 && await q.locator("#por-mes li").count() > 0,
          "números: destaques, barras com link para a lista filtrada e registro por mês");
+      if (JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "docs", "numeros.json"), "utf8")).cobertura) {
+        await q.waitForSelector("#cobertura:not([hidden]) #linhas-cobertura tr");
+        ok(await q.locator("#linhas-cobertura th[scope=row]").count() === 49 &&
+           await q.locator("#linhas-cobertura th[scope=colgroup]").count() === 9 &&
+           /\d+ áreas\./.test(await q.textContent("#resumo-cobertura")) &&
+           (await q.getAttribute("#linhas-cobertura th[scope=row] a >> nth=0", "href")).startsWith("./?area="),
+           "números: cobertura com as 49 áreas por grande área, resumo e link para a lista da área");
+      }
 
       await q.goto(SITE + "oportunidade.html?id=" + encodeURIComponent(dados.itens[0].id));
       await q.waitForSelector("#baixar-cartao");
