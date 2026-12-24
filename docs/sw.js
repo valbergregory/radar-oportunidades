@@ -7,10 +7,10 @@
 //   Sem internet, essas páginas mostram um aviso.
 // - Chamadas ao Firebase (googleapis.com e afins), editais e prazos.ics: outros
 //   domínios ou arquivos não interceptados, logo nunca vão para o cache.
-const VERSAO = "radar-v43";
+const VERSAO = "radar-v44";
 const APP = ["./", "./index.html", "./dados.json", "./manifest.webmanifest", "./estilo.css",
-             "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./fontes.html", "./fontes.json", "./numeros.html", "./numeros.json", "./guia.html", "./divulgar.html", "./privacidade.html", "./termos.html", "./conta-config.js",
-             "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/fontes.js", "./js/numeros.js", "./js/guia.js", "./js/divulgar.js", "./js/cartao.js", "./js/legal.js",
+             "./oportunidade.html", "./calendario.html", "./boletim.html", "./publicar.html", "./fontes.html", "./fontes.json", "./numeros.html", "./numeros.json", "./novidades.json", "./guia.html", "./divulgar.html", "./privacidade.html", "./termos.html", "./conta-config.js",
+             "./js/comum.js", "./js/sugestoes.js", "./js/sugestao.js", "./js/firebase.js", "./js/oportunidade.js", "./js/calendario.js", "./js/boletim.js", "./js/publicar.js", "./js/fontes.js", "./js/numeros.js", "./js/guia.js", "./js/novidades.js", "./js/divulgar.js", "./js/cartao.js", "./js/legal.js",
              "./icones/icone.svg", "./icones/icone-192.png", "./icones/icone-512.png",
              "./marca/ufal-extenso-cor.png", "./marca/ufal-extenso-branca.png"];
 const SO_REDE = /\/(entrar|cadastro|personalizar|conta|ideias|grupos|estudos)\.html$|\/js\/(entrar|cadastro|personalizar|conta|conta-index|acompanhar|ideias|ideias-regras|grupos|grupos-regras|estudos|estudos-regras|estudos-importar)\.js$|\/vendor\//;
@@ -71,7 +71,7 @@ self.addEventListener("fetch", evento => {
   }
   if (pedido.mode === "navigate") {
     evento.respondWith(redePrimeiro(pedido, "./index.html"));
-  } else if (/\/(dados\.json|conta-config\.js|js\/[^/]+\.js)$/.test(url.pathname)) {
+  } else if (/\/(dados\.json|novidades\.json|conta-config\.js|js\/[^/]+\.js)$/.test(url.pathname)) {
     evento.respondWith(redePrimeiro(pedido));
   } else {
     evento.respondWith(cachePrimeiro(pedido));

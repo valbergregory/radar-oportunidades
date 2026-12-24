@@ -35,6 +35,11 @@ async function carregar() {
     auth.connectAuthEmulator(a, cfg.emuladores.auth, { disableWarnings: true });
     fs.connectFirestoreEmulator(db, cfg.emuladores.firestoreHost, cfg.emuladores.firestorePorta);
   }
+  // Marca neste aparelho se há conta conectada (sem nenhum dado da pessoa). O aviso de
+  // entrada (sugestao.js) lê a marca na hora, sem esperar o Firebase.
+  auth.onAuthStateChanged(a, u => {
+    try { if (u) localStorage.setItem("radar-com-conta", "1"); else localStorage.removeItem("radar-com-conta"); } catch (e) { /* ok */ }
+  });
   F = { auth: a, db, A: auth, S: fs };
   return F;
 }

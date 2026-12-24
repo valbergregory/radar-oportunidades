@@ -27,8 +27,11 @@
   const abrir = criar("button", { type: "button", class: "link-sugestao", id: "dar-sugestao", "aria-haspopup": "dialog", texto: "Dar sugestão" });
   const convite = criar("p", { class: "rodape-sugestao" }, "Encontrou um problema ou tem uma ideia? ", abrir, " · ",
     criar("a", { href: new URL("../ideias.html", document.currentScript.src).href, texto: "Mural de ideias" }));
+  // Lembrete fixo em todas as páginas: projeto de extensão em atualização constante.
+  const extensao = criar("p", { class: "rodape-extensao" }, "Projeto de extensão da Ufal, em atualização constante. ",
+    criar("a", { href: new URL("../guia.html#novidades", document.currentScript.src).href, texto: "Novidades da semana" }));
   const rodape = document.querySelector(".rodape-dentro");
-  if (rodape) rodape.append(convite); else document.body.append(criar("footer", { class: "rodape" }, criar("div", { class: "rodape-dentro" }, convite)));
+  if (rodape) rodape.append(extensao, convite); else document.body.append(criar("footer", { class: "rodape" }, criar("div", { class: "rodape-dentro" }, extensao, convite)));
 
   // ---- formulário (diálogo)
   const opcoes = (nome, valores, obrigatorio) => Object.entries(valores).map(([v, r], n) =>
@@ -90,30 +93,51 @@
     status.scrollIntoView({ block: "nearest" });
   }
 
-  // ---- Aviso de entrada: projeto de extensão em desenvolvimento. Aparece na primeira
-  // visita (em qualquer página, menos Privacidade e Termos, que ele mesmo indica) e
-  // só fecha com "Entendi". A resposta fica neste aparelho (localStorage).
+  // ---- Aviso de entrada e OK de privacidade (LGPD).
+  // Sem conta conectada: o aviso do projeto de extensão aparece a cada visita (uma vez por
+  // aba, em sessionStorage), com o OK sobre cookies e armazenamento no aparelho.
+  // Com conta: nada do projeto (só as novidades da semana, em novidades.js) e o OK de
+  // privacidade uma única vez por versão do texto. Não abre em Privacidade e Termos, que
+  // o próprio aviso indica. Só fecha pelo botão (Esc não fecha).
   const CHAVE_AVISO = "radar-aviso-extensao";
+  const CHAVE_OK = "radar-ok-privacidade";
+  const VERSAO_OK = "2026-12-24";  // mude quando o texto do armazenamento mudar: o OK é pedido de novo
   const paginaAtual = location.pathname.split("/").pop();
-  let avisoVisto = true;
-  try { avisoVisto = localStorage.getItem(CHAVE_AVISO) === "1"; } catch (e) { /* sem armazenamento: não insiste */ }
-  if (!avisoVisto && !["privacidade.html", "termos.html"].includes(paginaAtual)) {
+  let comConta = false, avisoVisto = true, okDado = true;
+  try {
+    comConta = localStorage.getItem("radar-com-conta") === "1";
+    avisoVisto = comConta || sessionStorage.getItem(CHAVE_AVISO) === "1";
+    okDado = localStorage.getItem(CHAVE_OK) === VERSAO_OK;
+  } catch (e) { /* sem armazenamento: não insiste */ }
+  const precisa = !avisoVisto || (comConta && !okDado);
+  if (precisa && !["privacidade.html", "termos.html"].includes(paginaAtual)) {
     const base = new URL("../", document.currentScript.src).href;
-    const ok = criar("button", { type: "button", class: "botao botao-primario", id: "aviso-entendi", texto: "Entendi" });
+    const privacidade = criar("div", { class: "aviso-privacidade" },
+      criar("h3", { texto: "Cookies e armazenamento no aparelho" }),
+      criar("p", { texto: "O Radar não usa cookies de rastreamento nem de publicidade e não tem ferramenta de estatística de visitas. " +
+        "Para funcionar, ele guarda no seu navegador seus filtros, favoritos sem conta, listas de inscrição e os avisos já vistos, além de uma cópia das páginas para uso sem internet." +
+        (comConta ? " Como você tem conta, o Firebase (Google) também guarda a sua sessão de acesso neste aparelho." : "") }),
+      criar("p", {}, "O site é hospedado no GitHub Pages, que registra dados técnicos de acesso por segurança. Os detalhes estão na ",
+        criar("a", { href: base + "privacidade.html", texto: "Política de Privacidade" }), " e nos ",
+        criar("a", { href: base + "termos.html", texto: "Termos de uso" }), "."));
+    const ok = criar("button", { type: "button", class: "botao botao-primario", id: "aviso-entendi",
+                                 texto: avisoVisto ? "Ok, concordo" : "Entendi e concordo" });
+    const titulo = avisoVisto ? "Privacidade no Radar" : "Boas-vindas ao Radar de Oportunidades";
+    const texto = avisoVisto ? criar("div", { id: "aviso-texto" }, privacidade) : criar("div", { id: "aviso-texto" },
+      criar("p", { texto: "O Radar é um projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo) e ainda está em desenvolvimento." }),
+      criar("p", { texto: "A base de dados está em expansão com novas fontes oficiais e o site recebe melhorias toda semana. Por isso alguma oportunidade pode faltar ou vir com dados incompletos." }),
+      criar("p", { texto: "Confira sempre o prazo e as regras no edital oficial antes de se inscrever." }),
+      criar("p", {}, "Ainda há muito a melhorar, como as seções de empregos e estágios, que vêm em breve. Sua ideia ajuda. Use \u201cDar sugestão\u201d no rodapé ou o ",
+        criar("a", { href: base + "ideias.html", texto: "Mural de ideias" }), ". Veja também as ",
+        criar("a", { href: base + "guia.html#novidades", texto: "novidades da semana" }), " e as ",
+        criar("a", { href: base + "guia.html#melhorias", texto: "possibilidades de melhoria" }), "."),
+      privacidade);
     const aviso = criar("dialog", { class: "dialogo-aviso", id: "aviso-extensao", "aria-labelledby": "aviso-titulo",
                                      "aria-describedby": "aviso-texto" },
-      criar("h2", { id: "aviso-titulo", texto: "Boas-vindas ao Radar de Oportunidades" }),
-      criar("div", { id: "aviso-texto" },
-        criar("p", { texto: "O Radar é um projeto de extensão da Universidade Federal de Alagoas (Unidade Educacional Penedo) e ainda está em desenvolvimento." }),
-        criar("p", { texto: "A base de dados está em expansão com novas fontes oficiais e o site recebe melhorias com frequência. Por isso alguma oportunidade pode faltar ou vir com dados incompletos." }),
-        criar("p", { texto: "Confira sempre o prazo e as regras no edital oficial antes de se inscrever." }),
-        criar("p", {}, "Ainda há muito a melhorar, como as seções de empregos e estágios, que vêm em breve. Sua ideia ajuda. Use \u201cDar sugestão\u201d no rodapé ou o ",
-          criar("a", { href: base + "ideias.html", texto: "Mural de ideias" }), ". Veja também as ",
-          criar("a", { href: base + "guia.html#melhorias", texto: "possibilidades de melhoria" }), ".")),
-      criar("div", { class: "acoes" }, ok));
+      criar("h2", { id: "aviso-titulo", texto: titulo }), texto, criar("div", { class: "acoes" }, ok));
     aviso.addEventListener("cancel", ev => ev.preventDefault());  // Esc não fecha: é preciso dar o ok
     ok.addEventListener("click", () => {
-      try { localStorage.setItem(CHAVE_AVISO, "1"); } catch (e) { /* vale só nesta visita */ }
+      try { sessionStorage.setItem(CHAVE_AVISO, "1"); localStorage.setItem(CHAVE_OK, VERSAO_OK); } catch (e) { /* ok */ }
       aviso.close(); aviso.remove();
     });
     document.body.append(aviso);

@@ -112,7 +112,9 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   navegador.newContext = async (opcoes = {}) => {
     const { comAviso, ...resto } = opcoes;
     const c = await novoContexto(resto);
-    if (!comAviso) await c.addInitScript(() => { try { localStorage.setItem("radar-aviso-extensao", "1"); } catch (e) { /* ok */ } });
+    if (!comAviso) await c.addInitScript(() => {
+      try { sessionStorage.setItem("radar-aviso-extensao", "1"); localStorage.setItem("radar-ok-privacidade", "2026-12-24"); } catch (e) { /* ok */ }
+    });
     return c;
   };
   const dados = JSON.parse(fs.readFileSync(path.join(docs, "dados.json"), "utf8"));
@@ -1128,12 +1130,14 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
         const r = await q.evaluate(() => {
           const img = document.querySelector(".rodape .assinatura-ufal img");
           const v = document.querySelector(".topo .vinculo");
+          const x = document.querySelector(".rodape .rodape-extensao");
           return { img: !!img && img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height >= 70,
-                   vinculo: !!v && /Universidade Federal de Alagoas/.test(v.textContent) };
+                   vinculo: !!v && /Universidade Federal de Alagoas/.test(v.textContent),
+                   extensao: !!x && /extensão da Ufal, em atualização constante/.test(x.textContent) };
         });
-        if (!r.img || !r.vinculo) faltam.push(pg || "index");
+        if (!r.img || !r.vinculo || !r.extensao) faltam.push(pg || "index");
       }
-      ok(faltam.length === 0, "marca: brasão (>= 70 px) e vínculo em todas as páginas " + JSON.stringify(faltam));
+      ok(faltam.length === 0, "marca: brasão (>= 70 px), vínculo e lembrete de extensão em todas as páginas " + JSON.stringify(faltam));
       await c.close();
     }
 
@@ -1152,9 +1156,26 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(await q.evaluate(() => document.getElementById("aviso-extensao")?.open === true), "aviso: Esc não fecha, é preciso dar o ok");
       await q.click("#aviso-entendi");
       ok(await q.locator("#aviso-extensao").count() === 0 &&
-         await q.evaluate(() => localStorage.getItem("radar-aviso-extensao")) === "1", "aviso: Entendi fecha e guarda no aparelho");
+         await q.evaluate(() => sessionStorage.getItem("radar-aviso-extensao") === "1" && localStorage.getItem("radar-ok-privacidade") === "2026-12-24"),
+         "aviso: Entendi e concordo fecha e guarda o OK de privacidade");
       await q.reload(); await q.waitForSelector(".cartao"); await q.waitForTimeout(300);
-      ok(await q.locator("#aviso-extensao").count() === 0, "aviso: não volta depois de aceito");
+      ok(await q.locator("#aviso-extensao").count() === 0, "aviso: não volta na mesma visita");
+      {  // nova visita (outra aba) sem conta: o aviso volta; com conta: só o OK de privacidade, uma vez
+        const q2 = await c.newPage(); await q2.goto(SITE); await q2.waitForSelector("#aviso-extensao[open]");
+        ok(/projeto de extensão/.test(await q2.textContent("#aviso-extensao")) && /não usa cookies/.test(await q2.textContent("#aviso-extensao")),
+           "aviso: sem conta, volta a cada visita com o OK de cookies");
+        await q2.click("#aviso-entendi");
+        await q2.evaluate(() => localStorage.removeItem("radar-ok-privacidade"));
+        const q3 = await c.newPage(); await q3.addInitScript(() => localStorage.setItem("radar-com-conta", "1")); await q3.goto(SITE); await q3.waitForSelector("#aviso-extensao[open]");
+        const t = await q3.textContent("#aviso-extensao");
+        ok(!/projeto de extensão/.test(t) && /sessão de acesso/.test(t), "aviso: com conta, só o OK de privacidade");
+        await q3.click("#aviso-entendi");
+        // o Firebase da aba anterior apaga a marca (no teste não há login de verdade): repõe antes de abrir
+        const q4 = await c.newPage(); await q4.addInitScript(() => localStorage.setItem("radar-com-conta", "1")); await q4.goto(SITE); await q4.waitForSelector(".cartao"); await q4.waitForTimeout(300);
+        ok(await q4.locator("#aviso-extensao").count() === 0, "aviso: com conta e OK dado, nada aparece");
+        await q4.evaluate(() => localStorage.removeItem("radar-com-conta"));
+        await Promise.all([q2.close(), q3.close(), q4.close()]);
+      }
       await q.click('a:has-text("Guia e trilhas")'); await q.waitForSelector("#trilhas");
       ok(q.url().endsWith("guia.html") && await q.locator(".trilha").count() >= 8 && await q.locator("#perguntas details").count() >= 5,
          "guia: abre pela página inicial, com trilhas, guias curtos e perguntas");
@@ -1165,6 +1186,28 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
          "guia: o link da trilha marca só o público escolhido");
       await q.goto(SITE + "guia.html#melhorias"); await q.click("#perguntas summary >> nth=0");
       ok(await q.isVisible("#perguntas details[open] p"), "guia: pergunta abre ao clicar");
+      await c.close();
+    }
+
+    // novidades da semana: só a semana mais recente no início (aberta até fechar) e todas no Guia
+    {
+      const nov = JSON.parse(fs.readFileSync(path.join(__dirname, "../../docs/novidades.json"), "utf8"));
+      const c = await contexto(navegador, { config: configJs("2026-11-30") });
+      const q = await c.newPage();
+      await q.goto(SITE); await q.waitForSelector("details#novidades");
+      ok(await q.evaluate(() => document.getElementById("novidades").open) &&
+         await q.locator("#novidades li").count() === nov.semanas[0].itens.length,
+         "novidades: abertas no início com os itens da semana mais recente");
+      await q.click("#novidades summary");
+      await q.waitForFunction(() => localStorage.getItem("radar-novidades-vista"), null, { timeout: 3000 }).catch(() => {});
+      ok(await q.evaluate(() => localStorage.getItem("radar-novidades-vista")) === nov.semanas[0].inicio,
+         "novidades: fechar guarda a semana vista no aparelho");
+      await q.reload(); await q.waitForSelector("details#novidades");
+      ok(await q.evaluate(() => !document.getElementById("novidades").open), "novidades: continuam fechadas depois de vistas");
+      await q.click("#novidades summary"); await q.click('#novidades a:has-text("semanas anteriores")'); await q.waitForSelector("#novidades-lista h3");
+      ok(await q.locator("#novidades-lista h3").count() === nov.semanas.length &&
+         /^Semana de \d+ a \d+ de \S+ de \d{4}$/.test(await q.textContent("#novidades-lista h3 >> nth=0")),
+         "novidades: o Guia lista todas as semanas");
       await c.close();
     }
 
