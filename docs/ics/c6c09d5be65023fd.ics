@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c6c09d5be65023fd@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Prazo: Processo Seletivo para Mestrado e Doutorado em Física da 
+ UFPR 2027/1
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-mestrado-e-d
+ outorado-em-fisica-da-ufpr-2027-1/
+URL:https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-mestrado-e-
+ doutorado-em-fisica-da-ufpr-2027-1/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo Seletivo para Mestrado e Doutorado em
+  Física da UFPR 2027/1
+END:VALARM
+END:VEVENT
+END:VCALENDAR

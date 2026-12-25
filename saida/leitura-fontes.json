@@ -110,9 +110,9 @@
   "abertos": 1
  },
  "FAPESP (oportunidades)": {
-  "analisados": 104,
+  "analisados": 101,
   "erro": null,
-  "abertos": 61
+  "abertos": 60
  },
  "CONFAP": {
   "analisados": 2,
@@ -179,6 +179,11 @@
   "erro": null,
   "abertos": 0
  },
+ "ABCM (engenharia mecânica)": {
+  "analisados": 20,
+  "erro": null,
+  "abertos": 3
+ },
  "SBM (eventos)": {
   "analisados": 30,
   "erro": null,
@@ -193,6 +198,11 @@
   "analisados": 40,
   "erro": null,
   "abertos": 3
+ },
+ "SBF (Física)": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 27
  },
  "Ministério da Saúde (formação em saúde)": {
   "analisados": 15,
@@ -266,6 +276,91 @@
  },
  "ABRAPSO (Psicologia Social)": {
   "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "ABES (Engenharia Sanitária)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 0
+ },
+ "SBEB (Engenharia Biomédica)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 0
+ },
+ "SBPMat (Materiais)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "ANPPOM (Música)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 0
+ },
+ "SOCINE (Cinema)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "SBEnBio (Ensino de Biologia)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 1
+ },
+ "ABRAPEC (Ensino de Ciências)": {
+  "analisados": 30,
+  "erro": null,
+  "abertos": 2
+ },
+ "SBEM (Educação Matemática)": {
+  "analisados": 0,
+  "erro": "sem conexão",
+  "abertos": 0
+ },
+ "SBGeo (Geologia)": {
+  "analisados": 15,
+  "erro": null,
+  "abertos": 1
+ },
+ "LNA (Astrofísica)": {
+  "analisados": 25,
+  "erro": null,
+  "abertos": 2
+ },
+ "Funarte": {
+  "analisados": 9,
+  "erro": null,
+  "abertos": 9
+ },
+ "Per Musi (UFMG)": {
+  "analisados": 3,
+  "erro": null,
+  "abertos": 1
+ },
+ "PÓS (EBA/UFMG)": {
+  "analisados": 3,
+  "erro": null,
+  "abertos": 0
+ },
+ "RELIN (UFMG)": {
+  "analisados": 4,
+  "erro": null,
+  "abertos": 2
+ },
+ "Aletria (UFMG)": {
+  "analisados": 4,
+  "erro": null,
+  "abertos": 4
+ },
+ "Caligrama (UFMG)": {
+  "analisados": 8,
+  "erro": null,
+  "abertos": 6
+ },
+ "RBPEC (UFMG)": {
+  "analisados": 10,
   "erro": null,
   "abertos": 1
  }

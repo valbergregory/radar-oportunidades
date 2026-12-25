@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:36f584d9028c16d0@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Prazo: Reabertura das submissões em 2 de fevereiro de 2027
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://periodicos.ufmg.br/index.php/permusi/announcement/view/826
+URL:https://periodicos.ufmg.br/index.php/permusi/announcement/view/826
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Reabertura das submissões em 2 de fevereiro d
+ e 2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR

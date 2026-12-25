@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:a21db7b727881a8b@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Processo seletivo para mestrado e doutorado em Física (Ud
+ esc)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-mestrado-e-d
+ outorado-em-fisica-udesc/
+URL:https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-mestrado-e-
+ doutorado-em-fisica-udesc/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo seletivo para mestrado e doutorado em
+  Física (Udesc)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

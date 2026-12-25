@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9d6ad576aadcabdc@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Prazo: XVI ENPEC: DOIS CICLOS DE SUBMISSÕES
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://abrapec.net/xvi-enpec-dois-ciclos-de-submissoes/
+URL:https://abrapec.net/xvi-enpec-dois-ciclos-de-submissoes/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: XVI ENPEC: DOIS CICLOS DE SUBMISSÕES
+END:VALARM
+END:VEVENT
+END:VCALENDAR

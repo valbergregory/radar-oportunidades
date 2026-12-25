@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:3bf7c5a59027ece4@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Chamada de Trabalhos para os anais de textos completos –
+  XXIX Encontro Socine – UFBA
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.socine.org/2026/11/chamada-de-trabalhos-para-os-anais-de-t
+ extos-completos-xxix-encontro-socine-ufba/
+URL:https://www.socine.org/2026/11/chamada-de-trabalhos-para-os-anais-de-
+ textos-completos-xxix-encontro-socine-ufba/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada de Trabalhos para os anais de textos c
+ ompletos – XXIX Encontro Socine – UFBA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

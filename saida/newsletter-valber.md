@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 24/12/2026
+# Radar de Oportunidades, edição de 25/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -51,6 +51,10 @@
   https://oportunidades.fapesp.br/mercado-de-carbono-no-brasil-evidencias-economicas-e-aprimoramento-institucional-para-a-implementacao-do-sbce/10105/
 - **Edital FAPERJ Nº 37/2026 – Programa Bolsa de Pós-Doutorado Sênior (PDS)** (FAPERJ, 14/01/2027)  
   https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_37_2026_–_Bolsa_de_Pós-Doutorado_Sênior_(PDS).pdf
+- **Bolsa de PD em Pesquisa Operacional** (FAPESP (oportunidades), 15/01/2027)  
+  https://oportunidades.fapesp.br/problemas-de-corte-empacotamento-dimensionamento-de-lotes-programacao-da-producao-roteamento-e-localizacao-e-suas-integracoes-em-contextos-industriais-e-logisticos/9993/
+- **Bolsa de PD em Inteligência Artificial / Computação Científica** (FAPESP (oportunidades), 15/01/2027)  
+  https://oportunidades.fapesp.br/centro-de-excelencia-em-pesquisa-aplicada-em-inteligencia-artificial-para-a-industria/10004/
 
 ## Fomento e editais (novidades)
 
@@ -65,6 +69,10 @@
 
 - **Bolsa de PD em Drug Delivery / Inteligência Artificial** (FAPESP (oportunidades), 22/01/2027)  
   https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligencia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeuticas/10171/
+- **Seleção de Pesquisadores para Participação e Colaboração no Legacy Survey of Space and Time do Vera Rubin Observatory** (SBF (Física), prazo não identificado)  
+  https://www.sbfisica.org.br/v1/sbf/chamada-publica-de-propostas-para-selecao-de-pesquisadores-para-participacao-e-colaboracao-no-levantamento-astronomico-legacy-survey-of-space-and-time-do-vera-rubin-observatory/
+- **Pernambuco School on Neutron Scattering** (SBF (Física), prazo não identificado)  
+  https://www.sbfisica.org.br/v1/sbf/pernambuco-school-on-neutron-scattering/
 - **Jovens Investigadores: um olhar geracional sobre a saúde** (Fiocruz, prazo não identificado)  
   https://fiocruz.br/documento/jovens-investigadores-um-olhar-geracional-sobre-saude
 
@@ -86,17 +94,14 @@
   https://marriott.byu.edu/event/redrock2027
 - **FBA 2027 – 5th Finance and Business Analytics Conference** (University of Glasgow e Bayes Business School, 25/07/2027)  
   https://fba-conference.com/
+- **ICTP-SAIFR organiza novo encontro sobre Física Nuclear e de Partículas** (SBF (Física), prazo não identificado)  
+  https://www.sbfisica.org.br/v1/sbf/ictp-saifr-organiza-novo-encontro-sobre-fisica-nuclear-e-de-particulas/
 - **VII CONGRESSO IBERO-AMERICANO DE FILOSOFIA - Filosofia, democracia e direitos humanos** (ANPOF (eventos), prazo não identificado)  
   https://www.anpof.org/agenda/agenda/eventos/vii-congresso-ibero-americano-de-filosofia--filosofia-democracia-e-direitos-humanos
 - **III Simpósio Discente do Campo de Públicas debate democracia, instituições e políticas públicas** (ABCP (Ciência Política), prazo não identificado)  
   https://cienciapolitica.org.br/web/iii-simposio-discente-do-campo-de-publicas-debate-democracia-instituicoes-e-politicas-publicas/
 - **O site oficial do 10º ENESEB está no ar** (SBS (Sociologia), prazo não identificado)  
   https://sbsociologia.org.br/o-site-oficial-do-10o-eneseb-esta-no-ar/
-
-## Concursos e seleções (novidades)
-
-- **Concurso Público para Professor Doutor, na área de Métodos Modernos de Computação em Química – Unicamp** (SBQ (oportunidades), 05/01/2027)  
-  https://www.sbq.org.br/blog/concurso-publico-para-professor-doutor-na-area-de-metodos-modernos-de-computacao-em-quimica-unicamp/
 
 ## Competições e prêmios (novidades)
 
@@ -107,6 +112,8 @@
 
 ## Chamadas para publicação (novidades)
 
+- **Dossiê comemorativo aos 25 anos da RBPEC** (ABRAPEC (Ensino de Ciências), prazo não identificado)  
+  https://abrapec.net/dossie-comemorativo-aos-25-anos-da-rbpec/
 - **Chamada para o dossiê “Gênero e política nas Amazônias”** (SBS (Sociologia), prazo não identificado)  
   https://sbsociologia.org.br/chamada-para-o-dossie-genero-e-politica-nas-amazonias/
 

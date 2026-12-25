@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:61a8094d32b91c1f@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Processo Seletivo para Mestrado e Doutorado PPGF/UFSCar
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-a-turma-de-1
+ -2027-do-mestrado-e-doutorado-ppgf-ufscar/
+URL:https://www.sbfisica.org.br/v1/sbf/processo-seletivo-para-a-turma-de-
+ 1-2027-do-mestrado-e-doutorado-ppgf-ufscar/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Processo Seletivo para Mestrado e Doutorado PP
+ GF/UFSCar
+END:VALARM
+END:VEVENT
+END:VCALENDAR

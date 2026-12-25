@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d783a4049cb5d381@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Prazo: VIII Escola de Verão de Física de Curitiba
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbfisica.org.br/v1/sbf/viii-escola-de-verao-de-fisica-de-c
+ uritiba-2/
+URL:https://www.sbfisica.org.br/v1/sbf/viii-escola-de-verao-de-fisica-de-
+ curitiba-2/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: VIII Escola de Verão de Física de Curitiba
+END:VALARM
+END:VEVENT
+END:VCALENDAR

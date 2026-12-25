@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:045982e7b19be3e8@radar-oportunidades
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Oportunidade de bolsa de pós-doutorado em São Paulo – 
+ Brasil
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.sbpmat.org.br/pt/oportunidade-de-bolsa-de-pos-doutorado-em
+ -sao-paulo-brasil/
+URL:https://www.sbpmat.org.br/pt/oportunidade-de-bolsa-de-pos-doutorado-e
+ m-sao-paulo-brasil/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Oportunidade de bolsa de pós-doutorado em Sã
+ o Paulo – Brasil
+END:VALARM
+END:VEVENT
+END:VCALENDAR
