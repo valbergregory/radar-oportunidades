@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-25T16:15:36+00:00",
- "abertas": 303,
- "com_prazo": 154,
+ "gerado_em": "2026-12-26T15:31:26+00:00",
+ "abertas": 300,
+ "com_prazo": 156,
  "todas_as_areas": 20,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 105,
@@ -9,23 +9,23 @@
   "Engenharias": 23,
   "Ciências da Saúde": 27,
   "Ciências Agrárias": 14,
-  "Ciências Sociais Aplicadas": 58,
-  "Ciências Humanas": 57,
-  "Linguística, Letras e Artes": 28,
-  "Multidisciplinar": 27
+  "Ciências Sociais Aplicadas": 59,
+  "Ciências Humanas": 59,
+  "Linguística, Letras e Artes": 24,
+  "Multidisciplinar": 28
  },
  "por_tipo": {
   "bolsa": 96,
-  "evento": 77,
+  "evento": 75,
   "fomento": 72,
-  "publicacao": 24,
+  "publicacao": 23,
   "pos-graduacao": 16,
   "competicao": 9,
   "concurso-vaga": 9
  },
  "por_alcance": {
-  "nacional": 168,
-  "internacional": 69,
+  "nacional": 167,
+  "internacional": 67,
   "estadual": 64,
   "local": 2
  },
@@ -114,8 +114,8 @@
    "nome": "Biologia",
    "grande_area": "Ciências Biológicas",
    "abertas": 40,
-   "registradas": 46,
-   "fontes": 11
+   "registradas": 47,
+   "fontes": 12
   },
   {
    "area": "engenharia-civil",
@@ -297,9 +297,9 @@
    "area": "direito",
    "nome": "Direito",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 13,
-   "registradas": 30,
-   "fontes": 11
+   "abertas": 14,
+   "registradas": 31,
+   "fontes": 12
   },
   {
    "area": "economia",
@@ -337,17 +337,17 @@
    "area": "antropologia-arqueologia",
    "nome": "Antropologia e arqueologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 1,
-   "registradas": 3,
-   "fontes": 3
+   "abertas": 2,
+   "registradas": 4,
+   "fontes": 4
   },
   {
    "area": "ciencia-politica",
    "nome": "Ciência política e relações internacionais",
    "grande_area": "Ciências Humanas",
-   "abertas": 12,
-   "registradas": 15,
-   "fontes": 9
+   "abertas": 13,
+   "registradas": 16,
+   "fontes": 10
   },
   {
    "area": "ciencias-da-religiao",
@@ -361,17 +361,17 @@
    "area": "educacao",
    "nome": "Educação",
    "grande_area": "Ciências Humanas",
-   "abertas": 6,
-   "registradas": 6,
-   "fontes": 4
+   "abertas": 7,
+   "registradas": 7,
+   "fontes": 5
   },
   {
    "area": "filosofia",
    "nome": "Filosofia",
    "grande_area": "Ciências Humanas",
-   "abertas": 18,
-   "registradas": 18,
-   "fontes": 3
+   "abertas": 19,
+   "registradas": 19,
+   "fontes": 4
   },
   {
    "area": "geografia",
@@ -385,9 +385,9 @@
    "area": "historia",
    "nome": "História",
    "grande_area": "Ciências Humanas",
-   "abertas": 14,
-   "registradas": 17,
-   "fontes": 9
+   "abertas": 15,
+   "registradas": 18,
+   "fontes": 10
   },
   {
    "area": "psicologia",
@@ -410,15 +410,15 @@
    "nome": "Artes",
    "grande_area": "Linguística, Letras e Artes",
    "abertas": 12,
-   "registradas": 18,
-   "fontes": 7
+   "registradas": 19,
+   "fontes": 8
   },
   {
    "area": "letras-linguistica",
    "nome": "Letras e linguística",
    "grande_area": "Linguística, Letras e Artes",
-   "abertas": 16,
-   "registradas": 18,
+   "abertas": 12,
+   "registradas": 16,
    "fontes": 8
   },
   {
@@ -433,9 +433,9 @@
    "area": "ciencias-ambientais",
    "nome": "Ciências ambientais",
    "grande_area": "Multidisciplinar",
-   "abertas": 7,
-   "registradas": 15,
-   "fontes": 8
+   "abertas": 8,
+   "registradas": 16,
+   "fontes": 9
   },
   {
    "area": "ensino",

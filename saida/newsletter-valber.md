@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 25/12/2026
+# Radar de Oportunidades, edição de 26/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -78,22 +78,8 @@
 
 ## Congressos e eventos (novidades)
 
-- **IYFS 2027 – 8th International Young Finance Scholars Conference** (University of Sussex Business School, 31/12/2026)  
-  https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
-- **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
-  https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **X FBCP – Inscrições para a Coordenação Discente dos GTs** (ABCP (Ciência Política), 20/01/2027)  
   https://cienciapolitica.org.br/web/x-fbcp-inscricoes-para-a-coordenacao-discente-dos-gts/
-- **IASS 2027 – Annual Conference of the International Adam Smith Society** (International Adam Smith Society, 15/02/2027)  
-  https://sites.google.com/view/iass-conferenceba
-- **FMND 2027 – 11th International Workshop on Financial Markets and Nonlinear Dynamics** (IAE Lille (Université de Lille), 28/02/2027)  
-  https://www.fmnd.fr/Home/Welcome
-- **QFFE 2027 – Quantitative Finance and Financial Econometrics (escola de primavera e congresso)** (AMSE (Aix-Marseille School of Economics), 05/03/2027)  
-  https://qffe2027.sciencesconf.org/
-- **Red Rock Finance Conference 2027 (16ª edição)** (BYU Marriott School of Business, 21/03/2027)  
-  https://marriott.byu.edu/event/redrock2027
-- **FBA 2027 – 5th Finance and Business Analytics Conference** (University of Glasgow e Bayes Business School, 25/07/2027)  
-  https://fba-conference.com/
 - **ICTP-SAIFR organiza novo encontro sobre Física Nuclear e de Partículas** (SBF (Física), prazo não identificado)  
   https://www.sbfisica.org.br/v1/sbf/ictp-saifr-organiza-novo-encontro-sobre-fisica-nuclear-e-de-particulas/
 - **VII CONGRESSO IBERO-AMERICANO DE FILOSOFIA - Filosofia, democracia e direitos humanos** (ANPOF (eventos), prazo não identificado)  
@@ -114,6 +100,8 @@
 
 - **Dossiê comemorativo aos 25 anos da RBPEC** (ABRAPEC (Ensino de Ciências), prazo não identificado)  
   https://abrapec.net/dossie-comemorativo-aos-25-anos-da-rbpec/
+- **Dossiê Entre memórias, impactos e perspectivas: 25 anos da RBPEC** (RBPEC (UFMG), prazo não identificado)  
+  https://periodicos.ufmg.br/index.php/rbpec/announcement/view/824
 - **Chamada para o dossiê “Gênero e política nas Amazônias”** (SBS (Sociologia), prazo não identificado)  
   https://sbsociologia.org.br/chamada-para-o-dossie-genero-e-politica-nas-amazonias/
 

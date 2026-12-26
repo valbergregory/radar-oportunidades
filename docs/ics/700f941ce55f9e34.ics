@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:700f941ce55f9e34@radar-oportunidades
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Chamada para submissões / Call for papers - Dossiê temá
+ tico da revista CALIGRAMA: Narrativas do fim: o apocalipse como metáfor
+ a crítica na literatura da América Latina
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://periodicos.ufmg.br/index.php/caligrama/announcement/view/783
+URL:https://periodicos.ufmg.br/index.php/caligrama/announcement/view/783
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada para submissões / Call for papers - D
+ ossiê temático da revista CALIGRAMA: Narrativas do fim: o apocalipse c
+ omo metáfora crítica na literatura 
+END:VALARM
+END:VEVENT
+END:VCALENDAR

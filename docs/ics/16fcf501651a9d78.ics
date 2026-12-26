@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:16fcf501651a9d78@radar-oportunidades
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Prazo: Chamada para submissões / Call for papers - Dossiê temá
+ tico da Revista CALIGRAMA: Reverberações da crítica francesa
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://periodicos.ufmg.br/index.php/caligrama/announcement/view/825
+URL:https://periodicos.ufmg.br/index.php/caligrama/announcement/view/825
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Chamada para submissões / Call for papers - D
+ ossiê temático da Revista CALIGRAMA: Reverberações da crítica franc
+ esa
+END:VALARM
+END:VEVENT
+END:VCALENDAR
