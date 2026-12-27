@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-26T15:31:26+00:00",
- "abertas": 300,
- "com_prazo": 156,
+ "gerado_em": "2026-12-27T15:55:00+00:00",
+ "abertas": 299,
+ "com_prazo": 155,
  "todas_as_areas": 20,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 105,
@@ -10,12 +10,12 @@
   "Ciências da Saúde": 27,
   "Ciências Agrárias": 14,
   "Ciências Sociais Aplicadas": 59,
-  "Ciências Humanas": 59,
+  "Ciências Humanas": 58,
   "Linguística, Letras e Artes": 24,
   "Multidisciplinar": 28
  },
  "por_tipo": {
-  "bolsa": 96,
+  "bolsa": 95,
   "evento": 75,
   "fomento": 72,
   "publicacao": 23,
@@ -24,13 +24,13 @@
   "concurso-vaga": 9
  },
  "por_alcance": {
-  "nacional": 167,
-  "internacional": 67,
-  "estadual": 64,
+  "nacional": 168,
+  "internacional": 66,
+  "estadual": 63,
   "local": 2
  },
  "por_uf": {
-  "SP": 56,
+  "SP": 55,
   "MG": 3,
   "AL": 1,
   "BA": 1,
@@ -40,7 +40,7 @@
  },
  "por_publico": {
   "pesquisador": 77,
-  "pos-doutorado": 45,
+  "pos-doutorado": 44,
   "mestrado": 42,
   "doutorado": 40,
   "graduacao": 33,
@@ -54,10 +54,10 @@
   "ativas": 73,
   "lidas_na_ultima_coleta": 72
  },
- "registradas": 502,
+ "registradas": 503,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 420
+  "2026-12": 421
  },
  "cobertura_dias": 90,
  "cobertura": [
@@ -226,7 +226,7 @@
    "nome": "Agronomia e ciências florestais",
    "grande_area": "Ciências Agrárias",
    "abertas": 5,
-   "registradas": 7,
+   "registradas": 8,
    "fontes": 5
   },
   {
@@ -306,8 +306,8 @@
    "nome": "Economia",
    "grande_area": "Ciências Sociais Aplicadas",
    "abertas": 20,
-   "registradas": 37,
-   "fontes": 19
+   "registradas": 38,
+   "fontes": 20
   },
   {
    "area": "planejamento-urbano",
@@ -393,7 +393,7 @@
    "area": "psicologia",
    "nome": "Psicologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 2,
+   "abertas": 1,
    "registradas": 3,
    "fontes": 3
   },
@@ -401,7 +401,7 @@
    "area": "sociologia",
    "nome": "Sociologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 10,
+   "abertas": 9,
    "registradas": 13,
    "fontes": 6
   },

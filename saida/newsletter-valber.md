@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 26/12/2026
+# Radar de Oportunidades, edição de 27/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
