@@ -94,7 +94,9 @@ async function contexto(navegador, { config, largura = 380 } = {}) {
   const erros = [];
   ctx.on("page", p => {
     p.on("pageerror", e => erros.push(e.message));
-    p.on("console", m => { if (m.type() === "error" && !/status of 4\d\d|Failed to load resource/.test(m.text())) erros.push(m.text()); });
+    // "Could not reach Cloud Firestore backend" é aviso do SDK quando o emulador demora
+    // mais de 10 s para responder (máquina lenta), não erro do site.
+    p.on("console", m => { if (m.type() === "error" && !/status of 4\d\d|Failed to load resource|Could not reach Cloud Firestore backend/.test(m.text())) erros.push(m.text()); });
   });
   ctx.erros = erros;
   return ctx;
@@ -105,6 +107,12 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
   const docs = path.resolve(__dirname, "../../docs");
   const servidor = spawn("python3", ["-m", "http.server", String(PORTA), "--bind", "127.0.0.1"], { cwd: docs, stdio: "ignore" });
   await new Promise(r => setTimeout(r, 800));
+  if (servidor.exitCode !== null) {
+    // Outro processo na porta (por exemplo, um teste anterior interrompido) serviria
+    // outra cópia do site e não pararia no teste sem internet.
+    console.log(`FALHA - o servidor de teste não subiu; a porta ${PORTA} está ocupada por outro processo.`);
+    process.exit(1);
+  }
   const navegador = await chromium.launch();
   // O aviso de boas-vindas (js/sugestao.js) abre por cima de tudo na primeira
   // visita. Nos testes ele já vem aceito, salvo em contextos com { comAviso: true }.
@@ -651,10 +659,18 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(gr && valor(gr.nome) === "Grupo de Estudos em Economia Regional" && valor(gr.areas).join() === "economia" &&
        valor(gr.palavras).join() === "desenvolvimento regional,nordeste" && valor(gr.papel) === "pesquisador",
        "grupos: gravado no perfil com áreas, palavras-chave e papel");
-    const esperadas = dados.itens.filter(i => (i.tipo === "evento" && i.areas.includes("economia")) ||
-      ((i.marcadores || []).includes("fomento-evento") && (i.areas.includes("economia") || i.areas.includes("geral")))).length;
-    ok(await p.locator(".grupo .lista-acompanhando li").count() === esperadas && esperadas > 0,
-       `grupos: mostra os ${esperadas} eventos de economia e fomentos a eventos que combinam`);
+    // O esperado sai da mesma regra da página (grupos-regras.js), aplicada aos dados do dia:
+    // com os quatro alertas, entram também chamadas de artigos abertas a todas as áreas,
+    // eventos que recebem trabalhos e títulos com as palavras-chave.
+    const regrasGrupo = (() => {
+      const w = {};
+      new Function("window", fs.readFileSync(path.join(docs, "js", "grupos-regras.js"), "utf8"))(w);
+      return w.RADAR_GRUPOS;
+    })();
+    const esperadas = regrasGrupo.combinar(dados.itens, { areas: valor(gr.areas), palavras: valor(gr.palavras), alertas: valor(gr.alertas) }).length;
+    const deEconomia = dados.itens.filter(i => i.tipo === "evento" && i.areas.includes("economia")).length;
+    ok(await p.locator(".grupo .lista-acompanhando li").count() === esperadas && esperadas >= deEconomia && esperadas > 0,
+       `grupos: mostra as ${esperadas} oportunidades que combinam (entre elas os ${deEconomia} eventos de economia)`);
     ok((await p.textContent(".grupo")).includes("Fomento para eventos (aberto a todas as áreas)") || !dados.itens.some(i => (i.marcadores || []).includes("fomento-evento")),
        "grupos: explica por que cada oportunidade entrou");
     const [agendaGrupo] = await Promise.all([p.waitForEvent("download"), p.click("text=Agenda do grupo (.ics)")]);
@@ -1206,7 +1222,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(await q.evaluate(() => !document.getElementById("novidades").open), "novidades: continuam fechadas depois de vistas");
       await q.click("#novidades summary"); await q.click('#novidades a:has-text("semanas anteriores")'); await q.waitForSelector("#novidades-lista h3");
       ok(await q.locator("#novidades-lista h3").count() === nov.semanas.length &&
-         /^Semana de \d+ a \d+ de \S+ de \d{4}$/.test(await q.textContent("#novidades-lista h3 >> nth=0")),
+         /^Semana de \d+( de \S+( de \d{4})?)? a \d+ de \S+ de \d{4}$/.test(await q.textContent("#novidades-lista h3 >> nth=0")),
          "novidades: o Guia lista todas as semanas");
       await c.close();
     }
@@ -1248,7 +1264,12 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(!guardadas.r.some(u => /(entrar|cadastro|personalizar|conta|ideias|grupos)\.html|vendor\/|conta-index|acompanhar\.js|ideias|grupos/.test(u)) &&
          !guardadas.r.some(u => /googleapis|identitytoolkit/.test(u)),
          "service worker: nada de conta nem do Firebase no cache");
+      // Sem internet de verdade: além do modo offline do navegador, o servidor de teste
+      // para, porque o modo offline nem sempre chega às requisições do próprio service
+      // worker. Este é o último bloco e nada depois usa o servidor.
       await c.setOffline(true);
+      servidor.kill();
+      await new Promise(r => setTimeout(r, 300));
       await q.goto(SITE + "conta.html").catch(() => {});
       ok(await espera(q, "Sem conexão"), "service worker: conta sem internet mostra aviso");
       await q.goto(SITE + "oportunidade.html?id=" + umId); await q.waitForSelector("#op-titulo");
