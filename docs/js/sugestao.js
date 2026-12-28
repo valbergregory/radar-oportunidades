@@ -1,7 +1,8 @@
 // Radar de Oportunidades: botão "Dar sugestão" no rodapé de todas as páginas e o
-// formulário. A sugestão é ANÔNIMA: vai para a coleção "sugestoes" do
-// Firestore (só escrita; ninguém lê pelo site, só pelo console do Firebase),
-// sem conta, e-mail ou identificador da pessoa. Ver firestore.rules.
+// formulário. Por padrão a sugestão é ANÔNIMA: vai para a coleção "sugestoes" do
+// Firestore sem conta, e-mail ou identificador da pessoa e só quem administra lê.
+// Quem tem conta pode escolher enviar com o nome para receber resposta, que aparece
+// em Minha conta > Minhas sugestões. Ver firestore.rules.
 "use strict";
 (() => {
   const MODULO_FIREBASE = new URL("firebase.js", document.currentScript.src).href;
@@ -30,8 +31,32 @@
   // Lembrete fixo em todas as páginas: projeto de extensão em atualização constante.
   const extensao = criar("p", { class: "rodape-extensao" }, "Projeto de extensão da Ufal, em atualização constante. ",
     criar("a", { href: new URL("../guia.html#novidades", document.currentScript.src).href, texto: "Novidades da semana" }));
+  // Tema: automático (segue o aparelho), claro ou escuro. A escolha fica no aparelho
+  // (localStorage) e um script no <head> de cada página a aplica antes de desenhar.
+  const CHAVE_TEMA = "radar-tema";
+  const temaGuardado = () => { try { return localStorage.getItem(CHAVE_TEMA) || "auto"; } catch (e) { return "auto"; } };
+  function aplicarTema(tema) {
+    const raiz = document.documentElement;
+    if (tema === "claro" || tema === "escuro") raiz.dataset.tema = tema; else delete raiz.dataset.tema;
+    // Imagens com versão para fundo escuro (brasão da Ufal) seguem a escolha.
+    for (const fonte of document.querySelectorAll("picture source[media*='prefers-color-scheme']")) {
+      if (!fonte.dataset.mediaOriginal) fonte.dataset.mediaOriginal = fonte.getAttribute("media");
+      fonte.setAttribute("media", tema === "escuro" ? "all" : tema === "claro" ? "not all" : fonte.dataset.mediaOriginal);
+    }
+  }
+  const seletorTema = criar("select", { id: "escolha-tema" },
+    ...[["auto", "Automático"], ["claro", "Claro"], ["escuro", "Escuro"]].map(([v, r]) => criar("option", { value: v, texto: r })));
+  seletorTema.value = temaGuardado();
+  seletorTema.addEventListener("change", () => {
+    try { if (seletorTema.value === "auto") localStorage.removeItem(CHAVE_TEMA); else localStorage.setItem(CHAVE_TEMA, seletorTema.value); }
+    catch (e) { /* sem armazenamento: vale só nesta página */ }
+    aplicarTema(seletorTema.value);
+  });
+  aplicarTema(seletorTema.value);
+  const tema = criar("p", { class: "rodape-tema" }, criar("label", { for: "escolha-tema", texto: "Tema" }), seletorTema);
+
   const rodape = document.querySelector(".rodape-dentro");
-  if (rodape) rodape.append(extensao, convite); else document.body.append(criar("footer", { class: "rodape" }, criar("div", { class: "rodape-dentro" }, extensao, convite)));
+  if (rodape) rodape.append(extensao, convite, tema); else document.body.append(criar("footer", { class: "rodape" }, criar("div", { class: "rodape-dentro" }, extensao, convite, tema)));
 
   // ---- formulário (diálogo)
   const opcoes = (nome, valores, obrigatorio) => Object.entries(valores).map(([v, r], n) =>
@@ -52,11 +77,26 @@
   const enviadas = () => { try { return Number(sessionStorage.getItem(CHAVE_ENVIOS)) || 0; } catch (e) { return 0; } };
   const contarEnvio = () => { try { sessionStorage.setItem(CHAVE_ENVIOS, String(enviadas() + 1)); } catch (e) { /* sem armazenamento */ } };
   let contexto = {};  // { pagina } quando aberto por "Avisar erro" numa oportunidade
+  const raiz = new URL("../", document.currentScript.src).href;
+  const temConta = () => { try { return localStorage.getItem("radar-com-conta") === "1"; } catch (e) { return false; } };
+  const explicacao = criar("p", { class: "areas", "aria-live": "polite" });
+  // O texto acompanha a escolha: o que fica guardado e onde aparece a resposta.
+  function explicar() {
+    const identificada = form.querySelector("input[name=modo]:checked")?.value === "identificada";
+    const voltar = encodeURIComponent(location.pathname.split("/").pop() + location.search);
+    explicacao.replaceChildren(...(!identificada
+      ? ["Não guardamos sua conta, e-mail nem outro dado seu e por isso não há como responder. Não escreva nome, telefone ou e-mail no texto."]
+      : temConta()
+        ? ["Guardamos o seu nome de exibição junto da sugestão. Só a equipe do Radar lê. A resposta aparece em ",
+           criar("a", { href: raiz + "conta.html?aba=sugestoes", texto: "Minha conta, Minhas sugestões" }), "."]
+        : ["Para receber resposta é preciso ter conta. ", criar("a", { href: raiz + "entrar.html?voltar=" + voltar, texto: "Entre ou crie a sua" }),
+           " e depois envie de novo. Também dá para enviar anônima."]));
+  }
   const form = criar("form", { class: "form", method: "dialog", novalidate: false },
     criar("div", { class: "sugestao-topo" }, titulo, xis),
-    criar("p", { class: "areas", texto: "É anônimo: não guardamos sua conta, e-mail nem outro dado seu. Por isso, não escreva nome, telefone ou e-mail no texto." }),
-    criar("p", { class: "areas" }, "Tem conta? No ", criar("a", { href: new URL("../ideias.html", document.currentScript.src).href, texto: "Mural de ideias" }),
-      " você acompanha a situação da sua ideia e apoia as dos colegas."),
+    criar("fieldset", { class: "chips-escolha" }, criar("legend", { texto: "Como enviar" }),
+      ...opcoes("modo", { anonima: "Anônima", identificada: "Com o meu nome, para receber resposta" }, true)),
+    explicacao,
     criar("fieldset", { class: "chips-escolha" }, criar("legend", { texto: "É sobre" }), ...opcoes("tipo", TIPOS, true)),
     criar("fieldset", { class: "chips-escolha notas" }, criar("legend", { texto: "Que nota você dá ao Radar? (opcional)" }),
       ...opcoes("nota", { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5" }, false)),
@@ -66,6 +106,9 @@
     criar("div", { class: "acoes" }, enviar, fechar));
   const dialogo = criar("dialog", { class: "dialogo-sugestao", "aria-labelledby": "sugestao-titulo" }, form);
   document.body.append(dialogo);
+  form.querySelector("input[name=modo][value=anonima]").defaultChecked = true;  // reset() volta para anônima
+  for (const r of form.querySelectorAll("input[name=modo]")) r.addEventListener("change", explicar);
+  explicar();
 
   texto.addEventListener("input", () => { contador.textContent = texto.value.length + "/2000"; });
   function abrirDialogo(opcoes = {}) {
@@ -75,6 +118,8 @@
     const pode = podeEnviar();
     status.hidden = true; enviar.disabled = !pode;
     if (!pode) mostrar("O envio de sugestões ainda não está disponível.", false);
+    form.querySelector(`input[name=modo][value=${opcoes.identificada ? "identificada" : "anonima"}]`).checked = true;
+    explicar();
     const marcado = opcoes.tipo && form.querySelector(`input[name=tipo][value="${opcoes.tipo}"]`);
     if (marcado) marcado.checked = true;
     dialogo.showModal();
@@ -101,7 +146,7 @@
   // o próprio aviso indica. Só fecha pelo botão (Esc não fecha).
   const CHAVE_AVISO = "radar-aviso-extensao";
   const CHAVE_OK = "radar-ok-privacidade";
-  const VERSAO_OK = "2026-12-24";  // mude quando o texto do armazenamento mudar: o OK é pedido de novo
+  const VERSAO_OK = "2026-12-28";  // mude quando o texto do armazenamento mudar: o OK é pedido de novo
   const paginaAtual = location.pathname.split("/").pop();
   let comConta = false, avisoVisto = true, okDado = true;
   try {
@@ -115,7 +160,7 @@
     const privacidade = criar("div", { class: "aviso-privacidade" },
       criar("h3", { texto: "Cookies e armazenamento no aparelho" }),
       criar("p", { texto: "O Radar não usa cookies de rastreamento nem de publicidade e não tem ferramenta de estatística de visitas. " +
-        "Para funcionar, ele guarda no seu navegador seus filtros, favoritos sem conta, listas de inscrição e os avisos já vistos, além de uma cópia das páginas para uso sem internet." +
+        "Para funcionar, ele guarda no seu navegador seus filtros, o tema escolhido, favoritos sem conta, listas de inscrição e os avisos já vistos, além de uma cópia das páginas para uso sem internet." +
         (comConta ? " Como você tem conta, o Firebase (Google) também guarda a sua sessão de acesso neste aparelho." : "") }),
       criar("p", {}, "O site é hospedado no GitHub Pages, que registra dados técnicos de acesso por segurança. Os detalhes estão na ",
         criar("a", { href: base + "privacidade.html", texto: "Política de Privacidade" }), " e nos ",
@@ -160,12 +205,14 @@
       instalado,
     };
     if (campos.texto.length < 3) { texto.focus(); return; }
-    if (isca.value) { form.reset(); mostrar("Obrigado! Sua sugestão foi enviada.", true); return; }
+    if (isca.value) { form.reset(); explicar(); mostrar("Obrigado! Sua sugestão foi enviada.", true); return; }
     if (enviadas() >= LIMITE_SESSAO) {
       mostrar("Você já enviou várias mensagens agora. Obrigado! Para mandar mais, volte mais tarde.", false); return;
     }
     enviar.disabled = true; enviar.textContent = "Enviando…";
-    const tentar = async () => (await import(MODULO_FIREBASE)).enviarSugestao(campos);
+    const identificada = d.get("modo") === "identificada";
+    if (identificada && !temConta()) { explicar(); mostrar("Entre na sua conta para receber resposta ou escolha Anônima.", false); return; }
+    const tentar = async () => (await import(MODULO_FIREBASE)).enviarSugestao(campos, { identificada });
     try {
       try { await tentar(); }
       catch (e) {  // uma nova tentativa, depois de um instante, antes de mostrar erro
@@ -175,9 +222,12 @@
       }
       contarEnvio();
       form.reset(); contador.textContent = "0/2000";
-      mostrar("Obrigado! Sua sugestão foi enviada.", true);
+      explicar();
+      mostrar(identificada ? "Obrigado! Sua sugestão foi enviada. A resposta vai aparecer em Minha conta, Minhas sugestões."
+                           : "Obrigado! Sua sugestão foi enviada.", true);
     } catch (e) {
       console.warn("Radar: sugestão não enviada.", e);
+      if (e && e.code === "radar/sem-login") { mostrar("Entre na sua conta para receber resposta ou escolha Anônima.", false); return; }
       mostrar(navigator.onLine === false ? "Sem conexão. Tente de novo quando estiver on-line."
                                          : "Não foi possível enviar agora. Tente de novo em instantes.", false);
     } finally {

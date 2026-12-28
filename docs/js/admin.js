@@ -1,6 +1,7 @@
 // admin.html: painel de quem administra (admins/{uid}, criado à mão no console).
-// Mostra só números: contas com perfil (contador anônimo estatisticas/contas),
-// ideias do mural por situação, sugestões anônimas e os números do robô.
+// Mostra números e as sugestões: contas com perfil (contador anônimo estatisticas/contas),
+// ideias do mural por situação, sugestões (anônimas ou com nome, que podem ser
+// respondidas e apagadas aqui) e os números do robô.
 // Nenhum perfil é lido; as regras do Firestore só liberam isto para admins.
 import * as FB from "./firebase.js";
 const RC = window.RC, el = RC.el, $ = id => document.getElementById(id);
@@ -22,7 +23,7 @@ function barras(linhas) {
 const destaque = (n, rotulo) => el("li", {}, el("div", {}, el("strong", { texto: fmt(n) }), el("span", { texto: rotulo })));
 
 const secao = (id, titulo, ...filhos) =>
-  el("section", { class: "painel", "aria-labelledby": id }, el("h2", { id, texto: titulo }), ...filhos);
+  el("section", { class: "painel", "aria-labelledby": id }, el("h2", { id, texto: titulo, tabindex: "-1" }), ...filhos);
 
 function blocoContas(c) {
   if (!c) {
@@ -49,17 +50,52 @@ function blocoIdeias(r) {
     barras(linhas), el("p", {}, el("a", { href: "ideias.html", texto: "Abrir o mural para responder" })));
 }
 
-function blocoSugestoes(s) {
-  const lista = el("ul", { class: "lista-sugestoes" }, ...s.itens.map(x => el("li", {},
-    el("p", { class: "areas" }, `${TIPOS_SUGESTAO[x.tipo] || x.tipo}` + (x.nota ? ` · nota ${x.nota}` : "") +
+function itemSugestao(x, aoMudar) {
+  const quem = x.uid ? "Com nome" + (x.nome ? ` (${x.nome})` : "") : "Anônima";
+  const li = el("li", {},
+    el("p", { class: "areas" }, `${TIPOS_SUGESTAO[x.tipo] || x.tipo} · ${quem}` + (x.nota ? ` · nota ${x.nota}` : "") +
       (x.pagina ? ` · ${x.pagina}` : "") + (x.criado_em ? ` · ${RC.fmtData.format(x.criado_em)}` : "")),
-    el("p", { texto: x.texto }))));
-  return secao("t-sugestoes", "Sugestões da fase de testes",
+    el("p", { texto: x.texto }));
+  if (x.resposta) {
+    li.append(el("div", { class: "resposta-equipe" },
+      el("strong", { texto: "Sua resposta" + (x.respondido_em ? " · " + RC.fmtData.format(x.respondido_em) : "") }), el("p", { texto: x.resposta })));
+  }
+  const acoes = el("div", { class: "acoes" });
+  if (x.uid) {
+    // Só as identificadas têm quem leia a resposta (em Minha conta, Minhas sugestões).
+    const id = "resp-" + x.id;
+    const campo = el("textarea", { id, rows: "3", maxlength: "2000", required: true });
+    campo.value = x.resposta || "";
+    const form = el("form", { class: "form resposta-form" },
+      el("label", { class: "campo", for: id }, x.resposta ? "Editar a resposta" : "Responder", campo),
+      el("div", { class: "acoes" }, el("button", { type: "submit", class: "botao botao-primario", texto: "Enviar resposta" })));
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      if (!campo.value.trim()) return campo.focus();
+      try { await FB.responderSugestao(x.id, campo.value); await aoMudar("Resposta enviada."); }
+      catch (e) { RC.mensagem(form, FB.traduzErro(e)); }
+    });
+    li.append(form);
+  }
+  const apagar = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.lixeira + "Apagar" });
+  apagar.addEventListener("click", async () => {
+    if (!await RC.confirmar("Apagar esta sugestão de vez?", "Apagar")) return apagar.focus();
+    try { await FB.apagarSugestao(x.id); await aoMudar("Sugestão apagada."); } catch (e) { RC.mensagem(li, FB.traduzErro(e)); }
+  });
+  acoes.append(apagar); li.append(acoes);
+  return li;
+}
+
+function blocoSugestoes(s, aoMudar) {
+  const comNome = s.itens.filter(x => x.uid && !x.resposta).length;
+  return secao("t-sugestoes", "Sugestões",
     el("ul", { class: "destaques-numeros" },
-      destaque(s.total, "sugestões recebidas")),
+      destaque(s.total, "sugestões recebidas"),
+      comNome ? destaque(comNome, "com nome esperando resposta") : ""),
     s.itens.length ? el("h3", { texto: `As ${s.itens.length} mais recentes` }) : "",
-    s.itens.length ? lista : el("p", { class: "areas", texto: "Nenhuma sugestão por enquanto." }),
-    el("p", { class: "areas", texto: "As sugestões são anônimas, sem nome, e-mail nem identificador de conta." }));
+    s.itens.length ? el("ul", { class: "lista-sugestoes" }, ...s.itens.map(x => itemSugestao(x, aoMudar)))
+                   : el("p", { class: "areas", texto: "Nenhuma sugestão por enquanto." }),
+    el("p", { class: "areas", texto: "As anônimas não têm nome, e-mail nem identificador de conta. As com nome trazem só o nome de exibição e a pessoa lê a resposta em Minha conta." }));
 }
 
 async function blocoRobo() {
@@ -76,6 +112,20 @@ async function blocoRobo() {
   } catch (e) {
     return "";
   }
+}
+
+// Bloco de sugestões: redesenha sozinho depois de responder ou apagar.
+function sugestoes(aviso) {
+  const aoMudar = async msg => {
+    const novo = await sugestoes(msg);
+    $("t-sugestoes").closest("section").replaceWith(novo);
+    $("t-sugestoes").focus?.();
+  };
+  return FB.lerSugestoes(30).then(s => {
+    const b = blocoSugestoes(s, aoMudar);
+    if (aviso) b.insertBefore(el("p", { class: "msg ok", role: "status", texto: aviso }), b.children[1]);
+    return b;
+  }, e => secao("t-sugestoes", "Sugestões", el("p", { class: "aviso", texto: FB.traduzErro(e) })));
 }
 
 async function principal() {
@@ -96,7 +146,7 @@ async function principal() {
   const partes = await Promise.all([
     FB.lerContadores().then(blocoContas, e => secao("t-contas", "Contas com perfil", el("p", { class: "aviso", texto: FB.traduzErro(e) }))),
     FB.contarIdeias(Object.keys(STATUS)).then(blocoIdeias, e => secao("t-ideias", "Mural de ideias", el("p", { class: "aviso", texto: FB.traduzErro(e) }))),
-    FB.lerSugestoes(30).then(blocoSugestoes, e => secao("t-sugestoes", "Sugestões da fase de testes", el("p", { class: "aviso", texto: FB.traduzErro(e) }))),
+    sugestoes(),
     blocoRobo(),
   ]);
   painel.replaceChildren(el("div", { class: "grade-numeros" }, ...partes.filter(Boolean)));

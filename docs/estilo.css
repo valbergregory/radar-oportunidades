@@ -9,8 +9,9 @@
   --sem-fundo:#e9ecf1; --sem-texto:#3f4754;
   --sombra:0 1px 2px rgba(20,33,61,.06), 0 2px 8px rgba(20,33,61,.06);
 }
+/* Tema: automático (segue o aparelho), ou escolhido no rodapé (data-tema no <html>). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     color-scheme: dark;
     --fundo:#0f1620; --cartao:#18212d; --texto:#e7edf5; --suave:#a9b4c2; --borda:#2c3746;
     --marca:#8cc4ff; --sobre-marca:#0f1620; --realce:#1c2a3b; --foco:#fdba74; --campo:#6b7789;
@@ -20,6 +21,16 @@
     --sem-fundo:#2a323d; --sem-texto:#c4ccd6;
     --sombra:none;
   }
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo:#0f1620; --cartao:#18212d; --texto:#e7edf5; --suave:#a9b4c2; --borda:#2c3746;
+  --marca:#8cc4ff; --sobre-marca:#0f1620; --realce:#1c2a3b; --foco:#fdba74; --campo:#6b7789;
+  --etq-fundo:#16324f; --etq-texto:#b9d9ff;
+  --urg-fundo:#4a2410; --urg-texto:#fdba74;
+  --nor-fundo:#16324f; --nor-texto:#b9d9ff;
+  --sem-fundo:#2a323d; --sem-texto:#c4ccd6;
+  --sombra:none;
 }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -356,7 +367,8 @@ input.interruptor::after { content:""; position:absolute; top:3px; left:3px; wid
                            background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3); }
 input.interruptor:checked { background:#0b4a8b; }
 input.interruptor:checked::after { transform:translateX(22px); }
-@media (prefers-color-scheme: dark) { input.interruptor:checked { background:#3b82c4; } }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) input.interruptor:checked { background:#3b82c4; } }
+:root[data-tema="escuro"] input.interruptor:checked { background:#3b82c4; }
 
 /* Opções de frequência (rádios em pílula) */
 .chip-check input[type=radio] { width:18px; height:18px; margin:0; accent-color:#0b4a8b; }
@@ -624,6 +636,8 @@ fieldset.academicos legend { padding:0; margin-bottom:8px; font-weight:700; colo
 .historico-prazo { margin:6px 0 0; }
 .cartao .objeto { margin:4px 0 0; color:var(--texto); font-size:.88rem; display:-webkit-box; -webkit-line-clamp:2;
                   -webkit-box-orient:vertical; overflow:hidden; }
+.cartao .requisitos { margin:4px 0 0; color:var(--suave); font-size:.85rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.cartao .requisitos strong { color:var(--texto); font-weight:600; }
 
 /* Fontes oficiais */
 .pagina-larga { max-width:1100px; margin:0 auto; }
@@ -813,3 +827,11 @@ main :is(h1, h2, h3) { hyphens:auto; }
 .lista-sugestoes { list-style:none; margin:8px 0; padding:0; display:grid; gap:8px; }
 .lista-sugestoes li { padding:10px 12px; border-radius:12px; background:var(--realce); }
 .lista-sugestoes li p { margin:2px 0; overflow-wrap:anywhere; }
+
+/* Rodapé: escolha do tema */
+.rodape-tema { display:flex; align-items:center; gap:8px; margin:0; }
+.rodape-tema select { padding:4px 8px; border-radius:8px; border:1px solid var(--campo); background:var(--cartao); }
+.resposta-equipe { margin:8px 0 4px; padding:8px 12px; border-left:4px solid var(--marca); border-radius:8px; background:var(--cartao); }
+.resposta-equipe p { margin:4px 0 0; }
+.lista-sugestoes .resposta-form { margin-top:8px; }
+.lista-sugestoes .acoes { margin-top:6px; }

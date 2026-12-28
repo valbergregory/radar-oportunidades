@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icones/icone-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radar">
+<script>try{var t=localStorage.getItem("radar-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="com-abas">
@@ -620,11 +621,31 @@ function cartao(i) {
     const o = document.createElement("p"); o.className = "objeto";
     o.textContent = i.objeto; info.append(o);
   }
+  // Requisitos em uma linha, para decidir sem abrir o edital: para quem é, taxa e duração.
+  const req = requisitos(i);
+  if (req) {
+    const r = document.createElement("p"); r.className = "requisitos";
+    const b = document.createElement("strong"); b.textContent = "Requisitos ";
+    r.append(b, req); info.append(r);
+  }
 
   li.append(ico, info, seloPrazo(i));
   li.insertAdjacentHTML("beforeend", SETA);
   for (const f of window.radar.ganchos.cartao) f(li, i);
   return li;
+}
+
+// "Para quem" vem da elegibilidade lida no edital ou, sem ela, do público estimado pelo robô.
+function requisitos(i) {
+  const partes = [];
+  if (i.elegibilidade) partes.push(i.elegibilidade.replace(/[.\s]+$/, ""));
+  else if ((i.publico || []).length) partes.push("Para " + listaE(i.publico.map(p => (PUBLICOS[p] || p).toLowerCase())));
+  const f = i.ficha || {};
+  if (f.taxa === "gratuita") partes.push("inscrição gratuita");
+  else if (f.taxa) partes.push("taxa de " + f.taxa);
+  if (f.isencao) partes.push("prevê isenção da taxa");
+  if (f.duracao) partes.push("duração de " + f.duracao);
+  return partes.join(" · ");
 }
 
 function desenhar() {

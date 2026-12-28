@@ -368,6 +368,24 @@ console o documento `estatisticas/contas` com os valores atuais, isto é,
 `estudante-pos: 5`, `nao-informado: 1`). Quem só fez login e não terminou o
 cadastro aparece apenas em Authentication, no console.
 
+### Sugestões com resposta
+
+O "Dar sugestão" continua anônimo por padrão. Quem tem conta pode escolher
+"Com o meu nome, para receber resposta". Aí a sugestão guarda também o `uid` e o
+nome de exibição, e só a própria pessoa e quem administra a leem. Quem administra
+responde no painel (`resposta`, `respondido_em`) e a pessoa vê a resposta em Minha
+conta, na aba Minhas sugestões, onde também pode apagá-la. As sugestões com nome
+são apagadas junto com a conta e entram na exportação dos dados. Quem administra
+pode apagar qualquer sugestão, por exemplo as de teste. As regras conferem tudo
+isso (`firestore.rules`) e precisam ser publicadas pelo console.
+
+### Tema e requisitos nos cartões
+
+O rodapé tem a escolha do tema (automático, claro ou escuro), guardada no aparelho
+e aplicada por um script curto no `<head>` de cada página, antes de desenhar. Na
+lista, cada cartão mostra uma linha "Requisitos" com para quem é (a elegibilidade
+lida no edital ou o público estimado pelo robô), a taxa e a duração, quando houver.
+
 ### Meus estudos
 
 A página `estudos.html` lista os trabalhos da pessoa em cinco grupos (em

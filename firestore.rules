@@ -14,8 +14,10 @@ rules_version = '2';
 //   perfis/{uid}/estudos/{id}       trabalhos da pessoa (em andamento, concluídos, apresentados,
 //                                   orientações e bancas), só ela lê, para alertas de eventos
 //   admins/{uid}                    quem administra o mural (criado à mão no console; ninguém grava pelo site)
-//   sugestoes/{id}                  opinião ANÔNIMA da fase de testes: qualquer pessoa cria, só quem
-//                                   administra lê pelo site (painel), ninguém altera nem apaga
+//   sugestoes/{id}                  opinião sobre o Radar. ANÔNIMA por padrão: qualquer pessoa cria, só
+//                                   quem administra lê (painel). Com conta, a pessoa pode identificá-la
+//                                   (uid e nome) para receber resposta: aí ela também lê e apaga a
+//                                   própria, e quem administra responde (resposta, respondido_em) ou apaga
 //   estatisticas/contas             contadores anônimos { perfis, por_vinculo: {vinculo: n} } para o
 //                                   painel de administração: cada pessoa só soma ou subtrai 1 na mesma
 //                                   gravação em que cria, apaga ou troca o vínculo do próprio perfil.
@@ -135,7 +137,7 @@ service cloud.firestore {
 
     // Sugestão da fase de testes: anônima (sem uid nem e-mail), campos e tamanhos fechados.
     function sugestaoValida(d) {
-      return d.keys().hasOnly(['tipo', 'texto', 'nota', 'pagina', 'dispositivo', 'instalado', 'versao', 'criado_em'])
+      return d.keys().hasOnly(['tipo', 'texto', 'nota', 'pagina', 'dispositivo', 'instalado', 'versao', 'criado_em', 'uid', 'nome'])
         && d.keys().hasAll(['tipo', 'texto', 'criado_em'])
         && d.tipo in ['ideia', 'problema', 'elogio', 'outro']
         && d.texto is string && d.texto.size() >= 3 && d.texto.size() <= 2000
@@ -144,13 +146,27 @@ service cloud.firestore {
         && (!('dispositivo' in d) || d.dispositivo in ['celular', 'computador'])
         && (!('instalado' in d) || d.instalado is bool)
         && textoOpcional(d, 'versao', 20)
-        && d.criado_em == request.time;
+        && d.criado_em == request.time
+        // Identificada: só com login e com o próprio uid; o nome só vem junto do uid.
+        && (!('uid' in d) || (request.auth != null && d.uid == request.auth.uid))
+        && (!('nome' in d) || ('uid' in d && d.nome is string && d.nome.size() <= 80));
+    }
+    function minhaSugestao() {
+      return request.auth != null && resource.data.get('uid', null) == request.auth.uid;
+    }
+    function respostaValida() {
+      let d = request.resource.data;
+      return 'uid' in resource.data
+        && d.diff(resource.data).affectedKeys().hasOnly(['resposta', 'respondido_em'])
+        && d.resposta is string && d.resposta.size() >= 1 && d.resposta.size() <= 2000
+        && d.respondido_em == request.time;
     }
 
     match /sugestoes/{id} {
       allow create: if sugestaoValida(request.resource.data);
-      allow read: if admin();
-      allow update, delete: if false;
+      allow read: if admin() || minhaSugestao();
+      allow update: if admin() && respostaValida();
+      allow delete: if admin() || minhaSugestao();
     }
 
     // ------------------------------------------------------------ mural de ideias
