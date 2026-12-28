@@ -1,4 +1,4 @@
-// conta.html?aba=perfil|interesses|acompanhando|notificacoes|privacidade|seguranca
+// conta.html?aba=perfil|interesses|acompanhando|notificacoes|sugestoes|privacidade|seguranca
 import * as FB from "./firebase.js";
 import { listaAcompanhando, seloMudou } from "./acompanhar.js";
 const RC = window.RC, $ = id => document.getElementById(id), el = RC.el;
@@ -24,6 +24,7 @@ async function principal() {
     ["acompanhando", RC.I.olhoAberto, "Acompanhando", "Prazos e mudanças dos salvos"],
     ["grupos", RC.I.pessoa, "Meus grupos", "Pesquisa e extensão: alertas", "grupos.html"],
     ["notificacoes", RC.I.sino, "Alertas", "Onde aparecem os avisos"],
+    ["sugestoes", RC.I.megafone, "Minhas sugestões", "Respostas da equipe"],
     ["privacidade", RC.I.escudo, "Privacidade e dados", "Consentimentos e LGPD"],
     ["seguranca", RC.I.cadeado, "Segurança", "Senha e acesso"],
   ];
@@ -481,9 +482,42 @@ async function principal() {
     return caixa;
   }
 
+  // Sugestões enviadas com o nome (as anônimas não ficam ligadas à conta).
+  async function abaSugestoes() {
+    const TIPOS_SUG = { ideia: "Ideia", problema: "Problema", elogio: "Elogio", outro: "Outro" };
+    const nova = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.megafone + "Enviar sugestão com o meu nome" });
+    nova.addEventListener("click", () => window.radarSugestao && window.radarSugestao.abrir({ identificada: true }));
+    const cabeca = [titulo(RC.I.megafone, "Minhas sugestões", "As que você enviou com o seu nome, com a resposta da equipe do Radar."),
+      el("p", { class: "areas", texto: "As sugestões anônimas não ficam ligadas à sua conta e por isso não aparecem aqui." })];
+    let lista;
+    try { lista = await FB.minhasSugestoes(u.uid); } catch (e) { return el("div", { class: "form" }, ...cabeca, el("p", { class: "msg", texto: FB.traduzErro(e) })); }
+    if (!lista.length) {
+      return el("div", { class: "form" }, ...cabeca,
+        el("p", { texto: "Você ainda não enviou sugestão com o seu nome. Em \u201cDar sugestão\u201d, no rodapé, escolha receber resposta." }),
+        el("div", { class: "acoes" }, nova));
+    }
+    const itens = lista.map(x => {
+      const apagar = el("button", { type: "button", class: "botao botao-secundario", html: RC.I.lixeira + "Apagar" });
+      const li = el("li", { class: "sugestao-minha" },
+        el("p", { class: "areas", texto: (TIPOS_SUG[x.tipo] || x.tipo) + (x.criado_em ? " · " + RC.fmtData.format(x.criado_em) : "") }),
+        el("p", { texto: x.texto }),
+        x.resposta
+          ? el("div", { class: "resposta-equipe" }, el("strong", { texto: "Resposta da equipe" + (x.respondido_em ? " · " + RC.fmtData.format(x.respondido_em) : "") }),
+              el("p", { texto: x.resposta }))
+          : el("p", { class: "areas", texto: "Aguardando resposta." }),
+        el("div", { class: "acoes" }, apagar));
+      apagar.addEventListener("click", async () => {
+        if (!await RC.confirmar("Apagar esta sugestão? A resposta também some.", "Apagar")) return apagar.focus();
+        try { await FB.apagarSugestao(x.id); await desenhar(); } catch (e) { RC.mensagem(li, FB.traduzErro(e)); }
+      });
+      return li;
+    });
+    return el("div", { class: "form" }, ...cabeca, el("ul", { class: "lista-sugestoes" }, ...itens), el("div", { class: "acoes" }, nova));
+  }
+
   async function desenhar() {
     const f = semPerfil ? abaPrivacidade
-      : { perfil: abaPerfil, interesses: abaInteresses, acompanhando: abaAcompanhando, notificacoes: abaNotificacoes, privacidade: abaPrivacidade, seguranca: abaSeguranca }[aba];
+      : { perfil: abaPerfil, interesses: abaInteresses, acompanhando: abaAcompanhando, notificacoes: abaNotificacoes, sugestoes: abaSugestoes, privacidade: abaPrivacidade, seguranca: abaSeguranca }[aba];
     const passos = !precisaAceitar && aba === "perfil" ? primeirosPassos() : null;
     painel.replaceChildren(...[passos, await f()].filter(Boolean));
   }

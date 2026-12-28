@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, getDoc, setDoc, addDoc, writeBatch, increment, updateDoc, deleteDoc, collection, getDocs, serverTimestamp, Timestamp, deleteField }
+import { doc, getDoc, setDoc, addDoc, writeBatch, increment, updateDoc, deleteDoc, collection, getDocs, serverTimestamp, Timestamp, deleteField, query, where }
   from "firebase/firestore";
 
 const regras = readFileSync(fileURLToPath(new URL("../../firestore.rules", import.meta.url)), "utf8");
@@ -179,7 +179,7 @@ await negado("apagar favorito de outra pessoa", deleteDoc(doc(beto, "perfis/ana/
 await permitido("apagar o próprio favorito", deleteDoc(doc(ana, "perfis/ana/favoritos/c931541578c0f7f4")));
 
 // ---- outras coleções e exclusão
-// ---- sugestões (anônimas, só escrita)
+// ---- sugestões (anônimas por padrão; identificadas recebem resposta)
 const sug = (extra = {}) => ({ tipo: "ideia", texto: "Mostrar bolsas por curso", nota: 5, pagina: "index.html",
   dispositivo: "celular", instalado: true, versao: "web", criado_em: serverTimestamp(), ...extra });
 await permitido("sugestão sem login", addDoc(collection(anonimo, "sugestoes"), sug()));
@@ -187,7 +187,19 @@ await permitido("sugestão com login", addDoc(collection(ana, "sugestoes"), sug(
 await permitido("sugestão mínima (tipo, texto, data)", addDoc(collection(anonimo, "sugestoes"),
   { tipo: "problema", texto: "abc", criado_em: serverTimestamp() }));
 await permitido("sugestão com nota nula", addDoc(collection(anonimo, "sugestoes"), sug({ nota: null })));
-await negado("sugestão com uid ou e-mail (campo fora da lista)", addDoc(collection(ana, "sugestoes"), sug({ uid: "ana" })));
+await negado("sugestão com e-mail (campo fora da lista)", addDoc(collection(ana, "sugestoes"), sug({ email: "a@b.c" })));
+await negado("sugestão identificada sem login", addDoc(collection(anonimo, "sugestoes"), sug({ uid: "ana" })));
+await negado("sugestão identificada com o uid de outra pessoa", addDoc(collection(beto, "sugestoes"), sug({ uid: "ana" })));
+await negado("sugestão com nome e sem uid", addDoc(collection(ana, "sugestoes"), sug({ nome: "Ana" })));
+await negado("sugestão com nome longo", addDoc(collection(ana, "sugestoes"), sug({ uid: "ana", nome: "x".repeat(81) })));
+await negado("sugestão já com resposta", addDoc(collection(ana, "sugestoes"), sug({ uid: "ana", resposta: "oi" })));
+await permitido("sugestão identificada (para receber resposta)", setDoc(doc(ana, "sugestoes/da-ana"), sug({ uid: "ana", nome: "Ana" })));
+await permitido("a autora lê a própria sugestão", getDoc(doc(ana, "sugestoes/da-ana")));
+await permitido("a autora lista as próprias sugestões", getDocs(query(collection(ana, "sugestoes"), where("uid", "==", "ana"))));
+await negado("outra pessoa lê a sugestão identificada", getDoc(doc(beto, "sugestoes/da-ana")));
+await negado("listar as sugestões de outra pessoa", getDocs(query(collection(beto, "sugestoes"), where("uid", "==", "ana"))));
+await negado("a autora responde a si mesma", updateDoc(doc(ana, "sugestoes/da-ana"), { resposta: "ok", respondido_em: serverTimestamp() }));
+await negado("a autora altera o texto", updateDoc(doc(ana, "sugestoes/da-ana"), { texto: "trocado" }));
 await negado("sugestão com tipo inválido", addDoc(collection(anonimo, "sugestoes"), sug({ tipo: "spam" })));
 await negado("sugestão com texto curto", addDoc(collection(anonimo, "sugestoes"), sug({ texto: "ok" })));
 await negado("sugestão com mais de 2000 caracteres", addDoc(collection(anonimo, "sugestoes"), sug({ texto: "x".repeat(2001) })));
@@ -402,6 +414,15 @@ await negado("subtrair 1 sem apagar perfil", setDoc(cont(dani), soma("pesquisado
 await permitido("apagar perfil sem mexer no contador (site antigo)", deleteDoc(doc(dani, "perfis/dani")));
 await permitido("administrador lê as sugestões", getDocs(collection(chefeCont, "sugestoes")));
 await negado("administrador altera sugestão", setDoc(doc(chefeCont, "sugestoes/fixa"), sug({ texto: "trocado" })));
+await negado("administrador responde sugestão anônima (ninguém leria)", updateDoc(doc(chefeCont, "sugestoes/fixa"), { resposta: "ok", respondido_em: serverTimestamp() }));
+await negado("administrador altera o texto ao responder", updateDoc(doc(chefeCont, "sugestoes/da-ana"), { resposta: "ok", texto: "x", respondido_em: serverTimestamp() }));
+await negado("resposta com data forjada", updateDoc(doc(chefeCont, "sugestoes/da-ana"), { resposta: "ok", respondido_em: Timestamp.fromDate(new Date(2000, 0, 1)) }));
+await permitido("administrador responde sugestão identificada", updateDoc(doc(chefeCont, "sugestoes/da-ana"), { resposta: "Obrigado, vamos fazer.", respondido_em: serverTimestamp() }));
+await permitido("a autora lê a resposta", getDoc(doc(ana, "sugestoes/da-ana")));
+await negado("outra pessoa apaga a sugestão identificada", deleteDoc(doc(beto, "sugestoes/da-ana")));
+await permitido("a autora apaga a própria sugestão", deleteDoc(doc(ana, "sugestoes/da-ana")));
+await negado("apagar sugestão anônima sem ser admin", deleteDoc(doc(ana, "sugestoes/fixa")));
+await permitido("administrador apaga sugestão (ex.: teste)", deleteDoc(doc(chefeCont, "sugestoes/fixa")));
 
 await env.cleanup();
 console.log(falhas ? `\n${falhas} falha(s).` : "\nTodas as regras se comportaram como esperado.");

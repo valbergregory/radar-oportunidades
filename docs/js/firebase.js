@@ -54,14 +54,45 @@ export async function usuario() {
 
 // --------------------------------------------------------------- sugestões
 // Anônima: sem uid, e-mail ou qualquer identificador (ver firestore.rules).
-export async function enviarSugestao(campos) {
+// Anônima por padrão. Com { identificada: true } e login, grava o uid e o nome de
+// exibição do perfil, para que quem administra possa responder (e só a pessoa leia).
+export async function enviarSugestao(campos, { identificada = false } = {}) {
   const f = await iniciar();
   if (!f) throw new Error("contas desligadas");
   const ok = ["tipo", "texto", "nota", "pagina", "dispositivo", "instalado"];
   const doc = Object.fromEntries(ok.filter(k => k in campos).map(k => [k, campos[k]]));
   doc.versao = "web";
   doc.criado_em = f.S.serverTimestamp();
+  if (identificada) {
+    const u = await usuario();
+    if (!u) throw Object.assign(new Error("precisa entrar"), { code: "radar/sem-login" });
+    doc.uid = u.uid;
+    let nome = "";
+    try { const p = await lerPerfil(u.uid); nome = (p && p.nome_exibicao) || ""; } catch (e) { /* sem perfil */ }
+    nome = String(nome || u.displayName || "").trim().slice(0, 80);
+    if (nome) doc.nome = nome;
+  }
   await f.S.addDoc(f.S.collection(f.db, "sugestoes"), doc);
+}
+const refSugestoes = f => f.S.collection(f.db, "sugestoes");
+const comData = (d) => {
+  const x = d.data(), data = v => v && v.toDate ? v.toDate() : null;
+  return { id: d.id, ...x, criado_em: data(x.criado_em), respondido_em: data(x.respondido_em) };
+};
+// Sugestões identificadas da própria pessoa (as anônimas não têm dono e ninguém as lê pelo site).
+export async function minhasSugestoes(uid) {
+  const f = await iniciar();
+  const q = f.S.query(refSugestoes(f), f.S.where("uid", "==", uid));
+  return (await f.S.getDocs(q)).docs.map(comData).sort((a, b) => (b.criado_em || 0) - (a.criado_em || 0));
+}
+export async function apagarSugestao(id) {
+  const f = await iniciar();
+  await f.S.deleteDoc(f.S.doc(refSugestoes(f), id));
+}
+// Só quem administra; só nas identificadas (as regras conferem).
+export async function responderSugestao(id, resposta) {
+  const f = await iniciar();
+  await f.S.updateDoc(f.S.doc(refSugestoes(f), id), { resposta: String(resposta).trim().slice(0, 2000), respondido_em: f.S.serverTimestamp() });
 }
 
 // ---------------------------------------------------------- mural de ideias
@@ -395,6 +426,7 @@ export async function excluirConta(senha) {
     throw Object.assign(new Error("login recente necessário"), { code: "auth/requires-recent-login" });
   }
   await apagarIdeiasEApoios(f, u.uid);
+  for (const x of await minhasSugestoes(u.uid)) await apagarSugestao(x.id);
   for (const g of await listarGrupos(u.uid)) await apagarGrupo(u.uid, g.id);
   const estudos = await f.S.getDocs(refEstudos(f, u.uid));
   for (let i = 0; i < estudos.docs.length; i += 400) {
@@ -429,6 +461,7 @@ export async function exportar() {
                            : { id, removida: true });
   }
   const apoios = [...await meusApoios(u.uid)];
+  const sugestoes = (await minhasSugestoes(u.uid)).map(x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v instanceof Date ? v.toISOString() : v])));
   const grupos = (await listarGrupos(u.uid)).map(g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, iso(v)])));
   const estudos = (await listarEstudos(u.uid)).map(g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, iso(v)])));
   let filtros = null, uf = null;
@@ -442,6 +475,7 @@ export async function exportar() {
     favoritos,
     ideias_escritas: ideias,
     ideias_apoiadas: apoios,
+    sugestoes_identificadas: sugestoes,
     grupos,
     estudos,
     neste_aparelho: { filtros, meu_estado: uf },
@@ -467,9 +501,10 @@ export function traduzErro(e) {
     "auth/user-disabled": "Esta conta está desativada.",
     "auth/operation-not-allowed": "Este modo de entrada não está ativado.",
     // Sessão vencida ou regras do banco diferentes das do site (publicação fora de ordem).
-    "permission-denied": "O banco de dados recusou esta gravação. Saia e entre de novo; se continuar, " +
-      "avise quem cuida do Radar (as regras do banco podem estar desatualizadas).",
+    "permission-denied": "O banco de dados não permitiu esta operação. Saia e entre de novo. Se continuar, " +
+      "avise quem cuida do Radar, porque as regras do banco podem estar desatualizadas.",
     "unavailable": "Sem conexão com o banco de dados. Tente de novo em instantes.",
+    "radar/sem-login": "Entre na sua conta para enviar com o seu nome.",
   };
   return m[c] || "Não foi possível concluir agora. Tente de novo em instantes.";
 }
@@ -655,12 +690,8 @@ export async function contarIdeias(statusLista) {
 }
 
 export async function lerSugestoes(maximo = 30) {
-  const f = await iniciar(), col = f.S.collection(f.db, "sugestoes");
+  const f = await iniciar(), col = refSugestoes(f);
   const total = (await f.S.getCountFromServer(col)).data().count;
   const q = f.S.query(col, f.S.orderBy("criado_em", "desc"), f.S.limit(maximo));
-  const itens = (await f.S.getDocs(q)).docs.map(d => {
-    const x = d.data();
-    return { ...x, criado_em: x.criado_em && x.criado_em.toDate ? x.criado_em.toDate() : null };
-  });
-  return { total, itens };
+  return { total, itens: (await f.S.getDocs(q)).docs.map(comData) };
 }

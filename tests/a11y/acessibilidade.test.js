@@ -64,7 +64,7 @@ async function axe(p) {
     const { comAviso, ...resto } = opcoes;
     const c = await novoContexto(resto);
     if (!comAviso) await c.addInitScript(() => {
-      try { sessionStorage.setItem("radar-aviso-extensao", "1"); localStorage.setItem("radar-ok-privacidade", "2026-12-24"); } catch (e) { /* ok */ }
+      try { sessionStorage.setItem("radar-aviso-extensao", "1"); localStorage.setItem("radar-ok-privacidade", "2026-12-28"); } catch (e) { /* ok */ }
     });
     return c;
   };

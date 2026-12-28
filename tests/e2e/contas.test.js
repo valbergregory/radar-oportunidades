@@ -121,7 +121,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     const { comAviso, ...resto } = opcoes;
     const c = await novoContexto(resto);
     if (!comAviso) await c.addInitScript(() => {
-      try { sessionStorage.setItem("radar-aviso-extensao", "1"); localStorage.setItem("radar-ok-privacidade", "2026-12-24"); } catch (e) { /* ok */ }
+      try { sessionStorage.setItem("radar-aviso-extensao", "1"); localStorage.setItem("radar-ok-privacidade", "2026-12-28"); } catch (e) { /* ok */ }
     });
     return c;
   };
@@ -338,6 +338,22 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await espera(p, "Você já enviou várias mensagens agora") && (await sugestoes()).length === antesIsca, "sugestão: limite de 5 envios por sessão");
     await p.evaluate(() => sessionStorage.removeItem("radar-sugestoes-enviadas"));
     await p.click(".dialogo-sugestao button:has-text('Fechar')");
+    ok(await p.isChecked(".dialogo-sugestao input[name=modo][value=anonima]"), "sugestão: anônima é o padrão");
+
+    // tema: claro, escuro ou automático, guardado no aparelho
+    await p.selectOption("#escolha-tema", "escuro");
+    ok(await p.evaluate(() => document.documentElement.dataset.tema === "escuro" &&
+       getComputedStyle(document.body).backgroundColor === "rgb(15, 22, 32)"), "tema: escolher Escuro muda as cores");
+    ok(await p.evaluate(() => [...document.querySelectorAll("picture source")].every(s => s.media === "all")), "tema: brasão da Ufal na versão para fundo escuro");
+    await p.reload(); await p.waitForSelector("#escolha-tema");
+    ok(await p.evaluate(() => document.documentElement.dataset.tema === "escuro") && await p.inputValue("#escolha-tema") === "escuro",
+       "tema: a escolha continua depois de recarregar");
+    await p.selectOption("#escolha-tema", "auto");
+    ok(await p.evaluate(() => !document.documentElement.dataset.tema && localStorage.getItem("radar-tema") === null), "tema: Automático volta a seguir o aparelho");
+    // requisitos em uma linha nos cartões (para quem, taxa, duração)
+    await p.waitForSelector("#lista li");
+    ok(await p.locator("#lista .requisitos").count() > 0 &&
+       /^Requisitos (Para |.)/.test(await p.textContent("#lista .requisitos >> nth=0")), "lista: cartões mostram a linha de requisitos");
 
     // entrar: asterisco na mesma linha do rótulo e validação sem balão do navegador
     await p.goto(SITE + "entrar.html"); await p.waitForSelector("#email");
@@ -591,6 +607,18 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(id1 && valor(id1.status) === "recebida" && Number(id1.apoios.integerValue) === 0 && valor(id1.categoria) === "filtro" &&
        !Object.keys(id1).some(k => /autor|uid|email/.test(k)), "ideias: gravada sem autor, como recebida e sem apoios");
     ok((await colecao(`perfis/${uid}/minhas_ideias`)).length === 1, "ideias: autoria guardada só no perfil da pessoa");
+    // sugestão com nome, para receber resposta
+    await p.click("#dar-sugestao");
+    await p.locator(".dialogo-sugestao label.chip-check", { hasText: "Com o meu nome" }).click();
+    ok(await p.isVisible(".dialogo-sugestao a:has-text('Minha conta, Minhas sugestões')"), "sugestão com nome: explica onde chega a resposta");
+    await p.locator(".dialogo-sugestao label.chip-check", { hasText: "Problema" }).click();
+    await p.fill("#sugestao-texto", "O filtro de prazo some no celular.");
+    await p.click(".dialogo-sugestao button[type=submit]");
+    ok(await espera(p, "A resposta vai aparecer em Minha conta"), "sugestão com nome: confirma o envio");
+    await p.click(".dialogo-sugestao button:has-text('Fechar')");
+    const sgNome = (await colecao("sugestoes")).find(x => valor(x.uid) === uid);
+    ok(sgNome && valor(sgNome.texto) === "O filtro de prazo some no celular." && !Object.keys(sgNome).some(k => /email/.test(k)),
+       "sugestão com nome: gravada com o identificador da conta e sem e-mail");
     {
       const uid2 = await outraPessoa("colega@exemplo.invalid", "colega1234");
       const c2 = await contexto(navegador, { config: configJs(), largura: 1280 });
@@ -632,6 +660,15 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(textoPainel.includes("perfis criados") && textoPainel.includes("Por vínculo principal"), "admin: painel mostra as contas com perfil");
       ok(textoPainel.includes("ideias no mural") && textoPainel.includes("Planejada"), "admin: painel mostra as ideias por situação");
       ok(textoPainel.includes("sugestões recebidas"), "admin: painel mostra as sugestões anônimas");
+      ok(textoPainel.includes("Com nome") && textoPainel.includes("Anônima") && await q.locator("#painel .resposta-form").count() === 1,
+         "admin: diz quais têm nome e só essas podem ser respondidas");
+      await q.fill(`#resp-${sgNome.id}`, "Obrigado! Corrigimos o filtro.");
+      await q.locator(".resposta-form", { has: q.locator(`#resp-${sgNome.id}`) }).locator("button[type=submit]").click();
+      ok(await espera(q, "Resposta enviada."), "admin: responde a sugestão com nome");
+      const antesApagar = (await sugestoes()).length;
+      await q.locator(".lista-sugestoes li", { hasText: "Queria filtrar por curso de Penedo." }).locator("button:has-text('Apagar')").click();
+      await q.click(".dialogo-confirmar button:has-text('Apagar')");
+      ok(await espera(q, "Sugestão apagada.") && (await sugestoes()).length === antesApagar - 1, "admin: apaga uma sugestão (ex.: teste)");
       ok(!textoPainel.includes("Pessoa Teste") && !textoPainel.includes("@exemplo"), "admin: painel sem nome nem e-mail de ninguém");
       ok(c2.erros.length === 0, "ideias (colega): sem erros no console " + JSON.stringify(c2.erros));
       await c2.close();
@@ -639,6 +676,12 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     await p.goto(SITE + "admin.html"); await p.waitForSelector("#painel .aviso");
     ok((await p.textContent("#painel")).includes("só para quem administra") && await p.locator("#t-contas").count() === 0,
        "admin: quem não administra não vê o painel");
+    await p.goto(SITE + "conta.html?aba=sugestoes"); await p.waitForSelector(".sugestao-minha");
+    ok(await p.locator(".sugestao-minha").count() === 1 && (await p.textContent(".sugestao-minha")).includes("Obrigado! Corrigimos o filtro."),
+       "minhas sugestões: a pessoa vê só as com nome, com a resposta");
+    await p.click(".sugestao-minha button:has-text('Apagar')"); await p.click(".dialogo-confirmar button:has-text('Apagar')");
+    await p.waitForSelector("text=Você ainda não enviou sugestão com o seu nome");
+    ok(!(await sugestoes()).some(x => valor(x.uid) === uid), "minhas sugestões: a pessoa apaga a própria");
     await p.goto(SITE + "ideias.html?aba=minhas"); await p.waitForSelector(".ideia");
     ok((await p.textContent(".ideia")).includes("Planejada") && (await p.textContent(".ideia")).includes("Vamos fazer no próximo mês.") &&
        await p.locator(".ideia button:has-text('Editar')").count() === 0 && (await p.textContent(".ideia .apoiar")).includes("1"),
@@ -1185,7 +1228,7 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(await q.evaluate(() => document.getElementById("aviso-extensao")?.open === true), "aviso: Esc não fecha, é preciso dar o ok");
       await q.click("#aviso-entendi");
       ok(await q.locator("#aviso-extensao").count() === 0 &&
-         await q.evaluate(() => sessionStorage.getItem("radar-aviso-extensao") === "1" && localStorage.getItem("radar-ok-privacidade") === "2026-12-24"),
+         await q.evaluate(() => sessionStorage.getItem("radar-aviso-extensao") === "1" && localStorage.getItem("radar-ok-privacidade") === "2026-12-28"),
          "aviso: Entendi e concordo fecha e guarda o OK de privacidade");
       await q.reload(); await q.waitForSelector(".cartao"); await q.waitForTimeout(300);
       ok(await q.locator("#aviso-extensao").count() === 0, "aviso: não volta na mesma visita");
