@@ -432,3 +432,9 @@ class Sigaa(unittest.TestCase):
         self.assertIn("MESTRADO EM ENFERMAGEM", itens[0]["titulo"])
         self.assertIn("documentos.jsf?id=111", itens[0]["link"])
         self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2027-01-25")
+
+    def test_ancora_distingue_editais_da_mesma_lista(self):
+        a = radar.link_normalizado("https://sigaa.exemplo/lista.jsf?nivel=S#edital-01")
+        b = radar.link_normalizado("https://sigaa.exemplo/lista.jsf?nivel=S#edital-02")
+        self.assertNotEqual(a, b)
+        self.assertEqual(radar.link_normalizado("http://www.x.org/a/"), radar.link_normalizado("https://x.org/a"))

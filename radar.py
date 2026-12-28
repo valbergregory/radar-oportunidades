@@ -1391,9 +1391,12 @@ def carregar_manuais(caminho=None):
 
 
 def link_normalizado(link):
-    """Para comparar links: sem http/https, sem www., sem barra final e sem #."""
-    u = urlparse((link or "").split("#")[0])
-    return host(link) + u.path.rstrip("/") + (("?" + u.query) if u.query else "")
+    """Para comparar links: sem http/https, sem www. e sem barra final. A âncora
+    (#) fica: os coletores já a tiram dos links de página, e no SIGAA ela é o que
+    distingue um edital do outro na mesma lista."""
+    u = urlparse(link or "")
+    return (host(link) + u.path.rstrip("/") + (("?" + u.query) if u.query else "")
+            + (("#" + u.fragment) if u.fragment else ""))
 
 
 def aplicar_manuais(con, manuais):
