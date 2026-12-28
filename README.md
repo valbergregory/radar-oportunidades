@@ -304,6 +304,15 @@ primeira fonte de Ciências da religião. A FACEPE foi religada pela API do
 WordPress, porque o certificado voltou a valer. SBPC, FUNCAP e RSP continuam
 desligadas. Enfermagem passa a ter seleções pelas listas do SIGAA.
 
+**Consolidação (G6).** Entrou a ABM (Metalurgia, Materiais e Mineração), que
+publica notícias em cartões. O formato `blocos` lê só o título do cartão e o
+filtro deixa passar apenas chamadas, editais, prêmios e submissões. As revistas
+da UFMG e a REVER ganharam o ISSN no cadastro, isto é, os avisos delas contam
+sempre como chamada para publicação e mostram o Qualis. "Colóquio" passou a
+contar como evento. Um post repetido pelo WordPress (link terminado em "-2")
+deixou de aparecer duas vezes. ANPOF, SBS e SBEnBio ganharam termos para tirar
+notícias que não são oportunidade (lançamento de dossiê, balanço de evento).
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

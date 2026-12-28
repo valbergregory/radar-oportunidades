@@ -92,7 +92,7 @@ TIPOS = [  # a ordem importa, vale o primeiro que casar
     ("competicao", r"competic|olimpiad|hackathon|maratona de programacao|\bpremios?\b|"
                    r"concurso (de|para) (projetos|ideias|startups|inovac|fotografi|redac|artigos|"
                    r"monografi|tcc|dissertac|teses|trabalhos academicos)"),
-    ("evento", r"congresso|simposio|seminario|workshop|call for papers|"
+    ("evento", r"congresso|simposio|seminario|\bcoloquio|workshop|call for papers|"
                r"submissao de (trabalhos|artigos)|jornada|\bencontro\b|"
                r"comunicacao oral|poster"),
     # Chamada de revista (dossiê, número especial); num congresso, já ficou "evento" acima.
@@ -1626,6 +1626,12 @@ def anotar_outra_fonte(con, id_, nome):
         con.execute("UPDATE oportunidades SET tambem_em=? WHERE id=?", (json.dumps(outras + [nome]), id_))
 
 
+def link_sem_copia(link):
+    """Link normalizado sem o sufixo que o WordPress dá a um post repetido
+    (".../escola-de-verao/" e ".../escola-de-verao-2/" são o mesmo aviso)."""
+    return re.sub(r"(?<=[a-z])-[2-9]$", "", link_normalizado(link))
+
+
 def chave_do_grupo(grupos, l):
     """Grupo do edital em abertas(): a retificação ("... - Alteração") entra no grupo
     do edital de mesmo título; um título igual SEM sufixo e com outro link é outro
@@ -1634,9 +1640,9 @@ def chave_do_grupo(grupos, l):
     irmaos = [k for k in grupos if k[:2] == base]
     if SUFIXO.search(norm(l["titulo"])):
         return irmaos[0] if irmaos else base
-    link = link_normalizado(l["link"])
+    link = link_sem_copia(l["link"])
     for k in irmaos:
-        if all(SUFIXO.search(norm(x["titulo"])) or link_normalizado(x["link"]) == link for x in grupos[k]):
+        if all(SUFIXO.search(norm(x["titulo"])) or link_sem_copia(x["link"]) == link for x in grupos[k]):
             return k
     return base + (len(irmaos),) if irmaos else base
 
