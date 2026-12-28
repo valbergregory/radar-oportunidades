@@ -1226,6 +1226,8 @@ fontes:
     area_padrao: ensino
 
   - nome: SBEM (Educação Matemática)
+    ativa: false
+    motivo: "Domínio sbembrasil.org.br deixou de existir (o endereço não é encontrado) desde 25/12/2026. Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
