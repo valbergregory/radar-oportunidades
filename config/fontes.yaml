@@ -1001,7 +1001,7 @@ fontes:
     url: https://www.anpof.org/agenda/lancamentos-e-chamadas-de-revistas
     padrao_link: /agenda/lancamentos-e-chamadas-de-revistas/.+
     exigir: chamada|dossie|submiss|call for
-    ignorar: ^\d\d/\d\d/\d{4}
+    ignorar: ^\d\d/\d\d/\d{4}|^lancamento
     max_itens: 20
     tipo_padrao: publicacao
     area_padrao: filosofia
@@ -1110,7 +1110,7 @@ fontes:
     pagina: https://sbsociologia.org.br/
     formato: wordpress
     exigir: edital|chamada|chamamento|convocatoria|inscri|submiss|premio|selecao|bolsa|encontro|congresso|seminario|simposio|coloquio|site oficial
-    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta 
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |recebe recorde
     dias_max: 120
     tipo_padrao: evento
     area_padrao: sociologia
@@ -1173,6 +1173,20 @@ fontes:
     tipo_padrao: evento
     area_padrao: materiais
 
+  - nome: ABM (Metalurgia, Materiais e Mineração)
+    # Notícias em cartões (título em .card-title). Quase tudo é notícia do setor;
+    # ficam só chamadas, editais, prêmios e submissões. Calibrada na semana 6.
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    url: https://abmbrasil.com.br/noticias
+    formato: blocos
+    seletor_item: a.card[href*='/noticia/']
+    seletor_titulo: .card-title
+    exigir: chamada|edital|inscri|submiss|premio|bolsa|call for
+    ignorar: resultado|vencedor|premiad|curso
+    area_padrao: materiais
+
   - nome: ANPPOM (Música)
     uf: ""
     alcance: nacional
@@ -1210,7 +1224,7 @@ fontes:
     pagina: https://sbenbio.org.br/
     formato: wordpress
     exigir: edital|chamada|chamamento|inscri|submiss|premio|selecao|bolsa|pos-doutorado|congresso|encontro|seminario|simposio|coloquio|prorrog|enebio|erebio
-    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|informacoes importantes|recordes
+    ignorar: resultado|homologa|falecimento|pesar|nota |assembleia|posse|manifesto|carta |boletim|anuidade|diretoria|recesso|informacoes importantes|recordes|ficar na memoria|balanco
     dias_max: 120
     tipo_padrao: evento
     area_padrao: ensino
@@ -1286,6 +1300,7 @@ fontes:
     idioma: pt
     # Revista de música. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/permusi/announcement
+    issn: ["2317-6377"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament
@@ -1299,6 +1314,7 @@ fontes:
     idioma: pt
     # Revista do PPG em Artes da Escola de Belas Artes. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/revistapos/announcement
+    issn: ["2238-2046"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament
@@ -1312,6 +1328,7 @@ fontes:
     idioma: pt
     # Revista de Estudos da Linguagem. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/relin/announcement
+    issn: ["2237-2083"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament|suspens|esclarecimento
@@ -1325,6 +1342,7 @@ fontes:
     idioma: pt
     # Revista de Estudos de Literatura. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/aletria/announcement
+    issn: ["2317-2096"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament
@@ -1338,6 +1356,7 @@ fontes:
     idioma: pt
     # Revista de Estudos Românicos. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/caligrama/announcement
+    issn: ["2238-3824"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament
@@ -1351,6 +1370,7 @@ fontes:
     idioma: pt
     # Revista Brasileira de Pesquisa em Educação em Ciências. Página de avisos do OJS da UFMG (o feed Atom vem com data malformada).
     url: https://periodicos.ufmg.br/index.php/rbpec/announcement
+    issn: ["1984-2686"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament
@@ -1365,6 +1385,7 @@ fontes:
     # Revista de Estudos da Religião (PUC-SP). Página de avisos do OJS: os
     # dossiês com chamada aberta. Primeira fonte de Ciências da religião (G5).
     url: https://revistas.pucsp.br/index.php/rever/announcement
+    issn: ["1677-1222"]
     padrao_link: /announcement/view/\d+
     exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
     ignorar: resultado|publicad|lancament|comunicado|atualizacao de perfil

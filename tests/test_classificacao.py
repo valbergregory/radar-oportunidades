@@ -76,6 +76,18 @@ class Tipos(unittest.TestCase):
         self.confere("Edital com vagas de bolsa de iniciação científica", "bolsa")
 
 
+class TiposSemana6(unittest.TestCase):
+    def test_coloquio_e_evento(self):
+        tipo = lambda t: radar.classificar_tipo(radar.norm(t), None)
+        self.assertEqual(tipo("Chamada para comunicações - Colóquio Pablo Rubén Mariconda"), "evento")
+
+    def test_aviso_de_revista_com_issn_e_publicacao(self):
+        revista = {"issn": ["2238-3824"], "tipo_padrao": "publicacao"}
+        for t in ("Chamada para submissões / Call for papers - Dossiê temático da revista",
+                  "CHAMADA: Aletria – seção Varia", "Chamada para o volume temático"):
+            self.assertEqual(radar.tipo_do_item(radar.norm(t), revista), "publicacao", t)
+
+
 class TiposEAreasDoLevantamento(unittest.TestCase):
     AREAS = radar.juntar_termos({
         "sistemas-de-informacao": {"termos": ["sistemas de informação"], "termos_extras": ["sistema de informacao"]},
@@ -405,3 +417,11 @@ class LeituraDoEdital(unittest.TestCase):
 
     def test_texto_sem_nada(self):
         self.assertIsNone(radar.leitura_do_edital(""))
+
+
+class CopiaDoWordpress(unittest.TestCase):
+    def test_sufixo_de_copia_e_o_mesmo_link(self):
+        a = radar.link_sem_copia("https://www.x.org/v1/sbf/escola-de-verao/")
+        self.assertEqual(a, radar.link_sem_copia("https://www.x.org/v1/sbf/escola-de-verao-2/"))
+        self.assertNotEqual(radar.link_sem_copia("https://x.org/edital-01-2026"), radar.link_sem_copia("https://x.org/edital-01-2027"))
+        self.assertNotEqual(radar.link_sem_copia("https://x.org/bolsa/1"), radar.link_sem_copia("https://x.org/bolsa/2"))

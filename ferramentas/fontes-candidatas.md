@@ -67,6 +67,12 @@ Semana 5 (G5, pós-graduação do Nordeste e áreas sem fonte), conferidas em 28
 | Ciências da religião | REVER (PUC-SP) | revistas.pucsp.br/index.php/rever/announcement | html | Chamadas de dossiê |
 | Várias (fomento PE) | FACEPE (religada) | www.facepe.br (API do WordPress) | wordpress | O certificado voltou a valer; o site mudou e as páginas de edital ficam em www2.facepe.br |
 
+Semana 6 (G6, consolidação), conferida em 29/12/2026:
+
+| Área | Fonte | Listagem | Formato | Observação |
+|---|---|---|---|---|
+| Materiais | ABM | abmbrasil.com.br/noticias (cartões com título próprio) | blocos | Quase tudo é notícia do setor; ficam só chamadas, editais, prêmios e submissões |
+
 ## Bloqueadas (depende de liberar o site na rede)
 
 | Área | Candidatas |
@@ -77,7 +83,8 @@ Semana 5 (G5, pós-graduação do Nordeste e áreas sem fonte), conferidas em 28
 - SIGAA da UFS: robots.txt proíbe `/sigaa/public/`.
 - SIGAA da UFRB: robots.txt proíbe tudo.
 - SIGAA da UFRN e da UFPB: a lista só aparece com login (gov.br) ou formulário.
-- SIGAA da Ufal, UFERSA, UNIVASF e UFOB: não responderam na conferência (28/12/2026). Tentar de novo.
+- SIGAA da Ufal: não respondeu de novo em 29/12/2026 (o servidor não é alcançado pela internet).
+- SIGAA da UFERSA, UNIVASF e UFOB: não responderam na conferência (28/12/2026). Tentar de novo.
 - SIGAA da UFPI: certificado inválido (cadeia incompleta).
 - SIGAA da UNILAB: redireciona para outro endereço (sig.unilab.edu.br), ainda não conferido.
 - SBPC e FUNCAP: certificado continua com cadeia incompleta (28/12/2026).
@@ -115,8 +122,6 @@ Semana 5 (G5, pós-graduação do Nordeste e áreas sem fonte), conferidas em 28
 - ANTAC (Ambiente construído) e SBA (Automática): sem feed nem lista de notícias
   que o robô consiga ler (a SBA repete o mesmo título em todos os links).
 - ABENGE: o site novo (admin.abenge.org.br) não abriu na conferência.
-- ABM (Materiais): a lista de notícias tem link próprio (/noticia/...), mas ainda
-  falta calibrar o filtro. Fica para a semana 6.
 - ANPOLL, ABRALIC e GEL (Letras), ANPAP e ABRACE (Artes) e SBGf (Geofísica):
   sites montados por JavaScript ou sem notícias datadas.
 - SBC (Computação): o portal não respondeu no tempo da coleta.
