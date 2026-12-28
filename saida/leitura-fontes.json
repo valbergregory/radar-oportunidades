@@ -150,8 +150,8 @@
   "abertos": 2
  },
  "FCT (Portugal)": {
-  "analisados": 7,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 7
  },
  "Campus France (Eiffel)": {
@@ -172,7 +172,7 @@
  "ANPEd": {
   "analisados": 40,
   "erro": null,
-  "abertos": 1
+  "abertos": 2
  },
  "ABRALIN": {
   "analisados": 40,
@@ -207,7 +207,7 @@
  "SBF (Física)": {
   "analisados": 40,
   "erro": null,
-  "abertos": 27
+  "abertos": 26
  },
  "Ministério da Saúde (formação em saúde)": {
   "analisados": 15,
@@ -237,7 +237,7 @@
  "ANPOF (Filosofia)": {
   "analisados": 20,
   "erro": null,
-  "abertos": 11
+  "abertos": 10
  },
  "ANPOF (eventos)": {
   "analisados": 20,
@@ -277,7 +277,7 @@
  "SBS (Sociologia)": {
   "analisados": 30,
   "erro": null,
-  "abertos": 5
+  "abertos": 4
  },
  "ABRAPSO (Psicologia Social)": {
   "analisados": 30,
@@ -299,6 +299,11 @@
   "erro": null,
   "abertos": 1
  },
+ "ABM (Metalurgia, Materiais e Mineração)": {
+  "analisados": 26,
+  "erro": null,
+  "abertos": 1
+ },
  "ANPPOM (Música)": {
   "analisados": 30,
   "erro": null,
@@ -312,7 +317,7 @@
  "SBEnBio (Ensino de Biologia)": {
   "analisados": 30,
   "erro": null,
-  "abertos": 1
+  "abertos": 0
  },
  "ABRAPEC (Ensino de Ciências)": {
   "analisados": 30,

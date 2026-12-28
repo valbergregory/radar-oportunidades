@@ -882,14 +882,6 @@ SUMMARY:Prazo: VIII Escola de Verão de Física de Curitiba
 URL:https://www.sbfisica.org.br/v1/sbf/viii-escola-de-verao-de-fisica-de-curitiba-2/
 END:VEVENT
 BEGIN:VEVENT
-UID:9975983c153d567d@radar-oportunidades
-DTSTAMP:20261228T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Prazo: VIII Escola de Verão de Física de Curitiba
-URL:https://www.sbfisica.org.br/v1/sbf/viii-escola-de-verao-de-fisica-de-curitiba/
-END:VEVENT
-BEGIN:VEVENT
 UID:b64d653048e2102a@radar-oportunidades
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270125

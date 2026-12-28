@@ -17,8 +17,6 @@
   https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
 - **Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas** (FAPESP (oportunidades), 31/12/2026)  
   https://oportunidades.fapesp.br/governanca-de-mudancas-ambientais-globais-fgvearth/9991/
-- **Chamada FAPEMIG 004/2026 - Participação Coletiva em Eventos Técnicos no País - 3ª Entrada** (FAPEMIG, 31/12/2026)  
-  https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-004-2026-participacao-coletiva-em-eventos-tecnicos-no-pais-3a-entrada
 - **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
   https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **Prêmio Mulheres das Águas: prazo de inscrição é prorrogado até 04/01/2027** (Ministério da Pesca e Aquicultura, 04/01/2027)  
@@ -76,6 +74,8 @@
   https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-selecao-publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
 - **Facepe prorroga o prazo de inscrições no edital Pró-Startups: Operação (33/2026)** (FACEPE, 29/09/2027)  
   https://www2.facepe.br/facepe-prorroga-o-prazo-de-inscricoes-no-edital-pro-startups-operacao-33-2026/
+- **Chamada pública disponibiliza R$ 81 milhões para iniciativas de descarbonização nos setores da siderurgia e cimento** (ABM (Metalurgia, Materiais e Mineração), prazo não identificado)  
+  https://abmbrasil.com.br/noticia/chamada-publica-disponibiliza-r-81-milhoes-para-iniciativas-de-descarbonizacao-nos-setores-da-siderurgia-e-cimento
 
 ## Bolsas (novidades)
 
