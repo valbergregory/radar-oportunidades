@@ -135,7 +135,8 @@ service cloud.firestore {
           || (d.termos_versao != antes.termos_versao && d.consentimento_em == request.time);
     }
 
-    // Sugestão da fase de testes: anônima (sem uid nem e-mail), campos e tamanhos fechados.
+    // Sugestão: anônima por padrão (sem uid nem e-mail). Com login, pode trazer o próprio uid e o
+    // nome de exibição para receber resposta. Campos e tamanhos fechados; nunca e-mail.
     function sugestaoValida(d) {
       return d.keys().hasOnly(['tipo', 'texto', 'nota', 'pagina', 'dispositivo', 'instalado', 'versao', 'criado_em', 'uid', 'nome'])
         && d.keys().hasAll(['tipo', 'texto', 'criado_em'])
