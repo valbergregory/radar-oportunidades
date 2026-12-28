@@ -293,6 +293,17 @@ PÓS, RELIN, Aletria, Caligrama e RBPEC (UFMG). SBF e ABCM foram religadas, porq
 os sites voltaram. ANPUH e SBQ ficaram desligadas (`ativa: false`) até os sites
 voltarem.
 
+**Seleções de pós-graduação do Nordeste e áreas sem fonte (G5).** Entraram as
+listas públicas de processos seletivos de mestrado e doutorado do SIGAA da UFPE,
+UFCG, UFCA e UFMA. As três primeiras usam o formato novo `sigaa`, que lê a
+tabela (edital, cursos e período de inscrições) e põe o período como prazo. Ou
+seja, cada seleção entra com o curso no título e a área sai do nome do programa.
+Como o SIGAA não tem página própria por edital, o link é a lista com uma âncora
+e o robô não tenta abrir detalhes. Entrou também a revista REVER (PUC-SP), a
+primeira fonte de Ciências da religião. A FACEPE foi religada pela API do
+WordPress, porque o certificado voltou a valer. SBPC, FUNCAP e RSP continuam
+desligadas. Enfermagem passa a ter seleções pelas listas do SIGAA.
+
 ## Contas (opcional)
 
 O site é aberto a todos. Quem quiser pode criar uma conta (Firebase

@@ -448,16 +448,20 @@ fontes:
     ignorar: resultado|homologa|classificad|convoca|retifica|lista d|ausencia de recursos|webinar
 
   - nome: FACEPE
-    # Desligada em 04/12/2026: o site responde com certificado inválido (falha na
-    # verificação TLS). Não desligamos a verificação; volta quando o site corrigir.
-    ativa: false
-    motivo: "Erro de certificado"
+    # Desligada em 04/12/2026 por certificado inválido; religada em 28/12/2026 (o
+    # certificado voltou a valer). O site virou WordPress e a página de editais só
+    # tem menus: usamos as notícias pela API, que anunciam editais e prorrogações.
     publico_padrao: [pesquisador]
     uf: "PE"
     alcance: estadual
     idioma: pt
-    url: https://www.facepe.br/editais/todos/?c=aberto
-    padrao_link: facepe\.br/editais?/
+    url: https://www.facepe.br/wp-json/wp/v2/posts?per_page=40&_fields=date,title,link,excerpt
+    pagina: https://www.facepe.br/editais/todos/?c=aberto
+    formato: wordpress
+    exigir: edital|chamada|bolsas?|prorroga|inscric|programa
+    ignorar: resultado|pagamento|indisponivel|suspens|contemplad|recebem|encerra|cronograma|diretrizes para participacao
+    dias_max: 90
+    tipo_padrao: fomento
 
   - nome: FAPESB
     # O endereço antigo (fapesb.ba.gov.br) leva ao portal do governo da Bahia. A
@@ -1354,6 +1358,71 @@ fontes:
     tipo_padrao: publicacao
     area_padrao: ensino
 
+  - nome: REVER (PUC-SP)
+    uf: ""
+    alcance: nacional
+    idioma: pt
+    # Revista de Estudos da Religião (PUC-SP). Página de avisos do OJS: os
+    # dossiês com chamada aberta. Primeira fonte de Ciências da religião (G5).
+    url: https://revistas.pucsp.br/index.php/rever/announcement
+    padrao_link: /announcement/view/\d+
+    exigir: chamada|dossie|edicao (tematica|especial)|numero (tematico|especial)|call for|submiss
+    ignorar: resultado|publicad|lancament|comunicado|atualizacao de perfil
+    max_itens: 10
+    tipo_padrao: publicacao
+    area_padrao: ciencias-da-religiao
+
+  # ------------------ G5: seleções de pós-graduação do Nordeste (verificadas em 28/12/2026)
+  # Lista pública de processos seletivos stricto sensu do SIGAA (sem robots.txt).
+  # O curso entra no título, então a área sai do nome do programa. Formato "sigaa"
+  # para a lista em tabela, "blocos" para a página nova em cartões (UFMA). Nas
+  # outras federais a lista não serve (robots.txt, login, certificado, sem
+  # resposta); ver ferramentas/fontes-candidatas.md.
+  - nome: UFPE (seleções de pós-graduação)
+    publico_padrao: [mestrado, doutorado]
+    uf: "PE"
+    alcance: nacional
+    idioma: pt
+    url: https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S
+    formato: sigaa
+    ignorar: mobilidade|docentes?\b|visiting|professor visitante|pos-doutorado|resultado|retifica
+    tipo_padrao: pos-graduacao
+
+  - nome: UFCG (seleções de pós-graduação)
+    publico_padrao: [mestrado, doutorado]
+    uf: "PB"
+    alcance: nacional
+    idioma: pt
+    url: https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S
+    formato: sigaa
+    ignorar: mobilidade|docentes?\b|visiting|professor visitante|pos-doutorado|resultado|retifica
+    tipo_padrao: pos-graduacao
+
+  - nome: UFCA (seleções de pós-graduação)
+    publico_padrao: [mestrado, doutorado]
+    uf: "CE"
+    alcance: nacional
+    idioma: pt
+    url: https://sigaa.ufca.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S
+    formato: sigaa
+    ignorar: mobilidade|docentes?\b|visiting|professor visitante|pos-doutorado|resultado|retifica
+    tipo_padrao: pos-graduacao
+
+  - nome: UFMA (seleções de pós-graduação)
+    publico_padrao: [mestrado, doutorado]
+    uf: "MA"
+    alcance: nacional
+    idioma: pt
+    # Página nova do SIGAA em cartões: título do edital, curso, período e link
+    # "Edital e documentos" (documentos.jsf?id=...).
+    url: https://sigaa.ufma.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S
+    formato: blocos
+    seletor_item: .br-card
+    seletor_titulo: .card-header
+    texto_link: edital e documentos
+    ignorar: resultado|homologa|retifica
+    tipo_padrao: pos-graduacao
+
   # ------------------------------------------- Estágios e empregos (modelo)
   # Nenhuma fonte ativa ainda: os tipos "estagio" e "emprego" já existem no site
   # (aparecem como "em breve" enquanto não houver itens). Para cadastrar uma,
@@ -1401,5 +1470,5 @@ fontes:
   #   - OBI: voltada a estudantes do ensino fundamental e médio.
   #   - aber.org.br é a Associação Brasileira de Encadernação e Restauro, não a
   #     de Estudos Regionais e Urbanos (ENABER).
-  # A acrescentar: seleções de pós da UFAL (SIGAA, depende de JavaScript),
+  # A acrescentar: seleções de pós da UFAL (o SIGAA da Ufal não respondeu em 28/12/2026),
   # um agregador de concursos e uma fonte de vagas e estágios em TI.
