@@ -613,11 +613,24 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       await q.click(".moderacao button[type=submit]");
       ok(await espera(q, "Ideia atualizada."), "ideias: administrador muda a situação e responde");
       await q.click("#acao-conta");
-      ok(await q.getAttribute("#menu-conta a.menu-admin", "href") === "ideias.html", "menu da conta: administrador vê \"Administração do mural\"");
+      ok(await q.locator("#menu-conta a.menu-admin").first().getAttribute("href") === "ideias.html", "menu da conta: administrador vê \"Administração do mural\"");
+      ok(await q.locator("#menu-conta a.menu-admin").nth(1).getAttribute("href") === "admin.html", "menu da conta: administrador vê \"Painel de administração\"");
       await q.keyboard.press("Escape");
+      // painel de administração: só números (contador anônimo, ideias, sugestões)
+      const [cont] = await colecao("estatisticas");
+      ok(cont && Number(cont.perfis.integerValue) >= 1 && cont.por_vinculo, "contador: criar o perfil pelo site soma 1 " + JSON.stringify(cont));
+      await q.goto(SITE + "admin.html"); await q.waitForSelector("#t-contas");
+      const textoPainel = await q.textContent("#painel");
+      ok(textoPainel.includes("perfis criados") && textoPainel.includes("Por vínculo principal"), "admin: painel mostra as contas com perfil");
+      ok(textoPainel.includes("ideias no mural") && textoPainel.includes("Planejada"), "admin: painel mostra as ideias por situação");
+      ok(textoPainel.includes("sugestões recebidas"), "admin: painel mostra as sugestões anônimas");
+      ok(!textoPainel.includes("Pessoa Teste") && !textoPainel.includes("@exemplo"), "admin: painel sem nome nem e-mail de ninguém");
       ok(c2.erros.length === 0, "ideias (colega): sem erros no console " + JSON.stringify(c2.erros));
       await c2.close();
     }
+    await p.goto(SITE + "admin.html"); await p.waitForSelector("#painel .aviso");
+    ok((await p.textContent("#painel")).includes("só para quem administra") && await p.locator("#t-contas").count() === 0,
+       "admin: quem não administra não vê o painel");
     await p.goto(SITE + "ideias.html?aba=minhas"); await p.waitForSelector(".ideia");
     ok((await p.textContent(".ideia")).includes("Planejada") && (await p.textContent(".ideia")).includes("Vamos fazer no próximo mês.") &&
        await p.locator(".ideia button:has-text('Editar')").count() === 0 && (await p.textContent(".ideia .apoiar")).includes("1"),
