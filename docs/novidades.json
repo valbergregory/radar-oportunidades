@@ -2,6 +2,18 @@
   "nota": "Escrito à mão pela equipe uma vez por semana (segunda-feira). O robô não mexe neste arquivo. A semana mais recente fica em primeiro lugar.",
   "semanas": [
     {
+      "inicio": "2026-12-28",
+      "fim": "2027-01-03",
+      "itens": [
+        "Mais de 30 fontes oficiais novas. Ao todo são 72. Só duas das 49 áreas ainda não têm fonte.",
+        "Saúde e Agrárias com Ministério da Saúde (residências e PET-Saúde), Fiocruz, Ministério da Pesca, Ciência do Solo e ensino de Odontologia.",
+        "Humanas e Sociais com associações de Filosofia, Antropologia, Serviço Social, Geografia, Comunicação, Ciência Política, Sociologia e Psicologia Social.",
+        "Engenharias, Letras e Artes com Engenharia Sanitária, Física, Materiais, Geologia, Funarte, música, cinema e revistas de Letras, Artes e Ensino de Ciências.",
+        "Quem entra sem conta vê a cada visita o aviso sobre o projeto de extensão, com o OK sobre cookies e armazenamento no aparelho.",
+        "Esta lista de novidades, atualizada uma vez por semana."
+      ]
+    },
+    {
       "inicio": "2026-12-21",
       "fim": "2026-12-27",
       "itens": [
