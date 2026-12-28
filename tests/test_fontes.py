@@ -130,7 +130,7 @@ class Fontes(unittest.TestCase):
         import yaml
         fontes = yaml.safe_load(Path("config/fontes.yaml").read_text(encoding="utf-8"))["fontes"]
         for f in fontes:
-            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress", "pagina-evento", "blocos", "nuxt", "programa"), f["nome"])
+            self.assertIn(f.get("formato", "html"), ("html", "rss", "plone", "wordpress", "pagina-evento", "blocos", "nuxt", "programa", "sigaa"), f["nome"])
             self.assertIn(f.get("alcance"), ("local", "estadual", "nacional", "internacional"), f["nome"])
             for chave in ("exigir", "ignorar", "padrao_link", "limpar_titulo"):
                 for cfg in (f, f.get("reserva") or {}):
@@ -401,3 +401,34 @@ class RobotsComCuringas(unittest.TestCase):
     def test_crawl_delay_continua(self):
         r = self.regras("User-agent: *", "Crawl-delay: 10", "Allow: /a/*", "Disallow: /")
         self.assertEqual(r.crawl_delay("*"), 10)
+
+
+class Sigaa(unittest.TestCase):
+    """Listas públicas de processos seletivos do SIGAA (G5)."""
+
+    def test_tabela_um_item_por_edital_com_cursos_e_prazo(self):
+        fonte = {"url": "file:tests/amostras/sigaa-tabela.html", "pagina": "https://sigaa.exemplo/lista.jsf"}
+        itens = radar.coletar_sigaa(fonte)
+        self.assertEqual(len(itens), 2)
+        primeiro = itens[0]
+        self.assertEqual(primeiro["titulo"], "EDITAL PPGX 01-2027 REGULAR \u2013 QUÍMICA (mestrado), QUÍMICA (doutorado)")
+        self.assertTrue(primeiro["link"].startswith("https://sigaa.exemplo/lista.jsf#edital-ppgx-01-2027"))
+        self.assertNotEqual(primeiro["link"], itens[1]["link"])
+        self.assertEqual(radar.extrair_prazo(primeiro["contexto"]), "2027-01-20")
+        self.assertEqual(radar.extrair_prazo(itens[1]["contexto"]), "2027-02-14")
+
+    def test_tabela_sem_coluna_nivel_junta_edital_repetido(self):
+        itens = radar.coletar_sigaa({"url": "file:tests/amostras/sigaa-tabela-sem-nivel.html"})
+        self.assertEqual(len(itens), 1)
+        self.assertEqual(itens[0]["titulo"], "Edital nº 02/2027 - Seleção 2027.1 \u2013 ENFERMAGEM")
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2027-01-14")
+
+    def test_cartoes_lidos_como_blocos(self):
+        fonte = {"url": "file:tests/amostras/sigaa-cartoes.html", "formato": "blocos",
+                 "seletor_item": ".br-card", "seletor_titulo": ".card-header",
+                 "texto_link": "edital e documentos"}
+        itens = radar.coletar_blocos(fonte)
+        self.assertEqual(len(itens), 1)
+        self.assertIn("MESTRADO EM ENFERMAGEM", itens[0]["titulo"])
+        self.assertIn("documentos.jsf?id=111", itens[0]["link"])
+        self.assertEqual(radar.extrair_prazo(itens[0]["contexto"]), "2027-01-25")

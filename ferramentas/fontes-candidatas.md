@@ -57,6 +57,16 @@ Semana 4 (G4, Engenharias, Letras e Artes), conferidas em 24/12/2026:
 | Letras e linguística | RELIN, Aletria e Caligrama (UFMG) | periodicos.ufmg.br/…/announcement | html | Chamadas de dossiê |
 | Ensino | RBPEC (UFMG), ABRAPEC, SBEnBio e SBEM | periodicos.ufmg.br, abrapec.net, sbenbio.org.br e sbembrasil.org.br | html, wordpress e rss | A SBEM tem RSS do Joomla |
 
+Semana 5 (G5, pós-graduação do Nordeste e áreas sem fonte), conferidas em 28/12/2026:
+
+| Área | Fonte | Listagem | Formato | Observação |
+|---|---|---|---|---|
+| Várias (pós) | UFPE, UFCG e UFCA | sigaa.…/sigaa/public/processo_seletivo/lista.jsf (stricto sensu) | sigaa | Tabela do SIGAA; o prazo vem do período de inscrições. Sem página própria por edital |
+| Várias (pós) | UFMA | sigaa.ufma.br, mesma lista em cartões | blocos | Link para "Edital e documentos" |
+| Enfermagem | (pelas seleções acima) | — | — | UFPE e outras abrem seleções de mestrado e doutorado em Enfermagem |
+| Ciências da religião | REVER (PUC-SP) | revistas.pucsp.br/index.php/rever/announcement | html | Chamadas de dossiê |
+| Várias (fomento PE) | FACEPE (religada) | www.facepe.br (API do WordPress) | wordpress | O certificado voltou a valer; o site mudou e as páginas de edital ficam em www2.facepe.br |
+
 ## Bloqueadas (depende de liberar o site na rede)
 
 | Área | Candidatas |
@@ -64,6 +74,15 @@ Semana 4 (G4, Engenharias, Letras e Artes), conferidas em 24/12/2026:
 
 ## Inviáveis por enquanto
 
+- SIGAA da UFS: robots.txt proíbe `/sigaa/public/`.
+- SIGAA da UFRB: robots.txt proíbe tudo.
+- SIGAA da UFRN e da UFPB: a lista só aparece com login (gov.br) ou formulário.
+- SIGAA da Ufal, UFERSA, UNIVASF e UFOB: não responderam na conferência (28/12/2026). Tentar de novo.
+- SIGAA da UFPI: certificado inválido (cadeia incompleta).
+- SIGAA da UNILAB: redireciona para outro endereço (sig.unilab.edu.br), ainda não conferido.
+- SBPC e FUNCAP: certificado continua com cadeia incompleta (28/12/2026).
+- RSP (Enap): a página de avisos responde 403 (28/12/2026).
+- Horizonte (PUC Minas) e Numen (UFJF), Ciências da religião: sem chamadas nos avisos. Religare (UFPB) não respondeu.
 - ANPEPP (Psicologia): robots.txt proíbe robôs.
 - Intercom (Comunicação): HTTP 403.
 - SBZ (Zootecnia): robots.txt proíbe robôs.

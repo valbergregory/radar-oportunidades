@@ -1189,6 +1189,9 @@ def prorrogar(con, id_, novo, fonte):
     return True
 
 
+SEM_PAGINA_PROPRIA = {"sigaa"}  # formatos cujos itens não têm página de detalhe
+
+
 def enriquecer(con, areas, cfg_fontes=(), limite=60):
     """Abre a página de cada edital para achar prazo, área e se já encerrou. Se a
     página não traz o prazo, lê os PDFs de edital e retificação anexos.
@@ -1212,6 +1215,11 @@ def enriquecer(con, areas, cfg_fontes=(), limite=60):
     for l in linhas:
         site = urlparse(l["link"]).netloc
         if fora.get(site, 0) >= 2:  # site recusando conexão: fica para a próxima
+            continue
+        if fontes.get(l["fonte"], {}).get("formato") in SEM_PAGINA_PROPRIA:
+            # o "link" é a própria lista (com âncora): nada a abrir, a lista já deu o prazo
+            con.execute("UPDATE oportunidades SET detalhe=?, lido_em=? WHERE id=?",
+                        (VERSAO_LEITURA, HOJE.isoformat(), l["id"]))
             continue
         pagina = detalhar(l["link"], plone=site in plone)
         if pagina is None:
@@ -1426,13 +1434,60 @@ def ja_manual(item, fonte, manuais):
     return None
 
 
+def coletar_sigaa(fonte):
+    """Lista pública de processos seletivos do SIGAA em tabela (ex.: UFPE). Cada
+    edital é uma linha "agrupador" seguida das linhas de curso, nível, vagas e
+    período de inscrições; as colunas variam entre universidades (UFS tem
+    "Nível", UFPE não) e são achadas pelo cabeçalho. O detalhe abre por
+    formulário (JSF), sem endereço próprio: o link é a própria lista, com uma
+    âncora pelo título."""
+    sopa = BeautifulSoup(baixar(fonte["url"]), "html.parser")
+    tabela = sopa.select_one("table.listagem")
+    if tabela is None:
+        return []
+    cabecalho = [norm(th.get_text(" ")) for th in tabela.select("thead th")]
+    coluna = lambda nome: next((n for n, c in enumerate(cabecalho) if c.startswith(nome)), None)
+    c_curso, c_nivel, c_periodo = coluna("curso"), coluna("nivel"), coluna("periodo")
+    if c_curso is None or c_periodo is None:
+        raise ValueError("tabela do SIGAA sem as colunas Curso e Período")
+    itens, atual = [], None
+    for tr in tabela.select("tr"):
+        agrupador = tr.select_one("td.agrupador")
+        if agrupador is not None:
+            titulo = limpar(agrupador.get_text(" ")).lstrip("\u203a ").strip()
+            if titulo:  # na UFPE o mesmo edital se repete, um bloco por nível
+                atual = next((i for i in itens if i["titulo"] == titulo), None)
+                if atual is None:
+                    atual = {"titulo": titulo, "cursos": [], "periodos": []}
+                    itens.append(atual)
+            continue
+        celulas = [limpar(td.get_text(" ")) for td in tr.find_all("td")]
+        if atual is None or len(celulas) <= max(c_curso, c_periodo):
+            continue
+        curso, nivel = celulas[c_curso], celulas[c_nivel] if c_nivel is not None else ""
+        curso = f"{curso} ({nivel.lower()})" if nivel else curso
+        if curso and curso not in atual["cursos"]:
+            atual["cursos"].append(curso)
+        if celulas[c_periodo] and celulas[c_periodo] not in atual["periodos"]:
+            atual["periodos"].append(celulas[c_periodo])
+    saida = []
+    for i in itens:
+        cursos = ", ".join(i["cursos"][:3]) + (" e outros" if len(i["cursos"]) > 3 else "")
+        titulo = f"{i['titulo']} \u2013 {cursos}" if cursos else i["titulo"]
+        ancora = re.sub(r"[^a-z0-9]+", "-", norm(i["titulo"])).strip("-")[:80]
+        contexto = f"{titulo}. Período de inscrições: {'; '.join(i['periodos'])}." if i["periodos"] else titulo
+        saida.append({"titulo": titulo, "link": f"{fonte.get('pagina') or fonte['url']}#{ancora}",
+                      "contexto": contexto[:600]})
+    return [i for i in saida if len(i["titulo"]) >= 10]
+
+
 def hosts_plone(cfg_fontes):
     return {urlparse(f["url"]).netloc for f in cfg_fontes if f.get("formato") == "plone"}
 
 
 COLETORES = {"rss": coletar_rss, "plone": coletar_plone, "wordpress": coletar_wordpress,
              "pagina-evento": coletar_pagina_evento, "blocos": coletar_blocos, "nuxt": coletar_nuxt,
-             "programa": coletar_programa}
+             "programa": coletar_programa, "sigaa": coletar_sigaa}
 
 
 def ler_fonte(fonte):
@@ -1823,7 +1878,8 @@ def gerar_ics_individuais(itens):
 
 
 COLETA = {"rss": "RSS", "plone": "API", "wordpress": "API", "html": "HTML", "blocos": "HTML",
-          "nuxt": "HTML (dados da página)", "programa": "HTML (página do programa)", "pagina-evento": "HTML"}
+          "nuxt": "HTML (dados da página)", "programa": "HTML (página do programa)", "pagina-evento": "HTML",
+          "sigaa": "HTML (lista do SIGAA)"}
 
 
 def pagina_da_fonte(fonte):
