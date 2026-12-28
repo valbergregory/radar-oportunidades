@@ -347,6 +347,27 @@ automática nos termos de uso, por isso os dois ficam só como link no perfil. O
 currículo Lattes pode ser importado em "Meus estudos", a partir do XML que a
 própria pessoa baixa.
 
+### Painel de administração
+
+A página `admin.html` só abre para quem está em `admins/{uid}` (o documento é
+criado à mão no console). Ela mostra apenas números, ou seja, nenhum perfil é
+lido. São quatro blocos.
+- Contas com perfil, no total e por vínculo principal, vindas do contador
+  anônimo `estatisticas/contas`.
+- Ideias do mural por situação.
+- Sugestões anônimas da fase de testes (total e as 30 mais recentes).
+- Números do catálogo (`numeros.json`).
+
+O contador não usa Cloud Functions (pediriam o plano pago). Cada pessoa soma ou
+subtrai 1 no próprio navegador, na mesma gravação em que cria, apaga ou troca o
+vínculo do perfil, e as regras conferem que isso aconteceu de fato. Enquanto as
+regras novas não forem publicadas, o site grava o perfil normalmente, só sem
+contar. Para o painel começar do número certo, publique as regras e crie no
+console o documento `estatisticas/contas` com os valores atuais, isto é,
+`perfis` (número) e `por_vinculo` (mapa, por exemplo `docente: 3`,
+`estudante-pos: 5`, `nao-informado: 1`). Quem só fez login e não terminou o
+cadastro aparece apenas em Authentication, no console.
+
 ### Meus estudos
 
 A página `estudos.html` lista os trabalhos da pessoa em cinco grupos (em

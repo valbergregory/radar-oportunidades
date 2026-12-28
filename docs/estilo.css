@@ -808,3 +808,8 @@ main :is(h1, h2, h3) { hyphens:auto; }
 .rodape-extensao { font-weight:600; }
 .aviso-privacidade { margin-top:12px; padding-top:12px; border-top:1px solid var(--borda); }
 .aviso-privacidade h3 { margin:0 0 6px; font-size:1rem; color:var(--marca); }
+
+/* Painel de administração: sugestões anônimas recentes */
+.lista-sugestoes { list-style:none; margin:8px 0; padding:0; display:grid; gap:8px; }
+.lista-sugestoes li { padding:10px 12px; border-radius:12px; background:var(--realce); }
+.lista-sugestoes li p { margin:2px 0; overflow-wrap:anywhere; }

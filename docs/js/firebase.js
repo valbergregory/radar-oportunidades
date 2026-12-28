@@ -235,7 +235,33 @@ export async function criarPerfil(uid, campos) {
     newsletter_em: campos.quer_newsletter ? agora : null,
     termos_versao: VERSAO_TERMOS, consentimento_em: agora, atualizado_em: agora,
   };
-  await f.S.setDoc(refPerfil(f, uid), perfil);
+  await comContador(f, l => l.set(refPerfil(f, uid), perfil), mudanca(f, vinculoDe(perfil), 1));
+}
+
+// ------------------------------------------- contadores do painel (anônimos)
+// estatisticas/contas guarda só números: total de perfis e perfis por vínculo.
+// Cada pessoa soma ou subtrai 1 na MESMA gravação em que cria, apaga ou troca o
+// vínculo do próprio perfil (as regras conferem). Se as regras do contador ainda
+// não estiverem publicadas, o perfil é gravado do mesmo jeito, só sem contar.
+const refContas = f => f.S.doc(f.db, "estatisticas", "contas");
+const vinculoDe = p => (p && p.vinculo) || "nao-informado";
+const mudanca = (f, vinculo, n) => ({ perfis: f.S.increment(n), por_vinculo: { [vinculo]: f.S.increment(n) } });
+
+async function comContador(f, gravar, delta) {
+  if (delta) {
+    try {
+      const lote = f.S.writeBatch(f.db);
+      gravar(lote);
+      lote.set(refContas(f), delta, { merge: true });
+      await lote.commit();
+      return;
+    } catch (e) {
+      if (e.code !== "permission-denied") throw e;
+    }
+  }
+  const lote = f.S.writeBatch(f.db);
+  gravar(lote);
+  await lote.commit();
 }
 
 // Altera o perfil. Mudanças de newsletter e de termos levam a data do servidor.
@@ -246,7 +272,10 @@ export async function alterarPerfil(uid, campos, antes) {
     dados.newsletter_em = campos.quer_newsletter ? agora : null;
   }
   if (campos.termos_versao && antes && campos.termos_versao !== antes.termos_versao) dados.consentimento_em = agora;
-  await f.S.updateDoc(refPerfil(f, uid), dados);
+  const de = vinculoDe(antes), para = vinculoDe("vinculo" in dados ? dados : antes);
+  const delta = antes && de !== para
+    ? { por_vinculo: { [de]: f.S.increment(-1), [para]: f.S.increment(1) } } : null;
+  await comContador(f, l => l.update(refPerfil(f, uid), dados), delta);
 }
 
 // Só os campos que o perfil aceita; textos vazios viram null.
@@ -379,7 +408,8 @@ export async function excluirConta(senha) {
     for (const d of favs.docs.slice(i, i + 400)) lote.delete(d.ref);
     await lote.commit();
   }
-  await f.S.deleteDoc(refPerfil(f, u.uid));
+  const perfil = await lerPerfil(u.uid);
+  await comContador(f, l => l.delete(refPerfil(f, u.uid)), perfil ? mudanca(f, vinculoDe(perfil), -1) : null);
   await f.A.deleteUser(u);
 }
 
@@ -549,7 +579,9 @@ async function menuDaConta(botao, u) {
   if (admin) {
     const a = criar("a", { href: "ideias.html", role: "menuitem", tabindex: "-1", class: "menu-admin" }, "Administração do mural");
     if (aqui.startsWith("ideias.html")) a.setAttribute("aria-current", "page");
-    menu.append(criar("hr", { role: "separator" }), a);
+    const p = criar("a", { href: "admin.html", role: "menuitem", tabindex: "-1", class: "menu-admin" }, "Painel de administração");
+    if (aqui.startsWith("admin.html")) p.setAttribute("aria-current", "page");
+    menu.append(criar("hr", { role: "separator" }), a, p);
   }
   menu.append(criar("hr", { role: "separator" }));
   const sairBotao = criar("button", { type: "button", role: "menuitem", tabindex: "-1", class: "menu-sair" }, "Sair");
@@ -602,4 +634,33 @@ export async function exigirLogin() {
     location.replace("entrar.html?voltar=" + encodeURIComponent(pagina || "./"));
   }
   return u;
+}
+
+// ------------------------------------------------------ painel (administração)
+// Só números e sugestões anônimas; nenhum perfil é lido. As regras só liberam
+// estas leituras para quem está em admins/{uid}.
+export async function lerContadores() {
+  const f = await iniciar();
+  const s = await f.S.getDoc(refContas(f));
+  return s.exists() ? s.data() : null;
+}
+
+export async function contarIdeias(statusLista) {
+  const f = await iniciar(), col = refIdeias(f), r = {};
+  r.total = (await f.S.getCountFromServer(col)).data().count;
+  for (const st of statusLista) {
+    r[st] = (await f.S.getCountFromServer(f.S.query(col, f.S.where("status", "==", st)))).data().count;
+  }
+  return r;
+}
+
+export async function lerSugestoes(maximo = 30) {
+  const f = await iniciar(), col = f.S.collection(f.db, "sugestoes");
+  const total = (await f.S.getCountFromServer(col)).data().count;
+  const q = f.S.query(col, f.S.orderBy("criado_em", "desc"), f.S.limit(maximo));
+  const itens = (await f.S.getDocs(q)).docs.map(d => {
+    const x = d.data();
+    return { ...x, criado_em: x.criado_em && x.criado_em.toDate ? x.criado_em.toDate() : null };
+  });
+  return { total, itens };
 }

@@ -350,6 +350,59 @@ await negado("ler outra coleção", getDoc(doc(ana, "outros/x")));
 await negado("apagar perfil de outra pessoa", deleteDoc(doc(beto, "perfis/ana")));
 await permitido("apagar o próprio perfil", deleteDoc(doc(ana, "perfis/ana")));
 
+// ---- contadores do painel de administração (estatisticas/contas)
+const dani = env.authenticatedContext("dani").firestore();
+const edu = env.authenticatedContext("edu").firestore();
+const chefeCont = env.authenticatedContext("chefe").firestore();
+const cont = c => doc(c, "estatisticas/contas");
+const soma = (v, n) => ({ perfis: increment(n), por_vinculo: { [v]: increment(n) } });
+function loteCriar(c, uid, extra, v, n = 1) {
+  const l = writeBatch(c);
+  l.set(doc(c, "perfis/" + uid), perfilNovo(extra));
+  l.set(cont(c), soma(v, n), { merge: true });
+  return l.commit();
+}
+await negado("somar 1 sem criar perfil", setDoc(cont(dani), soma("docente", 1), { merge: true }));
+await negado("criar perfil somando 2", loteCriar(dani, "dani", { vinculo: "docente" }, "docente", 2));
+await negado("criar perfil somando em outro vínculo", loteCriar(dani, "dani", { vinculo: "docente" }, "pesquisador"));
+await permitido("criar perfil somando 1 (contador ainda não existe)", loteCriar(dani, "dani", { vinculo: "docente" }, "docente"));
+await permitido("criar perfil sem vínculo soma em nao-informado", loteCriar(edu, "edu", { vinculo: null }, "nao-informado"));
+await negado("somar de novo com o perfil já criado", setDoc(cont(dani), soma("docente", 1), { merge: true }));
+await negado("zerar o contador", setDoc(cont(dani), { perfis: 0, por_vinculo: {} }));
+await negado("campo extra no contador", setDoc(cont(dani), { nota: "x" }, { merge: true }));
+{
+  const l = writeBatch(dani);
+  l.update(doc(dani, "perfis/dani"), { vinculo: "pesquisador", atualizado_em: serverTimestamp() });
+  l.set(cont(dani), { por_vinculo: { docente: increment(-1), pesquisador: increment(1) } }, { merge: true });
+  await permitido("trocar o vínculo move 1 de um para outro", l.commit());
+}
+{
+  const l = writeBatch(dani);
+  l.update(doc(dani, "perfis/dani"), { curso_area: "Física", atualizado_em: serverTimestamp() });
+  l.set(cont(dani), { por_vinculo: { pesquisador: increment(-1), docente: increment(1) } }, { merge: true });
+  await negado("mover contagem sem trocar o vínculo", l.commit());
+}
+await negado("ler o contador sem ser administrador", getDoc(cont(dani)));
+await negado("ler o contador sem login", getDoc(cont(anonimo)));
+await permitido("administrador lê o contador", getDoc(cont(chefeCont)));
+{
+  const c = (await getDoc(cont(chefeCont))).data();
+  await caso("contador: 2 perfis, 1 pesquisador, 1 não informado", Promise.resolve().then(() => {
+    if (c.perfis !== 2 || c.por_vinculo.pesquisador !== 1 || c.por_vinculo.docente !== 0 || c.por_vinculo["nao-informado"] !== 1)
+      throw new Error(JSON.stringify(c));
+  }));
+}
+{
+  const l = writeBatch(edu);
+  l.delete(doc(edu, "perfis/edu"));
+  l.set(cont(edu), soma("nao-informado", -1), { merge: true });
+  await permitido("apagar o perfil subtrai 1", l.commit());
+}
+await negado("subtrair 1 sem apagar perfil", setDoc(cont(dani), soma("pesquisador", -1), { merge: true }));
+await permitido("apagar perfil sem mexer no contador (site antigo)", deleteDoc(doc(dani, "perfis/dani")));
+await permitido("administrador lê as sugestões", getDocs(collection(chefeCont, "sugestoes")));
+await negado("administrador altera sugestão", setDoc(doc(chefeCont, "sugestoes/fixa"), sug({ texto: "trocado" })));
+
 await env.cleanup();
 console.log(falhas ? `\n${falhas} falha(s).` : "\nTodas as regras se comportaram como esperado.");
 process.exit(falhas ? 1 : 0);

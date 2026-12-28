@@ -14,8 +14,12 @@ rules_version = '2';
 //   perfis/{uid}/estudos/{id}       trabalhos da pessoa (em andamento, concluídos, apresentados,
 //                                   orientações e bancas), só ela lê, para alertas de eventos
 //   admins/{uid}                    quem administra o mural (criado à mão no console; ninguém grava pelo site)
-//   sugestoes/{id}                  opinião ANÔNIMA da fase de testes: qualquer pessoa cria, ninguém lê
-//                                   pelo site (só pelo console), ninguém altera nem apaga
+//   sugestoes/{id}                  opinião ANÔNIMA da fase de testes: qualquer pessoa cria, só quem
+//                                   administra lê pelo site (painel), ninguém altera nem apaga
+//   estatisticas/contas             contadores anônimos { perfis, por_vinculo: {vinculo: n} } para o
+//                                   painel de administração: cada pessoa só soma ou subtrai 1 na mesma
+//                                   gravação em que cria, apaga ou troca o vínculo do próprio perfil.
+//                                   Só quem administra lê. O valor inicial é digitado no console.
 //
 // Tudo o que não está liberado abaixo é negado: leitura sem login, listagem
 // da coleção perfis, documentos de outras pessoas e qualquer outra coleção.
@@ -145,7 +149,8 @@ service cloud.firestore {
 
     match /sugestoes/{id} {
       allow create: if sugestaoValida(request.resource.data);
-      allow read, update, delete: if false;
+      allow read: if admin();
+      allow update, delete: if false;
     }
 
     // ------------------------------------------------------------ mural de ideias
@@ -178,6 +183,49 @@ service cloud.firestore {
         && (d.para_quem == 'todos' || d.para_quem in vinculosValidos())
         && d.categoria in categoriasIdeia()
         && d.resumo is string && d.resumo.size() <= 600;
+    }
+
+    // ------------------------------------------------- contadores do painel
+    function refMeuPerfil() { return /databases/$(database)/documents/perfis/$(request.auth.uid); }
+    function vinculoDe(d) {
+      return ('vinculo' in d && d.vinculo != null) ? d.vinculo : 'nao-informado';
+    }
+    // por_vinculo antes e depois: só as chaves indicadas mudam, cada uma em `delta`.
+    function soma(antes, depois, chave, delta) {
+      return depois.get(chave, 0) == antes.get(chave, 0) + delta;
+    }
+    function contadorValido(antes, depois) {
+      let va = antes.get('por_vinculo', {});
+      let vd = depois.por_vinculo;
+      let pa = antes.get('perfis', 0);
+      return depois.keys().hasOnly(['perfis', 'por_vinculo']) && depois.perfis is int && vd is map
+        && (
+          // perfil criado nesta gravação
+          (!exists(refMeuPerfil()) && existsAfter(refMeuPerfil())
+            && depois.perfis == pa + 1
+            && vd.diff(va).affectedKeys().hasOnly([vinculoDe(getAfter(refMeuPerfil()).data)])
+            && soma(va, vd, vinculoDe(getAfter(refMeuPerfil()).data), 1))
+          // perfil apagado nesta gravação
+          || (exists(refMeuPerfil()) && !existsAfter(refMeuPerfil())
+            && depois.perfis == pa - 1
+            && vd.diff(va).affectedKeys().hasOnly([vinculoDe(get(refMeuPerfil()).data)])
+            && soma(va, vd, vinculoDe(get(refMeuPerfil()).data), -1))
+          // vínculo trocado nesta gravação
+          || (exists(refMeuPerfil()) && existsAfter(refMeuPerfil())
+            && vinculoDe(get(refMeuPerfil()).data) != vinculoDe(getAfter(refMeuPerfil()).data)
+            && depois.perfis == pa
+            && vd.diff(va).affectedKeys().hasOnly([vinculoDe(get(refMeuPerfil()).data),
+                                                   vinculoDe(getAfter(refMeuPerfil()).data)])
+            && soma(va, vd, vinculoDe(get(refMeuPerfil()).data), -1)
+            && soma(va, vd, vinculoDe(getAfter(refMeuPerfil()).data), 1))
+        );
+    }
+
+    match /estatisticas/contas {
+      allow get: if admin();
+      allow list, delete: if false;
+      allow create: if logado() && contadorValido({}, request.resource.data);
+      allow update: if logado() && contadorValido(resource.data, request.resource.data);
     }
 
     match /admins/{uid} {
