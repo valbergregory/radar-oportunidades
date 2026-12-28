@@ -150,8 +150,8 @@
   "abertos": 2
  },
  "FCT (Portugal)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 7,
+  "erro": null,
   "abertos": 7
  },
  "Campus France (Eiffel)": {

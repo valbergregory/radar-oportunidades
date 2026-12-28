@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-28T19:01:17+00:00",
+ "gerado_em": "2026-12-28T19:45:41+00:00",
  "abertas": 343,
  "com_prazo": 199,
  "todas_as_areas": 24,
@@ -53,7 +53,7 @@
  "fontes": {
   "cadastradas": 98,
   "ativas": 79,
-  "lidas_na_ultima_coleta": 78
+  "lidas_na_ultima_coleta": 79
  },
  "registradas": 703,
  "registradas_por_mes": {

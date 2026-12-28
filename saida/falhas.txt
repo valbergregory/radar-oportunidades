@@ -1,1 +1,0 @@
-FCT (Portugal) (1ª falha seguida): HTTPSConnectionPool(host='www.fct.pt', port=443): Read timed out. (read timeout=25)
