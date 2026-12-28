@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:6e4687c8d5b086ab@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: EDITAL DE SELEÇÃO DE ENTRADA PPGEQ 2027.1 – ENGENHARIA
+  QUÍMICA - DOUTORADO\, ENGENHARIA QUÍMICA - MESTRADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-de-selecao-de-entrada-ppgeq-2027-1
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-de-selecao-de-entrada-ppgeq-2027-1
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL DE SELEÇÃO DE ENTRADA PPGEQ 2027.1 
+ – ENGENHARIA QUÍMICA - DOUTORADO\, ENGENHARIA QUÍMICA - MESTRADO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

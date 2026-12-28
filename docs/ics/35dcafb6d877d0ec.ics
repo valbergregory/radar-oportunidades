@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:35dcafb6d877d0ec@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: EDITAL DE SELEÇÃO PPGEE 2027.1 - MESTRADO (EDITAL PRPG N
+ °58/2026) – ENGENHARIA ELÉTRICA - MESTRADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-de-selecao-ppgee-2027-1-mestrado-edital-prpg-
+ n58-2026
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-de-selecao-ppgee-2027-1-mestrado-edital-prpg
+ -n58-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL DE SELEÇÃO PPGEE 2027.1 - MESTRADO (E
+ DITAL PRPG N°58/2026) – ENGENHARIA ELÉTRICA - MESTRADO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

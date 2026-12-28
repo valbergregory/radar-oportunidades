@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:cfbbd01e66bdb431@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Prazo: EDITAL PPGDg Nº 02/2026 MESTRADO EM DESIGN - PROGRAMA DE 
+ PÓS-GRADUAÇÃO EM DESIGN/CCET
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id
+ =26413&nivel=S
+URL:https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?i
+ d=26413&nivel=S
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL PPGDg Nº 02/2026 MESTRADO EM DESIGN - 
+ PROGRAMA DE PÓS-GRADUAÇÃO EM DESIGN/CCET
+END:VALARM
+END:VEVENT
+END:VCALENDAR

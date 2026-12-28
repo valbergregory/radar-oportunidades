@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:6ad7692e9d3b3e52@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: DOUTORADO ACADÊMICO - ENGENHARIA DE PRODUÇÃO (Campus Re
+ cife) - EDITAL 04/2026 – ENGENHARIA DE PRODUÇÃO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#doutorado-academico-engenharia-de-producao-campus-recife
+ -edital-04-2026
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#doutorado-academico-engenharia-de-producao-campus-recif
+ e-edital-04-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: DOUTORADO ACADÊMICO - ENGENHARIA DE PRODUÇÃ
+ O (Campus Recife) - EDITAL 04/2026 – ENGENHARIA DE PRODUÇÃO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

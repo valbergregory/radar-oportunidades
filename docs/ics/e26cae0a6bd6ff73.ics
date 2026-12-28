@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e26cae0a6bd6ff73@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Prazo: Edital de seleção para o mestrado em Engenharia de Alime
+ ntos 2027.1 – ENGENHARIA DE ALIMENTOS/PPGEALI - CAMPINA GRANDE
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-de-selecao-para-o-mestrado-em-engenharia-de-a
+ limentos-2027-1
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-de-selecao-para-o-mestrado-em-engenharia-de-
+ alimentos-2027-1
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital de seleção para o mestrado em Engenha
+ ria de Alimentos 2027.1 – ENGENHARIA DE ALIMENTOS/PPGEALI - CAMPINA GR
+ ANDE
+END:VALARM
+END:VEVENT
+END:VCALENDAR

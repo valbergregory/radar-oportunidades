@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:4168ea80b27e3a05@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: Edital PRPG 55/2026 Engenharia Mecânica (Mestrado) – EN
+ GENHARIA MECÂNICA - MESTRADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-prpg-55-2026-engenharia-mecanica-mestrado
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-prpg-55-2026-engenharia-mecanica-mestrado
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital PRPG 55/2026 Engenharia Mecânica (Mest
+ rado) – ENGENHARIA MECÂNICA - MESTRADO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:94073d6d747fc5c1@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prazo: Dossiê 1/2027 - Pensar a religião a partir do mundo anti
+ go: conceitos\, desafios e possibilidades.
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://revistas.pucsp.br/index.php/rever/announcement/view/848
+URL:https://revistas.pucsp.br/index.php/rever/announcement/view/848
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Dossiê 1/2027 - Pensar a religião a partir d
+ o mundo antigo: conceitos\, desafios e possibilidades.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

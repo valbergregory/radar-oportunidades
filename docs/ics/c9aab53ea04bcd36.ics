@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:c9aab53ea04bcd36@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Seleção Bolsa Mérito
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://editais.ufal.br/graduacao/selecao-bolsa-merito-17
+URL:https://editais.ufal.br/graduacao/selecao-bolsa-merito-17
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Seleção Bolsa Mérito
+END:VALARM
+END:VEVENT
+END:VCALENDAR

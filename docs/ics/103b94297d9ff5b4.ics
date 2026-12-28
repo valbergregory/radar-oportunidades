@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:103b94297d9ff5b4@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Prazo: Edital de Seleção Discente - PPGEB 2026.2 – ENGENHARIA
+  BIOMÉDICA
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#edital-de-selecao-discente-ppgeb-2026-2
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#edital-de-selecao-discente-ppgeb-2026-2
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital de Seleção Discente - PPGEB 2026.2 
+ – ENGENHARIA BIOMÉDICA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

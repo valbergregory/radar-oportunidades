@@ -17,7 +17,7 @@
  "UFAL (editais)": {
   "analisados": 40,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "ANPEC": {
   "analisados": 6,
@@ -98,6 +98,11 @@
   "analisados": 30,
   "erro": null,
   "abertos": 2
+ },
+ "FACEPE": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 5
  },
  "FAPESB": {
   "analisados": 53,
@@ -314,11 +319,6 @@
   "erro": null,
   "abertos": 2
  },
- "SBEM (Educação Matemática)": {
-  "analisados": 0,
-  "erro": "sem conexão",
-  "abertos": 0
- },
  "SBGeo (Geologia)": {
   "analisados": 15,
   "erro": null,
@@ -363,5 +363,30 @@
   "analisados": 10,
   "erro": null,
   "abertos": 1
+ },
+ "REVER (PUC-SP)": {
+  "analisados": 5,
+  "erro": null,
+  "abertos": 2
+ },
+ "UFPE (seleções de pós-graduação)": {
+  "analisados": 128,
+  "erro": null,
+  "abertos": 17
+ },
+ "UFCG (seleções de pós-graduação)": {
+  "analisados": 39,
+  "erro": null,
+  "abertos": 9
+ },
+ "UFCA (seleções de pós-graduação)": {
+  "analisados": 7,
+  "erro": null,
+  "abertos": 3
+ },
+ "UFMA (seleções de pós-graduação)": {
+  "analisados": 9,
+  "erro": null,
+  "abertos": 9
  }
 }

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:cc29308beef159c4@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
+SUMMARY:Prazo: Facepe prorroga o prazo de inscrições no edital Pró-Sta
+ rtups: Operação (33/2026)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-prorroga-o-prazo-de-inscricoes-no-edital
+ -pro-startups-operacao-33-2026/
+URL:https://www2.facepe.br/facepe-prorroga-o-prazo-de-inscricoes-no-edita
+ l-pro-startups-operacao-33-2026/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe prorroga o prazo de inscrições no edi
+ tal Pró-Startups: Operação (33/2026)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

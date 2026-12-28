@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:ed3b129221f99238@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Prazo: Facepe divulga edital de bolsas de produtividade para o in
+ terior de Pernambuco
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-divulga-edital-de-bolsas-de-produtividad
+ e-para-o-interior-de-pernambuco/
+URL:https://www2.facepe.br/facepe-divulga-edital-de-bolsas-de-produtivida
+ de-para-o-interior-de-pernambuco/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe divulga edital de bolsas de produtivida
+ de para o interior de Pernambuco
+END:VALARM
+END:VEVENT
+END:VCALENDAR

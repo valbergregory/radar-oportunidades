@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:b4440b1de15cf25f@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Prazo: Doutorado Profissional - Ingresso 2027 - Turma II (vagas c
+ om patrocinadores) – ENGENHARIA DE PRODUÇÃO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#doutorado-profissional-ingresso-2027-turma-ii-vagas-com-
+ patrocinadores
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#doutorado-profissional-ingresso-2027-turma-ii-vagas-com
+ -patrocinadores
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Doutorado Profissional - Ingresso 2027 - Turma
+  II (vagas com patrocinadores) – ENGENHARIA DE PRODUÇÃO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

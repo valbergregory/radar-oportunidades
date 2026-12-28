@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:70548c7f28984ab8@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Prazo: Mestrado Profissional - Ingresso 2027 - Turma II (vagas co
+ m patrocinadores) – ENGENHARIA DE PRODUÇÃO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#mestrado-profissional-ingresso-2027-turma-ii-vagas-com-p
+ atrocinadores
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#mestrado-profissional-ingresso-2027-turma-ii-vagas-com-
+ patrocinadores
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Mestrado Profissional - Ingresso 2027 - Turma 
+ II (vagas com patrocinadores) – ENGENHARIA DE PRODUÇÃO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

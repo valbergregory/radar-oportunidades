@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:fbcd781ba7752a14@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: Seletivo de Mestrado em Saúde do Adulto - Edital PPGSAD 0
+ 2/2026 MESTRADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRADUAÇÃO EM SA
+ ÚDE DO ADULTO/CCBS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id
+ =26194&nivel=S
+URL:https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?i
+ d=26194&nivel=S
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Seletivo de Mestrado em Saúde do Adulto - Edi
+ tal PPGSAD 02/2026 MESTRADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRADUA
+ ÇÃO EM SAÚDE DO ADULTO/CCBS
+END:VALARM
+END:VEVENT
+END:VCALENDAR

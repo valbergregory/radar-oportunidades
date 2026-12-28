@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:5a78b3df5d2a6313@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: EDITAL DE SELEÇÃO PPGEE 2027.1 - DOUTORADO (EDITAL PRPG 
+ N°58/2026) – ENGENHARIA ELÉTRICA - DOUTORADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-de-selecao-ppgee-2027-1-doutorado-edital-prpg
+ -n58-2026
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-de-selecao-ppgee-2027-1-doutorado-edital-prp
+ g-n58-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL DE SELEÇÃO PPGEE 2027.1 - DOUTORADO (
+ EDITAL PRPG N°58/2026) – ENGENHARIA ELÉTRICA - DOUTORADO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

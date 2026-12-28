@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:432312fdafe16fb6@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Prazo: EDITAL PPGCS Nº 03/2026- DOUTORADO DOUTORADO EM CIÊNCIAS
+  DA SAÚDE - PROGRAMA DE PÓS-GRADUAÇÃO EM CIÊNCIAS DA SAÚDE/CCBS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id
+ =26032&nivel=S
+URL:https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?i
+ d=26032&nivel=S
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL PPGCS Nº 03/2026- DOUTORADO DOUTORADO 
+ EM CIÊNCIAS DA SAÚDE - PROGRAMA DE PÓS-GRADUAÇÃO EM CIÊNCIAS DA SA
+ ÚDE/CCBS
+END:VALARM
+END:VEVENT
+END:VCALENDAR

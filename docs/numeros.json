@@ -1,36 +1,37 @@
 {
- "gerado_em": "2026-12-27T15:55:00+00:00",
- "abertas": 299,
- "com_prazo": 155,
- "todas_as_areas": 20,
+ "gerado_em": "2026-12-28T16:26:54+00:00",
+ "abertas": 345,
+ "com_prazo": 200,
+ "todas_as_areas": 25,
  "por_grande_area": {
-  "Ciências Exatas e da Terra": 105,
-  "Ciências Biológicas": 40,
-  "Engenharias": 23,
-  "Ciências da Saúde": 27,
-  "Ciências Agrárias": 14,
-  "Ciências Sociais Aplicadas": 59,
-  "Ciências Humanas": 58,
+  "Ciências Exatas e da Terra": 107,
+  "Ciências Biológicas": 42,
+  "Engenharias": 41,
+  "Ciências da Saúde": 31,
+  "Ciências Agrárias": 19,
+  "Ciências Sociais Aplicadas": 64,
+  "Ciências Humanas": 63,
   "Linguística, Letras e Artes": 24,
-  "Multidisciplinar": 28
+  "Multidisciplinar": 29
  },
  "por_tipo": {
-  "bolsa": 95,
+  "bolsa": 99,
   "evento": 75,
-  "fomento": 72,
-  "publicacao": 23,
-  "pos-graduacao": 16,
+  "fomento": 75,
+  "pos-graduacao": 53,
+  "publicacao": 25,
   "competicao": 9,
   "concurso-vaga": 9
  },
  "por_alcance": {
-  "nacional": 168,
-  "internacional": 66,
-  "estadual": 63,
+  "nacional": 207,
+  "estadual": 68,
+  "internacional": 68,
   "local": 2
  },
  "por_uf": {
   "SP": 55,
+  "PE": 5,
   "MG": 3,
   "AL": 1,
   "BA": 1,
@@ -39,25 +40,25 @@
   "SE": 1
  },
  "por_publico": {
-  "pesquisador": 77,
+  "pesquisador": 79,
+  "graduacao": 70,
+  "mestrado": 64,
+  "doutorado": 58,
   "pos-doutorado": 44,
-  "mestrado": 42,
-  "doutorado": 40,
-  "graduacao": 33,
-  "instituicao": 13,
-  "extensao": 5,
-  "iniciacao-cientifica": 4,
+  "instituicao": 17,
+  "extensao": 6,
+  "iniciacao-cientifica": 5,
   "tecnico": 2
  },
  "fontes": {
-  "cadastradas": 92,
-  "ativas": 73,
-  "lidas_na_ultima_coleta": 72
+  "cadastradas": 97,
+  "ativas": 78,
+  "lidas_na_ultima_coleta": 78
  },
- "registradas": 503,
+ "registradas": 701,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 421
+  "2026-12": 619
  },
  "cobertura_dias": 90,
  "cobertura": [
@@ -66,8 +67,8 @@
    "nome": "Ciência da computação",
    "grande_area": "Ciências Exatas e da Terra",
    "abertas": 7,
-   "registradas": 8,
-   "fontes": 4
+   "registradas": 10,
+   "fontes": 5
   },
   {
    "area": "fisica",
@@ -82,176 +83,176 @@
    "nome": "Geociências",
    "grande_area": "Ciências Exatas e da Terra",
    "abertas": 7,
-   "registradas": 9,
-   "fontes": 6
+   "registradas": 13,
+   "fontes": 7
   },
   {
    "area": "matematica",
    "nome": "Matemática e estatística",
    "grande_area": "Ciências Exatas e da Terra",
    "abertas": 10,
-   "registradas": 12,
-   "fontes": 7
+   "registradas": 19,
+   "fontes": 9
   },
   {
    "area": "quimica",
    "nome": "Química",
    "grande_area": "Ciências Exatas e da Terra",
-   "abertas": 26,
-   "registradas": 41,
-   "fontes": 6
+   "abertas": 27,
+   "registradas": 47,
+   "fontes": 8
   },
   {
    "area": "sistemas-de-informacao",
    "nome": "Sistemas de informação",
    "grande_area": "Ciências Exatas e da Terra",
-   "abertas": 47,
-   "registradas": 58,
-   "fontes": 27
+   "abertas": 48,
+   "registradas": 67,
+   "fontes": 30
   },
   {
    "area": "biologia",
    "nome": "Biologia",
    "grande_area": "Ciências Biológicas",
-   "abertas": 40,
-   "registradas": 47,
-   "fontes": 12
+   "abertas": 42,
+   "registradas": 65,
+   "fontes": 15
   },
   {
    "area": "engenharia-civil",
    "nome": "Engenharia civil, sanitária e de transportes",
    "grande_area": "Engenharias",
    "abertas": 0,
-   "registradas": 1,
-   "fontes": 1
+   "registradas": 19,
+   "fontes": 3
   },
   {
    "area": "engenharia-de-producao",
    "nome": "Engenharia de produção",
    "grande_area": "Engenharias",
-   "abertas": 8,
-   "registradas": 9,
-   "fontes": 2
+   "abertas": 18,
+   "registradas": 23,
+   "fontes": 3
   },
   {
    "area": "engenharia-eletrica",
    "nome": "Engenharia elétrica e biomédica",
    "grande_area": "Engenharias",
-   "abertas": 3,
-   "registradas": 3,
-   "fontes": 2
+   "abertas": 9,
+   "registradas": 9,
+   "fontes": 5
   },
   {
    "area": "engenharia-mecanica",
    "nome": "Engenharia mecânica, naval e aeroespacial",
    "grande_area": "Engenharias",
-   "abertas": 5,
-   "registradas": 6,
-   "fontes": 2
+   "abertas": 6,
+   "registradas": 12,
+   "fontes": 4
   },
   {
    "area": "engenharia-quimica-minas",
    "nome": "Engenharia química, de minas e nuclear",
    "grande_area": "Engenharias",
-   "abertas": 3,
-   "registradas": 5,
-   "fontes": 2
+   "abertas": 4,
+   "registradas": 9,
+   "fontes": 4
   },
   {
    "area": "materiais",
    "nome": "Materiais e nanotecnologia",
    "grande_area": "Engenharias",
    "abertas": 4,
-   "registradas": 10,
-   "fontes": 5
+   "registradas": 14,
+   "fontes": 7
   },
   {
    "area": "educacao-fisica",
    "nome": "Educação física, fisioterapia, fonoaudiologia e terapia ocupacional",
    "grande_area": "Ciências da Saúde",
-   "abertas": 1,
-   "registradas": 2,
-   "fontes": 2
+   "abertas": 3,
+   "registradas": 6,
+   "fontes": 3
   },
   {
    "area": "enfermagem",
    "nome": "Enfermagem",
    "grande_area": "Ciências da Saúde",
    "abertas": 0,
-   "registradas": 0,
-   "fontes": 0
+   "registradas": 2,
+   "fontes": 1
   },
   {
    "area": "farmacia",
    "nome": "Farmácia",
    "grande_area": "Ciências da Saúde",
    "abertas": 3,
-   "registradas": 6,
-   "fontes": 2
+   "registradas": 8,
+   "fontes": 3
   },
   {
    "area": "medicina",
    "nome": "Medicina",
    "grande_area": "Ciências da Saúde",
    "abertas": 9,
-   "registradas": 9,
-   "fontes": 2
+   "registradas": 12,
+   "fontes": 3
   },
   {
    "area": "nutricao",
    "nome": "Nutrição",
    "grande_area": "Ciências da Saúde",
-   "abertas": 1,
-   "registradas": 2,
-   "fontes": 2
+   "abertas": 3,
+   "registradas": 4,
+   "fontes": 3
   },
   {
    "area": "odontologia",
    "nome": "Odontologia",
    "grande_area": "Ciências da Saúde",
    "abertas": 1,
-   "registradas": 1,
-   "fontes": 1
+   "registradas": 3,
+   "fontes": 2
   },
   {
    "area": "saude-coletiva",
    "nome": "Saúde coletiva",
    "grande_area": "Ciências da Saúde",
-   "abertas": 14,
-   "registradas": 16,
-   "fontes": 7
+   "abertas": 16,
+   "registradas": 20,
+   "fontes": 10
   },
   {
    "area": "agronomia",
    "nome": "Agronomia e ciências florestais",
    "grande_area": "Ciências Agrárias",
-   "abertas": 5,
-   "registradas": 8,
-   "fontes": 5
+   "abertas": 7,
+   "registradas": 11,
+   "fontes": 6
   },
   {
    "area": "ciencia-de-alimentos",
    "nome": "Ciência e tecnologia de alimentos",
    "grande_area": "Ciências Agrárias",
-   "abertas": 3,
-   "registradas": 3,
-   "fontes": 1
+   "abertas": 4,
+   "registradas": 5,
+   "fontes": 2
   },
   {
    "area": "engenharia-de-pesca",
    "nome": "Engenharia de pesca",
    "grande_area": "Ciências Agrárias",
    "abertas": 5,
-   "registradas": 8,
-   "fontes": 5
+   "registradas": 10,
+   "fontes": 6
   },
   {
    "area": "medicina-veterinaria",
    "nome": "Medicina veterinária",
    "grande_area": "Ciências Agrárias",
-   "abertas": 2,
-   "registradas": 2,
-   "fontes": 2
+   "abertas": 4,
+   "registradas": 6,
+   "fontes": 3
   },
   {
    "area": "zootecnia",
@@ -266,8 +267,8 @@
    "nome": "Administração de empresas e contabilidade",
    "grande_area": "Ciências Sociais Aplicadas",
    "abertas": 9,
-   "registradas": 13,
-   "fontes": 9
+   "registradas": 14,
+   "fontes": 10
   },
   {
    "area": "administracao-publica",
@@ -281,33 +282,33 @@
    "area": "arquitetura-urbanismo-design",
    "nome": "Arquitetura, urbanismo e design",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 2,
-   "registradas": 7,
-   "fontes": 3
+   "abertas": 3,
+   "registradas": 9,
+   "fontes": 5
   },
   {
    "area": "comunicacao-informacao",
    "nome": "Comunicação, ciência da informação e museologia",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 8,
-   "registradas": 12,
-   "fontes": 6
+   "abertas": 10,
+   "registradas": 26,
+   "fontes": 9
   },
   {
    "area": "direito",
    "nome": "Direito",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 14,
-   "registradas": 31,
-   "fontes": 12
+   "abertas": 15,
+   "registradas": 32,
+   "fontes": 13
   },
   {
    "area": "economia",
    "nome": "Economia",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 20,
-   "registradas": 38,
-   "fontes": 20
+   "abertas": 21,
+   "registradas": 44,
+   "fontes": 23
   },
   {
    "area": "planejamento-urbano",
@@ -322,8 +323,8 @@
    "nome": "Serviço social",
    "grande_area": "Ciências Sociais Aplicadas",
    "abertas": 0,
-   "registradas": 1,
-   "fontes": 1
+   "registradas": 3,
+   "fontes": 2
   },
   {
    "area": "turismo",
@@ -338,24 +339,24 @@
    "nome": "Antropologia e arqueologia",
    "grande_area": "Ciências Humanas",
    "abertas": 2,
-   "registradas": 4,
-   "fontes": 4
+   "registradas": 8,
+   "fontes": 5
   },
   {
    "area": "ciencia-politica",
    "nome": "Ciência política e relações internacionais",
    "grande_area": "Ciências Humanas",
    "abertas": 13,
-   "registradas": 16,
-   "fontes": 10
+   "registradas": 17,
+   "fontes": 11
   },
   {
    "area": "ciencias-da-religiao",
    "nome": "Ciências da religião e teologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 0,
-   "registradas": 0,
-   "fontes": 0
+   "abertas": 2,
+   "registradas": 3,
+   "fontes": 1
   },
   {
    "area": "educacao",
@@ -377,33 +378,33 @@
    "area": "geografia",
    "nome": "Geografia",
    "grande_area": "Ciências Humanas",
-   "abertas": 2,
-   "registradas": 2,
-   "fontes": 2
+   "abertas": 3,
+   "registradas": 5,
+   "fontes": 5
   },
   {
    "area": "historia",
    "nome": "História",
    "grande_area": "Ciências Humanas",
-   "abertas": 15,
-   "registradas": 18,
-   "fontes": 10
+   "abertas": 16,
+   "registradas": 19,
+   "fontes": 11
   },
   {
    "area": "psicologia",
    "nome": "Psicologia",
    "grande_area": "Ciências Humanas",
    "abertas": 1,
-   "registradas": 3,
-   "fontes": 3
+   "registradas": 4,
+   "fontes": 4
   },
   {
    "area": "sociologia",
    "nome": "Sociologia",
    "grande_area": "Ciências Humanas",
-   "abertas": 9,
-   "registradas": 13,
-   "fontes": 6
+   "abertas": 11,
+   "registradas": 17,
+   "fontes": 8
   },
   {
    "area": "artes",
@@ -426,24 +427,24 @@
    "nome": "Biotecnologia",
    "grande_area": "Multidisciplinar",
    "abertas": 9,
-   "registradas": 9,
-   "fontes": 4
+   "registradas": 11,
+   "fontes": 6
   },
   {
    "area": "ciencias-ambientais",
    "nome": "Ciências ambientais",
    "grande_area": "Multidisciplinar",
-   "abertas": 8,
-   "registradas": 16,
-   "fontes": 9
+   "abertas": 9,
+   "registradas": 22,
+   "fontes": 11
   },
   {
    "area": "ensino",
    "nome": "Ensino de ciências e matemática",
    "grande_area": "Multidisciplinar",
    "abertas": 9,
-   "registradas": 13,
-   "fontes": 10
+   "registradas": 14,
+   "fontes": 11
   },
   {
    "area": "interdisciplinar",

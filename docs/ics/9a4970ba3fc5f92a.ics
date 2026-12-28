@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9a4970ba3fc5f92a@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: Doutorado Profissional - Ingresso 2027 - Turma I Instituci
+ onal (Servidores UFPE) – ENGENHARIA DE PRODUÇÃO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#doutorado-profissional-ingresso-2027-turma-i-institucion
+ al-servidores-ufpe
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#doutorado-profissional-ingresso-2027-turma-i-institucio
+ nal-servidores-ufpe
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Doutorado Profissional - Ingresso 2027 - Turma
+  I Institucional (Servidores UFPE) – ENGENHARIA DE PRODUÇÃO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

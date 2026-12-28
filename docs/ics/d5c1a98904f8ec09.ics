@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d5c1a98904f8ec09@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Prazo: EDITAL Nº 03/2026 SELEÇÃO PARA O CURSO DE MESTRADO EM D
+ ESENVOLVIMENTO REGIONAL S – DESENVOLVIMENTO REGIONAL SUSTENTÁVEL
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufca.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-no-03-2026-selecao-para-o-curso-de-mestrado-e
+ m-desenvolvimento-regional-s
+URL:https://sigaa.ufca.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-no-03-2026-selecao-para-o-curso-de-mestrado-
+ em-desenvolvimento-regional-s
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL Nº 03/2026 SELEÇÃO PARA O CURSO DE M
+ ESTRADO EM DESENVOLVIMENTO REGIONAL S – DESENVOLVIMENTO REGIONAL SUSTE
+ NTÁVEL
+END:VALARM
+END:VEVENT
+END:VCALENDAR

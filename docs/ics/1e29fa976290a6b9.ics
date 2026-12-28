@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:1e29fa976290a6b9@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Prazo: Seletivo de Doutorado em Saúde do Adulto - Edital PPGSAD 
+ 01/2026 DOUTORADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRADUAÇÃO EM S
+ AÚDE DO ADULTO/CCBS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id
+ =26193&nivel=S
+URL:https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?i
+ d=26193&nivel=S
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Seletivo de Doutorado em Saúde do Adulto - Ed
+ ital PPGSAD 01/2026 DOUTORADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRAD
+ UAÇÃO EM SAÚDE DO ADULTO/CCBS
+END:VALARM
+END:VEVENT
+END:VCALENDAR

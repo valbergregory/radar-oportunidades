@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:260380935d3b3eb4@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Prazo: Edital de Seleção para Doutorado em Engenharia Elétrica
+  - 2027.1 – ENGENHARIA ELÉTRICA
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#edital-de-selecao-para-doutorado-em-engenharia-eletrica-
+ 2027-1
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#edital-de-selecao-para-doutorado-em-engenharia-eletrica
+ -2027-1
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital de Seleção para Doutorado em Engenhar
+ ia Elétrica - 2027.1 – ENGENHARIA ELÉTRICA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

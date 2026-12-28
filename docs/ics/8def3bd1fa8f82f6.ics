@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:8def3bd1fa8f82f6@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Prazo: MESTRADO ACADÊMICO - ENGENHARIA DE PRODUÇÃO (Campus Rec
+ ife) - EDITAL 03/2026 – ENGENHARIA DE PRODUÇÃO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#mestrado-academico-engenharia-de-producao-campus-recife-
+ edital-03-2026
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#mestrado-academico-engenharia-de-producao-campus-recife
+ -edital-03-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: MESTRADO ACADÊMICO - ENGENHARIA DE PRODUÇÃO
+  (Campus Recife) - EDITAL 03/2026 – ENGENHARIA DE PRODUÇÃO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

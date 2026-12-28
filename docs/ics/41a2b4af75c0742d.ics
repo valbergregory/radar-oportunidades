@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:41a2b4af75c0742d@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Prazo: Facepe prorroga inscrições do edital Cientista Arretado 
+ (31/2026)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-prorroga-inscricoes-do-edital-cientista-
+ arretado-31-2026/
+URL:https://www2.facepe.br/facepe-prorroga-inscricoes-do-edital-cientista
+ -arretado-31-2026/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe prorroga inscrições do edital Cientis
+ ta Arretado (31/2026)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

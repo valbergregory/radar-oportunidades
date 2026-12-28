@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:d734683996810dfd@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Prazo: Edital nº 02/2026 - Processo Seletivo para Admissão Ano 
+ Letivo 2027.1_Doutorado – NUTRIÇÃO\, ATIVIDADE FÍSICA E PLASTICIDAD
+ E FENOTÍPICA
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#edital-no-02-2026-processo-seletivo-para-admissao-ano-le
+ tivo-2027-1-doutorado
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#edital-no-02-2026-processo-seletivo-para-admissao-ano-l
+ etivo-2027-1-doutorado
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital nº 02/2026 - Processo Seletivo para Ad
+ missão Ano Letivo 2027.1_Doutorado – NUTRIÇÃO\, ATIVIDADE FÍSICA E
+  PLASTICIDADE FENOTÍPICA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

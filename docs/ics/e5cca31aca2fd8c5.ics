@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e5cca31aca2fd8c5@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prazo: Facepe publica edital do Programa de Bolsas de Pós-Gradua
+ ção 2027.1 (nº 35/2026)
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-publica-edital-do-programa-de-bolsas-de-
+ pos-graduacao-2027-1-no-35-2026/
+URL:https://www2.facepe.br/facepe-publica-edital-do-programa-de-bolsas-de
+ -pos-graduacao-2027-1-no-35-2026/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe publica edital do Programa de Bolsas de
+  Pós-Graduação 2027.1 (nº 35/2026)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

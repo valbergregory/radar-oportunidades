@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:22ffed61ae7dd3fa@radar-oportunidades
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Prazo: EDITAL DE SELEÇÃO 2027.1 - MESTRADO - PROJETOS FACEPE/PR
+ OFIX-CB – CIÊNCIAS BIOLÓGICAS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#edital-de-selecao-2027-1-mestrado-projetos-facepe-profix
+ -cb
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#edital-de-selecao-2027-1-mestrado-projetos-facepe-profi
+ x-cb
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL DE SELEÇÃO 2027.1 - MESTRADO - PROJET
+ OS FACEPE/PROFIX-CB – CIÊNCIAS BIOLÓGICAS
+END:VALARM
+END:VEVENT
+END:VCALENDAR
