@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:3e13633519e62200@radar-oportunidades
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Prazo: EDITAL Nº 62/2026 PROGRAMA DE PÓS-GRADUAÇÃO EM ENG. DE
+  PROCESSOS (DOUTORADO) – ENGENHARIA DE PROCESSOS - DOUTORADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-no-62-2026-programa-de-pos-graduacao-em-eng-d
+ e-processos-doutorado
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-no-62-2026-programa-de-pos-graduacao-em-eng-
+ de-processos-doutorado
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: EDITAL Nº 62/2026 PROGRAMA DE PÓS-GRADUAÇÃ
+ O EM ENG. DE PROCESSOS (DOUTORADO) – ENGENHARIA DE PROCESSOS - DOUTORA
+ DO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

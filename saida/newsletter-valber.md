@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 28/12/2026
+# Radar de Oportunidades, edição de 29/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Bolsa de Iniciação Científica em Política Externa** (FAPESP (oportunidades), 28/12/2026)  
-  https://oportunidades.fapesp.br/avaliacao-do-desempenho-das-embaixadas-brasileiras/9995/
 - **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
   https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
 - **Bolsa de PD em Inteligência Artificial** (FAPESP (oportunidades), 30/12/2026)  
@@ -61,6 +59,10 @@
   https://jems3.sbc.org.br/educomp2027
 - **CHAMADA FAPEMIG - SEDE 018/2026 HUBMG GOV - RESOLUÇÃO DE DESAFIOS PÚBLICOS POR MEIO DE INOVAÇÃO ABERTA** (FAPEMIG, 18/01/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-sede-018-2026-hubmg-gov-resolucao-de-desafios-publicos-por-meio-de-inovacao-aberta
+- **Concurso de Projetos de Computação Avançada (7ª ed) - A0 | A1 (lote B)** (FCT (Portugal), 19/01/2027)  
+  https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a0-a1-lote-b-
+- **Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida** (FCT (Portugal), 19/01/2027)  
+  https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
 
 ## Fomento e editais (novidades)
 
@@ -68,8 +70,6 @@
   https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-publica-039-2026
 - **Facepe prorroga inscrições do edital Cientista Arretado (31/2026)** (FACEPE, 25/01/2027)  
   https://www2.facepe.br/facepe-prorroga-inscricoes-do-edital-cientista-arretado-31-2026/
-- **Edital FAPERJ Nº 42/2026 – Programa de Mobilidade Internacional FAPERJ-FRANÇA (6ª edição)** (FAPERJ, 17/02/2027)  
-  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_42_2026_–_Programa_de_Mobilidade_Internacional_FAPERJ-FRANÇA_(6ª_edição).pdf
 - **Pesca Artesanal: seleção pública vai destinar 120 milhões para projetos de inovação** (Ministério da Pesca e Aquicultura, 30/04/2027)  
   https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-selecao-publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
 - **Facepe prorroga o prazo de inscrições no edital Pró-Startups: Operação (33/2026)** (FACEPE, 29/09/2027)  

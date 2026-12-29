@@ -115,9 +115,9 @@
   "abertos": 1
  },
  "FAPESP (oportunidades)": {
-  "analisados": 99,
+  "analisados": 97,
   "erro": null,
-  "abertos": 59
+  "abertos": 58
  },
  "CONFAP": {
   "analisados": 2,
@@ -260,8 +260,8 @@
   "abertos": 0
  },
  "Compós (Comunicação)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 1
  },
  "ABCP (Ciência Política)": {
@@ -270,8 +270,8 @@
   "abertos": 4
  },
  "ANPOCS (Ciências Sociais)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "erro de certificado",
   "abertos": 1
  },
  "SBS (Sociologia)": {
@@ -380,9 +380,9 @@
   "abertos": 17
  },
  "UFCG (seleções de pós-graduação)": {
-  "analisados": 39,
+  "analisados": 40,
   "erro": null,
-  "abertos": 9
+  "abertos": 10
  },
  "UFCA (seleções de pós-graduação)": {
   "analisados": 7,
