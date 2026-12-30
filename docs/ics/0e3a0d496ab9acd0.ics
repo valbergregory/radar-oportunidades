@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:0e3a0d496ab9acd0@radar-oportunidades
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Prazo: CHAMADA FAPEMIG 20/2026 - FOMENTO A BOLSAS DE PÓS-DOUTORA
+ DO PARA ATUAÇÃO DE DOUTORES EM PROJETOS DE PESQUISA CIENTÍFICA\, TECN
+ OLÓGICA E DE INOVAÇÃO NO ESTADO DE MINAS GERAIS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-n-
+ 20-2026-fomento-a-bolsas-de-pos-doutorado-para-atuacao-de-doutores-em-pr
+ ojetos-de-pesquisa-cientifica-tecnologica-e-de-inovacao-no-estado-de-min
+ as-gerais
+URL:https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-n
+ -20-2026-fomento-a-bolsas-de-pos-doutorado-para-atuacao-de-doutores-em-p
+ rojetos-de-pesquisa-cientifica-tecnologica-e-de-inovacao-no-estado-de-mi
+ nas-gerais
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: CHAMADA FAPEMIG 20/2026 - FOMENTO A BOLSAS DE 
+ PÓS-DOUTORADO PARA ATUAÇÃO DE DOUTORES EM PROJETOS DE PESQUISA CIENT
+ ÍFICA\, TECNOLÓGICA E DE INOVAÇÃO NO 
+END:VALARM
+END:VEVENT
+END:VCALENDAR

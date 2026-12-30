@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 29/12/2026
+# Radar de Oportunidades, edição de 30/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -63,6 +63,10 @@
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a0-a1-lote-b-
 - **Concurso de Projetos de Computação Avançada (7ª ed) - A2 | A3 (lote B) | Via Rápida** (FCT (Portugal), 19/01/2027)  
   https://www.fct.pt/concursos/concurso-de-projetos-de-computacao-avancada-7-ed-a2-a3-lote-b-via-rapida
+- **X FBCP – Inscrições para a Coordenação Discente dos GTs** (ABCP (Ciência Política), 20/01/2027)  
+  https://cienciapolitica.org.br/web/x-fbcp-inscricoes-para-a-coordenacao-discente-dos-gts/
+- **Concurso de 2027 da Parceria Europeia EP PerMed** (FCT (Portugal), 20/01/2027)  
+  https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep-permed
 
 ## Fomento e editais (novidades)
 
@@ -87,6 +91,8 @@
   https://www2.facepe.br/facepe-divulga-edital-de-bolsas-de-produtividade-para-o-interior-de-pernambuco/
 - **Facepe lança edição 2027 do Programa de Bolsas de Incentivo Acadêmico (BIA 2027 – nº 39/2026)** (FACEPE, 15/02/2027)  
   https://www2.facepe.br/facepe-lanca-edicao-2027-do-programa-de-bolsas-de-incentivo-academico-bia-2027-no-39-2026/
+- **CHAMADA FAPEMIG 20/2026 - FOMENTO A BOLSAS DE PÓS-DOUTORADO PARA ATUAÇÃO DE DOUTORES EM PROJETOS DE PESQUISA CIENTÍFICA, TECNOLÓGICA E DE INOVAÇÃO NO ESTADO DE MINAS GERAIS** (FAPEMIG, 26/02/2027)  
+  https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-n-20-2026-fomento-a-bolsas-de-pos-doutorado-para-atuacao-de-doutores-em-projetos-de-pesquisa-cientifica-tecnologica-e-de-inovacao-no-estado-de-minas-gerais
 - **Seleção de Pesquisadores para Participação e Colaboração no Legacy Survey of Space and Time do Vera Rubin Observatory** (SBF (Física), prazo não identificado)  
   https://www.sbfisica.org.br/v1/sbf/chamada-publica-de-propostas-para-selecao-de-pesquisadores-para-participacao-e-colaboracao-no-levantamento-astronomico-legacy-survey-of-space-and-time-do-vera-rubin-observatory/
 - **Pernambuco School on Neutron Scattering** (SBF (Física), prazo não identificado)  
@@ -120,8 +126,6 @@
 
 - **Prêmio Mulheres das Águas: prazo de inscrição é prorrogado até 04/01/2027** (Ministério da Pesca e Aquicultura, 04/01/2027)  
   https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-aguas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
-- **XXX Prêmio Banco do Nordeste de Economia Regional Confira os ganhadores** (ANPEC, prazo não identificado)  
-  https://www.anpec.org.br/novosite/uploads/XXX_premio_anpec_banco_do_nordeste_de_economia_regional-resultado_2026.pdf
 
 ## Chamadas para publicação (novidades)
 

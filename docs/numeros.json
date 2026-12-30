@@ -1,38 +1,38 @@
 {
- "gerado_em": "2026-12-29T17:04:22+00:00",
- "abertas": 343,
- "com_prazo": 199,
- "todas_as_areas": 24,
+ "gerado_em": "2026-12-30T16:49:04+00:00",
+ "abertas": 345,
+ "com_prazo": 201,
+ "todas_as_areas": 25,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 106,
   "Ciências Biológicas": 41,
-  "Engenharias": 42,
+  "Engenharias": 41,
   "Ciências da Saúde": 31,
   "Ciências Agrárias": 19,
   "Ciências Sociais Aplicadas": 65,
-  "Ciências Humanas": 61,
+  "Ciências Humanas": 63,
   "Linguística, Letras e Artes": 24,
   "Multidisciplinar": 28
  },
  "por_tipo": {
-  "bolsa": 97,
-  "fomento": 73,
+  "bolsa": 98,
+  "fomento": 72,
   "evento": 71,
-  "pos-graduacao": 54,
+  "pos-graduacao": 55,
   "publicacao": 30,
-  "competicao": 9,
+  "competicao": 10,
   "concurso-vaga": 9
  },
  "por_alcance": {
   "nacional": 206,
-  "estadual": 68,
-  "internacional": 67,
+  "estadual": 69,
+  "internacional": 68,
   "local": 2
  },
  "por_uf": {
   "SP": 55,
   "PE": 5,
-  "MG": 3,
+  "MG": 4,
   "AL": 1,
   "BA": 1,
   "PB": 1,
@@ -40,12 +40,12 @@
   "SE": 1
  },
  "por_publico": {
-  "pesquisador": 79,
-  "graduacao": 70,
+  "pesquisador": 80,
+  "graduacao": 71,
   "mestrado": 64,
-  "doutorado": 59,
-  "pos-doutorado": 44,
-  "instituicao": 17,
+  "doutorado": 58,
+  "pos-doutorado": 45,
+  "instituicao": 18,
   "extensao": 6,
   "iniciacao-cientifica": 4,
   "tecnico": 2
@@ -53,12 +53,12 @@
  "fontes": {
   "cadastradas": 98,
   "ativas": 79,
-  "lidas_na_ultima_coleta": 77
+  "lidas_na_ultima_coleta": 78
  },
- "registradas": 704,
+ "registradas": 707,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 622
+  "2026-12": 625
  },
  "cobertura_dias": 90,
  "cobertura": [
@@ -138,7 +138,7 @@
    "area": "engenharia-eletrica",
    "nome": "Engenharia elétrica e biomédica",
    "grande_area": "Engenharias",
-   "abertas": 9,
+   "abertas": 8,
    "registradas": 9,
    "fontes": 5
   },
@@ -346,9 +346,9 @@
    "area": "ciencia-politica",
    "nome": "Ciência política e relações internacionais",
    "grande_area": "Ciências Humanas",
-   "abertas": 12,
-   "registradas": 17,
-   "fontes": 11
+   "abertas": 13,
+   "registradas": 18,
+   "fontes": 12
   },
   {
    "area": "ciencias-da-religiao",
@@ -386,9 +386,9 @@
    "area": "historia",
    "nome": "História",
    "grande_area": "Ciências Humanas",
-   "abertas": 16,
-   "registradas": 19,
-   "fontes": 11
+   "abertas": 17,
+   "registradas": 20,
+   "fontes": 12
   },
   {
    "area": "psicologia",

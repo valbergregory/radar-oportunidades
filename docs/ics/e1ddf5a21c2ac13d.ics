@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:e1ddf5a21c2ac13d@radar-oportunidades
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Prazo: Defesa + Ciência: Concurso para Projetos Exploratórios 2
+ 026
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www.fct.pt/concursos/defesa-ciencia-concurso-para-projetos-exp
+ loratorios-2026
+URL:https://www.fct.pt/concursos/defesa-ciencia-concurso-para-projetos-ex
+ ploratorios-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Defesa + Ciência: Concurso para Projetos Expl
+ oratórios 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

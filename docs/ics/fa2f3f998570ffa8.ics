@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:fa2f3f998570ffa8@radar-oportunidades
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Prazo: Edital nº 61/2026 - Processo Seletivo PPGH - Turma 2027.1
+  – HISTÓRIA - MESTRADO
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?aba
+ =p-processo&nivel=S#edital-no-61-2026-processo-seletivo-ppgh-turma-2027-
+ 1
+URL:https://sigaa.ufcg.edu.br/sigaa/public/processo_seletivo/lista.jsf?ab
+ a=p-processo&nivel=S#edital-no-61-2026-processo-seletivo-ppgh-turma-2027
+ -1
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital nº 61/2026 - Processo Seletivo PPGH - 
+ Turma 2027.1 – HISTÓRIA - MESTRADO
+END:VALARM
+END:VEVENT
+END:VCALENDAR

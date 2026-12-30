@@ -140,9 +140,9 @@
   "abertos": 2
  },
  "FAPEMIG": {
-  "analisados": 3,
+  "analisados": 4,
   "erro": null,
-  "abertos": 4
+  "abertos": 5
  },
  "Fulbright Brasil": {
   "analisados": 5,
@@ -150,9 +150,9 @@
   "abertos": 2
  },
  "FCT (Portugal)": {
-  "analisados": 7,
+  "analisados": 8,
   "erro": null,
-  "abertos": 7
+  "abertos": 8
  },
  "Campus France (Eiffel)": {
   "analisados": 1,
@@ -260,8 +260,8 @@
   "abertos": 0
  },
  "Compós (Comunicação)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 30,
+  "erro": null,
   "abertos": 1
  },
  "ABCP (Ciência Política)": {
@@ -370,19 +370,19 @@
   "abertos": 1
  },
  "REVER (PUC-SP)": {
-  "analisados": 5,
+  "analisados": 4,
   "erro": null,
   "abertos": 2
  },
  "UFPE (seleções de pós-graduação)": {
-  "analisados": 128,
+  "analisados": 126,
   "erro": null,
-  "abertos": 17
+  "abertos": 16
  },
  "UFCG (seleções de pós-graduação)": {
-  "analisados": 40,
+  "analisados": 41,
   "erro": null,
-  "abertos": 10
+  "abertos": 11
  },
  "UFCA (seleções de pós-graduação)": {
   "analisados": 7,
