@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 30/12/2026
+# Radar de Oportunidades, edição de 31/12/2026
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,10 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **Bolsa de TT-V em Engenharia Biomédica e Instrumentação em Ultrassom** (FAPESP (oportunidades), 30/12/2026)  
-  https://oportunidades.fapesp.br/sistema-teranostico-autonomo-guiado-por-ultrassom/10090/
-- **Bolsa de PD em Inteligência Artificial** (FAPESP (oportunidades), 30/12/2026)  
-  https://oportunidades.fapesp.br/centro-de-ciencia-para-o-desenvolvimento-em-agricultura-digital---ccd-ad-semear/9964/
 - **IYFS 2027 – 8th International Young Finance Scholars Conference** (University of Sussex Business School, 31/12/2026)  
   https://www.sussex.ac.uk/collaborate/events/iyfs-conference/submit-paper
 - **Bolsa de PD em Liderança Empresarial e Governança das Mudanças Climáticas** (FAPESP (oportunidades), 31/12/2026)  
@@ -67,13 +63,19 @@
   https://cienciapolitica.org.br/web/x-fbcp-inscricoes-para-a-coordenacao-discente-dos-gts/
 - **Concurso de 2027 da Parceria Europeia EP PerMed** (FCT (Portugal), 20/01/2027)  
   https://www.fct.pt/concursos/concurso-de-2027-da-parceria-europeia-ep-permed
+- **Seletivo de Doutorado em Saúde do Adulto - Edital PPGSAD 01/2026 DOUTORADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRADUAÇÃO EM SAÚDE DO ADULTO/CCBS** (UFMA (seleções de pós-graduação), 21/01/2027)  
+  https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id=26193&nivel=S
 
 ## Fomento e editais (novidades)
 
-- **Chamada Pública 039/2026** (Ipea (bolsas de pesquisa), 05/01/2027)  
-  https://www.ipea.gov.br/portal/bolsas-de-pesquisa-lista/16650-chamada-publica-039-2026
+- **Edital nº 05/2026 PPGDH /UFPE - Processo Seletivo para Admissão Discente 2026 – DIREITOS HUMANOS** (UFPE (seleções de pós-graduação), 25/01/2027)  
+  https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-processo&nivel=S#edital-no-05-2026-ppgdh-ufpe-processo-seletivo-para-admissao-discente-2026
 - **Facepe prorroga inscrições do edital Cientista Arretado (31/2026)** (FACEPE, 25/01/2027)  
   https://www2.facepe.br/facepe-prorroga-inscricoes-do-edital-cientista-arretado-31-2026/
+- **Facepe lança edital com investimento de R$ 6,3 milhões para fixação de pesquisadores em Pernambuco** (FACEPE, 31/01/2027)  
+  https://www2.facepe.br/facepe-lanca-edital-com-investimento-de-r-63-milhoes-para-fixacao-de-pesquisadores-em-pernambuco/
+- **Edital FAPERJ Nº 43/2026 – Programa Luiz Pinguelli Rosa de Apoio à Mobilidade e Instalação de Pesquisadores Originários de Regiões em Conflitos em ICTs do Estado do Rio de Janeiro – 4ª Edição 2027/2028** (FAPERJ, 04/02/2027)  
+  https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_43_2026_–_Programa_Luiz_Pinguelli_Rosa_de_Apoio_à_Mobilidade_e_Instalação_de_Pesquisadores_Originários_de_Regiões_em_Conflito_ou_Refugiados_-_4ª_edição_-_2027-2028.pdf
 - **Pesca Artesanal: seleção pública vai destinar 120 milhões para projetos de inovação** (Ministério da Pesca e Aquicultura, 30/04/2027)  
   https://www.gov.br/mpa/pt-br/assuntos/noticias/pesca-artesanal-selecao-publica-vai-destinar-120-milhoes-para-projetos-de-inovacao
 - **Facepe prorroga o prazo de inscrições no edital Pró-Startups: Operação (33/2026)** (FACEPE, 29/09/2027)  
@@ -85,8 +87,6 @@
 
 - **Facepe publica edital do Programa de Bolsas de Pós-Graduação 2027.1 (nº 35/2026)** (FACEPE, 11/01/2027)  
   https://www2.facepe.br/facepe-publica-edital-do-programa-de-bolsas-de-pos-graduacao-2027-1-no-35-2026/
-- **Bolsa de PD em Drug Delivery / Inteligência Artificial** (FAPESP (oportunidades), 22/01/2027)  
-  https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligencia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeuticas/10171/
 - **Facepe divulga edital de bolsas de produtividade para o interior de Pernambuco** (FACEPE, 12/02/2027)  
   https://www2.facepe.br/facepe-divulga-edital-de-bolsas-de-produtividade-para-o-interior-de-pernambuco/
 - **Facepe lança edição 2027 do Programa de Bolsas de Incentivo Acadêmico (BIA 2027 – nº 39/2026)** (FACEPE, 15/02/2027)  

@@ -45,8 +45,8 @@
   "abertos": 2
  },
  "SBAP": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 1
  },
  "ANPAD": {
@@ -102,7 +102,7 @@
  "FACEPE": {
   "analisados": 40,
   "erro": null,
-  "abertos": 5
+  "abertos": 7
  },
  "FAPESB": {
   "analisados": 53,
@@ -110,14 +110,14 @@
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 10,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 1
  },
  "FAPESP (oportunidades)": {
-  "analisados": 97,
+  "analisados": 92,
   "erro": null,
-  "abertos": 58
+  "abertos": 54
  },
  "CONFAP": {
   "analisados": 2,
@@ -135,9 +135,9 @@
   "abertos": 0
  },
  "FAPERJ": {
-  "analisados": 57,
+  "analisados": 58,
   "erro": null,
-  "abertos": 2
+  "abertos": 3
  },
  "FAPEMIG": {
   "analisados": 4,
@@ -165,8 +165,8 @@
   "abertos": 0
  },
  "ABRASCO (eventos)": {
-  "analisados": 40,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 3
  },
  "ANPEd": {
@@ -275,8 +275,8 @@
   "abertos": 1
  },
  "SBS (Sociologia)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 4
  },
  "ABRAPSO (Psicologia Social)": {
@@ -290,8 +290,8 @@
   "abertos": 0
  },
  "SBEB (Engenharia Biomédica)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "sem conexão",
   "abertos": 0
  },
  "SBPMat (Materiais)": {
@@ -315,13 +315,13 @@
   "abertos": 1
  },
  "SBEnBio (Ensino de Biologia)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "HTTP 403",
   "abertos": 0
  },
  "ABRAPEC (Ensino de Ciências)": {
-  "analisados": 30,
-  "erro": null,
+  "analisados": 0,
+  "erro": "tempo esgotado",
   "abertos": 2
  },
  "SBGeo (Geologia)": {
@@ -370,14 +370,14 @@
   "abertos": 1
  },
  "REVER (PUC-SP)": {
-  "analisados": 4,
+  "analisados": 3,
   "erro": null,
   "abertos": 2
  },
  "UFPE (seleções de pós-graduação)": {
-  "analisados": 126,
+  "analisados": 127,
   "erro": null,
-  "abertos": 16
+  "abertos": 17
  },
  "UFCG (seleções de pós-graduação)": {
   "analisados": 41,

@@ -3,9 +3,9 @@ VERSION:2.0
 PRODID:-//Radar de Oportunidades//PT-BR
 BEGIN:VEVENT
 UID:94073d6d747fc5c1@radar-oportunidades
-DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
 SUMMARY:Prazo: Dossiê 1/2027 - Pensar a religião a partir do mundo anti
  go: conceitos\, desafios e possibilidades.
 DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital

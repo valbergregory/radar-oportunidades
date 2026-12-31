@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:9d2b10766e19a327@radar-oportunidades
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Prazo: Edital nº 05/2026 PPGDH /UFPE - Processo Seletivo para Ad
+ missão Discente 2026 – DIREITOS HUMANOS
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-p
+ rocesso&nivel=S#edital-no-05-2026-ppgdh-ufpe-processo-seletivo-para-admi
+ ssao-discente-2026
+URL:https://sigaa.ufpe.br/sigaa/public/processo_seletivo/lista.jsf?aba=p-
+ processo&nivel=S#edital-no-05-2026-ppgdh-ufpe-processo-seletivo-para-adm
+ issao-discente-2026
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Edital nº 05/2026 PPGDH /UFPE - Processo Sele
+ tivo para Admissão Discente 2026 – DIREITOS HUMANOS
+END:VALARM
+END:VEVENT
+END:VCALENDAR

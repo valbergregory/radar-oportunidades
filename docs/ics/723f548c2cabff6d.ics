@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:723f548c2cabff6d@radar-oportunidades
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Prazo: Facepe lança edital com investimento de R$ 6\,3 milhões 
+ para fixação de pesquisadores em Pernambuco
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-lanca-edital-com-investimento-de-r-63-mi
+ lhoes-para-fixacao-de-pesquisadores-em-pernambuco/
+URL:https://www2.facepe.br/facepe-lanca-edital-com-investimento-de-r-63-m
+ ilhoes-para-fixacao-de-pesquisadores-em-pernambuco/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe lança edital com investimento de R$ 6\
+ ,3 milhões para fixação de pesquisadores em Pernambuco
+END:VALARM
+END:VEVENT
+END:VCALENDAR

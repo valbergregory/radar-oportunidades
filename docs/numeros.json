@@ -1,37 +1,37 @@
 {
- "gerado_em": "2026-12-30T16:49:04+00:00",
+ "gerado_em": "2026-12-31T17:19:20+00:00",
  "abertas": 345,
  "com_prazo": 201,
- "todas_as_areas": 25,
+ "todas_as_areas": 27,
  "por_grande_area": {
-  "Ciências Exatas e da Terra": 106,
-  "Ciências Biológicas": 41,
+  "Ciências Exatas e da Terra": 104,
+  "Ciências Biológicas": 39,
   "Engenharias": 41,
   "Ciências da Saúde": 31,
-  "Ciências Agrárias": 19,
-  "Ciências Sociais Aplicadas": 65,
+  "Ciências Agrárias": 17,
+  "Ciências Sociais Aplicadas": 66,
   "Ciências Humanas": 63,
   "Linguística, Letras e Artes": 24,
-  "Multidisciplinar": 28
+  "Multidisciplinar": 27
  },
  "por_tipo": {
-  "bolsa": 98,
-  "fomento": 72,
+  "bolsa": 94,
+  "fomento": 75,
   "evento": 71,
   "pos-graduacao": 55,
   "publicacao": 30,
   "competicao": 10,
-  "concurso-vaga": 9
+  "concurso-vaga": 10
  },
  "por_alcance": {
-  "nacional": 206,
-  "estadual": 69,
-  "internacional": 68,
+  "nacional": 207,
+  "internacional": 70,
+  "estadual": 66,
   "local": 2
  },
  "por_uf": {
-  "SP": 55,
-  "PE": 5,
+  "SP": 51,
+  "PE": 6,
   "MG": 4,
   "AL": 1,
   "BA": 1,
@@ -40,12 +40,12 @@
   "SE": 1
  },
  "por_publico": {
-  "pesquisador": 80,
-  "graduacao": 71,
-  "mestrado": 64,
-  "doutorado": 58,
-  "pos-doutorado": 45,
-  "instituicao": 18,
+  "pesquisador": 82,
+  "graduacao": 72,
+  "mestrado": 66,
+  "doutorado": 59,
+  "pos-doutorado": 43,
+  "instituicao": 21,
   "extensao": 6,
   "iniciacao-cientifica": 4,
   "tecnico": 2
@@ -53,12 +53,12 @@
  "fontes": {
   "cadastradas": 98,
   "ativas": 79,
-  "lidas_na_ultima_coleta": 78
+  "lidas_na_ultima_coleta": 71
  },
- "registradas": 707,
+ "registradas": 711,
  "registradas_por_mes": {
   "2026-11": 82,
-  "2026-12": 625
+  "2026-12": 629
  },
  "cobertura_dias": 90,
  "cobertura": [
@@ -106,7 +106,7 @@
    "area": "sistemas-de-informacao",
    "nome": "Sistemas de informação",
    "grande_area": "Ciências Exatas e da Terra",
-   "abertas": 48,
+   "abertas": 46,
    "registradas": 67,
    "fontes": 30
   },
@@ -114,7 +114,7 @@
    "area": "biologia",
    "nome": "Biologia",
    "grande_area": "Ciências Biológicas",
-   "abertas": 41,
+   "abertas": 39,
    "registradas": 65,
    "fontes": 15
   },
@@ -139,8 +139,8 @@
    "nome": "Engenharia elétrica e biomédica",
    "grande_area": "Engenharias",
    "abertas": 8,
-   "registradas": 9,
-   "fontes": 5
+   "registradas": 10,
+   "fontes": 6
   },
   {
    "area": "engenharia-mecanica",
@@ -226,7 +226,7 @@
    "area": "agronomia",
    "nome": "Agronomia e ciências florestais",
    "grande_area": "Ciências Agrárias",
-   "abertas": 7,
+   "abertas": 6,
    "registradas": 11,
    "fontes": 6
   },
@@ -234,7 +234,7 @@
    "area": "ciencia-de-alimentos",
    "nome": "Ciência e tecnologia de alimentos",
    "grande_area": "Ciências Agrárias",
-   "abertas": 4,
+   "abertas": 3,
    "registradas": 5,
    "fontes": 2
   },
@@ -258,7 +258,7 @@
    "area": "zootecnia",
    "nome": "Zootecnia",
    "grande_area": "Ciências Agrárias",
-   "abertas": 2,
+   "abertas": 1,
    "registradas": 2,
    "fontes": 1
   },
@@ -298,9 +298,9 @@
    "area": "direito",
    "nome": "Direito",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 15,
-   "registradas": 32,
-   "fontes": 13
+   "abertas": 16,
+   "registradas": 33,
+   "fontes": 14
   },
   {
    "area": "economia",
@@ -386,9 +386,9 @@
    "area": "historia",
    "nome": "História",
    "grande_area": "Ciências Humanas",
-   "abertas": 17,
-   "registradas": 20,
-   "fontes": 12
+   "abertas": 16,
+   "registradas": 19,
+   "fontes": 11
   },
   {
    "area": "psicologia",
@@ -426,7 +426,7 @@
    "area": "biotecnologia",
    "nome": "Biotecnologia",
    "grande_area": "Multidisciplinar",
-   "abertas": 9,
+   "abertas": 8,
    "registradas": 11,
    "fontes": 6
   },

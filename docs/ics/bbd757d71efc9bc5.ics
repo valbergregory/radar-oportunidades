@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Radar de Oportunidades//PT-BR
+BEGIN:VEVENT
+UID:bbd757d71efc9bc5@radar-oportunidades
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Prazo: Facepe e Secti lançam edital com 30 vagas para intercâmb
+ io acadêmico na China
+DESCRIPTION:Prazo estimado pelo Radar de Oportunidades. Confira no edital
+ : https://www2.facepe.br/facepe-e-secti-lancam-edital-com-30-vagas-para-
+ intercambio-academico-na-china/
+URL:https://www2.facepe.br/facepe-e-secti-lancam-edital-com-30-vagas-para
+ -intercambio-academico-na-china/
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Faltam 3 dias: Facepe e Secti lançam edital com 30 vagas par
+ a intercâmbio acadêmico na China
+END:VALARM
+END:VEVENT
+END:VCALENDAR
