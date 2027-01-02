@@ -6,6 +6,7 @@
 import * as FB from "./firebase.js";
 const RC = window.RC, el = RC.el, $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toLocaleString("pt-BR");
+const plural = (n, um, varios) => Number(n) === 1 ? um : varios;
 const STATUS = window.RADAR_IDEIAS.STATUS;
 const TIPOS_SUGESTAO = { ideia: "Ideia", problema: "Problema", elogio: "Elogio", outro: "Outro" };
 
@@ -36,7 +37,7 @@ function blocoContas(c) {
     .map(([k, n]) => ({ rotulo: RC.VINCULOS[k] || k, n })).sort((a, b) => b.n - a.n);
   return secao("t-contas", "Contas com perfil",
     el("ul", { class: "destaques-numeros" },
-      destaque(c.perfis, "perfis criados")),
+      destaque(c.perfis, plural(c.perfis, "perfil criado", "perfis criados"))),
     el("h3", { texto: "Por vínculo principal" }), barras(por),
     el("p", { class: "areas", texto: "Conta quem criou o perfil (aceitou os termos). Quem só fez login e não terminou o cadastro " +
       "aparece apenas no console do Firebase, em Authentication." }));
@@ -46,7 +47,7 @@ function blocoIdeias(r) {
   const linhas = Object.keys(STATUS).map(k => ({ rotulo: STATUS[k], n: r[k] || 0 }));
   return secao("t-ideias", "Mural de ideias",
     el("ul", { class: "destaques-numeros" },
-      destaque(r.total, "ideias no mural")),
+      destaque(r.total, plural(r.total, "ideia no mural", "ideias no mural"))),
     barras(linhas), el("p", {}, el("a", { href: "ideias.html", texto: "Abrir o mural para responder" })));
 }
 
@@ -90,9 +91,9 @@ function blocoSugestoes(s, aoMudar) {
   const comNome = s.itens.filter(x => x.uid && !x.resposta).length;
   return secao("t-sugestoes", "Sugestões",
     el("ul", { class: "destaques-numeros" },
-      destaque(s.total, "sugestões recebidas"),
+      destaque(s.total, plural(s.total, "sugestão recebida", "sugestões recebidas")),
       comNome ? destaque(comNome, "com nome esperando resposta") : ""),
-    s.itens.length ? el("h3", { texto: `As ${s.itens.length} mais recentes` }) : "",
+    s.itens.length ? el("h3", { texto: s.itens.length === 1 ? "A mais recente" : `As ${s.itens.length} mais recentes` }) : "",
     s.itens.length ? el("ul", { class: "lista-sugestoes" }, ...s.itens.map(x => itemSugestao(x, aoMudar)))
                    : el("p", { class: "areas", texto: "Nenhuma sugestão por enquanto." }),
     el("p", { class: "areas", texto: "As anônimas não têm nome, e-mail nem identificador de conta. As com nome trazem só o nome de exibição e a pessoa lê a resposta em Minha conta." }));
@@ -105,8 +106,8 @@ async function blocoRobo() {
     const ativas = d.fontes && d.fontes.ativas;
     return secao("t-robo", "Catálogo",
       el("ul", { class: "destaques-numeros" },
-        destaque(d.abertas, "oportunidades abertas"),
-        ativas != null ? destaque(ativas, "fontes ativas") : ""),
+        destaque(d.abertas, plural(d.abertas, "oportunidade aberta", "oportunidades abertas")),
+        ativas != null ? destaque(ativas, plural(ativas, "fonte ativa", "fontes ativas")) : ""),
       el("p", {}, el("a", { href: "numeros.html", texto: "Ver todos os números do catálogo" }), " · ",
         el("a", { href: "fontes.html", texto: "Saúde das fontes" })));
   } catch (e) {

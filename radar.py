@@ -11,6 +11,7 @@ Uso:
 """
 import argparse
 import datetime as dt
+from zoneinfo import ZoneInfo
 import hashlib
 import html
 import io
@@ -54,7 +55,8 @@ MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "
 DATA = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})\b|"
                   r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b|"
                   r"\b(\d{1,2})o? de (" + "|".join(MESES) + r")[a-z]*\.?,?(?: de)? (\d{4})\b")
-HOJE = dt.date.today()
+# Data de Alagoas: o GitHub Actions roda em UTC e, depois das 21h, já seria o dia seguinte.
+HOJE = dt.datetime.now(ZoneInfo("America/Maceio")).date()
 # Uma data só vale como prazo se o trecho entre ela e a data anterior tiver um
 # destes termos. Datas de "publicado em" ou "atualizado em" não são prazo.
 PRAZO_FORTE = re.compile(r"inscric|submiss|envio d|recebimento d|data[- ]limite|deadline|closing date|"

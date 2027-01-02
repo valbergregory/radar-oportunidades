@@ -345,6 +345,10 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
     ok(await p.evaluate(() => document.documentElement.dataset.tema === "escuro" &&
        getComputedStyle(document.body).backgroundColor === "rgb(15, 22, 32)"), "tema: escolher Escuro muda as cores");
     ok(await p.evaluate(() => [...document.querySelectorAll("picture source")].every(s => s.media === "all")), "tema: brasão da Ufal na versão para fundo escuro");
+    await p.selectOption("#escolha-tema", "claro"); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => [...document.querySelectorAll("picture img")].every(i => /-cor\.png$/.test(i.currentSrc))),
+       "tema: voltar ao Claro sem recarregar traz o brasão colorido de volta");
+    await p.selectOption("#escolha-tema", "escuro");
     await p.reload(); await p.waitForSelector("#escolha-tema");
     ok(await p.evaluate(() => document.documentElement.dataset.tema === "escuro") && await p.inputValue("#escolha-tema") === "escuro",
        "tema: a escolha continua depois de recarregar");
@@ -657,8 +661,8 @@ const espera = (p, texto) => p.waitForSelector(`text=${texto}`, { timeout: 10000
       ok(cont && Number(cont.perfis.integerValue) >= 1 && cont.por_vinculo, "contador: criar o perfil pelo site soma 1 " + JSON.stringify(cont));
       await q.goto(SITE + "admin.html"); await q.waitForSelector("#t-contas");
       const textoPainel = await q.textContent("#painel");
-      ok(textoPainel.includes("perfis criados") && textoPainel.includes("Por vínculo principal"), "admin: painel mostra as contas com perfil");
-      ok(textoPainel.includes("ideias no mural") && textoPainel.includes("Planejada"), "admin: painel mostra as ideias por situação");
+      ok(/perfil criado|perfis criados/.test(textoPainel) && textoPainel.includes("Por vínculo principal"), "admin: painel mostra as contas com perfil");
+      ok(/ideia no mural|ideias no mural/.test(textoPainel) && textoPainel.includes("Planejada"), "admin: painel mostra as ideias por situação");
       ok(textoPainel.includes("sugestões recebidas"), "admin: painel mostra as sugestões anônimas");
       ok(textoPainel.includes("Com nome") && textoPainel.includes("Anônima") && await q.locator("#painel .resposta-form").count() === 1,
          "admin: diz quais têm nome e só essas podem ser respondidas");
