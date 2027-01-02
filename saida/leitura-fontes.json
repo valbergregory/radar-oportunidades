@@ -64,6 +64,11 @@
   "erro": null,
   "abertos": 0
  },
+ "RSP (Enap)": {
+  "analisados": 15,
+  "erro": null,
+  "abertos": 0
+ },
  "Rosa dos Ventos (UCS)": {
   "analisados": 6,
   "erro": null,
@@ -163,6 +168,11 @@
   "analisados": 0,
   "erro": null,
   "abertos": 0
+ },
+ "SBQ (oportunidades)": {
+  "analisados": 40,
+  "erro": null,
+  "abertos": 14
  },
  "ABRASCO (eventos)": {
   "analisados": 40,
@@ -269,11 +279,6 @@
   "erro": null,
   "abertos": 4
  },
- "ANPOCS (Ciências Sociais)": {
-  "analisados": 0,
-  "erro": "erro de certificado",
-  "abertos": 0
- },
  "SBS (Sociologia)": {
   "analisados": 30,
   "erro": null,
@@ -323,6 +328,11 @@
   "analisados": 30,
   "erro": null,
   "abertos": 2
+ },
+ "SBEM (Educação Matemática)": {
+  "analisados": 10,
+  "erro": null,
+  "abertos": 0
  },
  "SBGeo (Geologia)": {
   "analisados": 15,
