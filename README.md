@@ -543,7 +543,8 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
 - Cada site novo precisa ser liberado na rede do ambiente em que o robô é calibrado.
   O GitHub Actions acessa qualquer site, mas alguns (JEMS/SBC, SBPC, Maratona)
   recusam conexões de fora do Brasil. Esses entram à mão, por `config/manuais.yaml`.
-- Desligadas, com o motivo em `docs/fontes.html`: FACEPE (erro de certificado),
+- Desligadas, com o motivo em `docs/fontes.html`: ANPOCS (certificado vencido desde o fim
+  de dezembro de 2026), SBEM (o domínio deixou de existir), ANPUH e SBQ (sites fora do ar),
   Chevening (o site não responde), Intercom (HTTP 403), SBZ e ANPEPP (o robots.txt proíbe a
   coleta), ABCM (o servidor recusa a conexão), SBF, FAPESQ-PB e FAPITEC-SE (o servidor não responde) e DAAD (as páginas de bolsas só apresentam os
   programas; os prazos ficam na busca do DAAD, que depende de JavaScript).

@@ -1088,6 +1088,8 @@ fontes:
     area_padrao: ciencia-politica
 
   - nome: ANPOCS (Ciências Sociais)
+    ativa: false
+    motivo: "Certificado de segurança de anpocs.org.br venceu (erro de certificado nas coletas desde o fim de dezembro de 2026). Religar quando for renovado."
     uf: ""
     alcance: nacional
     idioma: pt
