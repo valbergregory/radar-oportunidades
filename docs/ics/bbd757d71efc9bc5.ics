@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Radar de Oportunidades//PT-BR
 BEGIN:VEVENT
 UID:bbd757d71efc9bc5@radar-oportunidades
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:Prazo: Facepe e Secti lançam edital com 30 vagas para intercâmb

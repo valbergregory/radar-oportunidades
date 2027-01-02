@@ -1,7 +1,7 @@
 {
- "gerado_em": "2027-01-02T02:12:18+00:00",
- "abertas": 321,
- "com_prazo": 196,
+ "gerado_em": "2027-01-02T16:05:43+00:00",
+ "abertas": 320,
+ "com_prazo": 195,
  "todas_as_areas": 25,
  "por_grande_area": {
   "Ciências Exatas e da Terra": 101,
@@ -9,7 +9,7 @@
   "Engenharias": 38,
   "Ciências da Saúde": 27,
   "Ciências Agrárias": 16,
-  "Ciências Sociais Aplicadas": 62,
+  "Ciências Sociais Aplicadas": 61,
   "Ciências Humanas": 59,
   "Linguística, Letras e Artes": 23,
   "Multidisciplinar": 25
@@ -17,7 +17,7 @@
  "por_tipo": {
   "bolsa": 88,
   "fomento": 66,
-  "evento": 65,
+  "evento": 64,
   "pos-graduacao": 54,
   "publicacao": 29,
   "competicao": 10,
@@ -25,7 +25,7 @@
  },
  "por_alcance": {
   "nacional": 193,
-  "internacional": 65,
+  "internacional": 64,
   "estadual": 61,
   "local": 2
  },
@@ -39,11 +39,11 @@
   "SE": 1
  },
  "por_publico": {
-  "pesquisador": 77,
+  "pesquisador": 76,
   "graduacao": 71,
-  "mestrado": 65,
-  "doutorado": 56,
-  "pos-doutorado": 39,
+  "mestrado": 64,
+  "doutorado": 55,
+  "pos-doutorado": 38,
   "instituicao": 18,
   "extensao": 5,
   "iniciacao-cientifica": 4,
@@ -306,7 +306,7 @@
    "area": "economia",
    "nome": "Economia",
    "grande_area": "Ciências Sociais Aplicadas",
-   "abertas": 20,
+   "abertas": 19,
    "registradas": 45,
    "fontes": 24
   },

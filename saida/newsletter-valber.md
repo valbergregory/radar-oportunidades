@@ -1,4 +1,4 @@
-# Radar de Oportunidades, edição de 01/01/2027
+# Radar de Oportunidades, edição de 02/01/2027
 
 Áreas desta edição: Administração pública, Economia, Direito, Sistemas de informação.
 
@@ -7,8 +7,6 @@
 
 ## Prazos que vencem em até 21 dias
 
-- **AFSS 2027 – Africa Summer School in Economics** (Econometric Society, 01/01/2027)  
-  https://www.econometricsociety.org/regional-activities/schedule/2027/05/30/2027-Africa-Summer-School-in-Economics-AFSS-2027
 - **Prêmio Mulheres das Águas: prazo de inscrição é prorrogado até 04/01/2027** (Ministério da Pesca e Aquicultura, 04/01/2027)  
   https://www.gov.br/mpa/pt-br/assuntos/noticias/premio-mulheres-das-aguas-prazo-de-inscricao-e-prorrogado-ate-04-01-2027
 - **Seleção Bolsa PROMISAES** (UFAL (editais), 04/01/2027)  
@@ -65,6 +63,8 @@
   https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id=26193&nivel=S
 - **Bolsa de PD em Drug Delivery / Inteligência Artificial** (FAPESP (oportunidades), 22/01/2027)  
   https://oportunidades.fapesp.br/biointerfaces-orientadas-por-inteligencia-artificial-para-diagnostico-monitoramento-e-intervencoes-terapeuticas/10171/
+- **Bolsa de Mestrado em Linguagem, Direito e Saúde Pública** (FAPESP (oportunidades), 23/01/2027)  
+  https://oportunidades.fapesp.br/terminologia-do-direito-e-da-saude-publica-termodisp-estudo-diacronico-em-prol-da-acessibilidade-terminologica/10091/
 
 ## Fomento e editais (novidades)
 
@@ -93,10 +93,6 @@
   https://www2.facepe.br/facepe-lanca-edicao-2027-do-programa-de-bolsas-de-incentivo-academico-bia-2027-no-39-2026/
 - **CHAMADA FAPEMIG 20/2026 - FOMENTO A BOLSAS DE PÓS-DOUTORADO PARA ATUAÇÃO DE DOUTORES EM PROJETOS DE PESQUISA CIENTÍFICA, TECNOLÓGICA E DE INOVAÇÃO NO ESTADO DE MINAS GERAIS** (FAPEMIG, 26/02/2027)  
   https://fapemig.br/oportunidades/chamadas-e-editais/chamada-fapemig-n-20-2026-fomento-a-bolsas-de-pos-doutorado-para-atuacao-de-doutores-em-projetos-de-pesquisa-cientifica-tecnologica-e-de-inovacao-no-estado-de-minas-gerais
-- **Seleção de Pesquisadores para Participação e Colaboração no Legacy Survey of Space and Time do Vera Rubin Observatory** (SBF (Física), prazo não identificado)  
-  https://www.sbfisica.org.br/v1/sbf/chamada-publica-de-propostas-para-selecao-de-pesquisadores-para-participacao-e-colaboracao-no-levantamento-astronomico-legacy-survey-of-space-and-time-do-vera-rubin-observatory/
-- **Pernambuco School on Neutron Scattering** (SBF (Física), prazo não identificado)  
-  https://www.sbfisica.org.br/v1/sbf/pernambuco-school-on-neutron-scattering/
 
 ## Mestrado e doutorado (novidades)
 
@@ -106,18 +102,6 @@
   https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id=26193&nivel=S
 - **Seletivo de Mestrado em Saúde do Adulto - Edital PPGSAD 02/2026 MESTRADO EM SAUDE DO ADULTO - PROGRAMA DE PÓS-GRADUAÇÃO EM SAÚDE DO ADULTO/CCBS** (UFMA (seleções de pós-graduação), 29/01/2027)  
   https://sigaa.ufma.br/sigaa/public/processo_seletivo/documentos.jsf?id=26194&nivel=S
-
-## Congressos e eventos (novidades)
-
-- **ICTP-SAIFR organiza novo encontro sobre Física Nuclear e de Partículas** (SBF (Física), prazo não identificado)  
-  https://www.sbfisica.org.br/v1/sbf/ictp-saifr-organiza-novo-encontro-sobre-fisica-nuclear-e-de-particulas/
-
-## Chamadas para publicação (novidades)
-
-- **Dossiê comemorativo aos 25 anos da RBPEC** (ABRAPEC (Ensino de Ciências), prazo não identificado)  
-  https://abrapec.net/dossie-comemorativo-aos-25-anos-da-rbpec/
-- **Dossiê Entre memórias, impactos e perspectivas: 25 anos da RBPEC** (RBPEC (UFMG), prazo não identificado)  
-  https://periodicos.ufmg.br/index.php/rbpec/announcement/view/824
 
 ---
 
