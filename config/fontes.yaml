@@ -280,10 +280,7 @@ fontes:
     tipo_padrao: evento
 
   - nome: RSP (Enap)
-    # Desligada em 29/11/2026: o certificado do site expirou (CERTIFICATE_VERIFY_FAILED,
-    # "certificate has expired"). Religar quando a Enap renovar.
-    ativa: false
-    motivo: "Erro de certificado (expirado)"
+    # Desligada de 29/11/2026 a 02/01/2027 (certificado expirado); religada após a renovação.
     uf: ""
     alcance: nacional
     idioma: pt
@@ -696,8 +693,6 @@ fontes:
   # Uma por grande área, nas páginas e APIs oficiais. Categorias do WordPress
   # escolhidas para trazer eventos, editais e prêmios, não notícias institucionais.
   - nome: SBQ (oportunidades)
-    ativa: false
-    motivo: "site sem resposta (conexão recusada) em todas as coletas desde 22/12/2026. Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -758,7 +753,7 @@ fontes:
 
   - nome: ANPUH (eventos)
     ativa: false
-    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
+    motivo: "Site fora do ar desde 22/12/2026 (suspenso pela hospedagem). Em 02/01/2027 voltou, mas recusa o acesso (HTTP 403). Religar quando liberar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -773,7 +768,7 @@ fontes:
 
   - nome: ANPUH (chamadas de artigos)
     ativa: false
-    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
+    motivo: "Site fora do ar desde 22/12/2026 (suspenso pela hospedagem). Em 02/01/2027 voltou, mas recusa o acesso (HTTP 403). Religar quando liberar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -787,7 +782,7 @@ fontes:
 
   - nome: ANPUH (editais e prêmios)
     ativa: false
-    motivo: "site suspenso pela hospedagem desde 22/12/2026 (redireciona para /cgi-sys/suspendedpage.cgi). Religar quando voltar."
+    motivo: "Site fora do ar desde 22/12/2026 (suspenso pela hospedagem). Em 02/01/2027 voltou, mas recusa o acesso (HTTP 403). Religar quando liberar."
     uf: ""
     alcance: nacional
     idioma: pt
@@ -1246,8 +1241,6 @@ fontes:
     area_padrao: ensino
 
   - nome: SBEM (Educação Matemática)
-    ativa: false
-    motivo: "Domínio sbembrasil.org.br deixou de existir (o endereço não é encontrado) desde 25/12/2026. Religar quando voltar."
     uf: ""
     alcance: nacional
     idioma: pt
