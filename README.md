@@ -291,7 +291,8 @@ sanitária, a primeira fonte de Engenharia civil), SBEB, SBPMat, SBGeo, LNA,
 Funarte, ANPPOM, SOCINE, ABRAPEC, SBEnBio e SBEM, além das revistas Per Musi,
 PÓS, RELIN, Aletria, Caligrama e RBPEC (UFMG). SBF e ABCM foram religadas, porque
 os sites voltaram. ANPUH e SBQ ficaram desligadas (`ativa: false`) até os sites
-voltarem.
+voltarem. Em 02/01/2027 SBQ, SBEM e RSP (Enap) foram religadas. A ANPUH voltou ao
+ar, mas recusa o acesso (HTTP 403), e continua desligada.
 
 **Seleções de pós-graduação do Nordeste e áreas sem fonte (G5).** Entraram as
 listas públicas de processos seletivos de mestrado e doutorado do SIGAA da UFPE,
@@ -544,7 +545,7 @@ dias, azul acima disso e cinza quando o prazo não foi identificado.
   O GitHub Actions acessa qualquer site, mas alguns (JEMS/SBC, SBPC, Maratona)
   recusam conexões de fora do Brasil. Esses entram à mão, por `config/manuais.yaml`.
 - Desligadas, com o motivo em `docs/fontes.html`: ANPOCS (certificado vencido desde o fim
-  de dezembro de 2026), SBEM (o domínio deixou de existir), ANPUH e SBQ (sites fora do ar),
+  de dezembro de 2026), ANPUH (o site voltou, mas recusa o acesso com HTTP 403),
   Chevening (o site não responde), Intercom (HTTP 403), SBZ e ANPEPP (o robots.txt proíbe a
   coleta), ABCM (o servidor recusa a conexão), SBF, FAPESQ-PB e FAPITEC-SE (o servidor não responde) e DAAD (as páginas de bolsas só apresentam os
   programas; os prazos ficam na busca do DAAD, que depende de JavaScript).
