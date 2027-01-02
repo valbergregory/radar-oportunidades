@@ -12,7 +12,7 @@
  "FAPEAL": {
   "analisados": 25,
   "erro": null,
-  "abertos": 4
+  "abertos": 1
  },
  "UFAL (editais)": {
   "analisados": 40,
@@ -40,13 +40,13 @@
   "abertos": 4
  },
  "ABEIN": {
-  "analisados": 2,
+  "analisados": 1,
   "erro": null,
-  "abertos": 2
+  "abertos": 1
  },
  "SBAP": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 10,
+  "erro": null,
   "abertos": 1
  },
  "ANPAD": {
@@ -57,7 +57,7 @@
  "ABEPRO": {
   "analisados": 10,
   "erro": null,
-  "abertos": 4
+  "abertos": 1
  },
  "IBCCRIM": {
   "analisados": 10,
@@ -90,7 +90,7 @@
   "abertos": 1
  },
  "RBIE (SBC)": {
-  "analisados": 6,
+  "analisados": 5,
   "erro": null,
   "abertos": 0
  },
@@ -110,14 +110,14 @@
   "abertos": 3
  },
  "Ipea (bolsas de pesquisa)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
-  "abertos": 1
+  "analisados": 10,
+  "erro": null,
+  "abertos": 2
  },
  "FAPESP (oportunidades)": {
-  "analisados": 92,
+  "analisados": 88,
   "erro": null,
-  "abertos": 54
+  "abertos": 51
  },
  "CONFAP": {
   "analisados": 2,
@@ -140,9 +140,9 @@
   "abertos": 3
  },
  "FAPEMIG": {
-  "analisados": 4,
+  "analisados": 3,
   "erro": null,
-  "abertos": 5
+  "abertos": 4
  },
  "Fulbright Brasil": {
   "analisados": 5,
@@ -165,14 +165,14 @@
   "abertos": 0
  },
  "ABRASCO (eventos)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 40,
+  "erro": null,
   "abertos": 3
  },
  "ANPEd": {
   "analisados": 40,
   "erro": null,
-  "abertos": 2
+  "abertos": 1
  },
  "ABRALIN": {
   "analisados": 40,
@@ -187,7 +187,7 @@
  "ABCM (engenharia mecânica)": {
   "analisados": 20,
   "erro": null,
-  "abertos": 3
+  "abertos": 2
  },
  "SBM (eventos)": {
   "analisados": 30,
@@ -212,7 +212,7 @@
  "Ministério da Saúde (formação em saúde)": {
   "analisados": 15,
   "erro": null,
-  "abertos": 4
+  "abertos": 0
  },
  "Fiocruz": {
   "analisados": 6,
@@ -237,7 +237,7 @@
  "ANPOF (Filosofia)": {
   "analisados": 20,
   "erro": null,
-  "abertos": 10
+  "abertos": 9
  },
  "ANPOF (eventos)": {
   "analisados": 20,
@@ -272,11 +272,11 @@
  "ANPOCS (Ciências Sociais)": {
   "analisados": 0,
   "erro": "erro de certificado",
-  "abertos": 1
+  "abertos": 0
  },
  "SBS (Sociologia)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 30,
+  "erro": null,
   "abertos": 4
  },
  "ABRAPSO (Psicologia Social)": {
@@ -290,8 +290,8 @@
   "abertos": 0
  },
  "SBEB (Engenharia Biomédica)": {
-  "analisados": 0,
-  "erro": "sem conexão",
+  "analisados": 30,
+  "erro": null,
   "abertos": 0
  },
  "SBPMat (Materiais)": {
@@ -315,13 +315,13 @@
   "abertos": 1
  },
  "SBEnBio (Ensino de Biologia)": {
-  "analisados": 0,
-  "erro": "HTTP 403",
+  "analisados": 30,
+  "erro": null,
   "abertos": 0
  },
  "ABRAPEC (Ensino de Ciências)": {
-  "analisados": 0,
-  "erro": "tempo esgotado",
+  "analisados": 30,
+  "erro": null,
   "abertos": 2
  },
  "SBGeo (Geologia)": {
@@ -332,12 +332,12 @@
  "LNA (Astrofísica)": {
   "analisados": 25,
   "erro": null,
-  "abertos": 2
+  "abertos": 0
  },
  "Funarte": {
   "analisados": 9,
   "erro": null,
-  "abertos": 9
+  "abertos": 8
  },
  "Per Musi (UFMG)": {
   "analisados": 3,
@@ -390,8 +390,8 @@
   "abertos": 3
  },
  "UFMA (seleções de pós-graduação)": {
-  "analisados": 9,
-  "erro": null,
-  "abertos": 9
+  "analisados": 0,
+  "erro": "sem conexão",
+  "abertos": 8
  }
 }
