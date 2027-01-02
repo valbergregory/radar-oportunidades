@@ -39,9 +39,13 @@
     const raiz = document.documentElement;
     if (tema === "claro" || tema === "escuro") raiz.dataset.tema = tema; else delete raiz.dataset.tema;
     // Imagens com versão para fundo escuro (brasão da Ufal) seguem a escolha.
-    for (const fonte of document.querySelectorAll("picture source[media*='prefers-color-scheme']")) {
+    for (const fonte of document.querySelectorAll("picture source[data-media-original], picture source[media*='prefers-color-scheme']")) {
       if (!fonte.dataset.mediaOriginal) fonte.dataset.mediaOriginal = fonte.getAttribute("media");
       fonte.setAttribute("media", tema === "escuro" ? "all" : tema === "claro" ? "not all" : fonte.dataset.mediaOriginal);
+      // O navegador nem sempre escolhe a imagem de novo só porque o media mudou:
+      // recolocar o <img> força a nova escolha.
+      const img = fonte.parentElement && fonte.parentElement.querySelector("img");
+      if (img) img.replaceWith(img.cloneNode(true));
     }
   }
   const seletorTema = criar("select", { id: "escolha-tema" },

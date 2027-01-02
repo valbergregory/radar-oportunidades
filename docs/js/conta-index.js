@@ -118,7 +118,7 @@ async function principal() {
       });
     });
     // No fim do bloco de texto, numa linha própria: no celular não se mistura com as etiquetas.
-    (li.querySelector(".info .areas") || li.querySelector(".etq")).after(b);
+    (li.querySelector(".info") || li).append(b);
     if (marcado && RC.mudouDesde(i, favoritos.get(i.id))) b.after(seloMudou());
   });
 
