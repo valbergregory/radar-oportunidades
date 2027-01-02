@@ -278,9 +278,11 @@ class Banco(unittest.TestCase):
 
     def test_retificacao_marca_o_grupo_como_alterado(self):
         con = radar.abrir_db()
-        self.inserir(con, "1111111111111111", "Chamada CNPq 10/2026")
-        self.inserir(con, "2222222222222222", "Chamada CNPq 10/2026 - Retificação")
-        radar.marcar_retificacao(con, {"fonte": "CNPq", "titulo": "Chamada CNPq 10/2026 - Retificação"})
+        # Ano corrente: sem prazo, título com ano passado conta como antigo e sai da lista.
+        ano = radar.HOJE.year
+        self.inserir(con, "1111111111111111", f"Chamada CNPq 10/{ano}")
+        self.inserir(con, "2222222222222222", f"Chamada CNPq 10/{ano} - Retificação")
+        radar.marcar_retificacao(con, {"fonte": "CNPq", "titulo": f"Chamada CNPq 10/{ano} - Retificação"})
         itens = radar.abertas(con)
         self.assertEqual(len(itens), 1)
         self.assertTrue(itens[0]["alterado_em"])
