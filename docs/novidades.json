@@ -2,6 +2,17 @@
   "nota": "Escrito à mão pela equipe uma vez por semana (segunda-feira). O robô não mexe neste arquivo. A semana mais recente fica em primeiro lugar.",
   "semanas": [
     {
+      "inicio": "2027-01-04",
+      "fim": "2027-01-10",
+      "itens": [
+        "Ao dar sugestão, quem tem conta pode enviar com o seu nome para receber resposta. A resposta aparece em Minha conta, na aba Minhas sugestões. A sugestão anônima continua sendo o padrão.",
+        "Cada cartão da lista mostra os requisitos em uma linha, isto é, para quem é a oportunidade, a taxa e a duração, quando o edital informa.",
+        "No rodapé de todas as páginas dá para escolher o tema claro, escuro ou automático.",
+        "Mais fontes de pós-graduação no Nordeste, com as seleções da UFPE, UFCG, UFCA e UFMA, além da FACEPE e da revista REVER.",
+        "A coleta ficou parada em 31/12 e 1º/01 e voltou em 2/01. A ANPOCS está desligada até o site dela renovar o certificado de segurança."
+      ]
+    },
+    {
       "inicio": "2026-12-28",
       "fim": "2027-01-03",
       "itens": [

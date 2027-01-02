@@ -1289,7 +1289,7 @@ fontes:
     alcance: nacional
     idioma: pt
     # Chamadas de fomento da Funarte. O endereço muda a cada ano (chamadas-2026,
-    # chamadas-2027...): conferir em janeiro.
+    # chamadas-2027...): conferir em janeiro. Em 02/01/2027 a de 2027 ainda não existia (404).
     url: https://www.gov.br/funarte/pt-br/fomento/chamadas-2026
     padrao_link: ^https://www\.gov\.br/funarte/pt-br/fomento/chamadas-2026/.+
     ignorar: resultado|homologa|retifica|errata|habilitad
